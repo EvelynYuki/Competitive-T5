@@ -1,7 +1,7 @@
 #pragma once
 
 #define T5M_DEBUG 1 // release = 0 | develop = 1
-#define T5M_VERSION "0001"
+#define T5M_VERSION "1007"
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>

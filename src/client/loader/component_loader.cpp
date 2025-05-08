@@ -3,8 +3,6 @@
 
 #include <utils/nt.hpp>
 
-#include "game/game.hpp"
-
 namespace component_loader
 {
 	namespace
@@ -16,11 +14,11 @@ namespace component_loader
 				;
 
 			static component_vector_container components(new component_vector,
-			                                             [](const component_vector* component_vector)
-			                                             {
-				                                             pre_destroy();
-				                                             delete component_vector;
-			                                             });
+				[](const component_vector* component_vector)
+				{
+					pre_destroy();
+					delete component_vector;
+				});
 
 			return *components;
 		}
@@ -37,10 +35,10 @@ namespace component_loader
 			components.push_back(std::move(component));
 
 			std::ranges::stable_sort(components, [](const std::unique_ptr<generic_component>& a,
-			                                        const std::unique_ptr<generic_component>& b)
-			{
-				return a->priority() > b->priority();
-			});
+				const std::unique_ptr<generic_component>& b)
+				{
+					return a->priority() > b->priority();
+				});
 		}
 	}
 
@@ -57,29 +55,29 @@ namespace component_loader
 	bool activate(bool server)
 	{
 		static auto res = [server]
-		{
-			try
 			{
-				for (auto& functor : get_registration_functors())
+				try
 				{
-					if (functor.second == component_type::any || server == (functor.second == component_type::server))
+					for (auto& functor : get_registration_functors())
 					{
-						activate_component(functor.first());
+						if (functor.second == component_type::any || server == (functor.second == component_type::server))
+						{
+							activate_component(functor.first());
+						}
 					}
 				}
-			}
-			catch (premature_shutdown_trigger&)
-			{
-				return false;
-			}
-			catch (const std::exception& e)
-			{
-				game::show_error(e.what());
-				return false;
-			}
+				catch (premature_shutdown_trigger&)
+				{
+					return false;
+				}
+				catch (const std::exception& e)
+				{
+					SHOW_ERROR(e.what());
+					return false;
+				}
 
-			return true;
-		}();
+				return true;
+			}();
 
 		return res;
 	}
@@ -87,26 +85,26 @@ namespace component_loader
 	bool post_load()
 	{
 		static auto res = []
-		{
-			try
 			{
-				for (const auto& component : get_components())
+				try
 				{
-					component->post_load();
+					for (const auto& component : get_components())
+					{
+						component->post_load();
+					}
 				}
-			}
-			catch (premature_shutdown_trigger&)
-			{
-				return false;
-			}
-			catch (const std::exception& e)
-			{
-				game::show_error(e.what());
-				return false;
-			}
+				catch (premature_shutdown_trigger&)
+				{
+					return false;
+				}
+				catch (const std::exception& e)
+				{
+					SHOW_ERROR(e.what());
+					return false;
+				}
 
-			return true;
-		}();
+				return true;
+			}();
 
 		return res;
 	}
@@ -114,22 +112,22 @@ namespace component_loader
 	void post_unpack()
 	{
 		static auto res = []
-		{
-			try
 			{
-				for (const auto& component : get_components())
+				try
 				{
-					component->post_unpack();
+					for (const auto& component : get_components())
+					{
+						component->post_unpack();
+					}
 				}
-			}
-			catch (const std::exception& e)
-			{
-				game::show_error(e.what());
-				return false;
-			}
+				catch (const std::exception& e)
+				{
+					SHOW_ERROR(e.what());
+					return false;
+				}
 
-			return true;
-		}();
+				return true;
+			}();
 
 		if (!res)
 		{
@@ -140,22 +138,22 @@ namespace component_loader
 	void pre_destroy()
 	{
 		static auto res = []
-		{
-			try
 			{
-				for (const auto& component : get_components())
+				try
 				{
-					component->pre_destroy();
+					for (const auto& component : get_components())
+					{
+						component->pre_destroy();
+					}
 				}
-			}
-			catch (const std::exception& e)
-			{
-				game::show_error(e.what());
-				return false;
-			}
+				catch (const std::exception& e)
+				{
+					SHOW_ERROR(e.what());
+					return false;
+				}
 
-			return true;
-		}();
+				return true;
+			}();
 
 		if (!res)
 		{

@@ -72,8 +72,12 @@ int main()
 		freopen("CONIN$", "r", stdin);
 	}
 	else {
-		return FALSE;
+		return 1;
 	}
+
+	// set the title
+	std::string title = "T5-Mod r" + std::to_string(T5M_VERSION);
+	SetConsoleTitleA(title.c_str());
 #endif
 
 	FARPROC entry_point{};
@@ -82,13 +86,13 @@ int main()
 	try {
 		const auto sp_binary = "BlackOps.exe";
 		const auto mp_binary = "BlackOpsMP.exe";
-		const auto binary_being_loaded = sp_binary;
+		const auto game_binary = sp_binary; // swappable for debugging purposes
 
 		const auto sp_exists = utils::io::file_exists(sp_binary);
-		const auto mp_exists = utils::io::file_exists(mp_binary);
+		//const auto mp_exists = utils::io::file_exists(mp_binary);
 
 		// look for both game executables
-		if (!sp_exists || !mp_exists)
+		if (!sp_exists/* || !mp_exists*/)
 		{
 			throw std::runtime_error(
 				"Can't find a valid BlackOps.exe or BlackOpsMP.exe\n\n"
@@ -105,14 +109,15 @@ int main()
 		LOG("Components activated.");
 
 		// load only the sp binary into memory for now
-		entry_point = load_process(binary_being_loaded);
+		entry_point = load_process(game_binary);
 		if (!entry_point)
 		{
 			throw std::runtime_error("Unable to load game binary into memory.");
 		}
 
 		// check the header checksum of the binary
-		if (!game::is_sp() && !game::is_mp())
+		// for now multiplayer is not supported
+		if (!game::is_sp())
 		{
 			throw std::runtime_error("This version of Black Ops is not supported!\n\nPlease note that cracked versions do not work with T5-Mod.");
 		}

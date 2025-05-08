@@ -7,10 +7,9 @@ namespace utils
 {
 	namespace memory_ext
 	{
-		bool PatchNOP(void* address, size_t num_bytes);
-		bool PatchCall(void* address, void* fn_to_call);
-		bool PatchJump(void* address, void* destination);
-		bool PatchBytes(void* address, const unsigned char* bytesToPatch, size_t bytes_len);
+		bool patch_nop(void* address, size_t num_bytes);
+		bool patch_jump(void* address, void* destination);
+		bool patch_bytes(void* address, const unsigned char* bytesToPatch, size_t bytes_len);
 	}
 
 	class memory final

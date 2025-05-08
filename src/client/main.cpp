@@ -2,9 +2,11 @@
 
 #include "loader/component_loader.hpp"
 #include "loader/loader.hpp"
+#include "game/game.hpp"
 
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
+#include <utils/patch_ceg.hpp>
 
 namespace
 {
@@ -27,6 +29,8 @@ namespace
 
 	void patch_imports()
 	{
+		utils::ceg::patch();
+
 		const utils::nt::library game{};
 		utils::hook::set(game.get_iat_entry("kernel32.dll", "ExitProcess"), exit_hook);
 		utils::hook::set(game.get_iat_entry("user32.dll", "SetProcessDPIAware"), set_process_dpi_aware_stub);
@@ -60,30 +64,34 @@ namespace
 
 int main()
 {
+#if T5M_DEBUG == 1
+	/* external debug console */
+	if (AllocConsole()) {
+		freopen("CONOUT$", "w", stdout);
+		freopen("CONOUT$", "w", stderr);
+		freopen("CONIN$", "r", stdin);
+	}
+	else {
+		return FALSE;
+	}
+#endif
+
 	FARPROC entry_point{};
 	enable_dpi_awareness();
 
 	try {
 		const auto sp_binary = "BlackOps.exe";
 		const auto mp_binary = "BlackOpsMP.exe";
+		const auto binary_being_loaded = sp_binary;
 
 		const auto sp_exists = utils::io::file_exists(sp_binary);
 		const auto mp_exists = utils::io::file_exists(mp_binary);
 
-		// look for the sp executable
-		if (!sp_exists)
+		// look for both game executables
+		if (!sp_exists || !mp_exists)
 		{
 			throw std::runtime_error(
-				"Can't find a valid BlackOps.exe\n\n"
-				"Make sure you put t5-mod.exe in your Black Ops installation folder."
-			);
-		}
-
-		// look for the mp executable
-		if (!mp_exists)
-		{
-			throw std::runtime_error(
-				"Can't find a valid BlackOpsMP.exe\n\n"
+				"Can't find a valid BlackOps.exe or BlackOpsMP.exe\n\n"
 				"Make sure you put t5-mod.exe in your Black Ops installation folder and have Multiplayer installed."
 			);
 		}
@@ -94,12 +102,22 @@ int main()
 			return 1;
 		}
 
+		LOG("Components activated.");
+
 		// load only the sp binary into memory for now
-		entry_point = load_process(sp_binary);
+		entry_point = load_process(binary_being_loaded);
 		if (!entry_point)
 		{
 			throw std::runtime_error("Unable to load game binary into memory.");
 		}
+
+		// check the header checksum of the binary
+		if (!game::is_sp() && !game::is_mp())
+		{
+			throw std::runtime_error("This version of Black Ops is not supported!\n\nPlease note that cracked versions do not work with T5-Mod.");
+		}
+
+		LOG("Loaded game binary successfully.");
 
 		// patch any imports that we need to
 		patch_imports();

@@ -9,7 +9,7 @@ namespace utils
 {
 	namespace memory_ext
 	{
-		bool PatchNOP(void* address, size_t num_bytes) {
+		bool patch_nop(void* address, size_t num_bytes) {
 			DWORD oldProtect = 0;
 			if (!VirtualProtect(address, num_bytes, PAGE_EXECUTE_READWRITE, &oldProtect)) {
 				return false;
@@ -23,24 +23,7 @@ namespace utils
 			return VirtualProtect(address, num_bytes, oldProtect, &oldProtect);
 		}
 
-		bool PatchCall(void* address, void* fn_to_call) {
-			DWORD oldProtect = 0;
-			constexpr size_t patchSize = 5;
-			if (!VirtualProtect(address, patchSize, PAGE_EXECUTE_READWRITE, &oldProtect)) {
-				return false;
-			}
-
-			auto bytes = reinterpret_cast<uint8_t*>(address);
-			bytes[0] = 0xE8;
-
-			uintptr_t relOffset = reinterpret_cast<uintptr_t>(fn_to_call)
-				- (reinterpret_cast<uintptr_t>(address) + patchSize);
-			*reinterpret_cast<DWORD*>(bytes + 1) = static_cast<DWORD>(relOffset);
-
-			return VirtualProtect(address, patchSize, oldProtect, &oldProtect);
-		}
-
-		bool PatchJump(void* address, void* destination) {
+		bool patch_jump(void* address, void* destination) {
 			DWORD oldProtect = 0;
 			constexpr size_t patchSize = 5;
 			if (!VirtualProtect(address, patchSize, PAGE_EXECUTE_READWRITE, &oldProtect)) {
@@ -57,7 +40,7 @@ namespace utils
 			return VirtualProtect(address, patchSize, oldProtect, &oldProtect);
 		}
 
-		bool PatchBytes(void* address, const unsigned char* bytesToPatch, size_t bytes_len) {
+		bool patch_bytes(void* address, const unsigned char* bytesToPatch, size_t bytes_len) {
 			DWORD oldProtect = 0;
 			if (!VirtualProtect(address, bytes_len, PAGE_EXECUTE_READWRITE, &oldProtect)) {
 				return false;

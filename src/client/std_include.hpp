@@ -16,7 +16,14 @@
 #include <cstdio>
 #include <filesystem>
 #include <algorithm>
+#include <winternl.h>
+#include <intrin.h>
+#include <cstddef>
+#include <functional>
 
 // useful macros
 #define UNUSED(x) (void)(x)
 #define LOG(fmt, ...) printf("[T5-Mod]: " fmt "\n", ##__VA_ARGS__)
+#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, "T5-Mod", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, "T5-Mod", MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_MSG(msg) MessageBoxA(nullptr, msg, "T5-Mod", MB_OK | MB_SETFOREGROUND | MB_TOPMOST);

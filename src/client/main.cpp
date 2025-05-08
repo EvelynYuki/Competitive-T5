@@ -76,7 +76,7 @@ int main()
 	}
 
 	// set the title
-	std::string title = "T5-Mod r" + std::to_string(T5M_VERSION);
+	std::string title = "T5-Mod r" T5M_VERSION;
 	SetConsoleTitleA(title.c_str());
 #endif
 

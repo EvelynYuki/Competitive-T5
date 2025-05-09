@@ -21,6 +21,7 @@
 #include <intrin.h>
 #include <cstddef>
 #include <functional>
+#include <mutex>
 
 // useful macros
 #define UNUSED(x) (void)(x)

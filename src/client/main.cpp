@@ -4,6 +4,8 @@
 #include "loader/loader.hpp"
 #include "game/game.hpp"
 
+#include "steam/steam_imports.hpp"
+
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
 #include <utils/patch_ceg.hpp>
@@ -12,11 +14,6 @@ namespace
 {
 	DECLSPEC_NORETURN void WINAPI exit_hook(const uint32_t code)
 	{
-#if T5M_DEBUG == 1
-		std::string str = "Exit Code: " + std::to_string(code);
-		SHOW_INFO(str.c_str());
-#endif
-
 		component_loader::pre_destroy();
 		ExitProcess(code);
 	}
@@ -29,8 +26,13 @@ namespace
 
 	void patch_imports()
 	{
+		// patch steam ceg functions that cause issues
 		utils::ceg::patch();
 
+		// hook steam functions, required for the game to open
+		steam::imports::patch();
+
+		// setup some hooks
 		const utils::nt::library game{};
 		utils::hook::set(game.get_iat_entry("kernel32.dll", "ExitProcess"), exit_hook);
 		utils::hook::set(game.get_iat_entry("user32.dll", "SetProcessDPIAware"), set_process_dpi_aware_stub);
@@ -38,23 +40,37 @@ namespace
 
 	FARPROC load_process(const std::string& procname)
 	{
+		// load the binary file into memory
 		const auto proc = loader::load_binary(procname);
 
+		// get the process environment block (peb) from a special cpu register
 		auto* const peb = reinterpret_cast<PPEB>(__readfsdword(0x30));
+
+		// save the binary's base pointer in the peb (using a reserved field)
 		peb->Reserved3[1] = proc.get_ptr();
+
+		// check that the reserved field has the expected offset
 		static_assert(offsetof(PEB, Reserved3[1]) == 0x08);
 
+		// return the address of the binary's entry point
 		return FARPROC(proc.get_ptr() + proc.get_relative_entry_point());
 	}
 
-	void enable_dpi_awareness() {
+	// enable dpi awareness:
+	// this setting allows the application to properly adjust its display on high-dpi screens.
+	// in other words, it helps the app render text and images sharply at the right size on monitors
+	// with varying resolutions and scaling settings.
+	void enable_dpi_awareness()
+	{
+		// Load system settings related to screen resolution
 		const utils::nt::library user32{ "user32.dll" };
 
-		const auto set_dpi = 
-			user32 
+		// Find the function that adjusts resolution scaling
+		const auto set_dpi = user32
 			? user32.get_proc<BOOL(WINAPI*)(DPI_AWARENESS_CONTEXT)>("SetProcessDpiAwarenessContext")
 			: nullptr;
 
+		// If found, use it to improve display clarity
 		if (set_dpi)
 		{
 			set_dpi(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);

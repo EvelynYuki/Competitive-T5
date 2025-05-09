@@ -2,7 +2,7 @@
 
 namespace steam {
 class apps {
-protected:
+public:
   ~apps() = default;
 
 public:

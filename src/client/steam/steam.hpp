@@ -113,6 +113,7 @@ namespace steam {
     STEAM_EXPORT matchmaking_servers* SteamMatchmakingServers();
     STEAM_EXPORT remote_storage* SteamRemoteStorage();*/
 
+    const char* SteamAPI_GetSteamInstallPath();
     std::filesystem::path get_steam_install_directory();
 
     extern ::utils::nt::library overlay;

@@ -2,7 +2,7 @@
 
 namespace steam {
 class master_server_updater {
-protected:
+public:
   ~master_server_updater() = default;
 
 public:

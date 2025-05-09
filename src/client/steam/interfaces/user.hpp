@@ -8,7 +8,7 @@ struct encrypted_app_ticket_response final {
 };
 
 class user {
-protected:
+public:
   ~user() = default;
 
 public:

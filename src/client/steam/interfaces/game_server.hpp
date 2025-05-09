@@ -2,7 +2,7 @@
 
 namespace steam {
 class game_server {
-protected:
+public:
   ~game_server() = default;
 
 public:

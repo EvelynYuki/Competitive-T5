@@ -2,7 +2,6 @@
 
 #include "loader/component_loader.hpp"
 #include "loader/loader.hpp"
-#include "game/game.hpp"
 
 #include "steam/steam_imports.hpp"
 

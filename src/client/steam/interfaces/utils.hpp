@@ -2,7 +2,7 @@
 
 namespace steam {
 class utils {
-protected:
+public:
   ~utils() = default;
 
 public:

@@ -2,7 +2,7 @@
 
 namespace steam {
 class networking {
-protected:
+public:
   ~networking() = default;
 
 public:

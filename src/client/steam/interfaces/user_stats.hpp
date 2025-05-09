@@ -2,7 +2,7 @@
 
 namespace steam {
 class user_stats {
-protected:
+public:
   ~user_stats() = default;
 
 public:

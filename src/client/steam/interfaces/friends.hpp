@@ -2,7 +2,7 @@
 
 namespace steam {
 class friends {
-protected:
+public:
   ~friends() = default;
 
 public:

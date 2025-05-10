@@ -49,27 +49,27 @@ workspace "t5-mod"
 
     filter "configurations:Release"
         optimize "Size"
-        buildoptions {"/GL"}
-        linkoptions {"/LTCG"}
-        defines {"NDEBUG"}
+        buildoptions { "/GL" }
+        linkoptions { "/LTCG" }
+        defines { "NDEBUG" }
     filter {}
 
 project "client"
-    kind "WindowedApp"
+    kind "SharedLib"
     language "C++"
 
-    targetname "t5-mod"
+    targetname "steam_api"
 
     pchheader "std_include.hpp"
     pchsource "src/client/std_include.cpp"
 
-    files {"./src/client/**.rc", "./src/client/**.hpp", "./src/client/**.cpp", "./src/client/resources/**.*"}
+    files { "./src/client/**.rc", "./src/client/**.hpp", "./src/client/**.cpp", "./src/client/resources/**.*" }
 
-    includedirs {"./src/client", "./src/common", "%{prj.location}/src"}
+    includedirs { "./src/client", "./src/common", "%{prj.location}/src" }
 
-    resincludedirs {"$(ProjectDir)src"}
+    resincludedirs { "$(ProjectDir)src" }
 
-    links {"common"}
+    links { "common" }
 
     dependencies.imports()
 
@@ -77,11 +77,11 @@ project "common"
     kind "StaticLib"
     language "C++"
 
-    files {"./src/common/**.hpp", "./src/common/**.cpp"}
+    files { "./src/common/**.hpp", "./src/common/**.cpp" }
 
-    includedirs {"./src/common", "%{prj.location}/src"}
+    includedirs { "./src/common", "%{prj.location}/src" }
 
-    resincludedirs {"$(ProjectDir)src"}
+    resincludedirs { "$(ProjectDir)src" }
 
     dependencies.imports()
 

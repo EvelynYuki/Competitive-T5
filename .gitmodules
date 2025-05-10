@@ -4,9 +4,6 @@
 [submodule "deps/BLAKE3"]
 	path = deps/BLAKE3
 	url = https://github.com/BLAKE3-team/BLAKE3.git
-[submodule "deps/zlib"]
-	path = deps/zlib
-	url = https://github.com/madler/zlib.git
 [submodule "deps/stb"]
 	path = deps/stb
 	url = https://github.com/nothings/stb.git
@@ -16,9 +13,6 @@
 [submodule "deps/udis86"]
 	path = deps/udis86
 	url = https://github.com/vmt/udis86.git
-[submodule "deps/rapidjson"]
-	path = deps/rapidjson
-	url = https://github.com/Tencent/rapidjson.git
 [submodule "deps/minhook"]
 	path = deps/minhook
 	url = https://github.com/TsudaKageyu/minhook.git
@@ -28,6 +22,3 @@
 [submodule "deps/libtomcrypt"]
 	path = deps/libtomcrypt
 	url = https://github.com/libtom/libtomcrypt.git
-[submodule "deps/discord-rpc"]
-	path = deps/discord-rpc
-	url = https://github.com/discord/discord-rpc.git

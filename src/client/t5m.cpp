@@ -29,7 +29,6 @@ namespace t5m
 	void init()
 	{
 		auto start_time = std::chrono::high_resolution_clock::now();
-		LOG("Starting T5-Mod initialization.");
 
 #if T5M_DEBUG == 1
 		/* external debug console */
@@ -43,18 +42,11 @@ namespace t5m
 		}
 
 		// set the title
-		std::string title = "T5-Mod r" T5M_VERSION;
+		std::string title = "T5-Mod Console";
 		SetConsoleTitleA(title.c_str());
 #endif
 
-		auto premature_shutdown = true;
-		const auto _ = utils::finally([&premature_shutdown]
-		{
-			if (premature_shutdown)
-			{
-				component_loader::pre_destroy();
-			}
-		});
+		LOG("starting T5-Mod initialization.");
 
 		try {
 			// activate components
@@ -62,6 +54,7 @@ namespace t5m
 			{
 				throw std::runtime_error("Failed to activate components.");
 			}
+			LOG("component_loader::activate() success");
 
 			// check the header checksum of the binary
 			// for now multiplayer is not supported
@@ -72,20 +65,29 @@ namespace t5m
 					"Please note that cracked versions do not work with T5-Mod."
 				);
 			}
+			LOG("game::is_sp() passed");
+
+			// pre load components
+			if (!component_loader::pre_load())
+			{
+				throw std::runtime_error("Failed to pre load components.");
+			}
+			LOG("component_loader::pre_load() success");
 
 			// just wait
 			wait_for_game_ready();
+			LOG("game is ready");
 
 			// patch what we need to
 			patch_imports();
+			LOG("patched imports");
 
 			// load registered components
 			if (!component_loader::post_load())
 			{
 				throw std::runtime_error("Failed to load components.");
 			}
-
-			premature_shutdown = false;
+			LOG("component_loader::post_load() success");
 		}
 		catch (std::exception& e)
 		{
@@ -94,6 +96,6 @@ namespace t5m
 
 		auto end_time = std::chrono::high_resolution_clock::now();
 		auto init_time = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time);
-		LOG("Initialized in %lld ms", init_time.count());
+		LOG("initialized in %lld ms", init_time.count());
 	}
 }

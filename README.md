@@ -6,7 +6,7 @@ A mod for Call of Duty: Black Ops.
 
 - [ ] Ingame Console
 	- [ ] Re-enable it, game_mod has the logic for this
-	- [ ] Set console prefix to "T5-Mod {T5M_VERSION}"
+	- [x] Set console prefix to "T5-Mod {T5M_VERSION}"
 	- [ ] Set some actual dvar descriptions for the ones that we can find
 
 - [ ] Unique Game Identifier

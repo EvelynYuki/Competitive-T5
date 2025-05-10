@@ -41,9 +41,4 @@ namespace game
 	{
 		return get_header_checksum() == 0x7C47D5;
 	}
-
-	bool is_mp()
-	{
-		return get_header_checksum() == 0x8311C4;
-	}
 }

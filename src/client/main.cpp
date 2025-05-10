@@ -3,8 +3,6 @@
 #include "loader/component_loader.hpp"
 #include "loader/loader.hpp"
 
-#include "steam/steam_imports.hpp"
-
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
 #include <utils/patch_ceg.hpp>
@@ -27,9 +25,6 @@ namespace
 	{
 		// patch steam ceg functions that cause issues
 		utils::ceg::patch();
-
-		// hook steam functions, required for the game to open
-		steam::imports::patch();
 
 		// setup some hooks
 		const utils::nt::library game{};
@@ -99,15 +94,17 @@ int main()
 	enable_dpi_awareness();
 
 	try {
-		const auto sp_binary = "BlackOps.exe";
-		const auto mp_binary = "BlackOpsMP.exe";
-		const auto game_binary = sp_binary; // swappable for debugging purposes
+		// define the binary names
+		const char* sp_binary = "BlackOps.exe";
+		const char* mp_binary = "BlackOpsMP.exe";
+		const char* game_binary = sp_binary; // swappable just in case we want to support MP later on
 
-		const auto sp_exists = utils::io::file_exists(sp_binary);
-		//const auto mp_exists = utils::io::file_exists(mp_binary);
+		// variables to ensure the binaries exist
+		const bool sp_exists = utils::io::file_exists(sp_binary);
+		const bool mp_exists = utils::io::file_exists(mp_binary);
 
 		// look for both game executables
-		if (!sp_exists/* || !mp_exists*/)
+		if (!sp_exists || !mp_exists)
 		{
 			throw std::runtime_error(
 				"Can't find a valid BlackOps.exe or BlackOpsMP.exe\n\n"
@@ -134,7 +131,10 @@ int main()
 		// for now multiplayer is not supported
 		if (!game::is_sp())
 		{
-			throw std::runtime_error("This version of Black Ops is not supported!\n\nPlease note that cracked versions do not work with T5-Mod.");
+			throw std::runtime_error(
+				"This version of Black Ops is not supported!\n\n"
+				"Please note that cracked versions do not work with T5-Mod."
+			);
 		}
 
 		LOG("Loaded game binary successfully.");

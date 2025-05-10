@@ -118,8 +118,6 @@ int main()
 			return 1;
 		}
 
-		LOG("Components activated.");
-
 		// load only the sp binary into memory for now
 		entry_point = load_process(game_binary);
 		if (!entry_point)
@@ -136,8 +134,6 @@ int main()
 				"Please note that cracked versions do not work with T5-Mod."
 			);
 		}
-
-		LOG("Loaded game binary successfully.");
 
 		// patch any imports that we need to
 		patch_imports();

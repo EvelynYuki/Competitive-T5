@@ -23,9 +23,9 @@ A mod for Call of Duty: Black Ops.
 		- UUID, generated every map-load/restart
 		- Map load Unix timestamp
 
-- [ ] Debug Info Drawing
-	- [ ] `cg_drawBoxError` dvar: box error tracker but on the corner debug text, just the taken vars and box hits left from lveez's tracker
-	- [ ] `cg_drawReset` dvar: com_frametime (black screen value), g_entities (gspawn value), numSnapshotEntities (reset value), and a reset time estimate
+- [x] Debug Info Drawing
+	- [x] `cg_drawBoxError` dvar: box error tracker but on the corner debug text, just the taken vars and box hits left from lveez's tracker
+	- [x] `cg_drawReset` dvar: com_frametime (black screen value), g_entities (gspawn value), numSnapshotEntities (reset value), and a reset time estimate
 
 - [ ] Mirror World
 	- [ ] Toggleable via the r_mirrorWorld dvar

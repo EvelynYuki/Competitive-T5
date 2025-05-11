@@ -31,9 +31,9 @@ namespace branding
 
 			const float x = 7.0f;
 			const float y = 30.0f;
-			float scale = 0.85f;
-			float color[4] = { 0.667f, 0.667f, 0.667f, 0.667f };
-			float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.2f }; // fake text shadow
+			float scale = 0.80f;
+			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.1f }; // fake text shadow
 
 			game::R_AddCmdDrawText(
 				T5M_WATERMARK_BASE,

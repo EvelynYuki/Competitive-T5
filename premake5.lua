@@ -74,6 +74,10 @@ project "client"
 
     dependencies.imports()
 
+    postbuildcommands {
+        'move /Y "$(ProjectDir)\\bin\\Release\\steam_api.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
+    }
+
 project "common"
     kind "StaticLib"
     language "C++"

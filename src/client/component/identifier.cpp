@@ -88,7 +88,7 @@ namespace game_identifier
 			const float x = *game::WindowWidth - 385.0f;
 			const float y = 32.0f;
 			float scale = 0.70f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 0.5f };
+			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 			game::draw_text(identifier.c_str(), "fonts/smallfont", x, y, scale, color, true);
 		}
 	}

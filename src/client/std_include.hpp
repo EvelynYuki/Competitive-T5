@@ -1,7 +1,7 @@
 #pragma once
 
 #define T5M_DEBUG 1 // release = 0 | develop = 1
-#define T5M_VERSION "r1029"
+#define T5M_VERSION "r1035"
 
 // watermark stuff
 #define T5M_WATERMARK_SHORT "T5-Mod"

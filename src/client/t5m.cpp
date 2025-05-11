@@ -69,7 +69,6 @@ namespace t5m
 			{
 				throw std::runtime_error("Failed to activate components.");
 			}
-			LOG("Components activated!");
 
 			// check if this is sp
 			check_binary_integrity();
@@ -79,6 +78,7 @@ namespace t5m
 
 			// post unpack components
 			component_loader::post_unpack();
+			LOG("Component loader: post unpack successful!");
 
 			// wait for the main menu to get fully loaded
 			wait_for_game_ready();
@@ -88,7 +88,7 @@ namespace t5m
 			{
 				throw std::runtime_error("Component loader post load failed.");
 			}
-			LOG("Component loader post load successful!");
+			LOG("Component loader: post load successful!");
 
 			// tell how long init took
 			auto init_time = std::chrono::duration_cast<std::chrono::milliseconds>(

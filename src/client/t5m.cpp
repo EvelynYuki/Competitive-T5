@@ -78,7 +78,7 @@ namespace t5m
 
 			// post unpack components
 			component_loader::post_unpack();
-			LOG("Component loader: post unpack successful!");
+			LOG("Post unpack successful!");
 
 			// wait for the main menu to get fully loaded
 			wait_for_game_ready();
@@ -88,12 +88,12 @@ namespace t5m
 			{
 				throw std::runtime_error("Component loader post load failed.");
 			}
-			LOG("Component loader: post load successful!");
+			LOG("Post load successful!");
 
 			// tell how long init took
 			auto init_time = std::chrono::duration_cast<std::chrono::milliseconds>(
 				std::chrono::high_resolution_clock::now() - start_time);
-			LOG("Initialization completed in %lld ms", init_time.count());
+			LOG("\nInitialization completed in %lld ms", init_time.count());
 		}
 		catch (std::exception& e)
 		{

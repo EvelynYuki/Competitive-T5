@@ -44,7 +44,8 @@ namespace t5m
 		SetConsoleTitleA(T5M_CONSOLE_TITLE);
 #endif
 
-		LOG("starting T5-Mod initialization.");
+		// print the version real quick
+		LOG(T5M_WATERMARK_BASE " build " T5M_VERSION);
 
 		try {
 			// activate components
@@ -60,7 +61,7 @@ namespace t5m
 			{
 				throw std::runtime_error(
 					"This version of Black Ops is not supported!\n\n"
-					"Please note that cracked versions do not work with T5-Mod."
+					"Please note that cracked versions and Multiplayer do not work with T5-Mod."
 				);
 			}
 			LOG("game::is_sp() passed");
@@ -68,32 +69,38 @@ namespace t5m
 			// pre load components
 			if (!component_loader::pre_load())
 			{
-				throw std::runtime_error("Failed to pre load components.");
+				throw std::runtime_error("Function component_loader::pre_load() failed.");
 			}
-			LOG("component_loader::pre_load() success");
+			LOG("Components pre load success");
 
-			// just wait
+			// the game should be up now
+			component_loader::post_unpack();
+			LOG("Components post unpack success");
+
+			auto pre_init_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+				std::chrono::high_resolution_clock::now() - start_time);
+			LOG("Pre initialization completed in %lld ms", pre_init_time.count());
+
+			// wait for bo1's main menu to get loaded
 			wait_for_game_ready();
-			LOG("game is ready");
 
 			// patch what we need to
 			patch_imports();
-			LOG("patched imports");
 
 			// load registered components
 			if (!component_loader::post_load())
 			{
-				throw std::runtime_error("Failed to load components.");
+				throw std::runtime_error("Function component_loader::post_load() failed.");
 			}
-			LOG("component_loader::post_load() success");
+			LOG("Components post load success");
 		}
 		catch (std::exception& e)
 		{
 			SHOW_ERROR(e.what());
 		}
 
-		auto end_time = std::chrono::high_resolution_clock::now();
-		auto init_time = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time);
-		LOG("initialized in %lld ms", init_time.count());
+		auto post_init_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+			std::chrono::high_resolution_clock::now() - start_time);
+		LOG("Post initialization completed in %lld ms", post_init_time.count());
 	}
 }

@@ -39,8 +39,8 @@ namespace game
 	WEAK symbol<struct ScreenPlacement*> ScrPlaceView{ 0xC78DA0 };
 
 	// Font Registering
-	WEAK symbol<struct Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
-	WEAK symbol<struct Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
+	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
+	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
 
 	// Text Drawing
 	WEAK symbol<int __cdecl(
@@ -52,13 +52,13 @@ namespace game
 		const char* s,
 		const float* color,
 		int align,
-		struct Font_s* font
+		Font_s* font
 	)> CG_DrawDevString{ 0x589F90 };
 
 	WEAK symbol<void __cdecl(
 		const char* text,
 		int maxChars,
-		struct Font_s* font,
+		Font_s* font,
 		float x,
 		float y,
 		float xScale,

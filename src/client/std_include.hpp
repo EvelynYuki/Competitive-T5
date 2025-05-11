@@ -25,6 +25,8 @@
 
 #undef GetObject
 
+#include <cassert>
+
 #include <algorithm>
 #include <format>
 #include <iostream>
@@ -51,7 +53,7 @@
 
 // useful macros
 #define UNUSED(x) (void)(x)
-#define LOG(fmt, ...) printf("[" T5M_WATERMARK_BASE "] " fmt "\n", ##__VA_ARGS__)
+#define LOG(fmt, ...) printf(fmt "\n", ##__VA_ARGS__)
 #define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_BASE, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
 #define SHOW_INFO(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_BASE, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
 #define SHOW_MSG(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_BASE, MB_OK | MB_SETFOREGROUND | MB_TOPMOST);

@@ -31,7 +31,12 @@ namespace game
 	DWORD get_header_checksum();
 	bool is_sp();
 
-	struct Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack);
+	// recreated font registration
+	Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack);
+
+	// text drawing function for convenience
+	void draw_text(const char* text, const char* font_name, float x, float y,
+		float scale, const float color[4], bool shadow);
 }
 
 #include "symbols.hpp"

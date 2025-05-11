@@ -10,6 +10,9 @@ namespace scheduler
 		// The game's rendering pipeline
 		renderer,
 
+		// game's debug hud rendering pipeline
+		debug_renderer,
+
 		// The game's main thread
 		main,
 

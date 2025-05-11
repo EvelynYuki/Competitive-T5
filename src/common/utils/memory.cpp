@@ -257,4 +257,8 @@ namespace utils
 		return true;
 	}
 
+	bool memory::patch_push(ULONG_PTR instr, PBYTE dest)
+	{
+		return patch_bytes(instr + 1, reinterpret_cast<const char*>(dest), sizeof(dest));
+	}
 }

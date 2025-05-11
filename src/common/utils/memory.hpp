@@ -77,6 +77,7 @@ namespace utils
 		static bool patch_jump(DWORD address, DWORD destination);
 		static bool patch_bytes(DWORD address, const char* const bytes, size_t bytes_len);
 		static bool patch_string(DWORD address, const char* str);
+		static bool patch_push(ULONG_PTR instr, PBYTE dest);
 
 	private:
 		static allocator mem_allocator_;

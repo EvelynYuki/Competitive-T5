@@ -25,10 +25,6 @@ struct generic_component
 
 	virtual ~generic_component() = default;
 
-	virtual void pre_load()
-	{
-	}
-
 	virtual void post_load()
 	{
 	}

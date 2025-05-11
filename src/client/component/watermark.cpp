@@ -34,14 +34,11 @@ namespace watermark
 	class component final : public client_component
 	{
 	public:
-		void pre_load() override
+		void post_unpack() override
 		{
 			// static strings such as the console, etc.
 			patch_strings();
-		}
 
-		void post_unpack() override
-		{
 			// top left watermark
 			scheduler::loop(draw_watermark, scheduler::renderer);
 		}

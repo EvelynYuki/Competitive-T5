@@ -84,33 +84,6 @@ namespace component_loader
 		return res;
 	}
 
-	bool pre_load()
-	{
-		static auto res = []
-			{
-				try
-				{
-					for (const auto& component : get_components())
-					{
-						component->pre_load();
-					}
-				}
-				catch (premature_shutdown_trigger&)
-				{
-					return false;
-				}
-				catch (const std::exception& e)
-				{
-					SHOW_ERROR(e.what());
-					return false;
-				}
-
-				return true;
-			}();
-
-		return res;
-	}
-
 	bool post_load()
 	{
 		static auto res = []

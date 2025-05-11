@@ -19,16 +19,10 @@ namespace t5m
 			}
 		}
 
-		void pre_init(auto start_time)
+		// check the header checksum of the binary
+		// since multiplayer is not supported
+		void check_binary_integrity()
 		{
-			// activate components
-			if (!component_loader::activate(false))
-			{
-				throw std::runtime_error("Failed to activate components.");
-			}
-
-			// check the header checksum of the binary
-			// for now multiplayer is not supported
 			if (!game::is_sp())
 			{
 				throw std::runtime_error(
@@ -36,39 +30,24 @@ namespace t5m
 					"Please note that cracked versions and Multiplayer do not work with T5-Mod."
 				);
 			}
-			LOG("We are running a valid SP binary.");
-
-			// pre load components
-			if (!component_loader::pre_load())
-			{
-				throw std::runtime_error("Component loader pre load failed.");
-			}
-
-			// the game should be up now
-			component_loader::post_unpack();
-
-			// tell how long pre init took
-			auto pre_init_time = std::chrono::duration_cast<std::chrono::milliseconds>(
-				std::chrono::high_resolution_clock::now() - start_time);
-			LOG("Pre init completed in %lld ms", pre_init_time.count());
+			LOG("We are running a valid SP binary.\n");
 		}
 
-		void post_init(auto start_time)
+		void external_debug_console()
 		{
-			// patch steam ceg functions that cause issues
-			utils::ceg::patch();
-
-			// load registered components
-			if (!component_loader::post_load())
+			/* external debug console */
+			if (AllocConsole())
 			{
-				throw std::runtime_error("Component loader post load failed.");
+				freopen("CONOUT$", "w", stdout);
+				freopen("CONOUT$", "w", stderr);
+				freopen("CONIN$", "r", stdin);
 			}
-			LOG("Component loader post load success!");
+			else
+			{
+				throw std::runtime_error("Failed to create external console.");
+			}
 
-			// tell how long post init took
-			auto post_init_time = std::chrono::duration_cast<std::chrono::milliseconds>(
-				std::chrono::high_resolution_clock::now() - start_time);
-			LOG("Post initialization completed in %lld ms", post_init_time.count());
+			SetConsoleTitleA(T5M_CONSOLE_TITLE);
 		}
 	}
 
@@ -77,27 +56,44 @@ namespace t5m
 		auto start_time = std::chrono::high_resolution_clock::now();
 
 #if T5M_DEBUG == 1
-		/* external debug console */
-		if (AllocConsole()) {
-			freopen("CONOUT$", "w", stdout);
-			freopen("CONOUT$", "w", stderr);
-			freopen("CONIN$", "r", stdin);
-		}
-		else {
-			throw std::runtime_error("Failed to create external console.");
-		}
-
-		SetConsoleTitleA(T5M_CONSOLE_TITLE);
+		external_debug_console();
 #endif
-
-		// print the version
-		LOG(T5M_WATERMARK_BASE " build " T5M_VERSION);
 
 		try
 		{
-			pre_init(start_time);
+			// print the version
+			LOG(T5M_WATERMARK_BASE " build " T5M_VERSION);
+
+			// activate components
+			if (!component_loader::activate(false))
+			{
+				throw std::runtime_error("Failed to activate components.");
+			}
+			LOG("Components activated!");
+
+			// check if this is sp
+			check_binary_integrity();
+
+			// patch steam ceg functions that cause issues
+			utils::ceg::patch();
+
+			// post unpack components
+			component_loader::post_unpack();
+
+			// wait for the main menu to get fully loaded
 			wait_for_game_ready();
-			post_init(start_time);
+
+			// load registered components
+			if (!component_loader::post_load())
+			{
+				throw std::runtime_error("Component loader post load failed.");
+			}
+			LOG("Component loader post load successful!");
+
+			// tell how long init took
+			auto init_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+				std::chrono::high_resolution_clock::now() - start_time);
+			LOG("Initialization completed in %lld ms", init_time.count());
 		}
 		catch (std::exception& e)
 		{

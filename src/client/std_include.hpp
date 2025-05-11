@@ -1,7 +1,7 @@
 #pragma once
 
 #define T5M_DEBUG 1 // release = 0 | develop = 1
-#define T5M_VERSION "r1027"
+#define T5M_VERSION "r1029"
 
 // watermark stuff
 #define T5M_WATERMARK_SHORT "T5-Mod"
@@ -28,7 +28,6 @@
 #undef GetObject
 
 #include <cassert>
-
 #include <algorithm>
 #include <format>
 #include <iostream>

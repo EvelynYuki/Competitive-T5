@@ -22,17 +22,13 @@ A mod for Call of Duty: Black Ops.
 			float scale = 0.85f;
 			float color[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
 		```
-	- [ ] `cg_drawGameId` dvar: displays specific session information on-screen to help prevent 'record splicing' in Zombies
-		- Said information is the following, listed in order as it's seen on the screen, from left to right:
-			- Current Unix timestamp
-    		- Randomly generated value on-game-process-start
-    		- Randomly generated value on-map-load (aka fastfile load)
-    		- UUID, generated every map-load/restart (full map restarts and fast_restarts)
-    		- Client version number
-    		- Map load Unix timestamp
+	- [x] `cg_drawGameId` dvar: displays specific session information on-screen to help prevent 'record splicing' in Zombies
+		- Current Unix timestamp
+		- UUID, generated every map-load/restart
+		- Map load Unix timestamp
 
 	- [ ] `cg_drawBoxError` dvar: box error tracker but on the corner debug text, just the taken vars and box hits left from lveez's tracker
-	- [ ] `cg_drawReset` dvar: com_frametime, numSnapshotEntities, and an estimate until reset
+	- [ ] `cg_drawReset` dvar: com_frametime, numSnapshotEntities, and the reset time estimate
 
 - [ ] Mirror World
 	- [ ] Toggleable via the r_mirrorWorld dvar

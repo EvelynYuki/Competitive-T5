@@ -42,6 +42,9 @@ namespace game
 	// text drawing function for convenience
 	void draw_text(const char* text, const char* font_name, float x, float y,
 		float scale, const float color[4], bool shadow);
+
+	float get_window_width();
+	float get_window_height();
 }
 
 #include "symbols.hpp"

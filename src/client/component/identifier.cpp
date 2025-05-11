@@ -79,16 +79,16 @@ namespace game_identifier
 				return;
 			}
 
-			std::string identifier = map_load_time // game start timestamp
+			std::string identifier = std::to_string(get_unix_timestamp()) // current timestamp
 				+ "-"
 				+ unique_id // game unique id
 				+ "-"
-				+ std::to_string(get_unix_timestamp()); // current timestamp
+				+ map_load_time; // map load timestamp
 
-			const float x = 7.0f;
-			const float y = 59.0f;
+			const float x = *game::WindowWidth - 385.0f;
+			const float y = 32.0f;
 			float scale = 0.70f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			float color[4] = { 1.0f, 1.0f, 1.0f, 0.5f };
 			game::draw_text(identifier.c_str(), "fonts/smallfont", x, y, scale, color, true);
 		}
 	}
@@ -96,7 +96,7 @@ namespace game_identifier
 	class component final : public client_component
 	{
 	public:
-		void post_load() override
+		void post_unpack() override
 		{
 			refresh_identifier(); // just to have information there
 			scheduler::loop(update_identifier, scheduler::async);

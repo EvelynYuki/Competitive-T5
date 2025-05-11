@@ -118,4 +118,8 @@ namespace game
 		int style
 	)> R_AddCmdDrawText{ 0x6D6460 };
 
+	// Game Window
+	WEAK symbol<int> WindowWidth{ 0x39660E0 }; // alternatives: 0x3966148 or 0x3966150
+	WEAK symbol<int> WindowHeight{ 0x39660E4 }; // alternatives: 0x3966154 or 0x396614C
+
 } // game

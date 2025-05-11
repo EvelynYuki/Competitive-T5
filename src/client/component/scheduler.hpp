@@ -11,7 +11,7 @@ namespace scheduler
 		renderer,
 
 		// game's debug hud rendering pipeline
-		debug_renderer,
+		debug_info_renderer,
 
 		// The game's main thread
 		main,

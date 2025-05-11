@@ -34,6 +34,8 @@ namespace game
 
 	size_t get_base();
 	DWORD get_header_checksum();
+
+	// checks the exe header checksum
 	bool is_sp();
 
 	// recreated font registration
@@ -43,8 +45,8 @@ namespace game
 	void draw_text(const char* text, const char* font_name, float x, float y,
 		float scale, const float color[4], bool shadow);
 
-	float get_window_width();
-	float get_window_height();
+	// for the box error tracker
+	int get_free_variables();
 }
 
 #include "symbols.hpp"

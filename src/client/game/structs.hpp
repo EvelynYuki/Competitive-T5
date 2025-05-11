@@ -38,36 +38,47 @@ namespace game
 		CON_BUILTIN_CHANNEL_COUNT = 0x1A,
 	};
 
-	/*struct ScreenPlacement
-	{
-		float scaleVirtualToReal[2];
-		float scaleVirtualToFull[2];
-		float scaleRealToVirtual[2];
-		float realViewportPosition[2];
-		float realViewportSize[2];
-		float virtualViewableMin[2];
-		float virtualViewableMax[2];
-		float realViewableMin[2];
-		float realViewableMax[2];
-		float virtualAdjustableMin[2];
-		float virtualAdjustableMax[2];
-		float realAdjustableMin[2];
-		float realAdjustableMax[2];
-		float subScreenLeft;
-	};
-	static_assert(sizeof(ScreenPlacement) == 0x6C);*/
+// ScrVariable
 
-	struct Font_s
-	{
-		const char* fontName;
-		int pixelHeight;
-		int glyphCount;
-		void* material;
-		void* glowMaterial;
-		void* glyphs;
-	};
+// ADDRESSES
+#define SCR_VAR_PUB_ADDY    0x032C8580
 
-	// Dvar
+// VAR_STATUS DEFS
+#define VAR_STAT_FREE       0x00
+#define VAR_STAT_MOVABLE    0x20
+#define VAR_STAT_HEAD       0x40
+
+// VAR_TYPE DEFS
+#define VAR_UNDEFINED       0x00
+#define VAR_BEGIN_REF       0x01
+#define VAR_POINTER         0x01
+#define VAR_STRING          0x02
+#define VAR_ISTRING         0x03
+#define VAR_VECTOR          0x04
+#define VAR_END_REF         0x05
+#define VAR_FLOAT           0x05
+#define VAR_INTEGER         0x06
+#define VAR_CODEPOS         0x07
+#define VAR_PRECODEPOS      0x08
+#define VAR_FUNCTION        0x09
+#define VAR_STACK           0x0a
+#define VAR_ANIMATION       0x0b
+#define VAR_DEV_CODEPOS     0x0c
+#define VAR_INCLUDE_CODEPOS 0x0d
+#define VAR_THREAD          0x0e
+#define VAR_NOTIFY_THREAD   0x0f
+#define VAR_TIME_THREAD     0x10
+#define VAR_CHLD_THREAD     0x11
+#define VAR_OBJECT          0x12
+#define VAR_DEAD_ENTITY     0x13
+#define VAR_ENTITY          0x14
+#define VAR_ARRAY           0x15
+#define VAR_DEAD_THREAD     0x16
+#define VAR_COUNT           0x17
+#define VAR_THREAD_LIST     0x18
+#define VAR_ENDON_LIST      0x19
+
+// Dvars
 #define DVAR_NOFLAG				0				// 0x0000
 #define DVAR_ARCHIVE            (1 << 0)        // 0x0001
 #define DVAR_USERINFO           (1 << 1)        // 0x0002
@@ -173,6 +184,36 @@ namespace game
 		dvar_s* hashNext;
 	};
 	STATIC_ASSERT_OFFSET(dvar_s, current, 0x18);
+
+	// text and screen drawing stuff
+	struct ScreenPlacement
+	{
+		float scaleVirtualToReal[2];
+		float scaleVirtualToFull[2];
+		float scaleRealToVirtual[2];
+		float realViewportPosition[2];
+		float realViewportSize[2];
+		float virtualViewableMin[2];
+		float virtualViewableMax[2];
+		float realViewableMin[2];
+		float realViewableMax[2];
+		float virtualAdjustableMin[2];
+		float virtualAdjustableMax[2];
+		float realAdjustableMin[2];
+		float realAdjustableMax[2];
+		float subScreenLeft;
+	};
+	static_assert(sizeof(ScreenPlacement) == 0x6C);
+
+	struct Font_s
+	{
+		const char* fontName;
+		int pixelHeight;
+		int glyphCount;
+		void* material;
+		void* glowMaterial;
+		void* glyphs;
+	};
 
 	// Console
 	struct field_t

@@ -96,4 +96,32 @@ namespace game
 			);
 		}
 	}
+
+	int get_free_variables()
+	{
+		int offset = 0x60000;
+		DWORD base_address = *reinterpret_cast<DWORD*>(SCR_VAR_PUB_ADDY);
+
+		if (base_address)
+		{
+			DWORD entry_address = base_address + offset + 0x18;
+			int free_variables = 0;
+
+			for (int i = 0; i < 0xfffd; ++i)
+			{
+				unsigned int variable_value_w = *reinterpret_cast<unsigned int*>(entry_address);
+				unsigned char variable_value_w_lsb = variable_value_w & 0xff;
+
+				if ((variable_value_w_lsb & 0x60) == VAR_STAT_FREE)
+				{
+					++free_variables;
+				}
+
+				entry_address += 0x10;
+			}
+
+			return free_variables;
+		}
+		return -1;
+	}
 }

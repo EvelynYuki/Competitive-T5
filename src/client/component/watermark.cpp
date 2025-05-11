@@ -18,7 +18,7 @@ namespace watermark
 			utils::memory::patch_string(0x9C3FC4, T5M_CONSOLE_PREFIX);
 
 			// zombies online motd orange text
-			utils::memory::patch_string(0x9D375C, T5M_WATERMARK_BASE);
+			utils::memory::patch_string(0x9D375C, T5M_WATERMARK_SHORT);
 		}
 
 		void draw_watermark()
@@ -27,7 +27,7 @@ namespace watermark
 			const float y = 30.0f;
 			float scale = 0.80f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_text(T5M_WATERMARK_BASE, "fonts/smallfont", x, y, scale, color, true);
+			game::draw_text(T5M_WATERMARK_SHORT, "fonts/smallfont", x, y, scale, color, true);
 		}
 	}
 

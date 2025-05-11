@@ -62,7 +62,7 @@ namespace t5m
 		try
 		{
 			// print the version
-			LOG(T5M_WATERMARK_BASE " build " T5M_VERSION);
+			LOG(T5M_WATERMARK_SHORT " - Build date " __DATE__);
 
 			// activate components
 			if (!component_loader::activate(false))

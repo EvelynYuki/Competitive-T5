@@ -189,6 +189,22 @@ namespace utils
 		return VirtualProtect(reinterpret_cast<void*>(address), num_bytes, old_protect, nullptr);
 	}
 
+	bool memory::patch_call(DWORD address, DWORD fn_to_call)
+	{
+		DWORD old_protect = 0;
+		DWORD data = fn_to_call - address - 5;
+
+		if (VirtualProtect(reinterpret_cast<void*>(address), 5, PAGE_EXECUTE_READWRITE, &old_protect) == FALSE)
+		{
+			return false;
+		}
+
+		*reinterpret_cast<BYTE*>(address) = '\xe8';
+
+		*reinterpret_cast<DWORD*>(address + 1) = data;
+
+		return VirtualProtect(reinterpret_cast<void*>(address), 5, old_protect, nullptr);
+	}
 
 	bool memory::patch_jump(DWORD address, DWORD destination)
 	{

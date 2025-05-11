@@ -47,6 +47,7 @@
 #include <type_traits>
 #include <unordered_map>
 #include <utility>
+#include <random>
 
 // t5m
 #include "game/structs.hpp"

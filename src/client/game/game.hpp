@@ -25,6 +25,11 @@ namespace game
 	struct symbol<T(Args...)> : base_symbol<T(Args...)> {
 		using func_type = T(Args...);
 		using base_symbol<func_type>::base_symbol;
+
+		// Add this operator
+		T operator()(Args... args) const {
+			return ((T(*)(Args...))(this->get()))(args...);
+		}
 	};
 
 	size_t get_base();

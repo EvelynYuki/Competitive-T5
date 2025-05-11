@@ -35,6 +35,9 @@ namespace game
 	// Cbuf
 	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
 
+	// debug ScreenPlacement
+	WEAK symbol<struct ScreenPlacement*> ScrPlaceView{ 0xC78DA0 };
+
 	// Font Registering
 	WEAK symbol<struct Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
 	WEAK symbol<struct Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };

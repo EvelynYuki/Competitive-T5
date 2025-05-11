@@ -35,4 +35,34 @@ namespace game
 	// Cbuf
 	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
 
+	// Font Registering
+	WEAK symbol<struct Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
+	WEAK symbol<struct Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
+
+	// Text Drawing
+	WEAK symbol<int __cdecl(
+		struct ScreenPlacement* scrPlace,
+		float x,
+		float y,
+		float xScale,
+		float yScale,
+		const char* s,
+		const float* color,
+		int align,
+		struct Font_s* font
+	)> CG_DrawDevString{ 0x589F90 };
+
+	WEAK symbol<void __cdecl(
+		const char* text,
+		int maxChars,
+		struct Font_s* font,
+		float x,
+		float y,
+		float xScale,
+		float yScale,
+		float rotation,
+		const float* color,
+		int style
+	)> R_AddCmdDrawText{ 0x6D6460 };
+
 } // game

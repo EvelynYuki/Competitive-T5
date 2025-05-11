@@ -14,12 +14,12 @@ A mod for Call of Duty: Black Ops.
 	- [ ] Comprised of last map load unix timestamp, a random UUID, and the current unix timestamp (constantly updating)
 
 - [ ] Text Drawing
-	- [ ] "T5-Mod" watermark on the top left
+	- [x] "T5-Mod" watermark on the top left
 		- Position and color:
 		```
-			float x = 5;
-			float y = 0;
-			float scale = 0.45f;
+			const float x = 7.0f;
+			const float y = 30.0f;
+			float scale = 0.85f;
 			float color[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
 		```
 	- [ ] `cg_drawGameId` dvar: displays specific session information on-screen to help prevent 'record splicing' in Zombies

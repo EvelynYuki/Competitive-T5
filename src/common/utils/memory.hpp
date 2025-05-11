@@ -2,16 +2,10 @@
 
 #include <mutex>
 #include <vector>
+#include <windows.h>
 
 namespace utils
 {
-	namespace memory_ext
-	{
-		bool patch_nop(void* address, size_t num_bytes);
-		bool patch_jump(void* address, void* destination);
-		bool patch_bytes(void* address, const unsigned char* bytesToPatch, size_t bytes_len);
-	}
-
 	class memory final
 	{
 	public:
@@ -77,6 +71,11 @@ namespace utils
 		static bool is_rdata_ptr(void* ptr);
 
 		static allocator* get_allocator();
+
+		static bool patch_nop(DWORD address, size_t num_bytes);
+		static bool patch_jump(DWORD address, DWORD destination);
+		static bool patch_bytes(DWORD address, const char* const bytes, size_t bytes_len);
+		static bool patch_string(DWORD address, const char* str);
 
 	private:
 		static allocator mem_allocator_;

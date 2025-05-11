@@ -43,7 +43,7 @@ workspace "t5-mod"
     architecture "x86"
     systemversion "latest"
     symbols "On"
-    staticruntime "On"
+    staticruntime "Off"
     warnings "Extra"
     characterset "ASCII"
 
@@ -52,6 +52,7 @@ workspace "t5-mod"
         buildoptions { "/GL" }
         linkoptions { "/LTCG" }
         defines { "NDEBUG" }
+        runtime "Release"
     filter {}
 
 project "client"

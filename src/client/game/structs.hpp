@@ -32,4 +32,34 @@ namespace game
 
 		CON_BUILTIN_CHANNEL_COUNT = 0x1A,
 	};
+
+	/*struct ScreenPlacement
+	{
+		float scaleVirtualToReal[2];
+		float scaleVirtualToFull[2];
+		float scaleRealToVirtual[2];
+		float realViewportPosition[2];
+		float realViewportSize[2];
+		float virtualViewableMin[2];
+		float virtualViewableMax[2];
+		float realViewableMin[2];
+		float realViewableMax[2];
+		float virtualAdjustableMin[2];
+		float virtualAdjustableMax[2];
+		float realAdjustableMin[2];
+		float realAdjustableMax[2];
+		float subScreenLeft;
+	};
+	static_assert(sizeof(ScreenPlacement) == 0x6C);*/
+
+	struct Font_s
+	{
+		const char* fontName;
+		int pixelHeight;
+		int glyphCount;
+		void* material;
+		void* glowMaterial;
+		void* glyphs;
+	};
+
 }

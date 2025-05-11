@@ -41,9 +41,7 @@ namespace t5m
 			throw std::runtime_error("Failed to create external console.");
 		}
 
-		// set the title
-		std::string title = "T5-Mod Console";
-		SetConsoleTitleA(title.c_str());
+		SetConsoleTitleA(T5M_CONSOLE_TITLE);
 #endif
 
 		LOG("starting T5-Mod initialization.");

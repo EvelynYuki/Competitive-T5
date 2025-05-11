@@ -41,4 +41,16 @@ namespace game
 	{
 		return get_header_checksum() == 0x7C47D5;
 	}
+
+	struct Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack)
+	{
+		if (Dvar_GetInt("useFastFile") == 1)
+		{
+			return R_RegisterFont_FastFile(name, imageTrack);
+		}
+		else
+		{
+			return R_RegisterFont_LoadObj(name, imageTrack);
+		}
+	}
 }

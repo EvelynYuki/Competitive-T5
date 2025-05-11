@@ -30,6 +30,8 @@ namespace game
 	size_t get_base();
 	DWORD get_header_checksum();
 	bool is_sp();
+
+	struct Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack);
 }
 
 #include "symbols.hpp"

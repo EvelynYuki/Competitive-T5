@@ -3,7 +3,17 @@
 #define T5M_DEBUG 1 // release = 0 | develop = 1
 #define T5M_VERSION "r1007"
 
+// watermark stuff
+#define T5M_WATERMARK_BASE "T5-Mod"
+#define T5M_CONSOLE_TITLE T5M_WATERMARK_BASE " Console"
+#define T5M_WINDOW_TITLE T5M_WATERMARK_BASE " SP " T5M_VERSION
+#define T5M_CONSOLE_PREFIX "^2" T5M_WATERMARK_BASE " SP " T5M_VERSION "^3"
+
 #define WIN32_LEAN_AND_MEAN
+
+// detours
+#pragma comment(lib, "detours.lib")
+#include "Detours.h"
 
 #ifdef max
 #undef max
@@ -41,7 +51,7 @@
 
 // useful macros
 #define UNUSED(x) (void)(x)
-#define LOG(fmt, ...) printf("[T5-Mod] " fmt "\n", ##__VA_ARGS__)
-#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, "T5-Mod", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
-#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, "T5-Mod", MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
-#define SHOW_MSG(msg) MessageBoxA(nullptr, msg, "T5-Mod", MB_OK | MB_SETFOREGROUND | MB_TOPMOST);
+#define LOG(fmt, ...) printf("[" T5M_WATERMARK_BASE "] " fmt "\n", ##__VA_ARGS__)
+#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_BASE, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_BASE, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_MSG(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_BASE, MB_OK | MB_SETFOREGROUND | MB_TOPMOST);

@@ -15,6 +15,16 @@ A mod for Call of Duty: Black Ops.
 - `cg_drawFrameTime` dvar, draws the current frame time for the 25 day black screen.
 - `cg_drawGSpawn` dvar, draws the current amount of entities towards the G_Spawn error. 
 
+- [ ] Automatic Timers
+	- [ ] Game Timer
+	- [ ] Round Timer
+	- [ ] Trap Timer
+
+- [ ] Box Tracker
+	- [ ] Total box hits
+	- [ ] Allow players to show certain weapon averages
+		- [ ] With a dvar called `cg_boxTrackerShowing`, separate all weapon names with `|`
+
 - [ ] Mirror World
 	- [ ] Toggleable via the r_mirrorWorld dvar
 	- [ ] Invert entire screen

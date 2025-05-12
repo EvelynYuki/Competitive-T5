@@ -75,7 +75,7 @@ namespace box_error_tracker
 #endif
 
 			// entity counter
-			std::string reset_value = "numSnapshotEntities: " + std::to_string(num_snapshotEntities) + "/2147483647";
+			std::string reset_value = "snap_entities: " + std::to_string(num_snapshotEntities) + "/2147483647";
 			const char* entities_text = reset_value.c_str();
 			float entities_width = game::get_str_width(entities_text, scale);
 			y += 13.5f;
@@ -123,7 +123,7 @@ namespace box_error_tracker
 #endif
 
 			// set the text
-			std::string g_spawn = "g_entities: " + std::to_string(g_entities) + "/1022";
+			std::string g_spawn = "num_entities: " + std::to_string(g_entities) + "/1022";
 			const char* g_spawn_text = g_spawn.c_str();
 
 			// calculate the width
@@ -136,7 +136,7 @@ namespace box_error_tracker
 			return y;
 		}
 
-		float draw_black_screen(const char* font, float x, float y, float scale, float color[4])
+		float draw_frame_time(const char* font, float x, float y, float scale, float color[4])
 		{
 			int com_frameTime = *game::Com_FrameTime;
 
@@ -145,7 +145,7 @@ namespace box_error_tracker
 #endif
 
 			// set the text
-			std::string black_screen = "frame time: " + std::to_string(com_frameTime) + "/2147483647";
+			std::string black_screen = "com_frameTime: " + std::to_string(com_frameTime) + "/2147483647";
 			const char* black_screen_text = black_screen.c_str();
 
 			// calculate the width
@@ -164,7 +164,7 @@ namespace box_error_tracker
 			float corner_offset_x = cg_debugInfoCornerOffset[0];
 			float corner_offset_y = cg_debugInfoCornerOffset[1];
 
-			float x = (*game::WindowWidth - 1) + corner_offset_x;
+			float x = (*game::WindowWidth - 5) + corner_offset_x;
 			float y = corner_offset_y;
 			float scale = get_scale();
 			
@@ -182,22 +182,23 @@ namespace box_error_tracker
 				y += 155;
 			}
 
-			// black screen
-			if (game::Dvar_GetInt("cg_drawBlackScreen") == 1)
+			// g spawn tracker
+			if (game::Dvar_GetInt("cg_drawGSpawn") == 1)
 			{
-				y = draw_black_screen(font, x, y, scale, color);
+				y = draw_g_spawn(font, x, y, scale, color);
+				y += 2;
+			}
+
+			// frame time tracker
+			if (game::Dvar_GetInt("cg_drawFrameTime") == 1)
+			{
+				y = draw_frame_time(font, x, y, scale, color);
 			}
 
 			// reset tracker
 			if (game::Dvar_GetInt("cg_drawReset") == 1)
 			{
 				y = draw_reset_tracker(font, x, y, scale, color);
-			}
-
-			// g spawn tracker
-			if (game::Dvar_GetInt("cg_drawGSpawn") == 1)
-			{
-				y = draw_g_spawn(font, x, y, scale, color);
 			}
 
 			// box error tracker

@@ -74,7 +74,7 @@ namespace game_identifier
 		void draw_identifier()
 		{
 			// dont draw if the dvar is off
-			if (game::Dvar_GetInt("cg_drawGameId") == 0)
+			if (game::Dvar_GetInt("cg_drawIdentifier") == 0)
 			{
 				return;
 			}

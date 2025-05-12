@@ -1,6 +1,6 @@
 #pragma once
 
-#define T5M_DEBUG 1 // release = 0 | develop = 1
+#define T5M_DEBUG 0 // release = 0 | develop = 1 | testing = 2
 #define T5M_VERSION "r1035"
 
 // watermark stuff
@@ -48,6 +48,7 @@
 #include <unordered_map>
 #include <utility>
 #include <random>
+#include <array>
 
 // t5m
 #include "game/structs.hpp"

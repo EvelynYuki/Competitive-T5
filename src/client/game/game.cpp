@@ -7,41 +7,6 @@
 
 namespace game
 {
-	namespace
-	{
-		const utils::nt::library& get_host_library()
-		{
-			static const auto host_library = []
-			{
-				utils::nt::library host{};
-				if (!host || host == utils::nt::library::get_by_address(get_base))
-				{
-					throw std::runtime_error("Invalid host application");
-				}
-
-				return host;
-			}();
-
-			return host_library;
-		}
-	}
-
-	size_t get_base()
-	{
-		static const auto base = reinterpret_cast<size_t>(get_host_library().get_ptr());
-		return base;
-	}
-
-	DWORD get_header_checksum()
-	{
-		return get_host_library().get_optional_header()->CheckSum;
-	}
-
-	bool is_sp()
-	{
-		return get_header_checksum() == 0x7C47D5;
-	}
-
 	Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack)
 	{
 		if (Dvar_GetInt("useFastFile") == 1)
@@ -52,6 +17,17 @@ namespace game
 		{
 			return R_RegisterFont_LoadObj(name, imageTrack);
 		}
+	}
+
+	float get_str_width(const char* text, float scale)
+	{
+		float str_width = 0.0f;
+		for (int i = 0; text[i] != '\0'; ++i)
+		{
+			str_width += 9.0f;
+		}
+
+		return str_width * scale;
 	}
 
 	void draw_text(const char* text, const char* font_name, float x, float y,
@@ -95,6 +71,25 @@ namespace game
 				0
 			);
 		}
+	}
+
+	void draw_debug_text(const char* text, const char* font_name, float x, float y, const float color[4])
+	{
+		game::Font_s* real_font = game::R_RegisterFont(font_name, 1);
+		game::ScreenPlacement* scrPlaceView = (game::ScreenPlacement*)0xC78DA0;
+		game::ScreenPlacement* scrPlace = scrPlaceView;
+
+		game::CG_DrawDevString(
+			scrPlace,
+			x,
+			y,
+			1.0f,
+			1.0f,
+			text,
+			color,
+			5,
+			real_font
+		);
 	}
 
 	int get_free_variables()

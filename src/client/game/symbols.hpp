@@ -11,7 +11,7 @@ namespace game
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_Error{ 0x651D90 };
 
 	// Console
-	WEAK symbol<field_t> g_consoleField{ 0x00C72280 };
+	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
 
 	// Dvar value getters
 	WEAK symbol<unsigned int __cdecl(const char*)> Dvar_GetInt{ 0x636670 };
@@ -72,15 +72,20 @@ namespace game
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
 
 	// Player
-	WEAK symbol<int> Client0_States{ 0x01A79868 };
-	WEAK symbol<int> Client1_States{ 0x01A79BB4 };
-	WEAK symbol<int> Client2_States{ 0x01A79F00 };
-	WEAK symbol<int> Client3_States{ 0x01A7A24C };
+	WEAK symbol<int> Client0_States{ 0x1A79868 };
+	WEAK symbol<int> Client1_States{ 0x1A79BB4 };
+	WEAK symbol<int> Client2_States{ 0x1A79F00 };
+	WEAK symbol<int> Client3_States{ 0x1A7A24C };
 
 	// Server
-	WEAK symbol<int> CurrentMapId{ 0x02F67B6C };
-	WEAK symbol<int> ElaspedServerTicks{ 0x01A79870 };
-	WEAK symbol<const char*> CurrentLanguage{ 0x0276C0D0 };
+	WEAK symbol<int> CurrentMapId{ 0x2F67B6C };
+	WEAK symbol<int> ElaspedServerTicks{ 0x1A79870 };
+	WEAK symbol<const char*> CurrentLanguage{ 0x276C0D0 };
+
+	WEAK symbol<int> NumSnapshotEntities{ 0x286D034 };
+	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
+	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
+	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
 
 	// Cbuf
 	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
@@ -102,6 +107,28 @@ namespace game
 		const float* color,
 		int style
 	)> R_AddCmdDrawText{ 0x6D6460 };
+
+	// debug ScreenPlacement
+	WEAK symbol<struct ScreenPlacement*> ScrPlaceView{ 0xC78DA0 };
+
+	WEAK symbol<int __cdecl(
+		struct ScreenPlacement* scrPlace,
+		float x,
+		float y,
+		float xScale,
+		float yScale,
+		const char* s,
+		const float* color,
+		int align,
+		Font_s* font
+	)> CG_DrawDevString{ 0x589F90 };
+
+	//int GetStringWidth(char* text, int maxChars, Font_s* font)
+	WEAK symbol<int __cdecl(
+		const char* text,
+		int maxChars,
+		Font_s* font
+	)> GetStringWidth{ 0x6D3110 };
 
 	// Game Window
 	WEAK symbol<int> WindowWidth{ 0x39660E0 }; // alternatives: 0x3966148 or 0x3966150

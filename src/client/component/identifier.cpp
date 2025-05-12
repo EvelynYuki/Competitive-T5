@@ -79,17 +79,24 @@ namespace game_identifier
 				return;
 			}
 
-			std::string identifier = std::to_string(get_unix_timestamp()) // current timestamp
+			std::string identifier = map_load_time
 				+ "-"
-				+ unique_id // game unique id
+				+ unique_id
 				+ "-"
-				+ map_load_time; // map load timestamp
+				+ std::to_string(get_unix_timestamp());
 
-			const float x = *game::WindowWidth - 385.0f;
+			// set the position
+			const float x = *game::WindowWidth - 100.0f;
 			const float y = 32.0f;
 			float scale = 0.70f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_text(identifier.c_str(), "fonts/smallfont", x, y, scale, color, true);
+
+			// calculate text width
+			const char* text = identifier.c_str();
+			float text_width = game::get_str_width(text, scale);
+
+			// draw the text
+			game::draw_text(identifier.c_str(), "fonts/smallfont", x - text_width, y, scale, color, true);
 		}
 	}
 

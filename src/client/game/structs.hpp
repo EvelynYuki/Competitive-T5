@@ -215,6 +215,16 @@ namespace game
 		void* glyphs;
 	};
 
+	enum TextAlign
+	{
+		ALIGN_LEFT = 0,
+		ALIGN_RIGHT = 2,
+		ALIGN_CENTER = 3,
+		ALIGN_TOP = 0,
+		ALIGN_BOTTOM = 4,
+		ALIGN_MIDDLE = 0xC
+	};
+
 	// Console
 	struct field_t
 	{

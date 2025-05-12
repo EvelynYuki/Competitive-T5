@@ -35,15 +35,16 @@ namespace game
 	size_t get_base();
 	DWORD get_header_checksum();
 
-	// checks the exe header checksum
-	bool is_sp();
-
 	// recreated font registration
 	Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack);
+
+	float get_str_width(const char* text, float scale);
 
 	// text drawing function for convenience
 	void draw_text(const char* text, const char* font_name, float x, float y,
 		float scale, const float color[4], bool shadow);
+
+	void draw_debug_text(const char* text, const char* font_name, float x, float y, const float color[4]);
 
 	// for the box error tracker
 	int get_free_variables();

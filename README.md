@@ -23,7 +23,7 @@ A mod for Call of Duty: Black Ops.
 - [ ] Box Tracker
 	- [ ] Total box hits
 	- [ ] Allow players to display certain averages, all weapon averages track regardless
-		- [ ] With a dvar called `bt_weaponsDisplaying`, all weapon names separated with `|`
+		- [ ] Done via a dvar called `bt_weaponsDisplaying`, all weapon names separated with `|`
 	- [ ] Each map will have a default set of weapons displaying automatically
 	 - [ ] This will be toggeable via `bt_autoDisplayWeapons`
 

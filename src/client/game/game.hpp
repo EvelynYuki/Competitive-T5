@@ -32,22 +32,26 @@ namespace game
 		}
 	};
 
-	size_t get_base();
-	DWORD get_header_checksum();
-
-	// recreated font registration
+	// drawing
 	Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack);
 
 	float get_str_width(const char* text, float scale);
 
-	// text drawing function for convenience
+	std::string label_text(std::string text, std::string label);
+
 	void draw_text(const char* text, const char* font_name, float x, float y,
 		float scale, const float color[4], bool shadow);
 
-	void draw_debug_text(const char* text, const char* font_name, float x, float y, const float color[4]);
+	void draw_centered_text(const char* text, const char* font_name, float x, float y,
+		float scale, const float color[4], bool shadow);
 
-	// for the box error tracker
+	void draw_debug_text(const char* text, const char* font_name, float x, float y,
+		const float color[4]);
+
+	// internal game data
 	int get_free_variables();
+
+	std::string get_time_til_reset();
 }
 
 #include "symbols.hpp"

@@ -3,15 +3,11 @@
 
 #include <utils/memory.hpp>
 
-//
-// add many missing dvar descriptions
-//
-namespace add_dvar_descriptions
+namespace dvars
 {
-	class component final : public client_component
+	namespace
 	{
-	public:
-		void post_unpack() override
+		void add_missing_descriptions()
 		{
 			const char* p = nullptr;
 
@@ -1687,7 +1683,34 @@ view model bob and multiplayer model movement)");
 
 #undef DVAR_PATCH_DESCRIPTION
 		}
+
+		void init_t5m_dvars()
+		{
+			game::Dvar_RegisterInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE, "Reverse labels of T5M debug text.");
+			
+			game::Dvar_RegisterInt("cg_drawIdentifier", 1, 0, 1, DVAR_ARCHIVE, "Draw identifier for splice prevention.");
+			
+			game::Dvar_RegisterInt("cg_drawBoxError", 0, 0, 1, DVAR_ARCHIVE, "Draw live box error tracker.");
+			
+			game::Dvar_RegisterInt("cg_drawReset", 0, 0, 1, DVAR_ARCHIVE, "Draw current game reset info.");
+			
+			game::Dvar_RegisterInt("cg_drawGSpawn", 0, 0, 1, DVAR_ARCHIVE, 
+				"Draw the current amount of entities towards the G_Spawn error. ");
+			
+			game::Dvar_RegisterInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE, 
+				"Draw current frame time for the 25 day black screen.");
+		}
+	}
+
+	class component final : public client_component
+	{
+	public:
+		void post_unpack() override
+		{
+			add_missing_descriptions();
+			init_t5m_dvars();
+		}
 	};
 }
 
-REGISTER_COMPONENT(add_dvar_descriptions::component)
+REGISTER_COMPONENT(dvars::component)

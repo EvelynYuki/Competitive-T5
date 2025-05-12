@@ -54,7 +54,7 @@ namespace game_identifier
 		void update_identifier()
 		{
 			// current level time
-			int ticks = *reinterpret_cast<int*>(0x01A79870);
+			int ticks = *game::G_LevelTime;
 
 			// check for level time changes
 			if (ticks == 0)
@@ -85,18 +85,11 @@ namespace game_identifier
 				+ "-"
 				+ std::to_string(get_unix_timestamp());
 
-			// set the position
-			const float x = *game::WindowWidth - 100.0f;
+			const float x = *game::WindowWidth - 100;
 			const float y = 32.0f;
 			float scale = 0.70f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-
-			// calculate text width
-			const char* text = identifier.c_str();
-			float text_width = game::get_str_width(text, scale);
-
-			// draw the text
-			game::draw_text(identifier.c_str(), "fonts/smallfont", x - text_width, y, scale, color, true);
+			game::draw_centered_text(identifier.c_str(), "fonts/smallfont", x, y, scale, color, true);
 		}
 	}
 

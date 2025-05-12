@@ -30,6 +30,27 @@ namespace game
 		return str_width * scale;
 	}
 
+	std::string label_text(std::string text, std::string label)
+	{
+		// vanilla t5 labels toggle dvar
+		if (Dvar_GetInt("cg_drawFPSLabels") == 0)
+		{
+			return text;
+		}
+
+		// t5m reverse labels toggle dvar
+		if (Dvar_GetInt("cg_reverseLabels") == 1)
+		{
+			text = text + " " + label;
+		}
+		else
+		{
+			text = label + ": " + text;
+		}
+
+		return text;
+	}
+
 	void draw_text(const char* text, const char* font_name, float x, float y,
 		float scale, const float color[4], bool shadow)
 	{
@@ -73,14 +94,23 @@ namespace game
 		}
 	}
 
+	void draw_centered_text(const char* text, const char* font_name, float x, float y,
+		float scale, const float color[4], bool shadow)
+	{
+		x -= get_str_width(text, scale);
+		draw_text(text, font_name, x, y, scale, color, shadow);
+	}
+
 	void draw_debug_text(const char* text, const char* font_name, float x, float y, const float color[4])
 	{
-		game::Font_s* real_font = game::R_RegisterFont(font_name, 1);
+		// get the font
+		game::Font_s* font = game::R_RegisterFont(font_name, 1);
+
+		// some screen placement i found
 		game::ScreenPlacement* scrPlaceView = (game::ScreenPlacement*)0xC78DA0;
-		game::ScreenPlacement* scrPlace = scrPlaceView;
 
 		game::CG_DrawDevString(
-			scrPlace,
+			scrPlaceView,
 			x,
 			y,
 			1.0f,
@@ -88,7 +118,7 @@ namespace game
 			text,
 			color,
 			5,
-			real_font
+			font
 		);
 	}
 
@@ -97,26 +127,59 @@ namespace game
 		int offset = 0x60000;
 		DWORD base_address = *reinterpret_cast<DWORD*>(SCR_VAR_PUB_ADDY);
 
+		// is the base address valid?
 		if (base_address)
 		{
 			DWORD entry_address = base_address + offset + 0x18;
 			int free_variables = 0;
 
-			for (int i = 0; i < 0xfffd; ++i)
+			// limit of vars is 65533
+			for (int i = 0; i < VAR_MAX; ++i)
 			{
 				unsigned int variable_value_w = *reinterpret_cast<unsigned int*>(entry_address);
 				unsigned char variable_value_w_lsb = variable_value_w & 0xff;
 
+				// make sure its actually free
 				if ((variable_value_w_lsb & 0x60) == VAR_STAT_FREE)
 				{
 					++free_variables;
 				}
 
+				// increase to the next var
 				entry_address += 0x10;
 			}
 
 			return free_variables;
 		}
 		return -1;
+	}
+
+	std::string get_time_til_reset()
+	{
+		int num_snapshotEntities = *Num_SnapshotEntities;
+		int g_currentEntities = *G_CurrentEntities;
+
+		// total time til reset estimate
+		if (g_currentEntities != 0)
+		{
+			int total_seconds = ((0x7fffffff - num_snapshotEntities) / 0x14) / g_currentEntities;
+			int hours = total_seconds / 3600;
+			int minutes = (total_seconds / 60) % 60;
+			int seconds = total_seconds % 60;
+
+			std::ostringstream oss;
+			oss << std::setw(2) << std::setfill('0') << hours << ":"
+				<< std::setw(2) << std::setfill('0') << minutes << ":"
+				<< std::setw(2) << std::setfill('0') << seconds;
+			std::string time_til_reset = oss.str();
+
+#if T5M_DEBUG == 2
+			time_til_reset = "999:99:99";
+#endif
+
+			return time_til_reset;
+		}
+
+		return "";
 	}
 }

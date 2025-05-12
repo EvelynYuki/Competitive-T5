@@ -40,6 +40,8 @@ namespace game
 
 // ScrVariable
 
+#define VAR_MAX 65533
+
 // ADDRESSES
 #define SCR_VAR_PUB_ADDY    0x032C8580
 
@@ -236,4 +238,19 @@ namespace game
 		int fixedSize;
 		char buffer[256];
 	};
+
+	// Commands
+	struct cmd_function_s
+	{
+		cmd_function_s* next;
+		char* name;
+		char* autoCompleteDir;
+		char* autoCompleteExt;
+		void (*function)(void);
+		bool consoleAccess;
+	};
+
+	static_assert(sizeof(cmd_function_s) == 24);
+	static_assert(offsetof(cmd_function_s, consoleAccess) == 20);
+
 }

@@ -12,6 +12,17 @@ namespace game
 
 	// Console
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
+	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
+	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
+
+	// Commands
+	WEAK symbol<void __cdecl(
+		const char*,
+		void (*)(void),
+		cmd_function_s*
+	)> Cmd_AddCommandInternal{ 0x661400 };
+
+	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
 
 	// Dvar value getters
 	WEAK symbol<unsigned int __cdecl(const char*)> Dvar_GetInt{ 0x636670 };
@@ -78,11 +89,11 @@ namespace game
 	WEAK symbol<int> Client3_States{ 0x1A7A24C };
 
 	// Server
-	WEAK symbol<int> CurrentMapId{ 0x2F67B6C };
-	WEAK symbol<int> ElaspedServerTicks{ 0x1A79870 };
-	WEAK symbol<const char*> CurrentLanguage{ 0x276C0D0 };
+	WEAK symbol<int> G_MapID{ 0x2F67B6C };
+	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
+	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 
-	WEAK symbol<int> NumSnapshotEntities{ 0x286D034 };
+	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };

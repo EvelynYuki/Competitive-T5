@@ -6,7 +6,7 @@
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
 
-namespace box_error_tracker
+namespace debug_text
 {
 	namespace
 	{
@@ -41,75 +41,43 @@ namespace box_error_tracker
 		float draw_box_error(const char* font, float x, float y, float scale, float color[4])
 		{
 			int free_vars = game::get_free_variables();
-			int taken_vars = 65533 - free_vars;
+			int used_vars = VAR_MAX - free_vars;
 			int box_hits_left = free_vars / 9.25;
 
 #if T5M_DEBUG == 2
-			taken_vars = 65533;
+			taken_vars = VAR_MAX;
 			box_hits_left = 99999;
 #endif
 
-			std::string taken_vars_str = "taken vars: " + std::to_string(taken_vars) + "/65533";
-			std::string hits_left_str = "box hits left: " + std::to_string(box_hits_left);
-
-			float taken_width = game::get_str_width(taken_vars_str.c_str(), scale);
-			float hits_left_width = game::get_str_width(hits_left_str.c_str(), scale);
+			std::string vars_text = game::label_text(std::to_string(used_vars) + "/" + std::to_string(VAR_MAX), "taken vars");
+			std::string hits_text = game::label_text(std::to_string(box_hits_left), "box hits left");
 
 			y += 13.5f;
-			game::draw_text(taken_vars_str.c_str(), font, x - taken_width, y, scale, color, false);
-			
+			game::draw_centered_text(vars_text.c_str(), font, x, y, scale, color, false);
+
 			y += 13.5f;
-			game::draw_text(hits_left_str.c_str(), font, x - hits_left_width, y, scale, color, false);
+			game::draw_centered_text(hits_text.c_str(), font, x, y, scale, color, false);
 
 			return y;
 		}
 
 		float draw_reset_tracker(const char* font, float x, float y, float scale, float color[4])
 		{
-			// read entity values from game
-			int num_snapshotEntities = *game::NumSnapshotEntities;
-			int g_currentEntities = *game::G_CurrentEntities;
+			int snap_entities = *game::Num_SnapshotEntities;
 
 #if T5M_DEBUG == 2
-			num_snapshotEntities = 2147483647;
+			snap_entities = 2147483647;
 #endif
 
 			// entity counter
-			std::string reset_value = "snap_entities: " + std::to_string(num_snapshotEntities) + "/2147483647";
-			const char* entities_text = reset_value.c_str();
-			float entities_width = game::get_str_width(entities_text, scale);
 			y += 13.5f;
-			game::draw_text(entities_text, font, x - entities_width, y, scale, color, false);
+			std::string entities_text = game::label_text(std::to_string(snap_entities) + "/2147483647", "snap_entities");
+			game::draw_centered_text(entities_text.c_str(), font, x, y, scale, color, false);
 
-			// total time til reset estimate
-			if (g_currentEntities != 0)
-			{
-				int total_seconds = ((0x7fffffff - num_snapshotEntities) / 0x14) / g_currentEntities;
-				int hours = total_seconds / 3600;
-				int minutes = (total_seconds / 60) % 60;
-				int seconds = total_seconds % 60;
-
-				std::ostringstream oss;
-				oss << "time til reset: "
-					<< std::setw(2) << std::setfill('0') << hours << ":"
-					<< std::setw(2) << std::setfill('0') << minutes << ":"
-					<< std::setw(2) << std::setfill('0') << seconds;
-				std::string time_til_reset = oss.str();
-
-#if T5M_DEBUG == 2
-				time_til_reset = "time til reset: 999:99:99";
-#endif
-
-				// set the text
-				const char* estimate_text = time_til_reset.c_str();
-
-				// calculate the width
-				int estimate_width = game::get_str_width(estimate_text, scale);
-
-				// draw the value
-				y += 13.5f;
-				game::draw_text(estimate_text, font, x - estimate_width, y, scale, color, false);
-			}
+			// reset time estimate
+			y += 13.5f;
+			std::string estimate_text = game::label_text(game::get_time_til_reset(), "time til reset");
+			game::draw_centered_text(estimate_text.c_str(), font, x, y, scale, color, false);
 
 			return y;
 		}
@@ -122,16 +90,9 @@ namespace box_error_tracker
 			g_entities = 1022;
 #endif
 
-			// set the text
-			std::string g_spawn = "num_entities: " + std::to_string(g_entities) + "/1022";
-			const char* g_spawn_text = g_spawn.c_str();
-
-			// calculate the width
-			float g_spawn_width = game::get_str_width(g_spawn_text, scale);
-
-			// draw the value
 			y += 13.5f;
-			game::draw_text(g_spawn_text, font, x - g_spawn_width, y, scale, color, false);
+			std::string g_spawn_text = game::label_text(std::to_string(g_entities) + "/1022", "num_entities");
+			game::draw_centered_text(g_spawn_text.c_str(), font, x, y, scale, color, false);
 
 			return y;
 		}
@@ -145,15 +106,9 @@ namespace box_error_tracker
 #endif
 
 			// set the text
-			std::string black_screen = "com_frameTime: " + std::to_string(com_frameTime) + "/2147483647";
-			const char* black_screen_text = black_screen.c_str();
-
-			// calculate the width
-			float black_screen_width = game::get_str_width(black_screen_text, scale);
-
-			// draw the value
 			y += 13.5f;
-			game::draw_text(black_screen_text, font, x - black_screen_width, y, scale, color, false);
+			std::string frame_time_text = game::label_text(std::to_string(com_frameTime) + "/2147483647", "frame time");
+			game::draw_centered_text(frame_time_text.c_str(), font, x, y, scale, color, false);
 
 			return y;
 		}
@@ -167,7 +122,7 @@ namespace box_error_tracker
 			float x = (*game::WindowWidth - 5) + corner_offset_x;
 			float y = corner_offset_y;
 			float scale = get_scale();
-			
+
 			const char* font = "fonts/smallDevFont";
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.8f };
 
@@ -224,4 +179,4 @@ namespace box_error_tracker
 	};
 }
 
-REGISTER_COMPONENT(box_error_tracker::component)
+REGISTER_COMPONENT(debug_text::component)

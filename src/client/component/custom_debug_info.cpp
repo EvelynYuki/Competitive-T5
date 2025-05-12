@@ -181,6 +181,11 @@ namespace box_error_tracker
 			{
 				y += 155;
 			}
+			else
+			{
+				// just so its not on the very top of the screen
+				y += 2;
+			}
 
 			// g spawn tracker
 			if (game::Dvar_GetInt("cg_drawGSpawn") == 1)

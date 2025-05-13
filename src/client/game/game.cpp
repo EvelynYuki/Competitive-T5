@@ -182,4 +182,54 @@ namespace game
 
 		return "";
 	}
+
+	std::string get_level_time_str()
+	{
+		int currentTime = *G_LevelTime;
+
+		if (currentTime == 0) {
+			return "0";
+		}
+
+		auto gameTime = static_cast<int64_t>(currentTime) * 500000LL;
+		auto totalMs = gameTime / 10000;
+
+		int hours = static_cast<int>(totalMs / (1000 * 60 * 60));
+		int minutes = static_cast<int>((totalMs % (1000 * 60 * 60)) / (1000 * 60));
+		int seconds = static_cast<int>((totalMs % (1000 * 60)) / 1000);
+
+		char buffer[16];
+		if (hours > 0)
+		{
+			sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
+		}
+		else if (minutes > 0)
+		{
+			sprintf_s(buffer, "%d:%02d", minutes, seconds);
+		}
+		else
+		{
+			sprintf_s(buffer, "%d", seconds);
+		}
+
+		return std::string(buffer);
+	}
+
+	std::string get_level_time_ms_str()
+	{
+		int currentTime = *G_LevelTime;
+
+		if (currentTime == 0)
+		{
+			return "00";
+		}
+
+		auto gameTime = static_cast<int64_t>(currentTime) * 500000LL;
+		auto totalMs = gameTime / 10000;
+		int milliseconds = static_cast<int>((totalMs % 1000) / 10); // Two digits
+
+		char buffer[8];
+		sprintf_s(buffer, "%02d", milliseconds);
+		return std::string(buffer);
+	}
 }

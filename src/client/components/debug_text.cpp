@@ -120,7 +120,7 @@ namespace debug_text
 			float corner_offset_y = cg_debugInfoCornerOffset[1];
 
 			float x = (*game::WindowWidth - 5) + corner_offset_x;
-			float y = corner_offset_y;
+			float y = corner_offset_y + 3;
 			float scale = get_scale();
 
 			const char* font = "fonts/smallDevFont";

@@ -52,6 +52,10 @@ namespace game
 	int get_free_variables();
 
 	std::string get_time_til_reset();
+
+	std::string get_level_time_str();
+
+	std::string get_level_time_ms_str();
 }
 
 #include "symbols.hpp"

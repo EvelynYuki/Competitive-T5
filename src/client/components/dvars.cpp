@@ -1700,7 +1700,9 @@ view model bob and multiplayer model movement)");
 			game::Dvar_RegisterInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE, 
 				"Draw current frame time for the 25 day black screen.");
 
-			game::Dvar_RegisterInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE, "Draw an overall game timer.");
+			game::Dvar_RegisterInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE, "Draw an automatic game timer.");
+
+			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE, "Draw an automatic round timer. This gets disabled on Moon.");
 		}
 
 		/*void protect_gsc_dvars()

@@ -185,18 +185,19 @@ namespace game
 
 	std::string get_level_time_str()
 	{
-		int currentTime = *G_LevelTime;
+		int level_time = *G_LevelTime;
 
-		if (currentTime == 0) {
+		if (level_time == 0)
+		{
 			return "0";
 		}
 
-		auto gameTime = static_cast<int64_t>(currentTime) * 500000LL;
-		auto totalMs = gameTime / 10000;
+		auto time = static_cast<int64_t>(level_time) * 500000LL;
+		auto total_ms = time / 10000;
 
-		int hours = static_cast<int>(totalMs / (1000 * 60 * 60));
-		int minutes = static_cast<int>((totalMs % (1000 * 60 * 60)) / (1000 * 60));
-		int seconds = static_cast<int>((totalMs % (1000 * 60)) / 1000);
+		int hours = static_cast<int>(total_ms / (1000 * 60 * 60));
+		int minutes = static_cast<int>((total_ms % (1000 * 60 * 60)) / (1000 * 60));
+		int seconds = static_cast<int>((total_ms % (1000 * 60)) / 1000);
 
 		char buffer[16];
 		if (hours > 0)
@@ -217,16 +218,16 @@ namespace game
 
 	std::string get_level_time_ms_str()
 	{
-		int currentTime = *G_LevelTime;
+		int level_time = *G_LevelTime;
 
-		if (currentTime == 0)
+		if (level_time == 0)
 		{
 			return "00";
 		}
 
-		auto gameTime = static_cast<int64_t>(currentTime) * 500000LL;
-		auto totalMs = gameTime / 10000;
-		int milliseconds = static_cast<int>((totalMs % 1000) / 10); // Two digits
+		auto time = static_cast<int64_t>(level_time) * 500000LL;
+		auto total_ms = time / 10000;
+		int milliseconds = static_cast<int>((total_ms % 1000) / 10); // Two digits
 
 		char buffer[8];
 		sprintf_s(buffer, "%02d", milliseconds);

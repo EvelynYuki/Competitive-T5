@@ -16,10 +16,7 @@ A mod for Call of Duty: Black Ops.
 - `cg_drawGSpawn` dvar, draws the current amount of entities towards the G_Spawn error
 - Aspect ratio on ultrawide monitors is fixed
 - `cg_drawGameTimer` dvar, draws an automatic timer
-
-- [ ] Automatic Timers
-	- [ ] Game Timer
-	- [ ] Round Timer
+- `cg_drawRoundTimer` dvar, draws an automatic round timer
 
 - [ ] Box Tracker
 	- [ ] Total box hits

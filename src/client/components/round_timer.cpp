@@ -11,9 +11,9 @@ namespace round_timer
     namespace
     {
         int last_round_change = -1;   // stores the last round change value
-        int count = 0;                // round changes counter, i assume thats the round number alpha
+        int change_count = 0;         // round changes counter, i assume thats the round number alpha
         bool first_round = true;      // flag for round 1 specifics
-        bool force_paused = false;    // Use manual_pause for our own pause events (e.g. between rounds)
+        bool force_paused = false;    // for our own pause events (e.g. between rounds)
         int seconds = 0;              // total seconds elapsed
         bool initial_pause = true;    // wait til round 1 "starts"
 
@@ -70,10 +70,10 @@ namespace round_timer
             return std::string(buffer);
         }
 
-        void on_game_restart()
+        void reset_timer()
         {
             last_round_change = -1;
-            count = 0;
+            change_count = 0;
             first_round = true;
             force_paused = false;
             seconds = 0;
@@ -103,7 +103,7 @@ namespace round_timer
             // reset timer on level restart
             if (*game::G_LevelTime == 0)
             {
-                on_game_restart();
+                reset_timer();
             }
 
             // separate pause conditions between game pause vs between round pause.
@@ -145,12 +145,13 @@ namespace round_timer
             {
                 last_round_change = round;
 
+                // 255 indicates when the round number changes
                 if (round == 255)
                 {
                     initial_pause = false;
-                    count++;
+                    change_count++;
 
-                    if (count == 1)
+                    if (change_count == 1)
                     {
                         if (!first_round)
                         {
@@ -163,12 +164,12 @@ namespace round_timer
                         force_paused = false;
                         last_update = std::chrono::steady_clock::now();
                     }
-                    else if (count == 2 || first_round)
+                    else if (change_count == 2 || first_round)
                     {
                         // pause between rounds to show players their round time
                         force_paused = true;
                         first_round = false;
-                        count = 0;
+                        change_count = 0;
                     }
                 }
             }

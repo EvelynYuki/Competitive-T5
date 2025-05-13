@@ -44,7 +44,7 @@ namespace enable_console
 			utils::memory::patch_nop(0x610A94, 2);
 			utils::memory::patch_nop(0x82EE63C, 6);
 
-			/* toggle console is removed so replace calls to it */
+			// toggle console is removed so replace calls to it
 			utils::memory::patch_call(0x587DC8, reinterpret_cast<unsigned int>(Con_ToggleConsole));
 			utils::memory::patch_call(0x587633, reinterpret_cast<unsigned int>(Con_ToggleConsole));
 			utils::memory::patch_bytes(0x58761C, "\xEB", 1); // jmp

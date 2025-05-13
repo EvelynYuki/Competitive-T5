@@ -9,6 +9,8 @@ namespace game
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_PrintWarning{ 0x51CE50 };
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_PrintError{ 0x5DFC40 };
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_Error{ 0x651D90 };
+	WEAK symbol<void __cdecl(const char*)> Com_ShowError{ 0x4C9B60 };
+	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
 
 	// Console
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
@@ -16,13 +18,11 @@ namespace game
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
 
 	// Commands
-	WEAK symbol<void __cdecl(
-		const char*,
-		void (*)(void),
-		cmd_function_s*
-	)> Cmd_AddCommandInternal{ 0x661400 };
+	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
+	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };
 
 	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
+	WEAK symbol<void __cdecl()> Sys_ShowConsole{ 0x586100 };
 
 	// Dvar value getters
 	WEAK symbol<unsigned int __cdecl(const char*)> Dvar_GetInt{ 0x636670 };
@@ -83,6 +83,7 @@ namespace game
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
 
 	// Player
+	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<int> Client0_States{ 0x1A79868 };
 	WEAK symbol<int> Client1_States{ 0x1A79BB4 };
 	WEAK symbol<int> Client2_States{ 0x1A79F00 };
@@ -91,12 +92,9 @@ namespace game
 	// Server
 	WEAK symbol<int> G_MapID{ 0x2F67B6C };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
-	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
-
-	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
-	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
+	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 
 	// Cbuf
 	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };

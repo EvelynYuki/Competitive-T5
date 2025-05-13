@@ -9,6 +9,13 @@
 
 namespace t5m
 {
+	enum gamemode
+	{
+		none,
+		multiplayer,
+		singleplayer
+	};
+
 	namespace
 	{
 		void wait_for_game_ready()
@@ -44,6 +51,15 @@ namespace t5m
 #if T5M_DEBUG == 1
 			external_debug_console();
 #endif
+			bool is_mp = *reinterpret_cast<int*>(0x401337) == 0x281488C0; // hah 1337
+
+			if (is_mp)
+			{
+				throw std::runtime_error(
+					"This version of Black Ops is not supported!\n\n"
+					"Please note that cracked versions and Multiplayer are not supported by T5-Mod."
+				);
+			}
 
 			// activate components
 			if (!component_loader::activate(false))
@@ -67,6 +83,7 @@ namespace t5m
 		catch (std::exception& e)
 		{
 			SHOW_ERROR(e.what());
+			ExitProcess(0);
 		}
 	}
 }

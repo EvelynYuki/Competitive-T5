@@ -1700,6 +1700,18 @@ view model bob and multiplayer model movement)");
 			game::Dvar_RegisterInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE, 
 				"Draw current frame time for the 25 day black screen.");
 		}
+
+		/*void protect_gsc_dvars()
+		{
+			game::Dvar_RegisterString("zombie_taunt_freq", "", DVAR_CHEAT, "");
+		}
+
+		void patch_devmap_cheats()
+		{
+			// make sure its set to 0
+			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
+			game::Dvar_SetBool(sv_cheats, false);
+		}*/
 	}
 
 	class component final : public client_component
@@ -1709,6 +1721,14 @@ view model bob and multiplayer model movement)");
 		{
 			add_missing_descriptions();
 			init_t5m_dvars();
+			// protect_gsc_dvars();
+
+			// remove cheat protection on cg_fov
+			// utils::memory::patch_bytes(0x4A3921, "\x01", 1);
+
+			// prevents sv_cheats from being set to 1 via devmap commands
+			// for some reason makes sv_cheats read only so just leave this alone for now
+			// utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));
 		}
 	};
 }

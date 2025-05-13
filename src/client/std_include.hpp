@@ -28,6 +28,7 @@
 #undef GetObject
 
 #include <cassert>
+#include <windows.h>
 #include <algorithm>
 #include <format>
 #include <iostream>

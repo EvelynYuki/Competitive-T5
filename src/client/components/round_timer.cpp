@@ -15,7 +15,7 @@ namespace round_timer
         bool first_round = true;      // flag for round 1 specifics
         bool force_paused = false;    // for our own pause events (e.g. between rounds)
         int seconds = 0;              // total seconds elapsed
-        bool initial_pause = true;    // wait til round 1 "starts"
+        int last_level_time = 0;
 
         std::chrono::steady_clock::time_point last_update = std::chrono::steady_clock::now();
 
@@ -77,47 +77,45 @@ namespace round_timer
             first_round = true;
             force_paused = false;
             seconds = 0;
-            initial_pause = true;
             last_update = std::chrono::steady_clock::now();
+            last_level_time = 0;
         }
 
         void update_round_timer()
         {
-            // check for main menu or invalid maps
-            if (*game::G_MapID == 5 || *game::G_MapID == 0 || *game::G_MapID == -1)
-            {
-                return;
-            }
-
-            // not doing moon because nml causes too many problems (and crashes on game over)
-            if (*game::G_MapID == 163)
-            {
-                int cg_drawRoundTimer = game::Dvar_GetInt("cg_drawRoundTimer");
-                if (cg_drawRoundTimer == 1)
-                {
-                    game::Dvar_SetInt("cg_drawRoundTimer", 0);
-                }
-                return;
-            }
-
-            // reset timer on level restart
-            if (*game::G_LevelTime == 0)
+            if (*game::G_MapID == 5 // main menu
+                || *game::G_MapID == 0 // invalid map
+                || *game::G_MapID == -1 // invalid map
+                || *game::G_MapID == 163 // disable on moon
+                || game::Dvar_GetString("mapname") == "zombietron" // disable on doa
+            )
             {
                 reset_timer();
+                return;
             }
 
-            // separate pause conditions between game pause vs between round pause.
-            if (initial_pause)
+            // get level time
+            int level_time = *game::G_LevelTime;
+
+            // reset timer on level restart
+            if (level_time < last_level_time)
             {
-                force_paused = true;
+                reset_timer();
+                return;
             }
+
+            // set the last level time
+            last_level_time = level_time;
 
             // increment seconds when not paused
-            bool game_paused = (game::Dvar_GetInt("cl_paused") == 1);
+            bool game_paused = *game::GamePaused == 4;
             bool pause_timer = game_paused || force_paused;
             auto now = std::chrono::steady_clock::now();
 
-            if (pause_timer)
+            // wait time is different on ascension
+            int wait_time = *game::G_MapID == 189 ? 221 : 93;
+
+            if (pause_timer || level_time < wait_time)
             {
                 // When paused, we want to reset our clock to "now" so that extra elapsed time is not accumulated.
                 last_update = now;
@@ -148,7 +146,6 @@ namespace round_timer
                 // 255 indicates when the round number changes
                 if (round == 255)
                 {
-                    initial_pause = false;
                     change_count++;
 
                     if (change_count == 1)
@@ -157,10 +154,9 @@ namespace round_timer
                         {
                             // reset seconds when a new round starts
                             seconds = 0;
+                            Sleep(2300); // wait til the round number is visible.
                         }
 
-                        // wait til the round number is visible.
-                        Sleep(2300);
                         force_paused = false;
                         last_update = std::chrono::steady_clock::now();
                     }
@@ -173,8 +169,6 @@ namespace round_timer
                     }
                 }
             }
-
-            Sleep(5);
         }
 
         void draw_round_timer()

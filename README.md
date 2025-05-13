@@ -14,8 +14,7 @@ A mod for Call of Duty: Black Ops.
 - `cg_drawReset` dvar, draws the current snapshot entities and an estimated reset time
 - `cg_drawFrameTime` dvar, draws the current frame time for the 25 day black screen
 - `cg_drawGSpawn` dvar, draws the current amount of entities towards the G_Spawn error
-
-- [ ] Fix aspect ratio for ultrawide
+- Aspect ratio on ultrawide monitors is fixed
 
 - [ ] Automatic Timers
 	- [ ] Game Timer

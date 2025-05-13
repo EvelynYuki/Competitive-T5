@@ -17,6 +17,10 @@
 #pragma comment(lib, "detours.lib")
 #include "Detours.h"
 
+// directx
+#include "d3dx9.h"
+#pragma comment(lib, "d3dx9.lib")
+
 #ifdef max
 #undef max
 #endif
@@ -61,3 +65,27 @@
 #define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_SHORT, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
 #define SHOW_INFO(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_SHORT, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
 #define SHOW_MSG(msg) MessageBoxA(nullptr, msg, T5M_WATERMARK_SHORT, MB_OK | MB_SETFOREGROUND | MB_TOPMOST);
+
+// linkermod macros
+#define ASSERT(cond)					if(!(cond)) shared_assert(__FILE__, __LINE__, #cond);
+#define ASSERT_MSG_VA(cond, msg, ...)	if(!(cond)) shared_assert(__FILE__, __LINE__, "%s\n\n" msg, #cond, ##__VA_ARGS__);
+#define ASSERT_MSG(cond, msg)			ASSERT_MSG_VA(cond, msg);
+
+static void shared_assert(const char* File, int Line, const char* Format, ...)
+{
+	char buffer[4096];
+	char message[4096];
+
+	va_list ap;
+	va_start(ap, Format);
+
+	_vsnprintf_s(buffer, _TRUNCATE, Format, ap);
+	sprintf_s(message, "%s(%d):\n\n%s", File, Line, buffer);
+
+	MessageBoxA(nullptr, message, "ASSERTION", MB_ICONERROR);
+
+	if (IsDebuggerPresent())
+		__debugbreak();
+
+	ExitProcess(1);
+}

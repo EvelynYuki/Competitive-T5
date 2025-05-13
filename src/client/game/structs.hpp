@@ -5,6 +5,7 @@
 
 namespace game
 {
+
 	// print
 	enum
 	{
@@ -230,6 +231,71 @@ namespace game
 		ALIGN_MIDDLE = 0xC
 	};
 
+	struct GfxWindowParms
+	{
+		HWND__* hwnd;
+		int hz;
+		bool fullscreen;
+		int x;
+		int y;
+		int sceneWidth;
+		int sceneHeight;
+		int displayWidth;
+		int displayHeight;
+		int aaSamples;
+	};
+
+#define ASPECT_RATIO(W, H) (((float)W) / ((float)H))
+
+	enum /*r_aspectRatio*/
+	{
+		ASPECT_RATIO_AUTO,
+		ASPECT_RATIO_STANDARD,
+		ASPECT_RATIO_16_10,
+		ASPECT_RATIO_16_9,
+	};
+
+	struct __declspec(align(4)) vidConfig_t
+	{
+		unsigned int sceneWidth;
+		unsigned int sceneHeight;
+		unsigned int displayWidth;
+		unsigned int displayHeight;
+		unsigned __int16 outputDisplayWidth;
+		unsigned __int16 outputDisplayHeight;
+		unsigned int displayFrequency;
+		bool isToolMode;
+		int isFullscreen;
+		float aspectRatioWindow;
+		float aspectRatioScenePixel;
+		float aspectRatioDisplayPixel;
+		unsigned int maxTextureSize;
+		unsigned int maxTextureMaps;
+		bool deviceSupportsGamma;
+	};
+
+	struct DxGlobals
+	{
+		HINSTANCE__* hinst;
+		IDirect3D9* d3d9;
+		IDirect3DDevice9* device;
+		unsigned int adapterIndex;
+		unsigned int vendorId;
+		bool adapterNativeIsValid;
+		int adapterNativeWidth;
+		int adapterNativeHeight;
+		int adapterFullscreenWidth;
+		int adapterFullscreenHeight;
+		bool supportsSceneNullRenderTarget;
+		bool supportsIntZ;
+		bool nvInitialized;
+		bool nvStereoActivated;
+		void* nvStereoHandle;
+		void* nvDepthBufferHandle;
+		void* nvFloatZBufferHandle;
+		bool resizeWindow;
+	};
+
 	// Console
 	struct field_t
 	{
@@ -255,5 +321,17 @@ namespace game
 
 	static_assert(sizeof(cmd_function_s) == 24);
 	static_assert(offsetof(cmd_function_s, consoleAccess) == 20);
-
 }
+
+// linkermod macros
+#define VANILLA_DVAR(NAME, ADDRESS) static game::dvar_s*& NAME = *(game::dvar_s **)ADDRESS;
+#define VANILLA_VALUE(NAME, TYPE, ADDRESS) static TYPE& NAME = *(TYPE*)ADDRESS;
+
+VANILLA_VALUE(vidConfig, game::vidConfig_t, 0x03966148);
+VANILLA_VALUE(dx, game::DxGlobals, 0x03963440);
+
+VANILLA_DVAR(r_aspectRatio, 0x03B1FF88);
+VANILLA_DVAR(com_wideScreen, 0x024817A8);
+VANILLA_DVAR(r_reflectionProbeGenerate, 0x03B35038);
+VANILLA_DVAR(r_reflectionProbeGenerateExit, 0x03B3503C);
+VANILLA_DVAR(r_reflectionProbeRegenerateAll, 0x03B20030);

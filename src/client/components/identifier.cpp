@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 #include "loader/component_loader.hpp"
 
-#include "component/scheduler.hpp"
+#include "components/scheduler.hpp"
 
 #include <utils/string.hpp>
 

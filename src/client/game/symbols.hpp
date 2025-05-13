@@ -96,6 +96,9 @@ namespace game
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 
+	WEAK symbol<int> GamePaused{ 0xc902b4 };
+	WEAK symbol<byte> RoundChanging{ 0x1a5695d };
+
 	// Cbuf
 	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
 

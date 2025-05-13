@@ -8,217 +8,236 @@
 // round timer
 namespace round_timer
 {
-	namespace
-	{
-		int lastRoundChange = -1; // stores the last round change value
-		int count = 0; // round changes counter, i assume thats the round number alpha
-		bool first_round = true; // this is round 1 specifics
-		bool paused = false; // is the timer paused or not?
-		int seconds = 0; // the total seconds
-		bool initial_pause = true; // wait til round 1 "starts"
+    namespace
+    {
+        int last_round_change = -1;   // stores the last round change value
+        int count = 0;                // round changes counter, i assume thats the round number alpha
+        bool first_round = true;      // flag for round 1 specifics
+        bool force_paused = false;    // Use manual_pause for our own pause events (e.g. between rounds)
+        int seconds = 0;              // total seconds elapsed
+        bool initial_pause = true;    // wait til round 1 "starts"
 
-		std::string get_round_time()
-		{
-			int secs = seconds;
+        std::chrono::steady_clock::time_point last_update = std::chrono::steady_clock::now();
 
-			if (secs == 0) {
-				return "0";
-			}
+        std::string get_round_time()
+        {
+            int secs = seconds;
 
-			auto round_time = static_cast<int64_t>(secs) * 500000LL;
-			auto ms = round_time / 10000;
+            if (secs == 0)
+            {
+                return "0";
+            }
 
-			int hours = static_cast<int>(ms / (1000 * 60 * 60));
-			int minutes = static_cast<int>((ms % (1000 * 60 * 60)) / (1000 * 60));
-			int seconds = static_cast<int>((ms % (1000 * 60)) / 1000);
+            auto round_time = static_cast<int64_t>(secs) * 500000LL;
+            auto ms_val = round_time / 10000;
 
-			char buffer[16];
-			if (hours > 0)
-			{
-				sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
-			}
-			else if (minutes > 0)
-			{
-				sprintf_s(buffer, "%d:%02d", minutes, seconds);
-			}
-			else
-			{
-				sprintf_s(buffer, "%d", seconds);
-			}
+            int hours = static_cast<int>(ms_val / (1000 * 60 * 60));
+            int minutes = static_cast<int>((ms_val % (1000 * 60 * 60)) / (1000 * 60));
+            int seconds_val = static_cast<int>((ms_val % (1000 * 60)) / 1000);
 
-			return std::string(buffer);
-		}
+            char buffer[16];
+            if (hours > 0)
+            {
+                sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds_val);
+            }
+            else if (minutes > 0)
+            {
+                sprintf_s(buffer, "%d:%02d", minutes, seconds_val);
+            }
+            else
+            {
+                sprintf_s(buffer, "%d", seconds_val);
+            }
 
-		std::string get_round_ms()
-		{
-			int secs = seconds;
+            return std::string(buffer);
+        }
 
-			if (secs == 0)
-			{
-				return "00";
-			}
+        std::string get_round_ms()
+        {
+            int secs = seconds;
 
-			auto round_time = static_cast<int64_t>(secs) * 500000LL;
-			auto ms = round_time / 10000;
-			int milliseconds = static_cast<int>((ms % 1000) / 10); // Two digits
+            if (secs == 0)
+            {
+                return "00";
+            }
 
-			char buffer[8];
-			sprintf_s(buffer, "%02d", milliseconds);
-			return std::string(buffer);
-		}
+            auto round_time = static_cast<int64_t>(secs) * 500000LL;
+            auto ms_val = round_time / 10000;
+            int milliseconds = static_cast<int>((ms_val % 1000) / 10);
 
-		void on_game_restart()
-		{
-			lastRoundChange = -1;
-			count = 0;
-			first_round = true;
-			paused = false;
-			seconds = 0;
-			initial_pause = true;
-		}
+            char buffer[8];
+            sprintf_s(buffer, "%02d", milliseconds);
+            return std::string(buffer);
+        }
 
-		void update_round_timer()
-		{
-			// dont do anything on the main menu or invalid maps
-			if (*game::G_MapID == 5 || *game::G_MapID == 0 || *game::G_MapID == -1)
-			{
-				return;
-			}
+        void on_game_restart()
+        {
+            last_round_change = -1;
+            count = 0;
+            first_round = true;
+            force_paused = false;
+            seconds = 0;
+            initial_pause = true;
+            last_update = std::chrono::steady_clock::now();
+        }
 
-			// not doing moon because nml causes too many problems
-			// also it crashes when you game over for some reason?
-			if (*game::G_MapID == 163)
-			{
-				int cg_drawRoundTimer = game::Dvar_GetInt("cg_drawRoundTimer");
-				if (cg_drawRoundTimer == 1)
-				{
-					game::Dvar_SetInt("cg_drawRoundTimer", 0);
-				}
-				return;
-			}
+        void update_round_timer()
+        {
+            // check for main menu or invalid maps
+            if (*game::G_MapID == 5 || *game::G_MapID == 0 || *game::G_MapID == -1)
+            {
+                return;
+            }
 
-			// handle restarts
-			if (*game::G_LevelTime == 0)
-			{
-				on_game_restart();
-			}
+            // not doing moon because nml causes too many problems (and crashes on game over)
+            if (*game::G_MapID == 163)
+            {
+                int cg_drawRoundTimer = game::Dvar_GetInt("cg_drawRoundTimer");
+                if (cg_drawRoundTimer == 1)
+                {
+                    game::Dvar_SetInt("cg_drawRoundTimer", 0);
+                }
+                return;
+            }
 
-			// pause the timer when the game is paused
-			// this does cause the timer to not pause between rounds
-			// like we wanted
-			paused = game::Dvar_GetInt("cl_paused") == 1;
+            // reset timer on level restart
+            if (*game::G_LevelTime == 0)
+            {
+                on_game_restart();
+            }
 
-			if (initial_pause)
-			{
-				paused = true;
-			}
+            // separate pause conditions between game pause vs between round pause.
+            if (initial_pause)
+            {
+                force_paused = true;
+            }
 
-			// only increment total seconds if the timer is not paused.
-			if (!paused)
-			{
-				seconds++;
-			}
+            // increment seconds when not paused
+            bool game_paused = (game::Dvar_GetInt("cl_paused") == 1);
+            bool pause_timer = game_paused || force_paused;
+            auto now = std::chrono::steady_clock::now();
 
-			// read the round change value
-			byte roundChange = *game::RoundChange;
-			int round = (int)roundChange; // convert to an int
+            if (pause_timer)
+            {
+                // When paused, we want to reset our clock to "now" so that extra elapsed time is not accumulated.
+                last_update = now;
+            }
+            else
+            {
+                // Compute the elapsed time since the last update.
+                auto elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - last_update).count();
 
-			if (round != lastRoundChange)
-			{
-				lastRoundChange = round;
+                // Only update if at least 50 ms have passed (the game timer conversion factor).
+                if (elapsed_ms >= 50)
+                {
+                    int ticks = static_cast<int>(elapsed_ms / 50);
+                    seconds += ticks;  // Increase our timer by the number of 50ms-ticks.
+                    // Adjust the last_update time by the exact number of ticks counted.
+                    last_update += std::chrono::milliseconds(ticks * 50);
+                }
+            }
 
-				if (round == 255)
-				{
-					initial_pause = false;
-					count++;
+            // Read the round change value.
+            byte round_change = *game::RoundChange;
+            int round = static_cast<int>(round_change);
 
-					if (count == 1)
-					{
-						if (!first_round)
-						{
-							seconds = 0;
-						}
+            if (round != last_round_change)
+            {
+                last_round_change = round;
 
-						// wait til the round number is visible
-						Sleep(1000);
-						paused = false;
-					}
-					else if (count == 2 || first_round)
-					{
-						// pause between rounds
-						// lets them see their actual round time
-						paused = true;
-						first_round = false;
-						count = 0;
-					}
-				}
-			}
+                if (round == 255)
+                {
+                    initial_pause = false;
+                    count++;
 
-			Sleep(30);
-		}
+                    if (count == 1)
+                    {
+                        if (!first_round)
+                        {
+                            // reset seconds when a new round starts
+                            seconds = 0;
+                        }
 
-		void draw_round_timer()
-		{
-			if (game::Dvar_GetInt("cg_drawRoundTimer") == 0)
-			{
-				return;
-			}
+                        // wait til the round number is visible.
+                        Sleep(2300);
+                        force_paused = false;
+                        last_update = std::chrono::steady_clock::now();
+                    }
+                    else if (count == 2 || first_round)
+                    {
+                        // pause between rounds to show players their round time
+                        force_paused = true;
+                        first_round = false;
+                        count = 0;
+                    }
+                }
+            }
 
-			const char* font_name = "fonts/bigDevFont";
-			const float x = 5;
-			const float y = 100;
-			float scale = 1.0f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-			game::Font_s* font = game::R_RegisterFont(font_name, 1);
+            Sleep(5);
+        }
 
-			if (!font)
-			{
-				throw std::runtime_error("Font \"" + std::string(font_name) + "\" was invalid.");
-			}
+        void draw_round_timer()
+        {
+            if (game::Dvar_GetInt("cg_drawRoundTimer") == 0)
+            {
+                return;
+            }
 
-			std::string round_time = get_round_time();
-			std::string round_ms = "." + get_round_ms();
-			int time_width = game::GetStringWidth(round_time.c_str(), std::numeric_limits<int>::max(), font);
+            const char* font_name = "fonts/bigDevFont";
+            const float x = 5;
+            const float y = 75;
+            float scale = 1.0f;
+            float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+            game::Font_s* font = game::R_RegisterFont(font_name, 1);
 
-			// draw round time
-			game::R_AddCmdDrawText(
-				round_time.c_str(),
-				std::numeric_limits<int>::max(),
-				font,
-				x,
-				y * scale,
-				scale,
-				scale,
-				0.0,
-				color,
-				0
-			);
+            if (!font)
+            {
+                throw std::runtime_error("Font \"" + std::string(font_name) + "\" was invalid.");
+            }
 
-			// draw milliseconds
-			game::R_AddCmdDrawText(
-				round_ms.c_str(),
-				std::numeric_limits<int>::max(),
-				font,
-				x + time_width,
-				(y - 1) * scale,
-				0.85f,
-				0.85f,
-				0.0,
-				color,
-				0
-			);
-		}
-	}
+            std::string round_time = get_round_time();
+            std::string round_ms = "." + get_round_ms();
+            int time_width = game::GetStringWidth(round_time.c_str(), std::numeric_limits<int>::max(), font);
 
-	class component final : public client_component
-	{
-	public:
-		void post_unpack() override
-		{
-			scheduler::loop(draw_round_timer, scheduler::renderer);
-			scheduler::loop(update_round_timer, scheduler::async);
-		}
-	};
+            // Draw the main round time.
+            game::R_AddCmdDrawText(
+                round_time.c_str(),
+                std::numeric_limits<int>::max(),
+                font,
+                x,
+                y * scale,
+                scale,
+                scale,
+                0.0,
+                color,
+                0
+            );
+
+            // Draw the milliseconds (rendered slightly smaller).
+            game::R_AddCmdDrawText(
+                round_ms.c_str(),
+                std::numeric_limits<int>::max(),
+                font,
+                x + time_width,
+                (y - 1) * scale,
+                0.85f,
+                0.85f,
+                0.0,
+                color,
+                0
+            );
+        }
+    }
+
+    class component final : public client_component
+    {
+    public:
+        void post_unpack() override
+        {
+            scheduler::loop(draw_round_timer, scheduler::renderer);
+            scheduler::loop(update_round_timer, scheduler::async);
+        }
+    };
 }
 
 REGISTER_COMPONENT(round_timer::component)

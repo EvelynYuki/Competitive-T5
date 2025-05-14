@@ -32,6 +32,11 @@ namespace enable_console
 			*(bool*)0xC6924C = false;
 			*(DWORD*)0x2910160 ^= 1;
 		}
+
+		int nullsub(int arg)
+		{
+			return 0;
+		}
 	}
 
 	class component final : public client_component
@@ -39,6 +44,10 @@ namespace enable_console
 	public:
 		void post_unpack() override
 		{
+			// fix crashes on moon
+			Detours::X86::DetourFunction(0x7D9590, (uintptr_t)&nullsub);
+			Detours::X86::DetourFunction(0x674C20, (uintptr_t)&nullsub);
+
 			// show suggestions
 			utils::memory::patch_nop(0x5f5D4E, 2);
 			utils::memory::patch_nop(0x610A94, 2);

@@ -48,6 +48,9 @@ namespace t5m
 	{
 		try
 		{
+			// disable stdout buffering
+			setvbuf(stdout, nullptr, _IONBF, 0);
+
 #if T5M_DEBUG == 1
 			external_debug_console();
 #endif

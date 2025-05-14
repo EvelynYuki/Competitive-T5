@@ -13,6 +13,8 @@ namespace game_identifier
 	std::string unique_id = "";
 	std::string map_load_time = "";
 
+	bool draw_cheats = false;
+
 	namespace
 	{
 		__int64 get_unix_timestamp()
@@ -63,11 +65,22 @@ namespace game_identifier
 				{
 					map_loaded = false;
 				}
+
+				// reset cheats identifier
+				if (draw_cheats && game::Dvar_GetInt("sv_cheats") == 0)
+				{
+					draw_cheats = false;
+				}
 			}
 			else if (!map_loaded)
 			{
 				map_loaded = true;
 				refresh_identifier();
+			}
+			// set cheats identifier
+			else if (game::Dvar_GetInt("sv_cheats") == 1)
+			{
+				draw_cheats = true;
 			}
 		}
 
@@ -91,6 +104,26 @@ namespace game_identifier
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 			game::draw_centered_text(identifier.c_str(), "fonts/smallfont", x, y, scale, color, true);
 		}
+
+		void draw_cheats_identifier()
+		{
+			if (!draw_cheats)
+			{
+				return;
+			}
+
+			// only draw this in the pause menu
+			/*if (*game::GamePaused != 4)
+			{
+				return;
+			}*/
+
+			const float x = 100.0f;
+			const float y = 55.0f;
+			float scale = 1.0f;
+			float color[4] = { 1.0f, 1.0f, 0.0f, 1.0f };
+			game::draw_text("*", "fonts/smallfont", x, y, scale, color, true);
+		}
 	}
 
 	class component final : public client_component
@@ -99,8 +132,10 @@ namespace game_identifier
 		void post_unpack() override
 		{
 			refresh_identifier(); // just to have information there
+
 			scheduler::loop(update_identifier, scheduler::async);
 			scheduler::loop(draw_identifier, scheduler::renderer);
+			scheduler::loop(draw_cheats_identifier, scheduler::renderer);
 		}
 	};
 }

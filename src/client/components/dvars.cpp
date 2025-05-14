@@ -36,11 +36,22 @@ namespace dvars
 		
 		void protect_vanilla_dvars()
 		{
+			//
 			// register the dvars that are set in gsc here
-			game::Dvar_RegisterString("zombie_taunt_freq", "", DVAR_CHEAT, "");
+			//
 
-			// add cheat flag to the vanilla dvars
+			/* toggle for moving mystery box */
+			game::Dvar_RegisterInt("magic_chest_movable", 1, 0, 1, DVAR_CHEAT, "");
+
+			//
+			// cheat protect any vanilla dvars
+			//
+
+			/* no printing of god mode, demigod, etc. */
 			game::add_dvar_flags(game::Dvar_FindVar("cl_noprint"), DVAR_CHEAT);
+
+			/* toggle for AI entity spawning */
+			game::add_dvar_flags(game::Dvar_FindVar("ai_disableSpawn"), DVAR_CHEAT);
 		}
 
 		void modify_vanilla_dvars()
@@ -51,13 +62,14 @@ namespace dvars
 			// remove cheat protection from cg_fov
 			game::remove_dvar_flags(game::Dvar_FindVar("cg_fov"), DVAR_CHEAT);
 
-			// make sure they dont use certain dvars
+			// make sure players dont use certain dvars
 			protect_vanilla_dvars();
 		}
 
 		void patch_devmap_cheats()
 		{
 			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
+			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
 			game::Dvar_SetBool(sv_cheats, false);
 		}
 	}

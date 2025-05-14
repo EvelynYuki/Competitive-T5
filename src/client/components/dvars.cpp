@@ -33,16 +33,26 @@ namespace dvars
 			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic round timer. This gets disabled on Moon.");
 		}
+		
+		void protect_vanilla_dvars()
+		{
+			// register the dvars that are set in gsc here
+			game::Dvar_RegisterString("zombie_taunt_freq", "", DVAR_CHEAT, "");
+
+			// add cheat flag to the vanilla dvars
+			game::add_dvar_flags(game::Dvar_FindVar("cl_noprint"), DVAR_CHEAT);
+		}
 
 		void modify_vanilla_dvars()
 		{
 			// remove readonly and others from sv_cheats
-			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
-			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
+			game::remove_dvar_flags(game::Dvar_FindVar("sv_cheats"), (0x10 | 0x40 | 0x18));
 
-			// remove cheat flag from cg_fov
-			game::dvar_s* cg_fov = game::Dvar_FindVar("cg_fov");
-			game::remove_dvar_flags(cg_fov, DVAR_CHEAT);
+			// remove cheat protection from cg_fov
+			game::remove_dvar_flags(game::Dvar_FindVar("cg_fov"), DVAR_CHEAT);
+
+			// make sure they dont use certain dvars
+			protect_vanilla_dvars();
 		}
 
 		void patch_devmap_cheats()

@@ -40,4 +40,4 @@ namespace fov_reset_fix
 	};
 }
 
-REGISTER_COMPONENT(fov_reset_fix::component)
+// REGISTER_COMPONENT(fov_reset_fix::component)

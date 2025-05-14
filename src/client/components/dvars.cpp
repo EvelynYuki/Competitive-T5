@@ -83,13 +83,13 @@ namespace dvars
 			register_custom_dvars();
 
 			// prevents sv_cheats from being set to 1 via devmap commands
-			utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));
+			// utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));
 		}
 
 		void post_load() override
 		{
 			// do this here so we know all vanilla dvars are registered
-			modify_vanilla_dvars();
+			// modify_vanilla_dvars();
 		}
 	};
 }

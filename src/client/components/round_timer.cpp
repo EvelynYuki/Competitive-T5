@@ -83,14 +83,14 @@ namespace round_timer
 
         void update_round_timer()
         {
-            if (*game::G_MapID == 5 // main menu
-                || *game::G_MapID == 0 // invalid map
-                || *game::G_MapID == -1 // invalid map
-                || *game::G_MapID == 163 // disable on moon
-                || game::Dvar_GetString("mapname") == "zombietron" // disable on doa
-            )
+            const char* mapname = game::Dvar_GetString("mapname");
+            bool is_frontend = utils::string::compare(mapname, "frontend");
+            bool is_moon = utils::string::compare(mapname, "zombie_moon");
+            bool is_doa = utils::string::compare(mapname, "zombietron");
+
+            // moon can fuck it self
+            if (is_frontend || is_moon || is_doa)
             {
-                reset_timer();
                 return;
             }
 
@@ -101,6 +101,7 @@ namespace round_timer
             if (level_time < last_level_time)
             {
                 reset_timer();
+                last_level_time = level_time;
                 return;
             }
 
@@ -150,6 +151,7 @@ namespace round_timer
 
                     if (change_count == 1)
                     {
+                        // since we start the timer at first at a specific time, ignore the round 1 start
                         if (!first_round)
                         {
                             // reset seconds when a new round starts
@@ -160,7 +162,7 @@ namespace round_timer
                         force_paused = false;
                         last_update = std::chrono::steady_clock::now();
                     }
-                    else if (change_count == 2 || first_round)
+                    else if (change_count == 2)
                     {
                         // pause between rounds to show players their round time
                         force_paused = true;
@@ -169,6 +171,8 @@ namespace round_timer
                     }
                 }
             }
+
+            Sleep(5);
         }
 
         void draw_round_timer()

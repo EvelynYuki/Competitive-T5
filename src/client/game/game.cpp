@@ -233,4 +233,46 @@ namespace game
 		sprintf_s(buffer, "%02d", milliseconds);
 		return std::string(buffer);
 	}
+
+	bool add_dvar_flags(dvar_s* dvar, int flags_to_add)
+	{
+		if (!dvar)
+		{
+			return false;
+		}
+
+		DWORD oldProtect;
+		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &oldProtect))
+		{
+			dvar->flags |= flags_to_add;
+			VirtualProtect(&dvar->flags, sizeof(dvar->flags), oldProtect, &oldProtect);
+		}
+		else
+		{
+			return false;
+		}
+
+		return true;
+	}
+
+	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove)
+	{
+		if (!dvar)
+		{
+			return false;
+		}
+
+		DWORD oldProtect;
+		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &oldProtect))
+		{
+			dvar->flags &= ~flags_to_remove;
+			VirtualProtect(&dvar->flags, sizeof(dvar->flags), oldProtect, &oldProtect);
+		}
+		else
+		{
+			return false;
+		}
+
+		return true;
+	}
 }

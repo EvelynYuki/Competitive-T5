@@ -52,10 +52,11 @@ namespace game
 	int get_free_variables();
 
 	std::string get_time_til_reset();
-
 	std::string get_level_time_str();
-
 	std::string get_level_time_ms_str();
+
+	bool add_dvar_flags(dvar_s* dvar, int flags_to_add);
+	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove);
 }
 
 #include "symbols.hpp"

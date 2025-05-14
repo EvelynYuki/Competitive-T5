@@ -98,7 +98,6 @@ namespace game
 #define DVAR_EXTERNAL           (1 << 14)       // 0x4000
 #define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
 #define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
-#define DVAR_READONLY			0x18 // probably not correct
 
 	enum dvarType_t
 	{

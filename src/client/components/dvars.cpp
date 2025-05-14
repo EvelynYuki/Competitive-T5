@@ -9,26 +9,32 @@ namespace dvars
 	{
 		void init_t5m_dvars()
 		{
-			game::Dvar_RegisterInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE, "Reverse labels of T5M debug text.");
+			game::Dvar_RegisterInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE, 
+				"Reverse labels of T5M debug text.");
 			
-			game::Dvar_RegisterInt("cg_drawIdentifier", 1, 0, 1, DVAR_ARCHIVE, "Draw identifier for splice prevention.");
+			game::Dvar_RegisterInt("cg_drawIdentifier", 1, 0, 1, DVAR_ARCHIVE, 
+				"Draw identifier for splice prevention.");
 			
-			game::Dvar_RegisterInt("cg_drawBoxError", 0, 0, 1, DVAR_ARCHIVE, "Draw live box error tracker.");
+			game::Dvar_RegisterInt("cg_drawBoxError", 0, 0, 1, DVAR_ARCHIVE, 
+				"Draw live box error tracker.");
 			
-			game::Dvar_RegisterInt("cg_drawReset", 0, 0, 1, DVAR_ARCHIVE, "Draw current game reset info.");
+			game::Dvar_RegisterInt("cg_drawReset", 0, 0, 1, DVAR_ARCHIVE, 
+				"Draw current game reset info.");
 			
 			game::Dvar_RegisterInt("cg_drawGSpawn", 0, 0, 1, DVAR_ARCHIVE, 
-				"Draw the current amount of entities towards the G_Spawn error. ");
+				"Draw the current amount of entities towards the G_Spawn error.");
 			
 			game::Dvar_RegisterInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE, 
 				"Draw current frame time for the 25 day black screen.");
 
-			game::Dvar_RegisterInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE, "Draw an automatic game timer.");
+			game::Dvar_RegisterInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE, 
+				"Draw an automatic game timer.");
 
-			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE, "Draw an automatic round timer. This gets disabled on Moon.");
+			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE, 
+				"Draw an automatic round timer. This gets disabled on Moon.");
 		}
 
-		/*void protect_gsc_dvars()
+		/*void protect_dvars()
 		{
 			game::Dvar_RegisterString("zombie_taunt_freq", "", DVAR_CHEAT, "");
 		}
@@ -47,7 +53,7 @@ namespace dvars
 		void post_unpack() override
 		{
 			init_t5m_dvars();
-			// protect_gsc_dvars();
+			// protect_dvars();
 
 			// remove cheat protection on cg_fov
 			// utils::memory::patch_bytes(0x4A3921, "\x01", 1);

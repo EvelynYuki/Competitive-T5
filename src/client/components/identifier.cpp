@@ -120,7 +120,7 @@ namespace game_identifier
 
 			const float x = 100.0f;
 			const float y = 55.0f;
-			float scale = 1.0f;
+			float scale = 1.5f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 1.0f };
 			game::draw_text("*", "fonts/smallfont", x, y, scale, color, true);
 		}

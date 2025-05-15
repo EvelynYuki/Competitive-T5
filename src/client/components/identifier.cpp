@@ -113,10 +113,10 @@ namespace game_identifier
 			}
 
 			// only draw this in the pause menu
-			/*if (*game::GamePaused != 4)
+			if (*game::GamePaused != 4)
 			{
 				return;
-			}*/
+			}
 
 			const float x = 100.0f;
 			const float y = 55.0f;
@@ -136,7 +136,7 @@ namespace game_identifier
 			scheduler::loop(update_identifier, scheduler::async);
 			scheduler::loop(draw_identifier, scheduler::renderer);
 
-			//scheduler::loop(draw_cheats_identifier, scheduler::renderer);
+			scheduler::loop(draw_cheats_identifier, scheduler::renderer);
 		}
 	};
 }

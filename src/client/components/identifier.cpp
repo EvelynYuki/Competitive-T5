@@ -131,11 +131,12 @@ namespace game_identifier
 	public:
 		void post_unpack() override
 		{
-			refresh_identifier(); // just to have information there
+			refresh_identifier(); // pre-generate identifier
 
 			scheduler::loop(update_identifier, scheduler::async);
 			scheduler::loop(draw_identifier, scheduler::renderer);
-			scheduler::loop(draw_cheats_identifier, scheduler::renderer);
+
+			//scheduler::loop(draw_cheats_identifier, scheduler::renderer);
 		}
 	};
 }

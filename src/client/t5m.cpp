@@ -5,7 +5,7 @@
 #include <utils/finally.hpp>
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
-#include <utils/patch_ceg.hpp>
+#include "steam/patch_ceg.hpp"
 
 namespace t5m
 {
@@ -18,7 +18,13 @@ namespace t5m
 
 	namespace
 	{
-		void wait_for_game_ready()
+		DECLSPEC_NORETURN void WINAPI exit_hook(const uint32_t code)
+		{
+			component_loader::game_exit();
+			ExitProcess(code);
+		}
+
+		void wait_frontend_load()
 		{
 			while (game::Dvar_GetInt("introscreen") == 0)
 			{
@@ -46,6 +52,9 @@ namespace t5m
 
 	void init()
 	{
+		const utils::nt::library game{};
+		utils::hook::set(game.get_iat_entry("kernel32.dll", "ExitProcess"), exit_hook);
+
 		try
 		{
 			// disable stdout buffering
@@ -65,22 +74,29 @@ namespace t5m
 			}
 
 			// activate components
-			if (!component_loader::activate(false))
+			if (!component_loader::activate())
 			{
-				throw std::runtime_error("Failed to activate components.");
+				throw std::runtime_error("Failed to activate.");
 			}
 
 			// patch steam ceg functions that cause issues
 			utils::ceg::patch();
 
-			// unpack the components
-			component_loader::post_unpack();
-			wait_for_game_ready(); // wait til intro cutscene complete
+			// load any components that can do stuff
+			// before the game is fully loaded
+			if (!component_loader::pre_load())
+			{
+				throw std::runtime_error("Pre load failed.");
+			}
 
-			// load registered components
+			// wait til intro cutscene complete
+			wait_frontend_load();
+
+			// load any components that need to wait
+			// until after the game is fully loaded
 			if (!component_loader::post_load())
 			{
-				throw std::runtime_error("Component loader post load failed.");
+				throw std::runtime_error("Post load failed.");
 			}
 		}
 		catch (std::exception& e)

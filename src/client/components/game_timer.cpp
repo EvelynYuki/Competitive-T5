@@ -66,7 +66,7 @@ namespace game_timer
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			scheduler::loop(draw_game_timer, scheduler::renderer);
 		}

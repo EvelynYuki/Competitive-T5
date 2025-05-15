@@ -18,7 +18,7 @@ namespace component_loader
 			static component_vector_container components(new component_vector,
 			                                             [](const component_vector* component_vector)
 			                                             {
-				                                             pre_destroy();
+				                                             game_exit();
 				                                             delete component_vector;
 			                                             });
 
@@ -54,18 +54,15 @@ namespace component_loader
 		get_registration_functors().emplace_back(std::move(functor), type);
 	}
 
-	bool activate(bool server)
+	bool activate()
 	{
-		static auto res = [server]
+		static auto res = []
 		{
 			try
 			{
 				for (auto& functor : get_registration_functors())
 				{
-					if (functor.second == component_type::any || server == (functor.second == component_type::server))
-					{
-						activate_component(functor.first());
-					}
+					activate_component(functor.first());
 				}
 			}
 			catch (premature_shutdown_trigger&)
@@ -111,7 +108,7 @@ namespace component_loader
 		return res;
 	}
 
-	void post_unpack()
+	bool pre_load()
 	{
 		static auto res = []
 		{
@@ -119,7 +116,7 @@ namespace component_loader
 			{
 				for (const auto& component : get_components())
 				{
-					component->post_unpack();
+					component->pre_load();
 				}
 			}
 			catch (const std::exception& e)
@@ -131,31 +128,28 @@ namespace component_loader
 			return true;
 		}();
 
-		if (!res)
-		{
-			TerminateProcess(GetCurrentProcess(), 1);
-		}
+		return res;
 	}
 
-	void pre_destroy()
+	void game_exit()
 	{
 		static auto res = []
-		{
-			try
 			{
-				for (const auto& component : get_components())
+				try
 				{
-					component->pre_destroy();
+					for (const auto& component : get_components())
+					{
+						component->game_exit();
+					}
 				}
-			}
-			catch (const std::exception& e)
-			{
-				SHOW_ERROR(e.what());
-				return false;
-			}
+				catch (const std::exception& e)
+				{
+					SHOW_ERROR(e.what());
+					return false;
+				}
 
-			return true;
-		}();
+				return true;
+			}();
 
 		if (!res)
 		{

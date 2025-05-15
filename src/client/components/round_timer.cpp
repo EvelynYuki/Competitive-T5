@@ -231,7 +231,7 @@ namespace round_timer
     class component final : public client_component
     {
     public:
-        void post_unpack() override
+        void pre_load() override
         {
             scheduler::loop(draw_round_timer, scheduler::renderer);
             scheduler::loop(update_round_timer, scheduler::async);

@@ -92,7 +92,7 @@ namespace dvars
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			// custom t5m dvars
 			register_custom_dvars();

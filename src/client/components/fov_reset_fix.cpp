@@ -33,7 +33,7 @@ namespace fov_reset_fix
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			Detours::X86::DetourFunction(0x62A0B0, (uintptr_t)&Dvar_SetFromStringByName);
 		}

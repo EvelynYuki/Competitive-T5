@@ -1,6 +1,7 @@
+#include <std_include.hpp>
 #include "patch_ceg.hpp"
 
-#include "memory.hpp"
+#include <utils/memory.hpp>
 
 namespace utils {
 	namespace ceg

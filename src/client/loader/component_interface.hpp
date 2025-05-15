@@ -29,11 +29,11 @@ struct generic_component
 	{
 	}
 
-	virtual void pre_destroy()
+	virtual void pre_load()
 	{
 	}
 
-	virtual void post_unpack()
+	virtual void game_exit()
 	{
 	}
 
@@ -46,9 +46,4 @@ struct generic_component
 struct client_component : generic_component
 {
 	static constexpr component_type type = component_type::client;
-};
-
-struct server_component : generic_component
-{
-	static constexpr component_type type = component_type::server;
 };

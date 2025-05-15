@@ -34,7 +34,7 @@ namespace watermark
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			// static strings such as the console, etc.
 			patch_strings();

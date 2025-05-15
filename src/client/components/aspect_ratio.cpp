@@ -103,7 +103,7 @@ namespace aspect_ratio
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			Detours::X86::DetourFunction((uintptr_t)0x6B68D0, (uintptr_t)&hk_R_StoreWindowSettings);
 		}

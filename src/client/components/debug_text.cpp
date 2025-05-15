@@ -172,7 +172,7 @@ namespace debug_text
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			scheduler::loop(draw_debug_info, scheduler::debug_info_renderer);
 		}

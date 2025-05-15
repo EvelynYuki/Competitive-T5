@@ -123,7 +123,7 @@ namespace game_identifier
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			refresh_identifier(); // pre-generate identifier
 

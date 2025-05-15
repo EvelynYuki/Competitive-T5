@@ -42,7 +42,7 @@ namespace enable_console
 	class component final : public client_component
 	{
 	public:
-		void post_unpack() override
+		void pre_load() override
 		{
 			// fix crashes on moon
 			Detours::X86::DetourFunction(0x7D9590, (uintptr_t)&nullsub);

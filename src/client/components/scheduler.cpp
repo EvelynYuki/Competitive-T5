@@ -164,7 +164,7 @@ namespace scheduler
 			});
 		}
 
-		void post_unpack() override
+		void pre_load() override
 		{
 			// some func called before R_EndFrame, maybe SND_EndFrame?
 			// note: this is the address of the function itself, not when it is called
@@ -177,7 +177,7 @@ namespace scheduler
 			// main_frame_hook.create(game::select(0x1420F8E00, 0x1405020E0), main_frame_stub);
 		}
 
-		void pre_destroy() override
+		void game_exit() override
 		{
 			kill = true;
 			if (async_thread.joinable())

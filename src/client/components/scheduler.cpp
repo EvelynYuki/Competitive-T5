@@ -92,6 +92,7 @@ namespace scheduler
 
 		utils::hook::detour r_end_frame_hook;
 		utils::hook::detour g_debug_renderer_hook;
+		utils::hook::detour map_load_hook;
 		utils::hook::detour main_frame_hook;
 
 		void r_end_frame_stub()
@@ -104,6 +105,12 @@ namespace scheduler
 		{
 			execute(pipeline::debug_info_renderer);
 			g_debug_renderer_hook.invoke<void>();
+		}
+
+		void map_load_stub()
+		{
+			execute(pipeline::map_load);
+			map_load_hook.invoke<void>();
 		}
 
 		void main_frame_stub()
@@ -172,6 +179,9 @@ namespace scheduler
 
 			// some function that calls CG_DrawFPS, maybe CG_DrawDebugInfo?
 			g_debug_renderer_hook.create(0x5BF0F0, g_render_debug_info_stub);
+
+			// a function called right after the map is loaded
+			map_load_hook.create(0x6b85e0, map_load_stub);
 
 			// Com_Frame_Try_Block_Function
 			// main_frame_hook.create(game::select(0x1420F8E00, 0x1405020E0), main_frame_stub);

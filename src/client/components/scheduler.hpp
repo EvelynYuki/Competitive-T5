@@ -13,6 +13,9 @@ namespace scheduler
 		// game's debug hud rendering pipeline
 		debug_info_renderer,
 
+		// when a map is loaded
+		map_load,
+
 		// The game's main thread
 		main,
 

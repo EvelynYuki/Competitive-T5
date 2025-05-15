@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 #include "loader/component_loader.hpp"
 
+#include "components/scheduler.hpp"
 #include <utils/memory.hpp>
 
 namespace dvars
@@ -33,7 +34,12 @@ namespace dvars
 			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic round timer. This gets disabled on Moon.");
 		}
-		
+
+		void fix_sv_cheats()
+		{
+			game::remove_dvar_flags(game::Dvar_FindVar("sv_cheats"), (0x10 | 0x40 | 0x18));
+		}
+
 		void protect_vanilla_dvars()
 		{
 			//
@@ -57,7 +63,7 @@ namespace dvars
 		void modify_vanilla_dvars()
 		{
 			// remove readonly and others from sv_cheats
-			game::remove_dvar_flags(game::Dvar_FindVar("sv_cheats"), (0x10 | 0x40 | 0x18));
+			fix_sv_cheats();
 
 			// remove cheat protection from cg_fov
 			game::remove_dvar_flags(game::Dvar_FindVar("cg_fov"), DVAR_CHEAT);
@@ -72,6 +78,14 @@ namespace dvars
 			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
 			game::Dvar_SetBool(sv_cheats, false);
 		}
+
+		void sv_cheats_fixer()
+		{
+			if (*game::G_LevelTime == 25)
+			{
+				fix_sv_cheats();
+			}
+		}
 	}
 
 	class component final : public client_component
@@ -82,14 +96,17 @@ namespace dvars
 			// custom t5m dvars
 			register_custom_dvars();
 
+			// fix sv_cheats when a map is loaded
+			scheduler::loop(sv_cheats_fixer, scheduler::async);
+
 			// prevents sv_cheats from being set to 1 via devmap commands
-			// utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));
+			utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));
 		}
 
 		void post_load() override
 		{
 			// do this here so we know all vanilla dvars are registered
-			// modify_vanilla_dvars();
+			modify_vanilla_dvars();
 		}
 	};
 }

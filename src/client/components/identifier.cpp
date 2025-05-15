@@ -112,16 +112,10 @@ namespace game_identifier
 				return;
 			}
 
-			// only draw this in the pause menu
-			if (*game::GamePaused != 4)
-			{
-				return;
-			}
-
-			const float x = 100.0f;
-			const float y = 55.0f;
-			float scale = 1.5f;
-			float color[4] = { 1.0f, 1.0f, 0.0f, 1.0f };
+			const float x = game::GetStringWidth(T5M_WATERMARK_SHORT, 7, game::R_RegisterFont("fonts/smallfont", 1)) - 3;
+			const float y = 35.0f;
+			float scale = 0.90f;
+			float color[4] = { 1.0f, 1.0f, 0.0f, 0.5f };
 			game::draw_text("*", "fonts/smallfont", x, y, scale, color, true);
 		}
 	}

@@ -35,9 +35,10 @@ namespace dvars
 				"Draw an automatic round timer. This gets disabled on Moon.");
 		}
 
-		void fix_sv_cheats()
+		void patch_readonly_dvars()
 		{
 			game::remove_dvar_flags(game::Dvar_FindVar("sv_cheats"), (0x10 | 0x40 | 0x18));
+			game::remove_dvar_flags(game::Dvar_FindVar("name"), (0x10 | 0x40 | 0x18));
 		}
 
 		void protect_vanilla_dvars()
@@ -63,7 +64,7 @@ namespace dvars
 		void modify_vanilla_dvars()
 		{
 			// remove readonly and others from sv_cheats
-			fix_sv_cheats();
+			patch_readonly_dvars();
 
 			// remove cheat protection from cg_fov
 			game::remove_dvar_flags(game::Dvar_FindVar("cg_fov"), DVAR_CHEAT);
@@ -79,11 +80,11 @@ namespace dvars
 			game::Dvar_SetBool(sv_cheats, false);
 		}
 
-		void sv_cheats_fixer()
+		void readonly_dvars_fixer()
 		{
 			if (*game::G_LevelTime == 25)
 			{
-				fix_sv_cheats();
+				patch_readonly_dvars();
 			}
 		}
 	}
@@ -97,7 +98,7 @@ namespace dvars
 			register_custom_dvars();
 
 			// fix sv_cheats when a map is loaded
-			scheduler::loop(sv_cheats_fixer, scheduler::async);
+			scheduler::loop(readonly_dvars_fixer, scheduler::async);
 
 			// prevents sv_cheats from being set to 1 via devmap commands
 			utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));

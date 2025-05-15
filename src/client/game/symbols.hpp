@@ -135,7 +135,6 @@ namespace game
 		Font_s* font
 	)> CG_DrawDevString{ 0x589F90 };
 
-	//int GetStringWidth(char* text, int maxChars, Font_s* font)
 	WEAK symbol<int __cdecl(
 		const char* text,
 		int maxChars,

@@ -2,21 +2,32 @@
 
 A mod for Call of Duty: Black Ops.
 
-## Features
+# Features
 
+## General
 - Re-enabled the ingame console.
 - "T5-Mod" watermark on the top left.
-- `cg_drawIdentifier` dvar, helps with splice prevention just like BOIII Community
-	- Map load Unix timestamp
+- Aspect ratio on ultrawide monitors is fixed.
+
+## Ingame Trackers
+- `cg_drawGameTimer` dvar, draws an automatic in-game timer.
+- `cg_drawRoundTimer` dvar, draws an automatic in-game round timer
+- `cg_drawBoxError` dvar, displays your used variables and box hits left (shoutout lveez).
+- `cg_drawReset` dvar, displays the current snapshot entities and an estimated reset time.
+- `cg_drawFrameTime` dvar, displays the current frame time for the 25 day black screen.
+- `cg_drawGSpawn` dvar, displays the current amount of entities towards the G_Spawn error.
+- `cg_drawIdentifier` dvar, displays unique identifying information about your current game to prevent splicing.
+  - The information is the following from left to right as it shows in-game:
+    - Map load Unix timestamp
 	- UUID, generated every map-load/restart
 	- Current Unix timestamp
-- `cg_drawBoxError` dvar, draws your used variables and box hits left (shoutout lveez)
-- `cg_drawReset` dvar, draws the current snapshot entities and an estimated reset time
-- `cg_drawFrameTime` dvar, draws the current frame time for the 25 day black screen
-- `cg_drawGSpawn` dvar, draws the current amount of entities towards the G_Spawn error
-- Aspect ratio on ultrawide monitors is fixed
-- `cg_drawGameTimer` dvar, draws an automatic timer
-- `cg_drawRoundTimer` dvar, draws an automatic round timer
+
+## Cheat Protection
+- Fixed `sv_cheats` dvar, if this is set to `1` once during your game, it will show an unremovable `*` next to "T5-Mod".
+- Removed cheat protection from `cg_fov`, this is a vanilla issue.
+- Cheat protected certain dvars/commands via the `sv_cheats` dvar.
+
+# Incomplete Features
 
 - [ ] Box Tracker
 	- [ ] Total box hits
@@ -28,8 +39,8 @@ A mod for Call of Duty: Black Ops.
 - [ ] Mirror World
 	- [ ] Toggleable via the r_mirrorWorld dvar
 	- [ ] Invert entire screen
-		- [ ] Might have a way to do this already, see alternatives for window width and height
-	- [ ] Reinvert HUD
-	- [ ] Reinvert Viewmodel
-	- [ ] Reinvert FX positions
+		- [ ] Might have a way to do this already, see alternatives for window width and height in `src/client/game/symbols.hpp`
+	- [ ] Re-invert HUD
+	- [ ] Re-invert Viewmodel
+	- [ ] Re-invert FX positions
 	- [ ] Invert controls

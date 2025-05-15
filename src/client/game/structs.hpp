@@ -187,8 +187,8 @@ namespace game
 		DvarLimits domain;
 		dvar_s* hashNext;
 	};
-	STATIC_ASSERT_OFFSET(dvar_s, hashNext, 104);
 	STATIC_ASSERT_OFFSET(dvar_s, current, 0x18);
+	static_assert(sizeof(dvar_s) == 0x70, "The size is not correct");
 
 	// text and screen drawing stuff
 	struct ScreenPlacement

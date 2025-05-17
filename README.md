@@ -2,12 +2,17 @@
 
 A mod for Call of Duty: Black Ops.
 
+# Installing
+1. Download the `steam_api.dll` file from Releases.
+2. Navigate to your game folder. This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
+3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.
+
 # Features
 
 ## General
-- Re-enabled the ingame console.
 - "T5-Mod" watermark on the top left.
-- Aspect ratio on ultrawide monitors is fixed.
+- Re-enabled the ingame console.
+- Fixed the aspect ratio on ultrawide monitors.
 
 ## Ingame Trackers
 - `cg_drawGameTimer` dvar, draws an automatic in-game timer.
@@ -21,6 +26,7 @@ A mod for Call of Duty: Black Ops.
     - Map load Unix timestamp
 	- UUID, generated every map-load/restart
 	- Current Unix timestamp
+- You can now change your in-game name using the `name` dvar.
 
 ## Cheat Protection
 - Fixed `sv_cheats` dvar, if this is set to `1` once during your game, it will show an unremovable `*` next to "T5-Mod".

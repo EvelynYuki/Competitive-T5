@@ -65,12 +65,6 @@ namespace game_identifier
 				{
 					map_loaded = false;
 				}
-
-				// reset cheats identifier
-				if (draw_cheats && game::Dvar_GetInt("sv_cheats") == 0)
-				{
-					draw_cheats = false;
-				}
 			}
 			else if (!map_loaded)
 			{

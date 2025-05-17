@@ -97,32 +97,6 @@ namespace dvars
 				patch_readonly_dvars();
 			}
 		}
-
-		int prev_sv_cheats = 0;
-		void reset_cheats()
-		{
-			int sv_cheats = game::Dvar_GetInt("sv_cheats");
-
-			// if we are disabling cheats then reset all values
-			if (sv_cheats != prev_sv_cheats && sv_cheats == 0)
-			{
-				for (const char* protected_dvar : protected_dvars)
-				{
-					game::dvar_s* dvar = game::Dvar_FindVar(protected_dvar);
-
-					// reset
-					game::Dvar_SetInt(protected_dvar, dvar->reset.integer);
-
-					// print
-					char buffer[2048];
-					sprintf(buffer, "Reset dvar \"%s\".", protected_dvar);
-					game::Com_PrintError(game::CON_CHANNEL_CONSOLEONLY, buffer);
-				}
-			}
-
-			// set prev value
-			prev_sv_cheats = sv_cheats;
-		}
 	}
 
 	class component final : public client_component
@@ -135,7 +109,6 @@ namespace dvars
 
 			// fix sv_cheats when a map is loaded
 			scheduler::loop(readonly_dvars_fixer, scheduler::async);
-			scheduler::loop(reset_cheats, scheduler::async);
 
 			// prevents sv_cheats from being set to 1 via devmap commands
 			utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));

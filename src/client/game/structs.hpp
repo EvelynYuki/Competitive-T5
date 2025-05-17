@@ -99,7 +99,7 @@ namespace game
 #define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
 #define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
 
-	enum dvarType_t
+	enum DvarType
 	{
 		DVAR_TYPE_INVALID = 0x0,
 		DVAR_TYPE_BOOL = 0x1,
@@ -177,7 +177,7 @@ namespace game
 		const char* description;
 		int hash;
 		unsigned int flags;
-		dvarType_t type;
+		DvarType type;
 		bool modified;
 		bool loadedFromSaveGame;
 		DvarValue current;

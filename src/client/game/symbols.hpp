@@ -17,6 +17,9 @@ namespace game
 	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
 
+	// some function called in CG_FormatString
+	WEAK symbol<int __cdecl(int a1)> GetVABufferPool{ 0x67D4F0 };
+
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
 	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };

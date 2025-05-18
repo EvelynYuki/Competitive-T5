@@ -156,13 +156,13 @@ namespace game
 
 	std::string get_time_til_reset()
 	{
-		int num_snapshotEntities = *Num_SnapshotEntities;
-		int g_currentEntities = *G_CurrentEntities;
+		int snapshot_entities = *Num_SnapshotEntities;
+		int current_entities = *G_CurrentEntities;
 
 		// total time til reset estimate
-		if (g_currentEntities != 0)
+		if (current_entities != 0)
 		{
-			int total_seconds = ((0x7fffffff - num_snapshotEntities) / 0x14) / g_currentEntities;
+			int total_seconds = ((0x7fffffff - snapshot_entities) / 0x14) / current_entities;
 			int hours = total_seconds / 3600;
 			int minutes = (total_seconds / 60) % 60;
 			int seconds = total_seconds % 60;
@@ -199,7 +199,7 @@ namespace game
 		int minutes = static_cast<int>((total_ms % (1000 * 60 * 60)) / (1000 * 60));
 		int seconds = static_cast<int>((total_ms % (1000 * 60)) / 1000);
 
-		char buffer[16];
+		char buffer[1025];
 		if (hours > 0)
 		{
 			sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
@@ -229,7 +229,7 @@ namespace game
 		auto total_ms = time / 10000;
 		int milliseconds = static_cast<int>((total_ms % 1000) / 10); // Two digits
 
-		char buffer[8];
+		char buffer[1025];
 		sprintf_s(buffer, "%02d", milliseconds);
 		return std::string(buffer);
 	}
@@ -241,11 +241,11 @@ namespace game
 			return false;
 		}
 
-		DWORD oldProtect;
-		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &oldProtect))
+		DWORD old_protect;
+		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &old_protect))
 		{
 			dvar->flags |= flags_to_add;
-			VirtualProtect(&dvar->flags, sizeof(dvar->flags), oldProtect, &oldProtect);
+			VirtualProtect(&dvar->flags, sizeof(dvar->flags), old_protect, &old_protect);
 		}
 		else
 		{
@@ -262,11 +262,11 @@ namespace game
 			return false;
 		}
 
-		DWORD oldProtect;
-		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &oldProtect))
+		DWORD old_protect;
+		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &old_protect))
 		{
 			dvar->flags &= ~flags_to_remove;
-			VirtualProtect(&dvar->flags, sizeof(dvar->flags), oldProtect, &oldProtect);
+			VirtualProtect(&dvar->flags, sizeof(dvar->flags), old_protect, &old_protect);
 		}
 		else
 		{

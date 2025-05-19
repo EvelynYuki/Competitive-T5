@@ -275,4 +275,10 @@ namespace game
 
 		return true;
 	}
+
+	bool in_zombies_map()
+	{
+		int map = *game::G_LevelId;
+		return map != 0 && map != -1 && map != 5;
+	}
 }

@@ -93,7 +93,7 @@ namespace game
 	WEAK symbol<int> Client3_States{ 0x1A7A24C };
 
 	// Server
-	WEAK symbol<int> G_MapID{ 0x2F67B6C };
+	WEAK symbol<int> G_LevelId{ 0x2F67B6C };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
@@ -102,8 +102,10 @@ namespace game
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
 	WEAK symbol<byte> RoundChange{ 0x1a5695d };
 
-	// Cbuf
-	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
+	// Command buffer
+	WEAK symbol<void __cdecl(int)> Cbuf_Lock{ 0x5fea60 };
+	WEAK symbol<void __cdecl(int)> Cbuf_Unlock{ 0x56d400 };
+	//WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
 
 	// Font Registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };

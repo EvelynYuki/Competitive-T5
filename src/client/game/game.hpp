@@ -57,6 +57,8 @@ namespace game
 
 	bool add_dvar_flags(dvar_s* dvar, int flags_to_add);
 	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove);
+
+	bool in_zombies_map();
 }
 
 #include "symbols.hpp"

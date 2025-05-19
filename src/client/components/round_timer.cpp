@@ -114,7 +114,7 @@ namespace round_timer
             auto now = std::chrono::steady_clock::now();
 
             // wait time is different on ascension
-            int wait_time = *game::G_MapID == 189 ? 221 : 93;
+            int wait_time = *game::G_LevelId == 189 ? 221 : 93;
 
             if (pause_timer || level_time < wait_time)
             {

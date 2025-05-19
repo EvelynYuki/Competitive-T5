@@ -53,9 +53,6 @@ namespace watermark
 			// window title
 			utils::memory::patch_string(0x9D839C, T5M_WINDOW_TITLE);
 
-			// ingame console prefix
-			utils::memory::patch_string(0x9C3FC4, T5M_CONSOLE_PREFIX);
-
 			// zombies online motd orange text
 			utils::memory::patch_string(0x9D375C, T5M_WATERMARK_SHORT);
 		}
@@ -78,7 +75,7 @@ namespace watermark
 			// modify the console version string
 			Detours::X86::DetourFunction(0x57cdd0, (uintptr_t)&CG_FormatString);
 
-			// static strings such as the console, etc.
+			// static strings such as the window title
 			patch_strings();
 
 			// top left watermark

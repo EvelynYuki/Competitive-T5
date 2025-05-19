@@ -17,12 +17,22 @@ namespace game
 	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
 
-	// some function called in CG_FormatString
+	// called in CG_FormatString
 	WEAK symbol<int __cdecl(int a1)> GetVABufferPool{ 0x67D4F0 };
 
 	// Commands
-	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
+	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommand{ 0x661400 };
 	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };
+	WEAK symbol<int __cdecl(const char* cmdName)> Cmd_CommandExists{ 0x479DD0 };
+
+	// Command buffer
+	WEAK symbol<void __cdecl(int)> Cbuf_Lock{ 0x5fea60 };
+	WEAK symbol<void __cdecl(int)> Cbuf_Unlock{ 0x56d400 };
+	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
+	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_InsertText{ 0x5B3EB0 };
+	WEAK symbol<void __cdecl(int client_num, int controllerIndex)> Cbuf_Execute{ 0x639930 };
+	WEAK symbol<void __cdecl(int client_num, int controllerIndex, const char* buffer)> Cbuf_ExecuteBuffer{ 0x480A00 };
+	WEAK symbol<int __cdecl(int a1, int a2, int a3, const char* Src, int a5, char a6)> Cbuf_Run{ 0x829F40 };
 
 	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
 	WEAK symbol<void __cdecl()> Sys_ShowConsole{ 0x586100 };
@@ -101,11 +111,6 @@ namespace game
 
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
 	WEAK symbol<byte> RoundChange{ 0x1a5695d };
-
-	// Command buffer
-	WEAK symbol<void __cdecl(int)> Cbuf_Lock{ 0x5fea60 };
-	WEAK symbol<void __cdecl(int)> Cbuf_Unlock{ 0x56d400 };
-	//WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_AddText{ 0x49B930 };
 
 	// Font Registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };

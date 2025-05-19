@@ -4,6 +4,7 @@
 #include "components/scheduler.hpp"
 
 #include <utils/memory.hpp>
+#include <utils/hook.hpp>
 
 //
 // re-enable the console since they took that away from us on Steam
@@ -65,6 +66,8 @@ namespace enable_console
 			utils::memory::patch_nop(0x570130, 10); // CL_MapLoading
 			utils::memory::patch_nop(0x51B0BD, 5);  // CL_InitCGame
 			utils::memory::patch_nop(0x445AA1, 5);  // CL_ParseGamestate
+
+			// TODO: make it so we dont have to run commands with "/"
 		}
 	};
 }

@@ -22,20 +22,12 @@ namespace watermark
 
 			poolBase = game::GetVABufferPool(1);
 			currentIndex = *(unsigned int*)(poolBase + (VA_BUFFER_SIZE * NUM_VA_BUFFERS));
+			
 			*(unsigned int*)(poolBase + (VA_BUFFER_SIZE * NUM_VA_BUFFERS)) = (currentIndex + 1) % NUM_VA_BUFFERS;
 			buffer = (char*)(poolBase + (currentIndex * VA_BUFFER_SIZE));
+			
 			va_start(args, format);
-
-			/* console has a custom format so lets return something else */
-			if (strcmp(format, "%s.%s.%d: %s> ") == 0)
-			{
-				written = _snprintf(buffer, VA_BUFFER_SIZE, "%s %s > ", T5M_WATERMARK_SHORT, T5M_CONSOLE_PREFIX);
-			}
-			else
-			{
-				written = _vsnprintf(buffer, VA_BUFFER_SIZE, format, args);
-			}
-
+			written = _vsnprintf(buffer, VA_BUFFER_SIZE, format, args);
 			va_end(args);
 			
 			buffer[VA_BUFFER_SIZE - 1] = '\0';
@@ -50,6 +42,11 @@ namespace watermark
 
 		void patch_strings()
 		{
+			// console prefix
+			char buffer[1025];
+			snprintf(buffer, sizeof(buffer), "%s %s> ", T5M_WATERMARK_SHORT, T5M_CONSOLE_PREFIX);
+			utils::memory::patch_string(0xA20774, buffer);
+
 			// window title
 			utils::memory::patch_string(0x9D839C, T5M_WINDOW_TITLE);
 
@@ -72,8 +69,7 @@ namespace watermark
 	public:
 		void pre_load() override
 		{
-			// modify the console version string
-			Detours::X86::DetourFunction(0x57cdd0, (uintptr_t)&CG_FormatString);
+			// Detours::X86::DetourFunction(0x57cdd0, (uintptr_t)&CG_FormatString);
 
 			// static strings such as the window title
 			patch_strings();

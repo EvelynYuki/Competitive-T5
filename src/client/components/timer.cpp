@@ -5,12 +5,12 @@
 
 #include <utils/string.hpp>
 
-// game timer
-namespace game_timer
+// over all timer
+namespace timer
 {
 	namespace
 	{
-		void draw_game_timer()
+		void draw_timer()
 		{
 			if (game::Dvar_GetInt("cg_drawTimer") == 0)
 			{
@@ -68,9 +68,9 @@ namespace game_timer
 	public:
 		void pre_load() override
 		{
-			scheduler::loop(draw_game_timer, scheduler::renderer);
+			scheduler::loop(draw_timer, scheduler::renderer);
 		}
 	};
 }
 
-REGISTER_COMPONENT(game_timer::component)
+REGISTER_COMPONENT(timer::component)

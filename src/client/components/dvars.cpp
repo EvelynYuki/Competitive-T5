@@ -90,29 +90,42 @@ namespace dvars
 			}
 		}
 
+		void protect_dvar(const char* dvar_name)
+		{
+			game::dvar_s* dvar = game::Dvar_FindVar(dvar_name);
+
+			// somehow this can be reached
+			if (!dvar)
+			{
+				return;
+			}
+
+			game::add_dvar_flags(dvar, DVAR_CHEAT);
+			protected_dvars.push_back(dvar_name);
+		}
+
 		void protect_vanilla_dvars()
 		{
-			const char* dvar = "";
-
 			/* no printing of god mode, demigod, etc. */
-			dvar = "cl_noprint";
-			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
-			protected_dvars.push_back(dvar);
+			protect_dvar("cl_noprint");
 
 			/* toggle for AI entity spawning */
-			dvar = "ai_disableSpawn";
-			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
-			protected_dvars.push_back(dvar);
+			protect_dvar("ai_disableSpawn");
 
 			/* damage indicator time */
-			dvar = "cg_hudDamageIconTime";
-			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
-			protected_dvars.push_back(dvar);
+			protect_dvar("cg_hudDamageIconTime");
 
 			/* developer debugging scripts */
-			dvar = "developer_script";
-			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
-			protected_dvars.push_back(dvar);
+			protect_dvar("developer_script");
+
+			/* client tick rate */
+			protect_dvar("timescale");
+
+			/* client player speed */
+			protect_dvar("g_speed");
+
+			/* bleedout fov mechanic */
+			protect_dvar("g_banzai_player_fov_buffer");
 		}
 
 		void patch_devmap_cheats()

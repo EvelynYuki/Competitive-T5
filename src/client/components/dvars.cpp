@@ -30,7 +30,7 @@ namespace dvars
 			game::Dvar_RegisterInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE,
 				"Draw current frame time for the 25 day black screen.");
 
-			game::Dvar_RegisterInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE,
+			game::Dvar_RegisterInt("cg_drawTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic game timer.");
 
 			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE,
@@ -94,19 +94,6 @@ namespace dvars
 		{
 			const char* dvar = "";
 
-			//
-			// register the dvars that are set in gsc here
-			//
-
-			/* toggle for moving mystery box */
-			dvar = "magic_chest_movable";
-			game::Dvar_RegisterInt(dvar, 1, 0, 1, DVAR_CHEAT, "");
-			protected_dvars.push_back(dvar);
-
-			//
-			// cheat protect any vanilla dvars
-			//
-
 			/* no printing of god mode, demigod, etc. */
 			dvar = "cl_noprint";
 			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
@@ -114,6 +101,16 @@ namespace dvars
 
 			/* toggle for AI entity spawning */
 			dvar = "ai_disableSpawn";
+			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
+			protected_dvars.push_back(dvar);
+
+			/* damage indicator time */
+			dvar = "cg_hudDamageIconTime";
+			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
+			protected_dvars.push_back(dvar);
+
+			/* developer debugging scripts */
+			dvar = "developer_script";
 			game::add_dvar_flags(game::Dvar_FindVar(dvar), DVAR_CHEAT);
 			protected_dvars.push_back(dvar);
 		}

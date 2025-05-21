@@ -15,8 +15,8 @@ A mod for Call of Duty: Black Ops.
 - Fixed the aspect ratio on ultrawide monitors.
 
 ## Ingame Trackers
-- `cg_drawGameTimer` dvar, draws an automatic in-game timer.
-- `cg_drawRoundTimer` dvar, draws an automatic in-game round timer
+- `cg_drawTimer` dvar, draws an automatic over all timer.
+- `cg_drawRoundTimer` dvar, draws an automatic round timer
 - `cg_drawBoxError` dvar, displays your used variables and box hits left (shoutout lveez).
 - `cg_drawReset` dvar, displays the current snapshot entities and an estimated reset time.
 - `cg_drawFrameTime` dvar, displays the current frame time for the 25 day black screen.

@@ -12,7 +12,7 @@ namespace game_timer
 	{
 		void draw_game_timer()
 		{
-			if (game::Dvar_GetInt("cg_drawGameTimer") == 0)
+			if (game::Dvar_GetInt("cg_drawTimer") == 0)
 			{
 				return;
 			}

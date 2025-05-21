@@ -37,14 +37,14 @@ namespace dvars
 				"Draw an automatic round timer. This gets disabled on Moon.");
 		}
 
-		std::vector<const char*> non_cheats =
-		{
-			"cg_fov",
-			"aim_automelee_enabled"
-		};
-
 		void remove_cheat_from_non_cheats()
 		{
+			std::vector<const char*> non_cheats =
+			{
+				"cg_fov",
+				"aim_automelee_enabled"
+			};
+
 			constexpr unsigned int cheat_flag = DVAR_CHEAT;
 
 			for (auto dvar_name : non_cheats)
@@ -64,46 +64,30 @@ namespace dvars
 				}
 			}
 		}
-
 		void remove_readonly_flags()
 		{
-			constexpr unsigned int flags[] = { 0x10, 0x40, 0x08 }; // 0x08 is from 0x18 = 0x10 | 0x08
-
-			/* make it so cheats can be toggled on and off at will
-			   reminder though, there will be a watermark until game restart
-			*/
-			if (game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats"))
+			std::vector<const char*> dvars =
 			{
-				for (unsigned int flag : flags)
+				"sv_cheats", /* internal cheats toggle, shows watermark if toggled at all during a game */
+				"name" /* so they can change their name ingame */
+			};
+
+			/* 0x08 is from 0x18 = 0x10 | 0x08 */
+			constexpr unsigned int flags[] = { 0x10, 0x40, 0x08 };
+
+			for (auto dvar_name : dvars)
+			{
+				if (game::dvar_s* dvar = game::Dvar_FindVar(dvar_name))
 				{
-					if (sv_cheats->flags & flag)
+					for (unsigned int flag : flags)
 					{
-						game::remove_dvar_flags(sv_cheats, flag);
+						if (dvar->flags & flag)
+						{
+							game::remove_dvar_flags(dvar, flag);
+						}
 					}
 				}
 			}
-
-			/* make it so they can change their name ingame */
-			if (game::dvar_s* name = game::Dvar_FindVar("name"))
-			{
-				for (unsigned int flag : flags)
-				{
-					if (name->flags & flag)
-					{
-						game::remove_dvar_flags(name, flag);
-					}
-				}
-			}
-		}
-
-
-		void modify_vanilla_flags()
-		{
-			/* remove readonly from certain dvars */
-			remove_readonly_flags();
-
-			/* remove cheats from flags that are not cheats */
-			remove_cheat_from_non_cheats();
 		}
 
 		void protect_vanilla_dvars()
@@ -134,15 +118,6 @@ namespace dvars
 			protected_dvars.push_back(dvar);
 		}
 
-		void modify_vanilla_dvars()
-		{
-			/* set certain vanilla dvar flags */
-			modify_vanilla_flags();
-
-			/* make sure players don't cheat */
-			protect_vanilla_dvars();
-		}
-
 		void patch_devmap_cheats()
 		{
 			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
@@ -152,7 +127,13 @@ namespace dvars
 
 		void readonly_dvars_fixer()
 		{
-			modify_vanilla_flags();
+			/* remove the read only flag from specific dvars */
+			remove_readonly_flags();
+
+			/* remove cheats from flags that are not cheats */
+			remove_cheat_from_non_cheats();
+
+			/* faster than vanilla tick rate */
 			Sleep(10);
 		}
 	}
@@ -175,7 +156,7 @@ namespace dvars
 		void post_load() override
 		{
 			// do this here so we know all vanilla dvars are registered
-			modify_vanilla_dvars();
+			protect_vanilla_dvars();
 		}
 	};
 }

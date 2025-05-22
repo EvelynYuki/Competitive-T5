@@ -87,6 +87,12 @@ namespace dvars
 						if (dvar->flags & flag)
 						{
 							game::remove_dvar_flags(dvar, flag);
+
+#if T5M_DEBUG == 1
+							char buffer[1025];
+							snprintf(buffer, sizeof(buffer), "Removed read only flag from dvar \"%s\"", dvar_name);
+							printf("%s\n", buffer);
+#endif
 						}
 					}
 				}
@@ -140,24 +146,24 @@ namespace dvars
 
 		void set_fixed_backspeed()
 		{
-			game::dvar_s* player_strafeSpeedScale =
-				game::Dvar_FindVar("player_strafeSpeedScale");
-
-			game::dvar_s* player_backSpeedScale =
+			game::dvar_s* backSpeedScale =
 				game::Dvar_FindVar("player_backSpeedScale");
+
+			game::dvar_s* strafeSpeedScale =
+				game::Dvar_FindVar("player_strafeSpeedScale");
 			
 			bool fixed_backspeed = game::Dvar_GetInt("cg_fixedBackspeed");
-			float strafe_speed_scale = fixed_backspeed ? 1 : 0.7f;
-			float back_speed_scale = fixed_backspeed ? 1 : 0.8f;
+			float back_speed_scale = fixed_backspeed ? 1 : 0.7f;
+			float strafe_speed_scale = fixed_backspeed ? 1 : 0.8f;
 
-			if (player_strafeSpeedScale)
+			if (backSpeedScale)
 			{
-				game::Dvar_SetFloat(player_strafeSpeedScale, strafe_speed_scale);
+				backSpeedScale->current.value = back_speed_scale;
 			}
 
-			if (player_backSpeedScale)
+			if (strafeSpeedScale)
 			{
-				game::Dvar_SetFloat(player_backSpeedScale, back_speed_scale);
+				strafeSpeedScale->current.value = strafe_speed_scale;
 			}
 		}
 
@@ -185,19 +191,19 @@ namespace dvars
 	public:
 		void pre_load() override
 		{
-			// custom t5m dvars
+			/* custom t5m dvars */
 			register_custom_dvars();
 
-			// fix sv_cheats when a map is loaded
+			/* stuff that needs to be constantly updated */
 			scheduler::loop(dvar_update_thread, scheduler::async);
 
-			// prevents sv_cheats from being set to 1 via devmap commands
+			/* prevents sv_cheats from being set on map load */
 			utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));
 		}
 
 		void post_load() override
 		{
-			// do this here so we know all vanilla dvars are registered
+			/* when vanilla dvars are registered */
 			protect_vanilla_dvars();
 		}
 	};

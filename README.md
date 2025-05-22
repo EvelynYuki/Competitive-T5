@@ -27,11 +27,12 @@ A mod for Call of Duty: Black Ops.
 	- UUID, generated every map-load/restart
 	- Current Unix timestamp
 - You can now change your in-game name using the `name` dvar.
+- `cg_fixedBackspeed` dvar, setting it to `1` will constantly set it to fixed and `0` will restore it to vanilla.
 
 ## Cheat Protection
-- Fixed `sv_cheats` dvar, if this is set to `1` once during your game, it will show an unremovable `*` next to "T5-Mod".
-- Removed cheat protection from `cg_fov`, this is a vanilla issue.
-- Cheat protected certain dvars/commands via the `sv_cheats` dvar.
+- Fixed `sv_cheats` dvar, if this is set to `1` once during your game, it will show an unremovable `*` next to "T5-Mod" until the game is restarted.
+	- This makes it so you can not use god mode, noprint, devsave, etc.
+- Removed cheat protection from `cg_fov` and `aim_automelee_enabled` (knife lunge).
 
 # Incomplete Features
 

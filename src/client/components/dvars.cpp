@@ -35,6 +35,9 @@ namespace dvars
 
 			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic round timer. This gets disabled on Moon.");
+
+			game::Dvar_RegisterInt("cg_fixedBackspeed", 0, 0, 1, DVAR_ARCHIVE,
+				"Toggles fixed backspeed to match Xbox 360/PS3.");
 		}
 
 		void remove_cheat_from_non_cheats()
@@ -143,14 +146,18 @@ namespace dvars
 			game::dvar_s* player_backSpeedScale =
 				game::Dvar_FindVar("player_backSpeedScale");
 			
+			bool fixed_backspeed = game::Dvar_GetInt("cg_fixedBackspeed");
+			float strafe_speed_scale = fixed_backspeed ? 1 : 0.7f;
+			float back_speed_scale = fixed_backspeed ? 1 : 0.8f;
+
 			if (player_strafeSpeedScale)
 			{
-				game::Dvar_SetFloat(player_strafeSpeedScale, 1);
+				game::Dvar_SetFloat(player_strafeSpeedScale, strafe_speed_scale);
 			}
 
 			if (player_backSpeedScale)
 			{
-				game::Dvar_SetFloat(player_backSpeedScale, 1);
+				game::Dvar_SetFloat(player_backSpeedScale, back_speed_scale);
 			}
 		}
 

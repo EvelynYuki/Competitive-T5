@@ -135,7 +135,26 @@ namespace dvars
 			game::Dvar_SetBool(sv_cheats, false);
 		}
 
-		void readonly_dvars_fixer()
+		void set_fixed_backspeed()
+		{
+			game::dvar_s* player_strafeSpeedScale =
+				game::Dvar_FindVar("player_strafeSpeedScale");
+
+			game::dvar_s* player_backSpeedScale =
+				game::Dvar_FindVar("player_backSpeedScale");
+			
+			if (player_strafeSpeedScale)
+			{
+				game::Dvar_SetFloat(player_strafeSpeedScale, 1);
+			}
+
+			if (player_backSpeedScale)
+			{
+				game::Dvar_SetFloat(player_backSpeedScale, 1);
+			}
+		}
+
+		void dvar_update_thread()
 		{
 			/* remove the read only flag from specific dvars */
 			remove_readonly_flags();
@@ -145,6 +164,9 @@ namespace dvars
 
 			/* watermark the scoreboard */
 			game::Dvar_SetString("sv_hostname", T5M_WINDOW_TITLE);
+
+			/* set fixed backspeed */
+			set_fixed_backspeed();
 
 			/* faster than vanilla tick rate */
 			Sleep(10);
@@ -160,7 +182,7 @@ namespace dvars
 			register_custom_dvars();
 
 			// fix sv_cheats when a map is loaded
-			scheduler::loop(readonly_dvars_fixer, scheduler::async);
+			scheduler::loop(dvar_update_thread, scheduler::async);
 
 			// prevents sv_cheats from being set to 1 via devmap commands
 			utils::memory::patch_call(0x87C798, reinterpret_cast<unsigned int>(patch_devmap_cheats));

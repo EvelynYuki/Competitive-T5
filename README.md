@@ -10,24 +10,24 @@ A mod for Call of Duty: Black Ops.
 # Features
 
 ## General
-- "T5-Mod" watermark on the top left.
+- "T5-Mod" watermark on the top left and on bottom left of the scoreboard.
 - Re-enabled the ingame console.
 - Fixed the aspect ratio on ultrawide monitors.
+- You can now change your in-game name using the `name` dvar.
+- `cg_fixedBackspeed` dvar, setting it to `1` will constantly set it to fixed and `0` will restore it to vanilla.
+- `cg_drawIdentifier` dvar, displays unique information about your current game to prevent splicing.
+  - The information is the following from left to right as it shows in-game:
+    - Map load Unix timestamp
+		- UUID, generated every map-load/restart
+		- Current Unix timestamp
 
 ## Ingame Trackers
-- `cg_drawTimer` dvar, draws an automatic over all timer.
+- `cg_drawTimer` dvar, draws an automatic over-all timer.
 - `cg_drawRoundTimer` dvar, draws an automatic round timer
 - `cg_drawBoxError` dvar, displays your used variables and box hits left (shoutout lveez).
 - `cg_drawReset` dvar, displays the current snapshot entities and an estimated reset time.
 - `cg_drawFrameTime` dvar, displays the current frame time for the 25 day black screen.
 - `cg_drawGSpawn` dvar, displays the current amount of entities towards the G_Spawn error.
-- `cg_drawIdentifier` dvar, displays unique identifying information about your current game to prevent splicing.
-  - The information is the following from left to right as it shows in-game:
-    - Map load Unix timestamp
-	- UUID, generated every map-load/restart
-	- Current Unix timestamp
-- You can now change your in-game name using the `name` dvar.
-- `cg_fixedBackspeed` dvar, setting it to `1` will constantly set it to fixed and `0` will restore it to vanilla.
 
 ## Cheat Protection
 - Fixed `sv_cheats` dvar, if this is set to `1` once during your game, it will show an unremovable `*` next to "T5-Mod" until the game is restarted.

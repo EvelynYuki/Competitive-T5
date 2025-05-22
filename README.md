@@ -3,7 +3,7 @@
 A mod for Call of Duty: Black Ops.
 
 # Installing
-1. Download the `steam_api.dll` file from Releases.
+1. Download the `steam_api.dll` file.
 2. Navigate to your game folder. This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
 3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.
 

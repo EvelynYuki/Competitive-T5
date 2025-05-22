@@ -45,6 +45,7 @@ namespace dvars
 			std::vector<const char*> non_cheats =
 			{
 				"cg_fov",
+				"cg_fovScale",
 				"aim_automelee_enabled"
 			};
 

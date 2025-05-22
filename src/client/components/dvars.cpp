@@ -143,6 +143,9 @@ namespace dvars
 			/* remove cheats from flags that are not cheats */
 			remove_cheat_from_non_cheats();
 
+			/* watermark the scoreboard */
+			game::Dvar_SetString("sv_hostname", T5M_WINDOW_TITLE);
+
 			/* faster than vanilla tick rate */
 			Sleep(10);
 		}

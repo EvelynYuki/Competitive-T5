@@ -33,7 +33,7 @@ dependencies.load()
 
 workspace "t5-mod"
     startproject "client"
-    startproject "launcher"
+    -- startproject "launcher"
     location "./build"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
@@ -79,28 +79,28 @@ project "client"
         'move /Y "$(ProjectDir)\\bin\\Release\\steam_api.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
     }
 
-project "launcher"
-    kind "WindowedApp"
-    language "C++"
+-- project "launcher"
+--     kind "WindowedApp"
+--     language "C++"
 
-    targetname "launcher"
+--     targetname "launcher"
 
-    pchheader "std_include.hpp"
-    pchsource "src/launcher/std_include.cpp"
+--     pchheader "std_include.hpp"
+--     pchsource "src/launcher/std_include.cpp"
 
-    files { "./src/launcher/**.rc", "./src/launcher/**.hpp", "./src/launcher/**.cpp", "./src/launcher/resources/**.*" }
+--     files { "./src/launcher/**.rc", "./src/launcher/**.hpp", "./src/launcher/**.cpp", "./src/launcher/resources/**.*" }
 
-    includedirs { "./src/launcher", "./src/common", "%{prj.location}/src" }
+--     includedirs { "./src/launcher", "./src/common", "%{prj.location}/src" }
 
-    resincludedirs { "$(ProjectDir)src" }
+--     resincludedirs { "$(ProjectDir)src" }
 
-    links { "common" }
+--     links { "common" }
 
-    dependencies.imports()
+--     dependencies.imports()
 
-    postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\launcher.exe" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops\\t5-mod.exe"'
-    }
+--     postbuildcommands {
+--         'move /Y "$(ProjectDir)\\bin\\Release\\launcher.exe" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops\\t5-mod.exe"'
+--     }
 
 project "common"
     kind "StaticLib"

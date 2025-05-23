@@ -31,3 +31,4 @@ A mod for Call of Duty: Black Ops, to make things easier on competitive zombies 
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box error tracker
+- [Nukem9](https://github.com/Nukem9/) - LinkerMod

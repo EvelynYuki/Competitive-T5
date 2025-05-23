@@ -60,7 +60,7 @@ project "client"
     kind "SharedLib"
     language "C++"
 
-    targetname "t5-mod"
+    targetname "steam_api"
 
     pchheader "std_include.hpp"
     pchsource "src/client/std_include.cpp"
@@ -76,7 +76,7 @@ project "client"
     dependencies.imports()
 
     postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\t5-mod.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
+        'move /Y "$(ProjectDir)\\bin\\Release\\steam_api.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
     }
 
 project "launcher"

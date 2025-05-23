@@ -32,7 +32,8 @@ end
 dependencies.load()
 
 workspace "t5-mod"
-    startproject "t5-mod"
+    startproject "client"
+    startproject "launcher"
     location "./build"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
@@ -59,7 +60,7 @@ project "client"
     kind "SharedLib"
     language "C++"
 
-    targetname "steam_api"
+    targetname "t5-mod"
 
     pchheader "std_include.hpp"
     pchsource "src/client/std_include.cpp"
@@ -75,7 +76,30 @@ project "client"
     dependencies.imports()
 
     postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\steam_api.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
+        'move /Y "$(ProjectDir)\\bin\\Release\\t5-mod.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
+    }
+
+project "launcher"
+    kind "WindowedApp"
+    language "C++"
+
+    targetname "launcher"
+
+    pchheader "std_include.hpp"
+    pchsource "src/launcher/std_include.cpp"
+
+    files { "./src/launcher/**.rc", "./src/launcher/**.hpp", "./src/launcher/**.cpp", "./src/launcher/resources/**.*" }
+
+    includedirs { "./src/launcher", "./src/common", "%{prj.location}/src" }
+
+    resincludedirs { "$(ProjectDir)src" }
+
+    links { "common" }
+
+    dependencies.imports()
+
+    postbuildcommands {
+        'move /Y "$(ProjectDir)\\bin\\Release\\launcher.exe" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops\\t5-mod.exe"'
     }
 
 project "common"
@@ -90,5 +114,5 @@ project "common"
 
     dependencies.imports()
 
-group "Libraries"
+group "Dependencies"
     dependencies.projects()

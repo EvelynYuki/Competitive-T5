@@ -36,6 +36,11 @@ A mod for Call of Duty: Black Ops.
 
 # Incomplete Features
 
+- [ ] Launcher
+	- [ ] Start BO1 suspended
+	- [ ] Inject mod dll
+	- [ ] Resume process
+
 - [ ] Box Tracker
 	- [ ] Total box hits
 	- [ ] Allow players to display certain averages, all weapon averages track regardless

@@ -5,7 +5,7 @@ A mod for Call of Duty: Black Ops.
 The goal of this is to make things easier on competitive zombies players since you typically have more than 5 programs open at once just to play the game.
 
 # Installing
-1. Download the `steam_api.dll` file from [Releases]().
+1. Download the `steam_api.dll` file from [Releases](https://gitlab.com/-/project/69669518/uploads/c65758bda01bd1b2bc973bbec0a495b2/steam_api.dll).
 2. Navigate to your Black Ops 1 installation folder.
 	- This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
 3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.

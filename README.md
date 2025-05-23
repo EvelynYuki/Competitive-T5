@@ -1,8 +1,6 @@
 # t5-mod
 
-A mod for Call of Duty: Black Ops.
-
-The goal of this is to make things easier on competitive zombies players since you typically have more than 5 programs open at once just to play the game.
+A mod for Call of Duty: Black Ops, to make things easier on competitive zombies players, since you typically have more than 5 programs open at once.
 
 # Installing
 1. Download the `steam_api.dll` file from [Releases](https://gitlab.com/-/project/69669518/uploads/c65758bda01bd1b2bc973bbec0a495b2/steam_api.dll).

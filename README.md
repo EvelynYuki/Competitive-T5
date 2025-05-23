@@ -23,7 +23,7 @@ A mod for Call of Duty: Black Ops, to make things easier on competitive zombies 
 
 ### Ingame Trackers
 - `cg_drawTimer` - draws an automatic over-all timer.
-- `cg_drawRoundTimer` - draws an automatic round timer
+- `cg_drawRoundTimer` - draws an automatic round timer.
 - `cg_drawBoxError` - displays your used variables and box hits left.
 - `cg_drawReset` - displays the current snapshot entities and an estimated reset time.
 - `cg_drawFrameTime` - displays the current frame time for the 25 day black screen.

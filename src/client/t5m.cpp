@@ -68,7 +68,7 @@ namespace t5m
 			if (is_mp)
 			{
 				throw std::runtime_error(
-					"The Multiplayer version of BLack Ops is not supported!\n\n"
+					"The Multiplayer version of Black Ops is not supported!\n\n"
 					"If you wish to uninstall T5-Mod, verify the game's integrity on Steam."
 				);
 			}

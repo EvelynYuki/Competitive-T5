@@ -15,8 +15,8 @@ A mod for Call of Duty: Black Ops, to make things easier on competitive zombies 
 - Re-enabled the ingame console.
 - Fixed the aspect ratio on ultrawide monitors.
 - You can now change your in-game name using the `name` dvar.
-- `cg_fixedBackspeed` dvar, setting it to `1` will constantly set it to fixed and `0` will restore it to vanilla.
-- `cg_drawIdentifier` dvar, displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
+- `cg_fixedBackspeed` - setting it to `1` will constantly set it to fixed and `0` will restore it to vanilla.
+- `cg_drawIdentifier` - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
   - Map load Unix timestamp
 	- Random Unique ID, re-generated every map-load/restart
 	- Current Unix timestamp

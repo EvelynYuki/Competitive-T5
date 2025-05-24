@@ -40,38 +40,6 @@ namespace dvars
 				"Toggles fixed backspeed to match Xbox 360/PS3.");
 		}
 
-		void remove_readonly_flags()
-		{
-			std::vector<const char*> dvars =
-			{
-				"sv_cheats", /* internal cheats toggle, shows watermark if toggled at all during a game */
-				"name" /* so they can change their name ingame */
-			};
-
-			/* 0x08 is from 0x18 = 0x10 | 0x08 */
-			constexpr unsigned int flags[] = { 0x10, 0x40, 0x08 };
-
-			for (auto dvar_name : dvars)
-			{
-				if (game::dvar_s* dvar = game::Dvar_FindVar(dvar_name))
-				{
-					for (unsigned int flag : flags)
-					{
-						if (dvar->flags & flag)
-						{
-							game::remove_dvar_flags(dvar, flag);
-
-#if T5M_DEBUG == 1
-							char buffer[1025];
-							snprintf(buffer, sizeof(buffer), "Removed read only flag from dvar \"%s\"", dvar_name);
-							printf("%s\n", buffer);
-#endif
-						}
-					}
-				}
-			}
-		}
-
 		void protect_dvar(const char* dvar_name)
 		{
 			game::dvar_s* dvar = game::Dvar_FindVar(dvar_name);
@@ -110,13 +78,6 @@ namespace dvars
 			protect_dvar("g_banzai_player_fov_buffer");
 		}
 
-		void patch_devmap_cheats()
-		{
-			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
-			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
-			game::Dvar_SetBool(sv_cheats, false);
-		}
-
 		void set_fixed_backspeed()
 		{
 			game::dvar_s* backSpeedScale =
@@ -140,19 +101,42 @@ namespace dvars
 			}
 		}
 
+		void fix_sv_cheats()
+		{
+			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
+
+			if (!sv_cheats)
+			{
+				return;
+			}
+
+			/* does it have read only? */
+			if (sv_cheats->flags & DVAR_ROM)
+			{
+				game::remove_dvar_flags(sv_cheats, DVAR_ROM);
+			}
+		}
+
 		void dvar_update_thread()
 		{
-			/* remove the read only flag from specific dvars */
-			remove_readonly_flags();
-
 			/* watermark the scoreboard */
 			game::Dvar_SetString("sv_hostname", T5M_WINDOW_TITLE);
+
+			/* remove sv_cheats read only flag */
+			fix_sv_cheats();
 
 			/* set fixed backspeed */
 			set_fixed_backspeed();
 
 			/* faster than vanilla tick rate */
 			Sleep(10);
+		}
+
+		void patch_devmap_cheats()
+		{
+			game::dvar_s* sv_cheats = game::Dvar_FindVar("sv_cheats");
+			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
+			game::Dvar_SetBool(sv_cheats, false);
 		}
 	}
 
@@ -161,13 +145,16 @@ namespace dvars
 	public:
 		void pre_load() override
 		{
-			/* custom t5m dvars */
-			register_custom_dvars();
-
-			/* remove cheat flag from dvars */
+			/* remove cheat flag from dvars, make these save */
 			utils::memory::patch_bytes(0x7559ED, "\x01", 4); // aim_automelee_enabled
 			utils::memory::patch_bytes(0x4A3921, "\x01", 4); // cg_fov
 			utils::memory::patch_bytes(0x4A39C1, "\x01", 4); // cg_fovScale
+
+			/* make sure name dvar saves */
+			utils::memory::patch_bytes(0x591437, "\x03", 1);
+
+			/* custom t5m dvars */
+			register_custom_dvars();
 
 			/* stuff that needs to be constantly updated */
 			scheduler::loop(dvar_update_thread, scheduler::async);

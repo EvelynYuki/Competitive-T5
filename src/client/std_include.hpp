@@ -1,7 +1,7 @@
 #pragma once
 
-#define T5M_DEBUG 0 // release = 0 | develop = 1 | testing = 2
-#define T5M_VERSION "r1119"
+#define T5M_DEBUG 1 // release = 0 | develop = 1 | testing = 2
+#define T5M_VERSION "r1122"
 
 // watermark stuff
 #define T5M_WATERMARK_SHORT "T5-Mod"
@@ -20,16 +20,6 @@
 // directx
 #include "d3dx9.h"
 #pragma comment(lib, "d3dx9.lib")
-
-#ifdef max
-#undef max
-#endif
-
-#ifdef min
-#undef min
-#endif
-
-#undef GetObject
 
 #include <cassert>
 #include <windows.h>

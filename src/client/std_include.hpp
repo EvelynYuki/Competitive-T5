@@ -14,12 +14,17 @@
 #define WIN32_LEAN_AND_MEAN
 
 // detours
+#include <Detours.h>
 #pragma comment(lib, "detours.lib")
-#include "Detours.h"
 
 // directx
-#include "d3dx9.h"
+#include <d3dx9.h>
 #pragma comment(lib, "d3dx9.lib")
+
+// imgui
+#include <imgui.h>
+#include <imgui_impl_dx9.h>
+#include <imgui_impl_win32.h>
 
 #include <cassert>
 #include <windows.h>

@@ -5,7 +5,7 @@ dependencies.directx = {
 function dependencies.directx.import()
     includedirs { path.join(dependencies.directx.source, "include") }
     libdirs { path.join(dependencies.directx.source, "lib") }
-    links { "d3dx9" }
+    links { "d3d9", "d3dx9" }
 end
 
 function dependencies.directx.project()

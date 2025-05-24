@@ -40,34 +40,6 @@ namespace dvars
 				"Toggles fixed backspeed to match Xbox 360/PS3.");
 		}
 
-		void remove_cheat_from_non_cheats()
-		{
-			std::vector<const char*> non_cheats =
-			{
-				"cg_fov",
-				"cg_fovScale",
-				"aim_automelee_enabled"
-			};
-
-			constexpr unsigned int cheat_flag = DVAR_CHEAT;
-
-			for (auto dvar_name : non_cheats)
-			{
-				if (game::dvar_s* dvar = game::Dvar_FindVar(dvar_name))
-				{
-					if (dvar->flags & cheat_flag)
-					{
-						game::remove_dvar_flags(dvar, cheat_flag);
-
-#if T5M_DEBUG == 1
-						char buffer[1025];
-						snprintf(buffer, sizeof(buffer), "Removed cheat flag from dvar \"%s\"", dvar_name);
-						printf("%s\n", buffer);
-#endif
-					}
-				}
-			}
-		}
 		void remove_readonly_flags()
 		{
 			std::vector<const char*> dvars =
@@ -173,9 +145,6 @@ namespace dvars
 			/* remove the read only flag from specific dvars */
 			remove_readonly_flags();
 
-			/* remove cheats from flags that are not cheats */
-			remove_cheat_from_non_cheats();
-
 			/* watermark the scoreboard */
 			game::Dvar_SetString("sv_hostname", T5M_WINDOW_TITLE);
 
@@ -194,6 +163,11 @@ namespace dvars
 		{
 			/* custom t5m dvars */
 			register_custom_dvars();
+
+			/* remove cheat flag from dvars */
+			utils::memory::patch_bytes(0x7559ED, "\x01", 4); // aim_automelee_enabled
+			utils::memory::patch_bytes(0x4A3921, "\x01", 4); // cg_fov
+			utils::memory::patch_bytes(0x4A39C1, "\x01", 4); // cg_fovScale
 
 			/* stuff that needs to be constantly updated */
 			scheduler::loop(dvar_update_thread, scheduler::async);

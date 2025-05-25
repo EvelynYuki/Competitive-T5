@@ -3,7 +3,7 @@
 A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
 
 # Installing
-1. Download the `steam_api.dll` file from [Releases](https://gitlab.com/-/project/69669518/uploads/4c94ac4e00bb71eca9e58dcbb8883762/steam_api.dll).
+1. Download the `steam_api.dll` file from [Releases](https://gitlab.com/-/project/69669518/uploads/1f80e21d820f6bbd6692b4da40c036a6/steam_api.dll).
 2. Navigate to your Black Ops 1 installation folder.
 	- This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
 3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.

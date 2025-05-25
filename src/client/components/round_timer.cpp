@@ -13,7 +13,7 @@ namespace round_timer
         int last_round_change = -1;   // stores the last round change value
         int change_count = 0;         // round changes counter, i assume thats the round number alpha
         bool first_round = true;      // flag for round 1 specifics
-        bool force_paused = false;    // for our own pause events (e.g. between rounds)
+        bool force_paused = false;    // for our own pause events between rounds
         int seconds = 0;              // total seconds elapsed
         int last_level_time = 0;
 
@@ -118,25 +118,24 @@ namespace round_timer
 
             if (pause_timer || level_time < wait_time)
             {
-                // When paused, we want to reset our clock to "now" so that extra elapsed time is not accumulated.
+                // pause the round timer when the game is paused
                 last_update = now;
             }
             else
             {
-                // Compute the elapsed time since the last update.
+                // calculate the elapsed time since the last update
                 auto elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - last_update).count();
 
-                // Only update if at least 50 ms have passed (the game timer conversion factor).
+                // only update if at least 50 ms have passed (the game timer conversion factor)
                 if (elapsed_ms >= 50)
                 {
                     int ticks = static_cast<int>(elapsed_ms / 50);
-                    seconds += ticks;  // Increase our timer by the number of 50ms-ticks.
-                    // Adjust the last_update time by the exact number of ticks counted.
+                    seconds += ticks;
                     last_update += std::chrono::milliseconds(ticks * 50);
                 }
             }
 
-            // Read the round change value.
+            // get the round change value
             byte round_change = *game::RoundChange;
             int round = static_cast<int>(round_change);
 

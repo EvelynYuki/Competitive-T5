@@ -5,7 +5,7 @@
 
 #include <utils/string.hpp>
 
-// over all timer
+// game timer
 namespace timer
 {
     namespace

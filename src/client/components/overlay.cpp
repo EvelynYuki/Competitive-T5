@@ -686,7 +686,7 @@ namespace overlay
     class component final : public client_component
     {
     public:
-        void pre_load() override
+        void post_load() override
         {
             // overlay init
             MH_Initialize();

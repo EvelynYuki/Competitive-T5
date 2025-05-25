@@ -387,10 +387,10 @@ namespace overlay
 			}
 
 			// knife lunge toggle
-			bool disable_knife_lunge = !game::GetDvarBool("aim_automelee_enabled");
-			if (ImGui::Checkbox("Disable Knife Lunge", &disable_knife_lunge))
+			bool knife_lunge = game::GetDvarBool("aim_automelee_enabled");
+			if (ImGui::Checkbox("Knife Lunge", &knife_lunge))
 			{
-				game::SetDvarBool(game::GetDvar("aim_automelee_enabled"), disable_knife_lunge ? 0 : 1);
+				game::SetDvarBool(game::GetDvar("aim_automelee_enabled"), knife_lunge ? 1 : 0);
 			}
 
 			// always dempsey toggle
@@ -422,10 +422,10 @@ namespace overlay
 				dvar_combo("Draw Orientation", "cg_timerOrientation", values, IM_ARRAYSIZE(values));
 
 				// game timer x
-				dvar_slider_input("Game Timer X", "cg_timerX", 0, window_width);
+				dvar_slider_input("X Position", "cg_timerX", 0, window_width);
 
 				// game timer y
-				dvar_slider_input("Game Timer Y", "cg_timerY", 0, window_height);
+				dvar_slider_input("Y Position", "cg_timerY", 0, window_height);
 
 				ImGui::Spacing();
 			}
@@ -446,10 +446,10 @@ namespace overlay
 				dvar_combo("Draw Orientation", "cg_roundTimerOrientation", values, IM_ARRAYSIZE(values));
 
 				// round timer x
-				dvar_slider_input("Round Timer X", "cg_roundTimerX", 0, window_width);
+				dvar_slider_input("X Position", "cg_roundTimerX", 0, window_width);
 
 				// round timer y
-				dvar_slider_input("Round Timer Y", "cg_roundTimerY", 0, window_height);
+				dvar_slider_input("X Position", "cg_roundTimerY", 0, window_height);
 
 				ImGui::Spacing();
 			}

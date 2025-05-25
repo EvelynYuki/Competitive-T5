@@ -1,9 +1,9 @@
 # t5-mod
 
-A mod for Call of Duty: Black Ops, to make things easier on competitive zombies players, since you typically have more than 5 programs open at once.
+A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
 
 # Installing
-1. Download the `steam_api.dll` file from [Releases](https://gitlab.com/-/project/69669518/uploads/10b57c9ae9b90c732019cdaf9c0da219/steam_api.dll).
+1. Download the `steam_api.dll` file from [Releases](https://gitlab.com/-/project/69669518/uploads/638bc9433e6181f02967b556a797ad1d/steam_api.dll).
 2. Navigate to your Black Ops 1 installation folder.
 	- This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
 3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.
@@ -14,20 +14,24 @@ A mod for Call of Duty: Black Ops, to make things easier on competitive zombies 
 - "T5-Mod" watermark on the top left and on bottom left of the scoreboard.
 - Re-enabled the ingame console.
 - Fixed the aspect ratio on ultrawide monitors.
+- In-Game overlay, can be used to change the settings of each new feature within the mod.
+	- Press F9 to bring this up, it will automatically pause your game if pressed.
 - You can now change your in-game name using the `name` dvar.
-- `cg_fixedBackspeed` - setting it to `1` will constantly set it to fixed and `0` will restore it to vanilla.
-- `cg_drawIdentifier` - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
-  - Map load Unix timestamp
+- Game identifier - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
+	- Map load Unix timestamp
 	- Random Unique ID, re-generated every map-load/restart
 	- Current Unix timestamp
+- Fixed backspeed toggle.
+- Knife lunge toggle.
+- Always Dempsey toggle, on COTD/Five your character will be Sarah/JFK.
+- Toggle for an automatic game timer.
+- Toggle for an automatic round timer.
 
-### Ingame Trackers
-- `cg_drawTimer` - draws an automatic over-all timer.
-- `cg_drawRoundTimer` - draws an automatic round timer.
-- `cg_drawBoxError` - displays your used variables and box hits left.
-- `cg_drawReset` - displays the current snapshot entities and an estimated reset time.
-- `cg_drawFrameTime` - displays the current frame time for the 25 day black screen.
-- `cg_drawGSpawn` - displays the current amount of entities towards the G_Spawn error.
+### In-Game Trackers
+- Box Error Tracker - displays your used variables and box hits left.
+- Reset Tracker - displays the current snapshot entities and an estimated reset time.
+- Black Screen Tracker - displays the current frame time for the 25 day black screen.
+- G_Spawn Tracker - displays the current amount of entities towards the G_Spawn error.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box error tracker

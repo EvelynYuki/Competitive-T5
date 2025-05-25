@@ -26,7 +26,7 @@ namespace fov_reset_fix
 			}
 
 			// let it get set then, its probably from a mod of some kind
-			game::Dvar_SetFromStringByNameFromSource(dvar_name, value, game::DVAR_SOURCE_INTERNAL, 0);
+			game::SetDvarFromStringByNameFromSource(dvar_name, value, game::DVAR_SOURCE_INTERNAL, 0);
 		}
 	}
 

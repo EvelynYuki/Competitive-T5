@@ -5,6 +5,7 @@
 
 #include <utils/string.hpp>
 
+#define COMPONENT_WIDTH 200.0f
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace overlay
@@ -26,8 +27,8 @@ namespace overlay
 
 		WNDCLASSEX dx_WndwClass;
 		HWND dx_hWnd;
-		WNDPROC m_OldWndProc{};
-		bool b_ImGuiInit = FALSE;
+		WNDPROC o_WndProc{};
+		bool imgui_initialized = FALSE;
 		static unsigned int* hook_table;
 
 		LRESULT APIENTRY WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
@@ -38,7 +39,7 @@ namespace overlay
 				return TRUE;
 			}
 
-			return CallWindowProc((WNDPROC)m_OldWndProc, hwnd, uMsg, wParam, lParam);
+			return CallWindowProc((WNDPROC)o_WndProc, hwnd, uMsg, wParam, lParam);
 		}
 
 		static POINT frozen_cursor_pos = { 0, 0 };
@@ -190,7 +191,7 @@ namespace overlay
 
 		bool InitImGui(IDirect3DDevice9* pDevice)
 		{
-			if (!b_ImGuiInit)
+			if (!imgui_initialized)
 			{
 				ImGui::CreateContext();
 				ImGui::GetIO().WantCaptureMouse || ImGui::GetIO().WantTextInput || ImGui::GetIO().WantCaptureKeyboard;
@@ -203,13 +204,13 @@ namespace overlay
 				ImGui_ImplDX9_Init(pDevice);
 				ImGui_ImplDX9_CreateDeviceObjects();
 
-				m_OldWndProc = (WNDPROC)SetWindowLongPtr(game_window, GWLP_WNDPROC, (__int3264)(LONG_PTR)WndProc);
-				b_ImGuiInit = true;
+				o_WndProc = (WNDPROC)SetWindowLongPtr(game_window, GWLP_WNDPROC, (__int3264)(LONG_PTR)WndProc);
+				imgui_initialized = true;
 
 				return TRUE;
 			}
 
-			b_ImGuiInit = FALSE;
+			imgui_initialized = FALSE;
 			return FALSE;
 		}
 
@@ -278,33 +279,33 @@ namespace overlay
 
 			// round the window
 			float rounding = 3;
-			style.WindowRounding =		rounding;
-			style.FrameRounding =		rounding;
-			style.GrabRounding =		rounding;
-			style.TabRounding =			rounding;
-			style.ScrollbarRounding =	rounding;
+			style.WindowRounding = rounding;
+			style.FrameRounding = rounding;
+			style.GrabRounding = rounding;
+			style.TabRounding = rounding;
+			style.ScrollbarRounding = rounding;
 		}
 
-		void dvar_slider_input(const char* label, const char* dvar_name, float min, float max,
-			float step = 1.0f, float step_fast = 25.0f)
+		void dvar_slider_input(const char* label, const char* dvar_name, int min, int max,
+			int step = 1, int step_fast = 25)
 		{
-			game::dvar_s* dvar = game::Dvar_FindVar(dvar_name);
-			dvar->domain.value.max = max; // set the max
-			dvar->domain.value.min = min; // set the min
-			float value = dvar->current.value;
-			float original = value;
+			game::dvar_t* dvar = game::GetDvar(dvar_name);
+			dvar->limits.integer.max = max; // set the max
+			dvar->limits.integer.min = min; // set the min
+			int value = dvar->value.integer;
+			int original = value;
 
 			// label
 			ImGui::Text("%s", label);
 
 			// slider
-			ImGui::PushItemWidth(200.0f); // slider width
-			bool changed = ImGui::SliderFloat((std::string("##Slider_") + dvar_name).c_str(), &value, min, max, "%.1f");
+			ImGui::PushItemWidth(COMPONENT_WIDTH);
+			bool changed = ImGui::SliderInt((std::string("##Slider_") + dvar_name).c_str(), &value, min, max);
 			ImGui::PopItemWidth();
 
 			// input directly below
-			ImGui::PushItemWidth(200.0f);
-			changed |= ImGui::InputFloat((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast, "%.1f");
+			ImGui::PushItemWidth(COMPONENT_WIDTH);
+			changed |= ImGui::InputInt((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast);
 			ImGui::PopItemWidth();
 
 			if (changed && value != original)
@@ -320,46 +321,86 @@ namespace overlay
 					value = min;
 				}
 
-				dvar->current.value = value;
-				dvar->saved.value = value;
-				dvar->latched.value = value;
+				dvar->value.integer = value;
+				dvar->saved.integer = value;
+				dvar->latched.integer = value;
 
 				// not sure if its needed
 				dvar->modified = true;
 			}
 		}
 
-		void draw_settings(float window_width, float window_height)
+		void dvar_combo(const char* label, const char* dvar_name, const char* options[], int count)
+		{
+			// get current value
+			const char* current_value = game::GetDvarString(dvar_name);
+			int index = 0;
+
+			// get the index of the current value
+			for (int i = 0; i < count; i++)
+			{
+				if (utils::string::compare(current_value, options[i]))
+				{
+					index = i;
+					break;
+				}
+			}
+
+			// remember the original value index
+			int original = index;
+
+			// draw the label
+			ImGui::Text("%s", label);
+
+			// draw the option
+			ImGui::PushItemWidth(COMPONENT_WIDTH);
+			if (ImGui::Combo((std::string("##Combo_") + dvar_name).c_str(), &index, options, count))
+			{
+				// only update if actually changed
+				if (index != original)
+				{
+					game::SetDvarString(dvar_name, options[index]);
+				}
+			}
+			ImGui::PopItemWidth();
+		}
+
+		void draw_settings(int window_width, int window_height)
 		{
 			// general stuff
-
 			ImGui::Text("General Settings");
 			ImGui::Separator();
 			ImGui::Spacing();
 
 			// game ids
-			bool draw_identifier = game::Dvar_GetInt("cg_drawIdentifier");
+			bool draw_identifier = game::GetDvarInt("cg_drawIdentifier");
 			if (ImGui::Checkbox("Game Identifier", &draw_identifier))
 			{
-				game::Dvar_SetInt("cg_drawIdentifier", draw_identifier ? 1 : 0);
+				game::SetDvarInt("cg_drawIdentifier", draw_identifier ? 1 : 0);
 			}
 
 			// fixed backspeed toggle
-			bool fixed_backspeed = game::Dvar_GetInt("cg_fixedBackspeed");
+			bool fixed_backspeed = game::GetDvarInt("cg_fixedBackspeed");
 			if (ImGui::Checkbox("Fixed Backspeed", &fixed_backspeed))
 			{
-				game::Dvar_SetInt("cg_fixedBackspeed", fixed_backspeed ? 1 : 0);
+				game::SetDvarInt("cg_fixedBackspeed", fixed_backspeed ? 1 : 0);
 			}
 
 			// knife lunge toggle
-			bool knife_lunge = game::Dvar_GetBool("aim_automelee_enabled");
-			if (ImGui::Checkbox("Knife Lunge", &knife_lunge))
+			bool disable_knife_lunge = !game::GetDvarBool("aim_automelee_enabled");
+			if (ImGui::Checkbox("Disable Knife Lunge", &disable_knife_lunge))
 			{
-				game::Dvar_SetBool(game::Dvar_FindVar("aim_automelee_enabled"), knife_lunge ? 1 : 0);
+				game::SetDvarBool(game::GetDvar("aim_automelee_enabled"), disable_knife_lunge ? 0 : 1);
+			}
+
+			// always dempsey toggle
+			bool always_dempsey = game::GetDvarInt("cg_alwaysDempsey");
+			if (ImGui::Checkbox("Always Dempsey", &always_dempsey))
+			{
+				game::SetDvarInt("cg_alwaysDempsey", always_dempsey ? 1 : 0);
 			}
 
 			// timers
-
 			ImGui::Spacing();
 			ImGui::Spacing();
 
@@ -368,19 +409,23 @@ namespace overlay
 			ImGui::Spacing();
 
 			// game timer toggle
-			bool draw_game_timer = game::Dvar_GetInt("cg_drawTimer");
+			bool draw_game_timer = game::GetDvarInt("cg_drawTimer");
 			if (ImGui::Checkbox("Draw Game Timer", &draw_game_timer))
 			{
-				game::Dvar_SetInt("cg_drawTimer", draw_game_timer ? 1 : 0);
+				game::SetDvarInt("cg_drawTimer", draw_game_timer ? 1 : 0);
 			}
 
 			if (draw_game_timer)
 			{
+				// game timer orientation
+				const char* values[] = { "left", "right", "center" };
+				dvar_combo("Draw Orientation", "cg_timerOrientation", values, IM_ARRAYSIZE(values));
+
 				// game timer x
-				dvar_slider_input("Game Timer X", "cg_gameTimerX", 0.0f, window_width);
+				dvar_slider_input("Game Timer X", "cg_timerX", 0, window_width);
 
 				// game timer y
-				dvar_slider_input("Game Timer Y", "cg_gameTimerY", 0.0f, window_height);
+				dvar_slider_input("Game Timer Y", "cg_timerY", 0, window_height);
 
 				ImGui::Spacing();
 			}
@@ -388,19 +433,23 @@ namespace overlay
 			ImGui::Spacing();
 
 			// round timer toggle
-			bool draw_round_timer = game::Dvar_GetInt("cg_drawRoundTimer");
+			bool draw_round_timer = game::GetDvarInt("cg_drawRoundTimer");
 			if (ImGui::Checkbox("Draw Round Timer", &draw_round_timer))
 			{
-				game::Dvar_SetInt("cg_drawRoundTimer", draw_round_timer ? 1 : 0);
+				game::SetDvarInt("cg_drawRoundTimer", draw_round_timer ? 1 : 0);
 			}
 
 			if (draw_round_timer)
 			{
+				// round timer orientation
+				const char* values[] = { "left", "right", "center" };
+				dvar_combo("Draw Orientation", "cg_roundTimerOrientation", values, IM_ARRAYSIZE(values));
+
 				// round timer x
-				dvar_slider_input("Round Timer X", "cg_roundTimerX", 0.0f, window_width);
+				dvar_slider_input("Round Timer X", "cg_roundTimerX", 0, window_width);
 
 				// round timer y
-				dvar_slider_input("Round Timer Y", "cg_roundTimerY", 0.0f, window_height);
+				dvar_slider_input("Round Timer Y", "cg_roundTimerY", 0, window_height);
 
 				ImGui::Spacing();
 			}
@@ -413,34 +462,34 @@ namespace overlay
 			ImGui::Spacing();
 
 			// fps
-			bool draw_fps = game::Dvar_GetInt("cg_drawFPS");
+			bool draw_fps = game::GetDvarInt("cg_drawFPS");
 			if (ImGui::Checkbox("FPS Counter", &draw_fps))
 			{
-				game::Dvar_SetInt("cg_drawFPS", draw_fps ? 1 : 0);
+				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
 			}
 
-			bool draw_gspawn = game::Dvar_GetInt("cg_drawGSpawn");
+			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
 			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
 			{
-				game::Dvar_SetInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
+				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
 			}
 
-			bool draw_frame_time = game::Dvar_GetInt("cg_drawFrameTime");
+			bool draw_frame_time = game::GetDvarInt("cg_drawFrameTime");
 			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))
 			{
-				game::Dvar_SetInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
+				game::SetDvarInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
 			}
 
-			bool draw_reset = game::Dvar_GetInt("cg_drawReset");
+			bool draw_reset = game::GetDvarInt("cg_drawReset");
 			if (ImGui::Checkbox("Reset Tracker", &draw_reset))
 			{
-				game::Dvar_SetInt("cg_drawReset", draw_reset ? 1 : 0);
+				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
 			}
 
-			bool draw_box_error = game::Dvar_GetInt("cg_drawBoxError");
+			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
 			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
 			{
-				game::Dvar_SetInt("cg_drawBoxError", draw_box_error ? 1 : 0);
+				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
 			}
 		}
 
@@ -513,7 +562,7 @@ namespace overlay
 
 		void start_overlay(IDirect3DDevice9* pDevice)
 		{
-			if (!b_ImGuiInit)
+			if (!imgui_initialized)
 			{
 				InitImGui(pDevice);
 			}
@@ -637,7 +686,7 @@ namespace overlay
     class component final : public client_component
     {
     public:
-        void post_load() override
+        void pre_load() override
         {
             // overlay init
             MH_Initialize();

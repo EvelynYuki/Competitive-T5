@@ -26,7 +26,7 @@ namespace t5m
 
 		void wait_frontend_load()
 		{
-			while (game::Dvar_GetInt("introscreen") == 0)
+			while (game::GetDvarInt("introscreen") == 0)
 			{
 				Sleep(10);
 			}

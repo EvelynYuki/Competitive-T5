@@ -83,7 +83,7 @@ namespace round_timer
 
         void update_round_timer()
         {
-            const char* mapname = game::Dvar_GetString("mapname");
+            const char* mapname = game::GetDvarString("mapname");
             bool is_frontend = utils::string::compare(mapname, "frontend");
             bool is_moon = utils::string::compare(mapname, "zombie_moon");
             bool is_doa = utils::string::compare(mapname, "zombietron");
@@ -177,18 +177,19 @@ namespace round_timer
 
         void draw_round_timer()
         {
-            if (game::Dvar_GetInt("cg_drawRoundTimer") == 0)
+            if (game::GetDvarInt("cg_drawRoundTimer") == 0)
             {
                 return;
             }
 
-            game::dvar_s* dvar_x = game::Dvar_FindVar("cg_roundTimerX");
-            game::dvar_s* dvar_y = game::Dvar_FindVar("cg_roundTimerY");
+            game::dvar_t* dvar_x = game::GetDvar("cg_roundTimerX");
+            game::dvar_t* dvar_y = game::GetDvar("cg_roundTimerY");
 
             const char* font_name = "fonts/bigDevFont";
-            const float x = dvar_x->current.value;
-            const float y = dvar_y->current.value;
+            float base_x = dvar_x->value.integer;
+            float base_y = dvar_y->value.integer;
             float scale = 1.0f;
+            float ms_scale = 0.85f;
             float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
             game::Font_s* font = game::R_RegisterFont(font_name, 1);
 
@@ -197,17 +198,34 @@ namespace round_timer
                 throw std::runtime_error("Font \"" + std::string(font_name) + "\" was invalid.");
             }
 
+            // separate these
             std::string round_time = get_round_time();
             std::string round_ms = "." + get_round_ms();
-            int time_width = game::GetStringWidth(round_time.c_str(), std::numeric_limits<int>::max(), font);
 
-            // Draw the main round time.
+            // calculate the width of each part
+            int time_width = game::GetStringWidth(round_time.c_str(), std::numeric_limits<int>::max(), font);
+            float ms_width = game::get_str_width(round_ms.c_str(), ms_scale);
+            float total_width = time_width + ms_width;
+
+            // update x based on the orientation dvar
+            const char* orientation = game::GetDvarString("cg_roundTimerOrientation");
+            float draw_x = base_x; // default left aligned
+            if (utils::string::compare(orientation, "right"))
+            {
+                draw_x = base_x - (time_width + ms_width);
+            }
+            else if (utils::string::compare(orientation, "center"))
+            {
+                draw_x = base_x - (total_width / 2.0f);
+            }
+
+            // main round time
             game::R_AddCmdDrawText(
                 round_time.c_str(),
                 std::numeric_limits<int>::max(),
                 font,
-                x,
-                y * scale,
+                draw_x,
+                base_y * scale,
                 scale,
                 scale,
                 0.0,
@@ -215,15 +233,16 @@ namespace round_timer
                 0
             );
 
-            // Draw the milliseconds (rendered slightly smaller).
+            // round time milliseconds, slightly smaller
+            float ms_draw_x = draw_x + time_width;
             game::R_AddCmdDrawText(
                 round_ms.c_str(),
                 std::numeric_limits<int>::max(),
                 font,
-                x + time_width,
-                (y - 1) * scale,
-                0.85f,
-                0.85f,
+                ms_draw_x,
+                (base_y - 1) * scale,
+                ms_scale,
+                ms_scale,
                 0.0,
                 color,
                 0

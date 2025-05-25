@@ -55,8 +55,8 @@ namespace game
 	std::string get_level_time_str();
 	std::string get_level_time_ms_str();
 
-	bool add_dvar_flags(dvar_s* dvar, int flags_to_add);
-	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove);
+	bool add_dvar_flags(dvar_t* dvar, int flags_to_add);
+	bool remove_dvar_flags(dvar_t* dvar, int flags_to_remove);
 
 	bool in_zombies_map();
 }

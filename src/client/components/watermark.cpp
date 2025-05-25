@@ -9,37 +9,6 @@ namespace watermark
 {
 	namespace
 	{
-#define VA_BUFFER_SIZE    1024
-#define NUM_VA_BUFFERS    4
-
-		char* CG_FormatString(const char* format, ...)
-		{
-			va_list args;
-			int poolBase;
-			unsigned int currentIndex;
-			char* buffer;
-			int written;
-
-			poolBase = game::GetVABufferPool(1);
-			currentIndex = *(unsigned int*)(poolBase + (VA_BUFFER_SIZE * NUM_VA_BUFFERS));
-			
-			*(unsigned int*)(poolBase + (VA_BUFFER_SIZE * NUM_VA_BUFFERS)) = (currentIndex + 1) % NUM_VA_BUFFERS;
-			buffer = (char*)(poolBase + (currentIndex * VA_BUFFER_SIZE));
-			
-			va_start(args, format);
-			written = _vsnprintf(buffer, VA_BUFFER_SIZE, format, args);
-			va_end(args);
-			
-			buffer[VA_BUFFER_SIZE - 1] = '\0';
-			if (written >= VA_BUFFER_SIZE)
-			{
-				buffer[VA_BUFFER_SIZE - 1] = '\0';
-				game::Com_Error(1, "Attempted to overrun string in call to va():", buffer);
-			}
-
-			return buffer;
-		}
-
 		void patch_strings()
 		{
 			// console prefix
@@ -69,8 +38,6 @@ namespace watermark
 	public:
 		void pre_load() override
 		{
-			// Detours::X86::DetourFunction(0x57cdd0, (uintptr_t)&CG_FormatString);
-
 			// static strings such as the window title
 			patch_strings();
 

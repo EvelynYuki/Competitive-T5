@@ -72,7 +72,7 @@ namespace game_identifier
 				refresh_identifier();
 			}
 			// set cheats identifier
-			else if (game::Dvar_GetInt("sv_cheats") == 1)
+			else if (game::GetDvarInt("sv_cheats") == 1)
 			{
 				draw_cheats = true;
 			}
@@ -81,7 +81,7 @@ namespace game_identifier
 		void draw_identifier()
 		{
 			// dont draw if the dvar is off
-			if (game::Dvar_GetInt("cg_drawIdentifier") == 0)
+			if (game::GetDvarInt("cg_drawIdentifier") == 0)
 			{
 				return;
 			}

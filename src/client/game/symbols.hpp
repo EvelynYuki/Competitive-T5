@@ -17,9 +17,6 @@ namespace game
 	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
 
-	// called in CG_FormatString
-	WEAK symbol<int __cdecl(int a1)> GetVABufferPool{ 0x67D4F0 };
-
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommand{ 0x661400 };
 	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };
@@ -32,68 +29,67 @@ namespace game
 	WEAK symbol<void __cdecl(int client_num, const char* text)> Cbuf_InsertText{ 0x5B3EB0 };
 	WEAK symbol<void __cdecl(int client_num, int controllerIndex)> Cbuf_Execute{ 0x639930 };
 	WEAK symbol<void __cdecl(int client_num, int controllerIndex, const char* buffer)> Cbuf_ExecuteBuffer{ 0x480A00 };
-	WEAK symbol<int __cdecl(int a1, int a2, int a3, const char* Src, int a5, char a6)> Cbuf_Run{ 0x829F40 };
 
 	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
 	WEAK symbol<void __cdecl()> Sys_ShowConsole{ 0x586100 };
 
 	// Dvar value getters
-	WEAK symbol<unsigned int __cdecl(const char*)> Dvar_GetInt{ 0x636670 };
-	WEAK symbol<const char* __cdecl(const char*)> Dvar_GetString{ 0x57FF80 };
-	WEAK symbol<bool __cdecl(const char*)> Dvar_GetBool{ 0x68B030 };
-	WEAK symbol<double __cdecl(const char*)> Dvar_GetDouble{ 0x561EB0 };
+	WEAK symbol<unsigned int __cdecl(const char*)> GetDvarInt{ 0x636670 };
+	WEAK symbol<const char* __cdecl(const char*)> GetDvarString{ 0x57FF80 };
+	WEAK symbol<bool __cdecl(const char*)> GetDvarBool{ 0x68B030 };
+	WEAK symbol<double __cdecl(const char*)> GetDvarDouble{ 0x561EB0 };
 
 	// Dvar value setters
-	WEAK symbol<void __cdecl(const char*, int)> Dvar_SetInt{ 0x500100 };
-	WEAK symbol<void __cdecl(const char*, const char*)> Dvar_SetString{ 0x666F30 };
-	WEAK symbol<void __cdecl(dvar_s*, bool)> Dvar_SetBool{ 0x4B0C10 };
-	WEAK symbol<void __cdecl(dvar_s*, float)> Dvar_SetFloat{ 0x61F7A9 };
-	WEAK symbol<void __cdecl(bool)> Dvar_SetInAutoExec{ 0x53D190 };
+	WEAK symbol<void __cdecl(const char*, int)> SetDvarInt{ 0x500100 };
+	WEAK symbol<void __cdecl(const char*, const char*)> SetDvarString{ 0x666F30 };
+	WEAK symbol<void __cdecl(dvar_t*, bool)> SetDvarBool{ 0x4B0C10 };
+	WEAK symbol<void __cdecl(dvar_t*, float)> SetDvarFloat{ 0x61F7A9 };
+	WEAK symbol<void __cdecl(bool)> SetDvarInAutoExec{ 0x53D190 };
 
-	WEAK symbol<dvar_s* __cdecl(const char*,
+	WEAK symbol<dvar_t* __cdecl(const char*,
 		const char*,
 		DvarSetSource,
 		unsigned int flags
-	)> Dvar_SetFromStringByNameFromSource{ 0x426820 };
+	)> SetDvarFromStringByNameFromSource{ 0x426820 };
 
 	// Dvar registering
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
 		const char* value,
 		unsigned __int16 flags,
 		const char* description
-	)> Dvar_RegisterString{ 0x59B3B0 };
+	)> RegisterDvarString{ 0x59B3B0 };
 
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
 		int value,
 		int min,
 		int max,
 		unsigned __int16 flags,
 		const char* description
-	)> Dvar_RegisterInt{ 0x651910 };
+	)> RegisterDvarInt{ 0x651910 };
 
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
 		float value,
 		float min,
 		float max,
 		unsigned __int16 flags,
 		const char* description
-	)> Dvar_RegisterFloat{ 0x679020 };
+	)> RegisterDvarFloat{ 0x679020 };
 
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
 		bool value,
 		unsigned __int16 flags,
 		const char* description
-	)> Dvar_RegisterBool{ 0x45BB20 };
+	)> RegisterDvarBool{ 0x45BB20 };
 
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
 		const char** valueList,
 		int defaultIndex,
 		unsigned int flags,
 		const char* description
-	)> Dvar_RegisterEnum{ 0x51BD00 };
+	)> RegisterDvarEnum{ 0x51BD00 };
 
 	// Dvar finder
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
+	WEAK symbol<dvar_t* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
 
 	// Player
 	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };

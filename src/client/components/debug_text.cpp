@@ -12,7 +12,7 @@ namespace debug_text
 	{
 		float get_scale()
 		{
-			int r_mode = game::Dvar_GetInt("r_mode");
+			int r_mode = game::GetDvarInt("r_mode");
 
 			switch (r_mode)
 			{
@@ -115,7 +115,7 @@ namespace debug_text
 
 		void draw_debug_info()
 		{
-			const float* cg_debugInfoCornerOffset = game::Dvar_FindVar("cg_debugInfoCornerOffset")->current.vector;
+			const float* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset")->value.vector;
 			float corner_offset_x = cg_debugInfoCornerOffset[0];
 			float corner_offset_y = cg_debugInfoCornerOffset[1];
 
@@ -127,7 +127,7 @@ namespace debug_text
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.8f };
 
 			// move this down when fps is being drawn
-			int cg_drawFPS = game::Dvar_GetInt("cg_drawFPS");
+			int cg_drawFPS = game::GetDvarInt("cg_drawFPS");
 			if (cg_drawFPS == 1)
 			{
 				y += 30;
@@ -143,26 +143,26 @@ namespace debug_text
 			}
 
 			// g spawn tracker
-			if (game::Dvar_GetInt("cg_drawGSpawn") == 1)
+			if (game::GetDvarInt("cg_drawGSpawn") == 1)
 			{
 				y = draw_g_spawn(font, x, y, scale, color);
 				y += 2;
 			}
 
 			// frame time tracker
-			if (game::Dvar_GetInt("cg_drawFrameTime") == 1)
+			if (game::GetDvarInt("cg_drawFrameTime") == 1)
 			{
 				y = draw_frame_time(font, x, y, scale, color);
 			}
 
 			// reset tracker
-			if (game::Dvar_GetInt("cg_drawReset") == 1)
+			if (game::GetDvarInt("cg_drawReset") == 1)
 			{
 				y = draw_reset_tracker(font, x, y, scale, color);
 			}
 
 			// box error tracker
-			if (game::Dvar_GetInt("cg_drawBoxError") == 1)
+			if (game::GetDvarInt("cg_drawBoxError") == 1)
 			{
 				y = draw_box_error(font, x, y, scale, color);
 			}

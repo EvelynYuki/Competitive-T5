@@ -9,7 +9,7 @@ namespace game
 {
 	Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack)
 	{
-		if (Dvar_GetInt("useFastFile") == 1)
+		if (GetDvarInt("useFastFile") == 1)
 		{
 			return R_RegisterFont_FastFile(name, imageTrack);
 		}
@@ -33,13 +33,13 @@ namespace game
 	std::string label_text(std::string text, std::string label)
 	{
 		// vanilla t5 labels toggle dvar
-		if (Dvar_GetInt("cg_drawFPSLabels") == 0)
+		if (GetDvarInt("cg_drawFPSLabels") == 0)
 		{
 			return text;
 		}
 
 		// t5m reverse labels toggle dvar
-		if (Dvar_GetInt("cg_reverseLabels") == 1)
+		if (GetDvarInt("cg_reverseLabels") == 1)
 		{
 			text = text + " " + label;
 		}
@@ -234,7 +234,7 @@ namespace game
 		return std::string(buffer);
 	}
 
-	bool add_dvar_flags(dvar_s* dvar, int flags_to_add)
+	bool add_dvar_flags(dvar_t* dvar, int flags_to_add)
 	{
 		if (!dvar)
 		{
@@ -255,7 +255,7 @@ namespace game
 		return true;
 	}
 
-	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove)
+	bool remove_dvar_flags(dvar_t* dvar, int flags_to_remove)
 	{
 		if (!dvar)
 		{

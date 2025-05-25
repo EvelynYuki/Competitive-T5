@@ -28,10 +28,11 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Toggle for an automatic round timer.
 
 ### In-Game Trackers
-- Box Error Tracker - displays your used variables and box hits left.
-- Reset Tracker - displays the current snapshot entities and an estimated reset time.
-- Black Screen Tracker - displays the current frame time for the 25 day black screen.
+- Draw FPS - toggles the `cg_drawFPS` dvar.
 - G_Spawn Tracker - displays the current amount of entities towards the G_Spawn error.
+- Black Screen Tracker - displays the current frame time for the 25 day black screen.
+- Reset Tracker - displays the current snapshot entities and an estimated reset time.
+- Box Error Tracker - displays your used variables and box hits left.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box error tracker

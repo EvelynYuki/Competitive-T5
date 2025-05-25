@@ -468,18 +468,6 @@ namespace overlay
 				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
 			}
 
-			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
-			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
-			{
-				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
-			}
-
-			bool draw_reset = game::GetDvarInt("cg_drawReset");
-			if (ImGui::Checkbox("Reset Tracker", &draw_reset))
-			{
-				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
-			}
-
 			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
 			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
 			{
@@ -490,6 +478,18 @@ namespace overlay
 			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))
 			{
 				game::SetDvarInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
+			}
+
+			bool draw_reset = game::GetDvarInt("cg_drawReset");
+			if (ImGui::Checkbox("Reset Tracker", &draw_reset))
+			{
+				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
+			}
+
+			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
+			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
+			{
+				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
 			}
 		}
 

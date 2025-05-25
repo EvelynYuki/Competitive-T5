@@ -26,6 +26,10 @@
 #include <imgui_impl_dx9.h>
 #include <imgui_impl_win32.h>
 
+// minhook
+#include <MinHook.h>
+#pragma comment(lib, "minhook.lib")
+
 #include <cassert>
 #include <windows.h>
 #include <algorithm>

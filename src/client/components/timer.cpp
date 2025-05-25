@@ -17,9 +17,12 @@ namespace timer
 				return;
 			}
 
+			game::dvar_s* dvar_x = game::Dvar_FindVar("cg_gameTimerX");
+			game::dvar_s* dvar_y = game::Dvar_FindVar("cg_gameTimerY");
+
 			const char* font_name = "fonts/bigDevFont";
-			const float x = 5;
-			const float y = 50;
+			const float x = dvar_x->current.value;
+			const float y = dvar_y->current.value;
 			float scale = 1.0f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 			game::Font_s* font = game::R_RegisterFont(font_name, 1);

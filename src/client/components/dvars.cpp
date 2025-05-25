@@ -13,30 +13,42 @@ namespace dvars
 		void register_custom_dvars()
 		{
 			game::Dvar_RegisterInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE,
-				"Reverse the labels of T5M debug info.");
+				"Reverse the labels of T5-Mod debug info.");
 
-			game::Dvar_RegisterInt("cg_drawIdentifier", 1, 0, 1, DVAR_ARCHIVE,
-				"Draw identifier for splice prevention.");
+			game::Dvar_RegisterInt("cg_drawIdentifier", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws unique game identifier for splice prevention.");
 
-			game::Dvar_RegisterInt("cg_drawBoxError", 0, 0, 1, DVAR_ARCHIVE,
-				"Draw live box error tracker.");
+			game::Dvar_RegisterInt("cg_drawBoxError", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws the box error tracker.");
 
-			game::Dvar_RegisterInt("cg_drawReset", 0, 0, 1, DVAR_ARCHIVE,
-				"Draw current game reset info.");
+			game::Dvar_RegisterInt("cg_drawReset", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws current game reset info.");
 
 			game::Dvar_RegisterInt("cg_drawGSpawn", 0, 0, 1, DVAR_ARCHIVE,
-				"Draw the current amount of entities towards the G_Spawn error.");
+				"Draws the current amount of entities towards the G_Spawn error.");
 
 			game::Dvar_RegisterInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE,
-				"Draw current frame time for the 25 day black screen.");
+				"Draws current frame time for the 25 day black screen.");
 
 			game::Dvar_RegisterInt("cg_drawTimer", 1, 0, 1, DVAR_ARCHIVE,
-				"Draw an automatic game timer.");
+				"Draws an automatic game timer.");
 
-			game::Dvar_RegisterInt("cg_drawRoundTimer", 0, 0, 1, DVAR_ARCHIVE,
+			game::Dvar_RegisterFloat("cg_gameTimerX", 5.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
+				"The X position of the game timer.");
+
+			game::Dvar_RegisterFloat("cg_gameTimerY", 50.0f, 0.0f, 720.0f, DVAR_ARCHIVE,
+				"The Y position of the game timer.");
+
+			game::Dvar_RegisterInt("cg_drawRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic round timer. This gets disabled on Moon.");
 
-			game::Dvar_RegisterInt("cg_fixedBackspeed", 0, 0, 1, DVAR_ARCHIVE,
+			game::Dvar_RegisterFloat("cg_roundTimerX", 5.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
+				"The X position of the round timer.");
+
+			game::Dvar_RegisterFloat("cg_roundTimerY", 75.0f, 0.0f, 720.0f, DVAR_ARCHIVE,
+				"The Y position of the round timer.");
+
+			game::Dvar_RegisterInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,
 				"Toggles fixed backspeed to match Xbox 360/PS3.");
 		}
 

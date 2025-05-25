@@ -449,7 +449,7 @@ namespace overlay
 				dvar_slider_input("X Position", "cg_roundTimerX", 0, window_width);
 
 				// round timer y
-				dvar_slider_input("X Position", "cg_roundTimerY", 0, window_height);
+				dvar_slider_input("Y Position", "cg_roundTimerY", 0, window_height);
 
 				ImGui::Spacing();
 			}

@@ -39,8 +39,7 @@ namespace game
 	extern Font_s* smallDevFont;
 	extern Font_s* smallFont;
 
-	// setup the fonts
-	void init();
+	void init_fonts();
 
 	// drawing
 	float get_str_width(const char* text, float scale);

@@ -26,7 +26,7 @@ namespace game
 		}
 	}
 
-	void init()
+	void init_fonts()
 	{
 		bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);
 		smallDevFont = R_RegisterFont("fonts/smallDevFont", 1);

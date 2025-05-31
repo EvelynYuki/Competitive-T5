@@ -93,7 +93,7 @@ namespace t5m
 			wait_frontend_load();
 
 			// load game fonts
-			game::init();
+			game::init_fonts();
 
 			// load any components that need to wait
 			// until after the game is fully loaded

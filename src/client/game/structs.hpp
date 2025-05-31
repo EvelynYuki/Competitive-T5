@@ -210,6 +210,7 @@ namespace game
 	};
 	static_assert(sizeof(ScreenPlacement) == 0x6C);
 
+	// fonts
 	struct Font_s
 	{
 		const char* fontName;

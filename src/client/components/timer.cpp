@@ -20,22 +20,21 @@ namespace timer
             game::dvar_t* dvar_x = game::GetDvar("cg_timerX");
             game::dvar_t* dvar_y = game::GetDvar("cg_timerY");
 
-            const char* font_name = "fonts/bigDevFont";
             float base_x = dvar_x->value.integer;
             float base_y = dvar_y->value.integer;
             float scale = 1.0f;
             float ms_scale = 0.85f;
             float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-            game::Font_s* font = game::R_RegisterFont(font_name, 1);
+            game::Font_s* font = game::bigDevFont;
 
             if (!font)
             {
-                throw std::runtime_error("Font \"" + std::string(font_name) + "\" was invalid.");
+                return;
             }
 
             // separate these
-            std::string time_text = game::get_level_time_str();
-            std::string ms_text = "." + game::get_level_time_ms_str();
+            std::string time_text = game::level_time_str();
+            std::string ms_text = "." + game::level_time_ms_str();
 
             // calculate the width of each part
             int time_width = game::GetStringWidth(time_text.c_str(), std::numeric_limits<int>::max(), font);

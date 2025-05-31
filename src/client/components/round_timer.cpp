@@ -184,17 +184,16 @@ namespace round_timer
             game::dvar_t* dvar_x = game::GetDvar("cg_roundTimerX");
             game::dvar_t* dvar_y = game::GetDvar("cg_roundTimerY");
 
-            const char* font_name = "fonts/bigDevFont";
             float base_x = dvar_x->value.integer;
             float base_y = dvar_y->value.integer;
             float scale = 1.0f;
             float ms_scale = 0.85f;
             float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-            game::Font_s* font = game::R_RegisterFont(font_name, 1);
+            game::Font_s* font = game::bigDevFont;
 
             if (!font)
             {
-                throw std::runtime_error("Font \"" + std::string(font_name) + "\" was invalid.");
+                return;
             }
 
             // separate these

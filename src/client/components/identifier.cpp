@@ -96,7 +96,7 @@ namespace game_identifier
 			const float y = 32.0f;
 			float scale = 0.70f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_centered_text(identifier.c_str(), "fonts/smallfont", x, y, scale, color, true);
+			game::draw_centered_text(identifier.c_str(), game::smallFont, x, y, scale, color, true);
 		}
 
 		void draw_cheats_identifier()
@@ -106,11 +106,11 @@ namespace game_identifier
 				return;
 			}
 
-			const float x = game::GetStringWidth(T5M_WATERMARK_SHORT, 7, game::R_RegisterFont("fonts/smallfont", 1)) - 3;
+			const float x = game::GetStringWidth(T5M_WATERMARK_SHORT, 7, game::smallFont) - 3;
 			const float y = 35.0f;
 			float scale = 0.90f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 0.5f };
-			game::draw_text("*", "fonts/smallfont", x, y, scale, color, true);
+			game::draw_text("*", game::smallFont, x, y, scale, color, true);
 		}
 	}
 
@@ -123,7 +123,6 @@ namespace game_identifier
 
 			scheduler::loop(update_identifier, scheduler::async);
 			scheduler::loop(draw_identifier, scheduler::renderer);
-
 			scheduler::loop(draw_cheats_identifier, scheduler::renderer);
 		}
 	};

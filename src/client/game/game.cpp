@@ -7,16 +7,30 @@
 
 namespace game
 {
-	Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack)
+	Font_s* bigDevFont = nullptr;
+	Font_s* smallDevFont = nullptr;
+	Font_s* smallFont = nullptr;
+
+	namespace
 	{
-		if (GetDvarInt("useFastFile") == 1)
+		Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack)
 		{
-			return R_RegisterFont_FastFile(name, imageTrack);
+			if (GetDvarInt("useFastFile") == 1)
+			{
+				return R_RegisterFont_FastFile(name, imageTrack);
+			}
+			else
+			{
+				return R_RegisterFont_LoadObj(name, imageTrack);
+			}
 		}
-		else
-		{
-			return R_RegisterFont_LoadObj(name, imageTrack);
-		}
+	}
+
+	void init()
+	{
+		bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);
+		smallDevFont = R_RegisterFont("fonts/smallDevFont", 1);
+		smallFont = R_RegisterFont("fonts/smallfont", 1);
 	}
 
 	float get_str_width(const char* text, float scale)
@@ -51,14 +65,12 @@ namespace game
 		return text;
 	}
 
-	void draw_text(const char* text, const char* font_name, float x, float y,
+	void draw_text(const char* text, Font_s* font, float x, float y,
 		float scale, const float color[4], bool shadow)
 	{
-		game::Font_s* font = game::R_RegisterFont(font_name, 1);
-
 		if (!font)
 		{
-			throw std::runtime_error("Font \"" + std::string(font_name) + "\" was invalid.");
+			return;
 		}
 
 		// draw normal text
@@ -94,18 +106,15 @@ namespace game
 		}
 	}
 
-	void draw_centered_text(const char* text, const char* font_name, float x, float y,
+	void draw_centered_text(const char* text, Font_s* font, float x, float y,
 		float scale, const float color[4], bool shadow)
 	{
 		x -= get_str_width(text, scale);
-		draw_text(text, font_name, x, y, scale, color, shadow);
+		draw_text(text, font, x, y, scale, color, shadow);
 	}
 
-	void draw_debug_text(const char* text, const char* font_name, float x, float y, const float color[4])
+	void draw_debug_text(const char* text, Font_s* font, float x, float y, const float color[4])
 	{
-		// get the font
-		game::Font_s* font = game::R_RegisterFont(font_name, 1);
-
 		// some screen placement i found
 		game::ScreenPlacement* scrPlaceView = (game::ScreenPlacement*)0xC78DA0;
 
@@ -154,7 +163,7 @@ namespace game
 		return -1;
 	}
 
-	std::string get_time_til_reset()
+	std::string time_til_reset()
 	{
 		int snapshot_entities = *Num_SnapshotEntities;
 		int current_entities = *G_CurrentEntities;
@@ -183,7 +192,7 @@ namespace game
 		return "";
 	}
 
-	std::string get_level_time_str()
+	std::string level_time_str()
 	{
 		int level_time = *G_LevelTime;
 
@@ -216,7 +225,7 @@ namespace game
 		return std::string(buffer);
 	}
 
-	std::string get_level_time_ms_str()
+	std::string level_time_ms_str()
 	{
 		int level_time = *G_LevelTime;
 

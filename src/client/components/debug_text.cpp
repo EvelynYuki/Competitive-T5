@@ -38,7 +38,7 @@ namespace debug_text
 			}
 		}
 
-		float draw_box_error(const char* font, float x, float y, float scale, float color[4])
+		float draw_box_error(float x, float y, float scale, float color[4])
 		{
 			int free_vars = game::get_free_variables();
 			int used_vars = VAR_MAX - free_vars;
@@ -53,15 +53,15 @@ namespace debug_text
 			std::string hits_text = game::label_text(std::to_string(box_hits_left), "box hits left");
 
 			y += 13.5f;
-			game::draw_centered_text(vars_text.c_str(), font, x, y, scale, color, false);
+			game::draw_centered_text(vars_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			y += 13.5f;
-			game::draw_centered_text(hits_text.c_str(), font, x, y, scale, color, false);
+			game::draw_centered_text(hits_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			return y;
 		}
 
-		float draw_reset_tracker(const char* font, float x, float y, float scale, float color[4])
+		float draw_reset_tracker(float x, float y, float scale, float color[4])
 		{
 			int snap_entities = *game::Num_SnapshotEntities;
 
@@ -72,17 +72,17 @@ namespace debug_text
 			// entity counter
 			y += 13.5f;
 			std::string entities_text = game::label_text(std::to_string(snap_entities) + "/2147483647", "snap_entities");
-			game::draw_centered_text(entities_text.c_str(), font, x, y, scale, color, false);
+			game::draw_centered_text(entities_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			// reset time estimate
 			y += 13.5f;
-			std::string estimate_text = game::label_text(game::get_time_til_reset(), "time til reset");
-			game::draw_centered_text(estimate_text.c_str(), font, x, y, scale, color, false);
+			std::string estimate_text = game::label_text(game::time_til_reset(), "time til reset");
+			game::draw_centered_text(estimate_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			return y;
 		}
 
-		float draw_g_spawn(const char* font, float x, float y, float scale, float color[4])
+		float draw_g_spawn(float x, float y, float scale, float color[4])
 		{
 			int g_entities = *game::G_EntitiesAllocated;
 
@@ -92,12 +92,12 @@ namespace debug_text
 
 			y += 13.5f;
 			std::string g_spawn_text = game::label_text(std::to_string(g_entities) + "/1022", "num_entities");
-			game::draw_centered_text(g_spawn_text.c_str(), font, x, y, scale, color, false);
+			game::draw_centered_text(g_spawn_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			return y;
 		}
 
-		float draw_frame_time(const char* font, float x, float y, float scale, float color[4])
+		float draw_frame_time(float x, float y, float scale, float color[4])
 		{
 			int com_frameTime = *game::Com_FrameTime;
 
@@ -108,7 +108,7 @@ namespace debug_text
 			// set the text
 			y += 13.5f;
 			std::string frame_time_text = game::label_text(std::to_string(com_frameTime) + "/2147483647", "frame time");
-			game::draw_centered_text(frame_time_text.c_str(), font, x, y, scale, color, false);
+			game::draw_centered_text(frame_time_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			return y;
 		}
@@ -122,8 +122,6 @@ namespace debug_text
 			float x = (*game::WindowWidth - 5) + corner_offset_x;
 			float y = corner_offset_y + 3;
 			float scale = get_scale();
-
-			const char* font = "fonts/smallDevFont";
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.8f };
 
 			// move this down when fps is being drawn
@@ -145,26 +143,26 @@ namespace debug_text
 			// g spawn tracker
 			if (game::GetDvarInt("cg_drawGSpawn") == 1)
 			{
-				y = draw_g_spawn(font, x, y, scale, color);
+				y = draw_g_spawn(x, y, scale, color);
 				y += 2;
 			}
 
 			// frame time tracker
 			if (game::GetDvarInt("cg_drawFrameTime") == 1)
 			{
-				y = draw_frame_time(font, x, y, scale, color);
+				y = draw_frame_time(x, y, scale, color);
 			}
 
 			// reset tracker
 			if (game::GetDvarInt("cg_drawReset") == 1)
 			{
-				y = draw_reset_tracker(font, x, y, scale, color);
+				y = draw_reset_tracker(x, y, scale, color);
 			}
 
 			// box error tracker
 			if (game::GetDvarInt("cg_drawBoxError") == 1)
 			{
-				y = draw_box_error(font, x, y, scale, color);
+				y = draw_box_error(x, y, scale, color);
 			}
 		}
 	}

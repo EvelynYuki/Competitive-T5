@@ -163,6 +163,26 @@ namespace game
 		return -1;
 	}
 
+	int get_num_ents()
+	{
+		int current_ent = 0x1A7981C;
+		int index = 0;
+		int active_ents = 0;
+
+		while (index < *G_EntitiesAllocated)
+		{
+			if (*reinterpret_cast<int*>(current_ent - 71) != 0)
+			{
+				active_ents++;
+			}
+
+			current_ent += 844;
+			index++;
+		}
+
+		return active_ents;
+	}
+
 	std::string time_til_reset()
 	{
 		int snapshot_entities = *Num_SnapshotEntities;

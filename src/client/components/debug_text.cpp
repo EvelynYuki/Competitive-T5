@@ -84,14 +84,16 @@ namespace debug_text
 
 		float draw_g_spawn(float x, float y, float scale, float color[4])
 		{
-			int g_entities = *game::G_EntitiesAllocated;
+			int num_entities = game::get_num_ents();
+			int max_entities = 1024;
 
 #if T5M_DEBUG == 2
-			g_entities = 1022;
+			num_entities = max_entities;
 #endif
 
 			y += 13.5f;
-			std::string g_spawn_text = game::label_text(std::to_string(g_entities) + "/1022", "num_entities");
+			std::string g_spawn_text = game::label_text(std::to_string(num_entities) +
+				"/" + std::to_string(max_entities), "g_spawn");
 			game::draw_centered_text(g_spawn_text.c_str(), game::smallDevFont, x, y, scale, color, false);
 
 			return y;

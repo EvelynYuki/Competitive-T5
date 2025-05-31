@@ -92,7 +92,6 @@ namespace game
 	WEAK symbol<dvar_t* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
 
 	// Player
-	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<int> Client0_States{ 0x1A79868 };
 	WEAK symbol<int> Client1_States{ 0x1A79BB4 };
 	WEAK symbol<int> Client2_States{ 0x1A79F00 };
@@ -102,6 +101,7 @@ namespace game
 	WEAK symbol<int> G_LevelId{ 0x2F67B6C };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
+	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 

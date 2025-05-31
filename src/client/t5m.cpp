@@ -20,7 +20,7 @@ namespace t5m
 	{
 		DECLSPEC_NORETURN void WINAPI exit_hook(const uint32_t code)
 		{
-			component_loader::game_exit();
+			component_loader::pre_destroy();
 			ExitProcess(code);
 		}
 

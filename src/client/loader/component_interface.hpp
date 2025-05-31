@@ -33,7 +33,7 @@ struct generic_component
 	{
 	}
 
-	virtual void game_exit()
+	virtual void pre_destroy()
 	{
 	}
 

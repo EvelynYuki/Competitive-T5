@@ -177,7 +177,7 @@ namespace scheduler
 			// main_frame_hook.create(game::select(0x1420F8E00, 0x1405020E0), main_frame_stub);
 		}
 
-		void game_exit() override
+		void pre_destroy() override
 		{
 			kill = true;
 			if (async_thread.joinable())

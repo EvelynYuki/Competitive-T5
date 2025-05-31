@@ -18,7 +18,7 @@ namespace component_loader
 			static component_vector_container components(new component_vector,
 			                                             [](const component_vector* component_vector)
 			                                             {
-				                                             game_exit();
+				                                             pre_destroy();
 				                                             delete component_vector;
 			                                             });
 
@@ -131,7 +131,7 @@ namespace component_loader
 		return res;
 	}
 
-	void game_exit()
+	void pre_destroy()
 	{
 		static auto res = []
 			{
@@ -139,7 +139,7 @@ namespace component_loader
 				{
 					for (const auto& component : get_components())
 					{
-						component->game_exit();
+						component->pre_destroy();
 					}
 				}
 				catch (const std::exception& e)

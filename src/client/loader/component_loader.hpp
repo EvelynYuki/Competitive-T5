@@ -10,7 +10,7 @@ namespace component_loader
 	bool activate();
 	bool post_load();
 	bool pre_load();
-	void game_exit();
+	void pre_destroy();
 
 	[[noreturn]] void trigger_premature_shutdown();
 

@@ -2,7 +2,7 @@
 
 A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
 
-# [Download](https://gitlab.com/-/project/69669518/uploads/dfbf4eca86ad83584b9c7fd08b95847b/steam_api.dll)
+# [Download (r1142)](https://gitlab.com/-/project/69669518/uploads/dfbf4eca86ad83584b9c7fd08b95847b/steam_api.dll)
 
 # Installing
 1. Download the `steam_api.dll` file from the download button above.

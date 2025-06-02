@@ -190,7 +190,7 @@ namespace enable_console
 
 			// Detours::X86::DetourFunction(0x543CF0, (uintptr_t)t5m_SV_GameSendServerCommand);
 
-#if T5M_DEBUG > 0
+#if T5M_DEBUG == 1
 			// redirect printing to our own console
 			Detours::X86::DetourFunction(0x43BF30, (uintptr_t)hk_Com_Printf);
 			Detours::X86::DetourFunction(0x51CE50, (uintptr_t)hk_Com_PrintWarning);

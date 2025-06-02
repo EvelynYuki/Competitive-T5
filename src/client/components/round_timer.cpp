@@ -1,6 +1,8 @@
 #include <std_include.hpp>
 #include "loader/component_loader.hpp"
 
+#include "round_timer.hpp"
+
 #include "components/scheduler.hpp"
 
 #include <utils/string.hpp>
@@ -8,14 +10,13 @@
 // round timer
 namespace round_timer
 {
+    bool paused = false;         // toggle for pausing
+    int round_number = 0;        // round number tracking
+
     namespace
     {
-        int last_round_change = -1;   // stores the last round change value
-        int change_count = 0;         // round changes counter, i assume thats the round number alpha
-        bool first_round = true;      // flag for round 1 specifics
-        bool force_paused = false;    // for our own pause events between rounds
-        int seconds = 0;              // total seconds elapsed
-        int last_level_time = 0;
+        int seconds = 0;         // total seconds elapsed
+        int last_level_time = 0; // level time tracking
 
         std::chrono::steady_clock::time_point last_update = std::chrono::steady_clock::now();
 
@@ -70,17 +71,6 @@ namespace round_timer
             return std::string(buffer);
         }
 
-        void reset_timer()
-        {
-            last_round_change = -1;
-            change_count = 0;
-            first_round = true;
-            force_paused = false;
-            seconds = 0;
-            last_update = std::chrono::steady_clock::now();
-            last_level_time = 0;
-        }
-
         void update_round_timer()
         {
             const char* mapname = game::GetDvarString("mapname");
@@ -91,6 +81,7 @@ namespace round_timer
             // moon can fuck it self
             if (is_frontend || is_moon || is_doa)
             {
+                round_timer::reset();
                 return;
             }
 
@@ -100,7 +91,7 @@ namespace round_timer
             // reset timer on level restart
             if (level_time < last_level_time)
             {
-                reset_timer();
+                round_timer::reset();
                 last_level_time = level_time;
                 return;
             }
@@ -110,15 +101,12 @@ namespace round_timer
 
             // increment seconds when not paused
             bool game_paused = *game::GamePaused == 4;
-            bool pause_timer = game_paused || force_paused;
+            bool pause_timer = game_paused || paused;
             auto now = std::chrono::steady_clock::now();
 
-            // wait time is different on ascension
-            int wait_time = *game::G_LevelId == 189 ? 390 : 237;
-
-            if (pause_timer || level_time < wait_time)
+            // pause the round timer under certain conditions, otherwise update it
+            if (pause_timer)
             {
-                // pause the round timer when the game is paused
                 last_update = now;
             }
             else
@@ -132,42 +120,6 @@ namespace round_timer
                     int ticks = static_cast<int>(elapsed_ms / 50);
                     seconds += ticks;
                     last_update += std::chrono::milliseconds(ticks * 50);
-                }
-            }
-
-            // get the round change value
-            byte round_change = *game::RoundChange;
-            int round = static_cast<int>(round_change);
-
-            if (round != last_round_change)
-            {
-                last_round_change = round;
-
-                // 255 indicates when the round number changes
-                if (round == 255)
-                {
-                    change_count++;
-
-                    if (change_count == 1)
-                    {
-                        // since we start the timer at first at a specific time, ignore the round 1 start
-                        if (!first_round)
-                        {
-                            // reset seconds when a new round starts
-                            seconds = 0;
-                            Sleep(2300); // wait til the round number is visible.
-                        }
-
-                        force_paused = false;
-                        last_update = std::chrono::steady_clock::now();
-                    }
-                    else if (change_count == 2)
-                    {
-                        // pause between rounds to show players their round time
-                        force_paused = true;
-                        first_round = false;
-                        change_count = 0;
-                    }
                 }
             }
 
@@ -246,6 +198,38 @@ namespace round_timer
                 0
             );
         }
+    }
+
+    void reset()
+    {
+        seconds = 0;
+        paused = true;
+        last_update = std::chrono::steady_clock::now();
+        last_level_time = 0;
+    }
+
+    void round_end()
+    {
+        paused = true;
+    }
+
+    void round_start()
+    {
+        reset();
+        round_number++;
+
+        if (round_number == 1)
+        {
+            // they start spawning wayyy later on round 1
+            std::this_thread::sleep_for(std::chrono::milliseconds(8075));
+        }
+        else
+        {
+            // round start sounds are a bit early
+            std::this_thread::sleep_for(std::chrono::milliseconds(3150));
+        }
+
+        paused = false;
     }
 
     class component final : public client_component

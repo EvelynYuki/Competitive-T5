@@ -163,11 +163,12 @@ namespace round_timer
             game::dvar_t* dvar_x = game::GetDvar("cg_roundTimerX");
             game::dvar_t* dvar_y = game::GetDvar("cg_roundTimerY");
             game::dvar_t* dvar_scale = game::GetDvar("cg_roundTimerScale");
+            float scale_value = dvar_scale->current.value;
 
             float base_x = dvar_x->current.integer;
             float base_y = dvar_y->current.integer;
-            float scale = dvar_scale->current.value;
-            float ms_scale = scale - 0.85f;
+            float scale = scale_value;
+            float ms_scale = 0.85f * scale_value;
             float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
             game::Font_s* font = game::bigDevFont;
 
@@ -181,7 +182,8 @@ namespace round_timer
             std::string round_ms = "." + get_round_ms();
 
             // calculate the width of each part
-            int time_width = game::GetStringWidth(round_time.c_str(), std::numeric_limits<int>::max(), font);
+            int time_width = static_cast<int>(game::R_GetStringWidth(round_time.c_str(),
+                std::numeric_limits<int>::max(), font) * scale);
             float ms_width = game::get_str_width(round_ms.c_str(), ms_scale);
             float total_width = time_width + ms_width;
 

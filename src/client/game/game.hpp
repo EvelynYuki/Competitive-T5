@@ -37,6 +37,9 @@ namespace game
 
 	extern Font_s* bigDevFont;
 	extern Font_s* smallDevFont;
+	extern Font_s* extraBigFont;
+	extern Font_s* bigFont;
+	extern Font_s* boldFont;
 	extern Font_s* smallFont;
 
 	void init_fonts();

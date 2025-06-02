@@ -42,7 +42,7 @@ namespace dvars
 			game::RegisterDvarInt("cg_timerY", 50, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the game timer.");
 
-			game::RegisterDvarFloat("cg_timerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
+			game::RegisterDvarFloat("cg_timerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the game timer.");
 
 			game::RegisterDvarInt("cg_drawRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
@@ -57,7 +57,7 @@ namespace dvars
 			game::RegisterDvarInt("cg_roundTimerY", 75, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the round timer.");
 
-			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE, 
+			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the round timer.");
 
 			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,

@@ -149,7 +149,7 @@ namespace game
 		const char* text,
 		int maxChars,
 		Font_s* font
-	)> GetStringWidth{ 0x6D3110 };
+	)> R_GetStringWidth{ 0x6D3110 };
 
 	// Game Window
 	WEAK symbol<int> WindowWidth{ 0x39660E0 }; // alternatives: 0x3966148 or 0x3966150

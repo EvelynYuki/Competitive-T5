@@ -286,7 +286,7 @@ namespace overlay
 			style.ScrollbarRounding = rounding;
 		}
 
-		void dvar_slider_input(const char* label, const char* dvar_name, int min, int max,
+		void dvar_int_slider(const char* label, const char* dvar_name, int min, int max,
 			int step = 1, int step_fast = 25)
 		{
 			game::dvar_t* dvar = game::GetDvar(dvar_name);
@@ -330,6 +330,50 @@ namespace overlay
 			}
 		}
 
+		void dvar_float_slider(const char* label, const char* dvar_name, float min, float max,
+			float step = 0.5f, float step_fast = 1.0f)
+		{
+			game::dvar_t* dvar = game::GetDvar(dvar_name);
+			dvar->limits.value.max = max; // set the max
+			dvar->limits.value.min = min; // set the min
+			float value = dvar->current.value;
+			float original = value;
+
+			// label
+			ImGui::Text("%s", label);
+
+			// slider
+			ImGui::PushItemWidth(COMPONENT_WIDTH);
+			bool changed = ImGui::SliderFloat((std::string("##Slider_") + dvar_name).c_str(), &value, min, max);
+			ImGui::PopItemWidth();
+
+			// input directly below
+			ImGui::PushItemWidth(COMPONENT_WIDTH);
+			changed |= ImGui::InputFloat((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast);
+			ImGui::PopItemWidth();
+
+			if (changed && value != original)
+			{
+				// make sure they dont go too far
+				if (value > max)
+				{
+					value = max;
+				}
+
+				if (value < min)
+				{
+					value = min;
+				}
+
+				dvar->current.value = value;
+				dvar->saved.value = value;
+				dvar->latched.value = value;
+
+				// not sure if its needed
+				dvar->modified = true;
+			}
+		}
+
 		void dvar_combo(const char* label, const char* dvar_name, const char* options[], int count)
 		{
 			// get current value
@@ -365,13 +409,101 @@ namespace overlay
 			ImGui::PopItemWidth();
 		}
 
-		void draw_settings(int window_width, int window_height)
+		void draw_timer_settings(int window_width, int window_height)
 		{
-			// general stuff
-			ImGui::Text("General Settings");
-			ImGui::Separator();
+			// game timer toggle
+			bool draw_game_timer = game::GetDvarInt("cg_drawTimer");
+			if (ImGui::Checkbox("Draw Game Timer", &draw_game_timer))
+			{
+				game::SetDvarInt("cg_drawTimer", draw_game_timer ? 1 : 0);
+			}
+
+			if (draw_game_timer)
+			{
+				// game timer orientation
+				const char* values[] = { "left", "right", "center" };
+				dvar_combo("Draw Orientation", "cg_timerOrientation", values, IM_ARRAYSIZE(values));
+
+				// game timer x
+				dvar_int_slider("X Position", "cg_timerX", 0, window_width);
+
+				// game timer y
+				dvar_int_slider("Y Position", "cg_timerY", 0, window_height);
+
+				// scale
+				dvar_float_slider("Scale", "cg_timerScale", 0.5f, 2.0f, 0.1f, 0.5f);
+
+				ImGui::Spacing();
+			}
+
 			ImGui::Spacing();
 
+			// round timer toggle
+			bool draw_round_timer = game::GetDvarInt("cg_drawRoundTimer");
+			if (ImGui::Checkbox("Draw Round Timer", &draw_round_timer))
+			{
+				game::SetDvarInt("cg_drawRoundTimer", draw_round_timer ? 1 : 0);
+			}
+
+			if (draw_round_timer)
+			{
+				// round timer orientation
+				const char* values[] = { "left", "right", "center" };
+				dvar_combo("Draw Orientation", "cg_roundTimerOrientation", values, IM_ARRAYSIZE(values));
+
+				// x coords
+				dvar_int_slider("X Position", "cg_roundTimerX", 0, window_width);
+
+				// y coords
+				dvar_int_slider("Y Position", "cg_roundTimerY", 0, window_height);
+
+				// scale
+				dvar_float_slider("Scale", "cg_roundTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
+
+				ImGui::Spacing();
+			}
+		}
+
+		void draw_tracker_settings(int window_width, int window_height)
+		{
+			// fps
+			bool draw_fps = game::GetDvarInt("cg_drawFPS");
+			if (ImGui::Checkbox("FPS Counter", &draw_fps))
+			{
+				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
+			}
+
+			// g_spawn
+			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
+			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
+			{
+				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
+			}
+
+			// black screen
+			bool draw_frame_time = game::GetDvarInt("cg_drawFrameTime");
+			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))
+			{
+				game::SetDvarInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
+			}
+
+			// reset
+			bool draw_reset = game::GetDvarInt("cg_drawReset");
+			if (ImGui::Checkbox("Reset Tracker", &draw_reset))
+			{
+				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
+			}
+
+			// box error
+			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
+			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
+			{
+				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
+			}
+		}
+
+		void draw_general_settings(int window_width, int window_height)
+		{
 			// game ids
 			bool draw_identifier = game::GetDvarInt("cg_drawIdentifier");
 			if (ImGui::Checkbox("Game Identifier", &draw_identifier))
@@ -399,98 +531,6 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_alwaysDempsey", always_dempsey ? 1 : 0);
 			}
-
-			// timers
-			ImGui::Spacing();
-			ImGui::Spacing();
-
-			ImGui::Text("Timer Settings");
-			ImGui::Separator();
-			ImGui::Spacing();
-
-			// game timer toggle
-			bool draw_game_timer = game::GetDvarInt("cg_drawTimer");
-			if (ImGui::Checkbox("Draw Game Timer", &draw_game_timer))
-			{
-				game::SetDvarInt("cg_drawTimer", draw_game_timer ? 1 : 0);
-			}
-
-			if (draw_game_timer)
-			{
-				// game timer orientation
-				const char* values[] = { "left", "right", "center" };
-				dvar_combo("Draw Orientation", "cg_timerOrientation", values, IM_ARRAYSIZE(values));
-
-				// game timer x
-				dvar_slider_input("X Position", "cg_timerX", 0, window_width);
-
-				// game timer y
-				dvar_slider_input("Y Position", "cg_timerY", 0, window_height);
-
-				ImGui::Spacing();
-			}
-
-			ImGui::Spacing();
-
-			// round timer toggle
-			bool draw_round_timer = game::GetDvarInt("cg_drawRoundTimer");
-			if (ImGui::Checkbox("Draw Round Timer", &draw_round_timer))
-			{
-				game::SetDvarInt("cg_drawRoundTimer", draw_round_timer ? 1 : 0);
-			}
-
-			if (draw_round_timer)
-			{
-				// round timer orientation
-				const char* values[] = { "left", "right", "center" };
-				dvar_combo("Draw Orientation", "cg_roundTimerOrientation", values, IM_ARRAYSIZE(values));
-
-				// round timer x
-				dvar_slider_input("X Position", "cg_roundTimerX", 0, window_width);
-
-				// round timer y
-				dvar_slider_input("Y Position", "cg_roundTimerY", 0, window_height);
-
-				ImGui::Spacing();
-			}
-
-			// in-game trackers
-			ImGui::Spacing();
-
-			ImGui::Text("In-Game Trackers");
-			ImGui::Separator();
-			ImGui::Spacing();
-
-			// fps
-			bool draw_fps = game::GetDvarInt("cg_drawFPS");
-			if (ImGui::Checkbox("FPS Counter", &draw_fps))
-			{
-				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
-			}
-
-			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
-			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
-			{
-				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
-			}
-
-			bool draw_frame_time = game::GetDvarInt("cg_drawFrameTime");
-			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))
-			{
-				game::SetDvarInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
-			}
-
-			bool draw_reset = game::GetDvarInt("cg_drawReset");
-			if (ImGui::Checkbox("Reset Tracker", &draw_reset))
-			{
-				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
-			}
-
-			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
-			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
-			{
-				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
-			}
 		}
 
 		void draw_overlay()
@@ -502,8 +542,8 @@ namespace overlay
 				return;
 			}
 
-			int window_width = rect.right - rect.left;
-			int window_height = rect.bottom - rect.top;
+			int window_width = *game::WindowWidth;
+			int window_height = *game::WindowHeight;
 
 			// calculate size relative to the window
 			float overlay_width = window_width * 0.5f;
@@ -535,11 +575,25 @@ namespace overlay
 
 			if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
 			{
-				// settings tab
-				if (ImGui::BeginTabItem("Settings"))
+				// general settings tab
+				if (ImGui::BeginTabItem("General Settings"))
 				{
 					ImGui::Spacing();
-					draw_settings(static_cast<float>(window_width), static_cast<float>(window_height));
+					draw_general_settings(static_cast<float>(window_width), static_cast<float>(window_height));
+					ImGui::EndTabItem();
+				}
+
+				if (ImGui::BeginTabItem("Timer Settings"))
+				{
+					ImGui::Spacing();
+					draw_timer_settings(static_cast<float>(window_width), static_cast<float>(window_height));
+					ImGui::EndTabItem();
+				}
+
+				if (ImGui::BeginTabItem("In-Game Trackers"))
+				{
+					ImGui::Spacing();
+					draw_tracker_settings(static_cast<float>(window_width), static_cast<float>(window_height));
 					ImGui::EndTabItem();
 				}
 

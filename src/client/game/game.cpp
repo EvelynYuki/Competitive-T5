@@ -9,6 +9,9 @@ namespace game
 {
 	Font_s* bigDevFont = nullptr;
 	Font_s* smallDevFont = nullptr;
+	Font_s* extraBigFont = nullptr;
+	Font_s* bigFont = nullptr;
+	Font_s* boldFont = nullptr;
 	Font_s* smallFont = nullptr;
 
 	namespace
@@ -30,6 +33,9 @@ namespace game
 	{
 		bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);
 		smallDevFont = R_RegisterFont("fonts/smallDevFont", 1);
+		extraBigFont = R_RegisterFont("fonts/extrabigfont", 1);
+		bigFont = R_RegisterFont("fonts/bigfont", 1);
+		boldFont = R_RegisterFont("fonts/boldfont", 1);
 		smallFont = R_RegisterFont("fonts/smallfont", 1);
 	}
 

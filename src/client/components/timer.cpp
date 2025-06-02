@@ -19,11 +19,12 @@ namespace timer
 
             game::dvar_t* dvar_x = game::GetDvar("cg_timerX");
             game::dvar_t* dvar_y = game::GetDvar("cg_timerY");
+            game::dvar_t* dvar_scale = game::GetDvar("cg_timerScale");
 
-            float base_x = dvar_x->value.integer;
-            float base_y = dvar_y->value.integer;
-            float scale = 1.0f;
-            float ms_scale = 0.85f;
+            float base_x = dvar_x->current.integer;
+            float base_y = dvar_y->current.integer;
+            float scale = dvar_scale->current.value;
+            float ms_scale = scale - 0.85f;
             float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
             game::Font_s* font = game::bigDevFont;
 

@@ -12,6 +12,7 @@ namespace game
 	WEAK symbol<void __cdecl(int, const char*, int)> PrintToConsole{ 0x43c520 };
 	WEAK symbol<void __cdecl(const char*)> Com_ShowError{ 0x4C9B60 };
 	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
+	WEAK symbol<void(int* alias_ptr, const char* buffer, size_t buffer_len)> GetSoundPathFromAlias{ 0x5050A0 };
 
 	// Console
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };

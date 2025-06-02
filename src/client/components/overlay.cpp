@@ -292,7 +292,7 @@ namespace overlay
 			game::dvar_t* dvar = game::GetDvar(dvar_name);
 			dvar->limits.integer.max = max; // set the max
 			dvar->limits.integer.min = min; // set the min
-			int value = dvar->value.integer;
+			int value = dvar->current.integer;
 			int original = value;
 
 			// label
@@ -321,7 +321,7 @@ namespace overlay
 					value = min;
 				}
 
-				dvar->value.integer = value;
+				dvar->current.integer = value;
 				dvar->saved.integer = value;
 				dvar->latched.integer = value;
 

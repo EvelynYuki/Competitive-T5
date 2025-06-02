@@ -21,7 +21,7 @@ namespace aspect_ratio
 			vidConfig.isFullscreen = wndParms->fullscreen;
 
 			// set the window aspect ratio based on the aspect ratio setting
-			switch (r_aspectRatio->value.integer)
+			switch (r_aspectRatio->current.integer)
 			{
 			case game::ASPECT_RATIO_AUTO:
 			{
@@ -58,7 +58,7 @@ namespace aspect_ratio
 
 			default:
 				// unknown aspect ratio value, crash with message
-				ASSERT_MSG_VA(false, "unhandled case, aspectRatio = %i\n", r_aspectRatio->value.integer);
+				ASSERT_MSG_VA(false, "unhandled case, aspectRatio = %i\n", r_aspectRatio->current.integer);
 				break;
 			}
 
@@ -85,7 +85,7 @@ namespace aspect_ratio
 			}
 
 			// set tool mode flag if reflection probe generation is enabled
-			vidConfig.isToolMode = r_reflectionProbeGenerate && r_reflectionProbeGenerate->value.enabled;
+			vidConfig.isToolMode = r_reflectionProbeGenerate && r_reflectionProbeGenerate->current.enabled;
 		}
 
 		void __declspec(naked) hk_R_StoreWindowSettings(void)

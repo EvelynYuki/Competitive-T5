@@ -117,7 +117,7 @@ namespace debug_text
 
 		void draw_debug_info()
 		{
-			const float* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset")->value.vector;
+			const float* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset")->current.vector;
 			float corner_offset_x = cg_debugInfoCornerOffset[0];
 			float corner_offset_y = cg_debugInfoCornerOffset[1];
 

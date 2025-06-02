@@ -180,14 +180,14 @@ namespace game
 		DvarType type;
 		bool modified;
 		bool loadedFromSaveGame;
-		DvarValue value;
+		DvarValue current;
 		DvarValue latched;
 		DvarValue reset;
 		DvarValue saved;
 		DvarLimits limits;
 		dvar_t* hashNext;
 	};
-	STATIC_ASSERT_OFFSET(dvar_t, value, 0x18);
+	STATIC_ASSERT_OFFSET(dvar_t, current, 0x18);
 	static_assert(sizeof(dvar_t) == 0x70, "The size is not correct");
 
 	// text and screen drawing stuff

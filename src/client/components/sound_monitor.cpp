@@ -43,6 +43,10 @@ namespace sound_monitor
             const char* sound_alias = *(const char**)temp_ptr;
             sound_monitor::process_sound(sound_alias);
 
+#if T5M_DEBUG == 1
+            game::Com_Printf(1, "Sound played: %s\n", sound_alias);
+#endif
+
             // call the original play sound
             return original_play_sound(alias_ptr, target);
         }
@@ -58,14 +62,52 @@ namespace sound_monitor
                 Detours::X86::DetourFunction(0x40DEE0, (uintptr_t)hooked_play_sound)
             );
 
+            // normal round start
             add_listener("mus_zombie_round_start", []() {
-                std::thread thread = std::thread{
-                    round_timer::round_start
+                std::thread thread = std::thread {
+                    round_timer::round_start_normal
                 };
                 thread.detach();
             });
 
+            // dog and doc round start
+            add_listener("mus_zombie_dog_start", []() {
+                std::thread thread = std::thread {
+                    round_timer::round_start_dog_or_doc
+                };
+                thread.detach();
+            });
+
+            // monkey round start
+            add_listener("zmb_ape_intro_sonicboom_fnt", []() {
+                if (*game::G_LevelId != 189)
+                {
+                    return;
+                }
+
+                std::thread thread = std::thread {
+                    round_timer::round_start_monks
+                };
+                thread.detach();
+            });
+
+            // normal round end
             add_listener("mus_zombie_round_over", []() {
+                round_timer::round_end();
+            });
+
+            // monkey and dog round end
+            add_listener("mus_zombie_dog_end", []() {
+                round_timer::round_end();
+            });
+
+            // five doc bad round end
+            add_listener("zmb_vox_pentann_thiefend_bad", []() {
+                round_timer::round_end();
+            });
+
+            // five doc good round end
+            add_listener("zmb_vox_pentann_thiefend_good", []() {
                 round_timer::round_end();
             });
         }

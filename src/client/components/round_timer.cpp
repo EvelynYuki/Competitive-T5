@@ -20,6 +20,32 @@ namespace round_timer
 
         std::chrono::steady_clock::time_point last_update = std::chrono::steady_clock::now();
 
+        void sleep_while_unpaused(int sleep_time)
+        {
+            int elapsed = 0;
+            auto last = std::chrono::steady_clock::now();
+
+            while (elapsed < sleep_time)
+            {
+                bool game_paused = *game::GamePaused == 4;
+                if (!game_paused)
+                {
+                    auto now = std::chrono::steady_clock::now();
+                    auto delta = std::chrono::duration_cast<std::chrono::milliseconds>(now - last).count();
+
+                    elapsed += static_cast<int>(delta);
+                    last = now;
+                }
+                else
+                {
+                    // reset the timer to avoid counting paused time
+                    last = std::chrono::steady_clock::now();
+                }
+
+                Sleep(5);
+            }
+        }
+
         std::string get_round_time()
         {
             int secs = seconds;
@@ -93,6 +119,7 @@ namespace round_timer
             {
                 round_timer::reset();
                 last_level_time = level_time;
+                round_number = 0;
                 return;
             }
 
@@ -213,7 +240,7 @@ namespace round_timer
         paused = true;
     }
 
-    void round_start()
+    void round_start(int round_start_pause)
     {
         reset();
         round_number++;
@@ -221,15 +248,30 @@ namespace round_timer
         if (round_number == 1)
         {
             // they start spawning wayyy later on round 1
-            std::this_thread::sleep_for(std::chrono::milliseconds(8075));
+            sleep_while_unpaused(8075);
         }
         else
         {
             // round start sounds are a bit early
-            std::this_thread::sleep_for(std::chrono::milliseconds(3150));
+            sleep_while_unpaused(round_start_pause);
         }
 
         paused = false;
+    }
+
+    void round_start_dog_or_doc()
+    {
+        round_start(0);
+    }
+
+    void round_start_monks()
+    {
+        round_start(1500);
+    }
+
+    void round_start_normal()
+    {
+        round_start(3100);
     }
 
     class component final : public client_component

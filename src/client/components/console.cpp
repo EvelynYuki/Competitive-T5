@@ -38,6 +38,119 @@ namespace enable_console
 		{
 			return 0;
 		}
+
+		void null_call() { }
+
+		int t5m_SV_GameSendServerCommand(int client_num, int type, const char* command)
+		{
+			LOG("client_num: %i", client_num);
+			LOG("cmd: %s", command);
+			LOG("cmd type: %i", type);
+
+			if (client_num == -1)
+			{
+				return game::SV_FormatGameCommand(0, type, "%s", command);
+			}
+			
+			if (client_num >= 0 && client_num < 4)
+			{
+				return game::SV_FormatGameCommand(*reinterpret_cast<int*>(0x0286D01C) + 263872 * client_num, type, "%s", command);
+			}
+			
+			return client_num;
+		}
+
+		enum class PrintColor
+		{
+			Default,
+			Yellow,
+			Red
+		};
+
+		void PrintInternal(int channel, PrintColor color, const char* fmt, va_list args)
+		{
+			if (channel >= 31)
+			{
+				return;
+			}
+
+			char buffer[4096];
+			char final_buffer[4096 + 4]; // extra space for ^X prefix
+
+			_vsnprintf(buffer, sizeof(buffer), fmt, args);
+			buffer[sizeof(buffer) - 1] = '\0';
+
+			// add color prefix for the ingame console
+			const char* color_code = "";
+			switch (color)
+			{
+				case PrintColor::Yellow:
+					color_code = "^3";
+					break;
+
+				case PrintColor::Red:
+					color_code = "^1";
+					break;
+
+				default:
+					break;
+			}
+
+			snprintf(final_buffer, sizeof(final_buffer), "%s%s", color_code, buffer);
+			game::PrintToConsole(channel, final_buffer, 0);
+
+			//
+			// external console printing
+			//
+
+			// set console color
+			HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+			CONSOLE_SCREEN_BUFFER_INFO csbi;
+			GetConsoleScreenBufferInfo(hConsole, &csbi); // save current color
+
+			switch (color)
+			{
+				case PrintColor::Yellow:
+					SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+					break;
+				
+				case PrintColor::Red:
+					SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_INTENSITY);
+					break;
+				
+				default:
+					break;
+			}
+
+			printf("%s", buffer);
+
+			// restore original color
+			SetConsoleTextAttribute(hConsole, csbi.wAttributes);
+		}
+
+		void hk_Com_Printf(int channel, const char* fmt, ...)
+		{
+			va_list args;
+			va_start(args, fmt);
+			PrintInternal(channel, PrintColor::Default, fmt, args);
+			va_end(args);
+		}
+
+		void hk_Com_PrintWarning(int channel, const char* fmt, ...)
+		{
+			va_list args;
+			va_start(args, fmt);
+			PrintInternal(channel, PrintColor::Yellow, fmt, args);
+			va_end(args);
+		}
+
+		void hk_Com_PrintError(int channel, const char* fmt, ...)
+		{
+			va_list args;
+			va_start(args, fmt);
+			PrintInternal(channel, PrintColor::Red, fmt, args);
+			va_end(args);
+		}
 	}
 
 	class component final : public client_component
@@ -57,17 +170,42 @@ namespace enable_console
 			// toggle console is removed so replace calls to it
 			utils::memory::patch_call(0x587DC8, reinterpret_cast<unsigned int>(Con_ToggleConsole));
 			utils::memory::patch_call(0x587633, reinterpret_cast<unsigned int>(Con_ToggleConsole));
-			utils::memory::patch_bytes(0x58761C, "\xEB", 1); // jmp
+			utils::memory::patch_bytes(0x58761C, "\xEB", 1);
 
 			// allow commands to be used
 			utils::memory::patch_nop(0x829B42, 5);
 
-			// allows console to be opened during loading screens
+			// allow console to be opened during cinematics
 			utils::memory::patch_nop(0x570130, 10); // CL_MapLoading
 			utils::memory::patch_nop(0x51B0BD, 5);  // CL_InitCGame
 			utils::memory::patch_nop(0x445AA1, 5);  // CL_ParseGamestate
 
-			// TODO: make it so we dont have to run commands with "/"
+			// remove annoying spam
+			utils::memory::patch_bytes(0x00887575, "\x90\x90\x90\x90\x90", 5); // "Party_StopParty"
+			utils::memory::patch_bytes(0x0043C6DB, "\x90\x90\x90\x90\x90", 5); // "Clearing migration data\n"
+			utils::memory::patch_bytes(0x0051B809, "\x90\x90\x90\x90\x90", 5); // "Failed to log on.\n"
+			utils::memory::patch_bytes(0x00659EDC, "\x90\x90\x90\x90\x90", 5); // "Live_UpdateUiPopup: %s\n"
+
+			// Detours::X86::DetourFunction(0x543CF0, (uintptr_t)t5m_SV_GameSendServerCommand);
+
+#if T5M_DEBUG > 0
+			// redirect printing to our own console
+			Detours::X86::DetourFunction(0x43BF30, (uintptr_t)hk_Com_Printf);
+			Detours::X86::DetourFunction(0x51CE50, (uintptr_t)hk_Com_PrintWarning);
+			Detours::X86::DetourFunction(0x5DFC40, (uintptr_t)hk_Com_PrintError);
+
+			// get rid of the annoying "could not load ..." printing
+			utils::memory::patch_call(0x7a2e9b, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2e82, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2ec6, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2e3c, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a499b, reinterpret_cast<unsigned int>(null_call));
+
+			// stop printing of script paths when loading a zone
+			utils::memory::patch_call(0x4775e7, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x477602, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x5efd7d, reinterpret_cast<unsigned int>(null_call));
+#endif
 		}
 	};
 }

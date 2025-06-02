@@ -9,6 +9,7 @@ namespace game
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_PrintWarning{ 0x51CE50 };
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_PrintError{ 0x5DFC40 };
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_Error{ 0x651D90 };
+	WEAK symbol<void __cdecl(int, const char*, int)> PrintToConsole{ 0x43c520 };
 	WEAK symbol<void __cdecl(const char*)> Com_ShowError{ 0x4C9B60 };
 	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
 
@@ -16,6 +17,8 @@ namespace game
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
 	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
+
+	WEAK symbol<int(int, int, const char*, ...)> SV_FormatGameCommand{ 0x6106E0 };
 
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommand{ 0x661400 };

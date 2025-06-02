@@ -103,19 +103,21 @@ namespace enable_console
 			// external console printing
 			//
 
-			// set console color
-			HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-			CONSOLE_SCREEN_BUFFER_INFO csbi;
-			GetConsoleScreenBufferInfo(hConsole, &csbi); // save current color
+			// get the current console info
+			HANDLE console_handle = GetStdHandle(STD_OUTPUT_HANDLE);
+			CONSOLE_SCREEN_BUFFER_INFO buffer_info;
+
+			// save current color
+			GetConsoleScreenBufferInfo(console_handle, &buffer_info);
 
 			switch (color)
 			{
 				case PrintColor::Yellow:
-					SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+					SetConsoleTextAttribute(console_handle, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
 					break;
 				
 				case PrintColor::Red:
-					SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_INTENSITY);
+					SetConsoleTextAttribute(console_handle, FOREGROUND_RED | FOREGROUND_INTENSITY);
 					break;
 				
 				default:
@@ -125,7 +127,7 @@ namespace enable_console
 			printf("%s", buffer);
 
 			// restore original color
-			SetConsoleTextAttribute(hConsole, csbi.wAttributes);
+			SetConsoleTextAttribute(console_handle, buffer_info.wAttributes);
 		}
 
 		void hk_Com_Printf(int channel, const char* fmt, ...)

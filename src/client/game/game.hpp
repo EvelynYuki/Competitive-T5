@@ -73,6 +73,8 @@ namespace game
 	bool remove_dvar_flags(dvar_t* dvar, int flags_to_remove);
 
 	bool in_zombies_map();
+
+	void set_mouse_control(bool state);
 }
 
 #include "symbols.hpp"

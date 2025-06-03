@@ -35,26 +35,44 @@ namespace overlay
 		{
 			if (show_overlay)
 			{
-				ImGui_ImplWin32_WndProcHandler((HWND)hwnd, uMsg, wParam, lParam);
-				return TRUE;
+				// let imgui handle window messages
+				if (ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam))
+				{
+					return TRUE;
+				}
+
+				// we dont want them to be able to click things in the game
+				if (uMsg)
+				{
+					switch (uMsg)
+					{
+					case WM_MOUSEMOVE:
+					case WM_LBUTTONDOWN:
+					case WM_LBUTTONUP:
+					case WM_RBUTTONDOWN:
+					case WM_RBUTTONUP:
+					case WM_KEYDOWN:
+					case WM_KEYUP:
+						return FALSE;
+					}
+				}
 			}
 
-			return CallWindowProc((WNDPROC)o_WndProc, hwnd, uMsg, wParam, lParam);
+			return CallWindowProc(o_WndProc, hwnd, uMsg, wParam, lParam);
 		}
 
-		static POINT frozen_cursor_pos = { 0, 0 };
 		BOOL WINAPI hkGetCursorPos(LPPOINT lpPoint)
 		{
+			BOOL result = oGetCursorPos(lpPoint);
+
 			if (show_overlay)
 			{
-				// effectively "freeze" the input to the game
-				lpPoint->x = frozen_cursor_pos.x;
-				lpPoint->y = frozen_cursor_pos.y;
-				return TRUE;
+				ImGui::GetIO().MouseDrawCursor = true;
 			}
 
-			return oGetCursorPos(lpPoint);
+			return result;
 		}
+
 
 		bool DestroyDXWindow()
 		{
@@ -594,6 +612,7 @@ namespace overlay
 					ImGui::EndTabItem();
 				}
 
+				// game and round timer settings
 				if (ImGui::BeginTabItem("Timer Settings"))
 				{
 					ImGui::Spacing();
@@ -601,6 +620,7 @@ namespace overlay
 					ImGui::EndTabItem();
 				}
 
+				// ingame trackers
 				if (ImGui::BeginTabItem("In-Game Trackers"))
 				{
 					ImGui::Spacing();
@@ -703,13 +723,14 @@ namespace overlay
 			// toggle overlay rendering
 			show_overlay = !show_overlay;
 
-			// when enabling the overlay, record the current cursor position
+			// when enabling the overlay, make the game not want the mouse
 			if (show_overlay)
 			{
-				GetCursorPos(&frozen_cursor_pos);
+				game::set_mouse_control(false);
 			}
 			else
 			{
+				game::set_mouse_control(true);
 				set_overlay_pos = false;
 			}
 

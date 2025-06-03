@@ -342,4 +342,13 @@ namespace game
 		int map = *game::G_LevelId;
 		return map != 0 && map != -1 && map != 5;
 	}
+
+	void set_mouse_control(bool state)
+	{
+		static int** in_mouse = (int**)0x0276C098;
+		static bool* b_in_mouse = (bool*)0x0276C0C1;
+
+		*((*in_mouse) + 0x18) = state;
+		*b_in_mouse = state;
+	}
 }

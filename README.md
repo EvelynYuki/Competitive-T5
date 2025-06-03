@@ -10,16 +10,15 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 	- This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
 3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.
 4. Start the game.
-5. Press F9 to configure the mod's features, it is highly recommended to do this while in an in-game menu.
+5. Press F9 to configure the mod's features. The overlay will automatically pause your game.
 
 ## Features
 
 ### General
-- "T5-Mod" watermark on the top left and on bottom left of the scoreboard.
+- "T5-Mod" watermark on the top left and on the bottom left of the scoreboard.
 - Re-enabled the ingame console.
 - Fixed the aspect ratio on ultrawide monitors.
 - In-Game overlay, can be used to change settings of each feature within the mod.
-	- Press F9 to bring this up, it will automatically pause your game if pressed.
 - You can now change your in-game name using the `name` dvar.
 - Game identifier - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
 	- Map load Unix timestamp

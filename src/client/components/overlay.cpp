@@ -18,9 +18,6 @@ namespace overlay
 		typedef HRESULT(APIENTRY* Reset)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
 		Reset oReset = NULL;
 
-		typedef BOOL(WINAPI* GetCursorPos_t)(LPPOINT);
-		GetCursorPos_t oGetCursorPos = nullptr;
-
 		HWND game_window{};
 		bool show_overlay = false;
 		bool set_overlay_pos = false;
@@ -41,7 +38,7 @@ namespace overlay
 					return TRUE;
 				}
 
-				// we dont want them to be able to click things in the game
+				// take away the ability to click in-game menus
 				if (uMsg)
 				{
 					switch (uMsg)
@@ -60,19 +57,6 @@ namespace overlay
 
 			return CallWindowProc(o_WndProc, hwnd, uMsg, wParam, lParam);
 		}
-
-		BOOL WINAPI hkGetCursorPos(LPPOINT lpPoint)
-		{
-			BOOL result = oGetCursorPos(lpPoint);
-
-			if (show_overlay)
-			{
-				ImGui::GetIO().MouseDrawCursor = true;
-			}
-
-			return result;
-		}
-
 
 		bool DestroyDXWindow()
 		{
@@ -727,9 +711,11 @@ namespace overlay
 			if (show_overlay)
 			{
 				game::set_mouse_control(false);
+				ImGui::GetIO().MouseDrawCursor = true;
 			}
 			else
 			{
+				ImGui::GetIO().MouseDrawCursor = false;
 				game::set_mouse_control(true);
 				set_overlay_pos = false;
 			}
@@ -779,17 +765,6 @@ namespace overlay
 			init_overlay();
 			init_dx_hooks();
             MH_EnableHook(MH_ALL_HOOKS);
-
-			if (MH_CreateHook(&GetCursorPos, hkGetCursorPos, reinterpret_cast<void**>(&oGetCursorPos)) != MH_OK ||
-				MH_EnableHook(&GetCursorPos) != MH_OK)
-			{
-				SHOW_ERROR("Failed to initialize T5-Mod Overlay.");
-				ExitProcess(0);
-			}
-
-            // overlay toggle command
-            game::cmd_function_s* funcs = new game::cmd_function_s[1];
-            game::Cmd_AddCommand("overlay", toggle_overlay, &funcs[0]);
 
 			// opening menu via F9 key
 			scheduler::loop(check_toggle_key, scheduler::async);

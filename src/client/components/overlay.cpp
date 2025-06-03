@@ -18,9 +18,6 @@ namespace overlay
 		typedef HRESULT(APIENTRY* Reset)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
 		Reset oReset = NULL;
 
-		typedef BOOL(WINAPI* GetCursorPos_t)(LPPOINT);
-		GetCursorPos_t oGetCursorPos = nullptr;
-
 		HWND game_window{};
 		bool show_overlay = false;
 		bool set_overlay_pos = false;
@@ -40,20 +37,6 @@ namespace overlay
 			}
 
 			return CallWindowProc((WNDPROC)o_WndProc, hwnd, uMsg, wParam, lParam);
-		}
-
-		static POINT frozen_cursor_pos = { 0, 0 };
-		BOOL WINAPI hkGetCursorPos(LPPOINT lpPoint)
-		{
-			if (show_overlay)
-			{
-				// effectively "freeze" the input to the game
-				lpPoint->x = frozen_cursor_pos.x;
-				lpPoint->y = frozen_cursor_pos.y;
-				return TRUE;
-			}
-
-			return oGetCursorPos(lpPoint);
 		}
 
 		bool DestroyDXWindow()
@@ -703,12 +686,8 @@ namespace overlay
 			// toggle overlay rendering
 			show_overlay = !show_overlay;
 
-			// when enabling the overlay, record the current cursor position
-			if (show_overlay)
-			{
-				GetCursorPos(&frozen_cursor_pos);
-			}
-			else
+			// reset the position every time
+			if (!show_overlay)
 			{
 				set_overlay_pos = false;
 			}
@@ -758,13 +737,6 @@ namespace overlay
 			init_overlay();
 			init_dx_hooks();
             MH_EnableHook(MH_ALL_HOOKS);
-
-			if (MH_CreateHook(&GetCursorPos, hkGetCursorPos, reinterpret_cast<void**>(&oGetCursorPos)) != MH_OK ||
-				MH_EnableHook(&GetCursorPos) != MH_OK)
-			{
-				SHOW_ERROR("Failed to initialize T5-Mod Overlay.");
-				ExitProcess(0);
-			}
 
             // overlay toggle command
             game::cmd_function_s* funcs = new game::cmd_function_s[1];

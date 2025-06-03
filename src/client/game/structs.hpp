@@ -196,19 +196,19 @@ namespace game
 		float scaleVirtualToReal[2];
 		float scaleVirtualToFull[2];
 		float scaleRealToVirtual[2];
-		float realViewportPosition[2];
-		float realViewportSize[2];
 		float virtualViewableMin[2];
 		float virtualViewableMax[2];
+		float virtualTweakableMin[2];
+		float virtualTweakableMax[2];
+		float realViewportBase[2];
+		float realViewportSize[2];
+		float realViewportMid[2];
 		float realViewableMin[2];
 		float realViewableMax[2];
-		float virtualAdjustableMin[2];
-		float virtualAdjustableMax[2];
-		float realAdjustableMin[2];
-		float realAdjustableMax[2];
-		float subScreenLeft;
+		float realTweakableMin[2];
+		float realTweakableMax[2];
+		float subScreen[2];
 	};
-	static_assert(sizeof(ScreenPlacement) == 0x6C);
 
 	// fonts
 	struct Font_s
@@ -321,6 +321,14 @@ namespace game
 
 	static_assert(sizeof(cmd_function_s) == 24);
 	static_assert(offsetof(cmd_function_s, consoleAccess) == 20);
+
+	struct meminfo_t
+	{
+		int total[2];
+		int nonSwapTotal;
+		int nonSwapMinSpecTotal;
+		int typeTotal[54][2];
+	};
 }
 
 // linkermod macros

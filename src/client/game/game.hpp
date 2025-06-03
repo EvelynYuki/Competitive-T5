@@ -55,8 +55,12 @@ namespace game
 	void draw_centered_text(const char* text, Font_s* font, float x, float y,
 		float scale, const float color[4], bool shadow);
 
-	void draw_debug_text(const char* text, Font_s* font, float x, float y,
-		const float color[4]);
+	float CG_CornerDebugPrint(
+		float x,
+		float y,
+		const char* text,
+		const char* label
+	);
 
 	// internal game data
 	int get_free_variables();

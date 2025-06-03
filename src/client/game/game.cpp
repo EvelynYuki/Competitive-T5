@@ -119,22 +119,66 @@ namespace game
 		draw_text(text, font, x, y, scale, color, shadow);
 	}
 
-	void draw_debug_text(const char* text, Font_s* font, float x, float y, const float color[4])
+	float CG_CornerDebugPrint(
+		float x,
+		float y,
+		const char* text,
+		const char* label
+	)
 	{
-		// some screen placement i found
-		game::ScreenPlacement* scrPlaceView = (game::ScreenPlacement*)0xC78DA0;
+		int delta;
+		int textDelta;
+		int yDelta;
+		int labelDelta;
 
-		game::CG_DrawDevString(
-			scrPlaceView,
-			x,
-			y,
-			1.0f,
-			1.0f,
-			text,
-			color,
-			5,
-			font
-		);
+		float color[4] = { 1.0f, 1.0f, 1.0f, 0.8f };
+		game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
+		game::dvar_t* cg_drawFPSLabels = game::GetDvar("cg_drawFPSLabels");
+		float scale = 0.75f;
+		float label_width = game::R_TextWidth(label, 0, game::smallDevFont) * scale;
+
+		if (cg_drawFPSLabels->current.enabled)
+		{
+			textDelta = CG_DrawDevString(
+				scrPlaceFull,
+				x - label_width,
+				y,
+				scale,
+				scale,
+				text,
+				color,
+				6,
+				smallDevFont
+			);
+			labelDelta = CG_DrawDevString(
+				scrPlaceFull,
+				x - label_width,
+				y,
+				scale,
+				scale,
+				label,
+				color,
+				5,
+				smallDevFont
+			);
+
+			if (textDelta < labelDelta)
+			{
+				delta = labelDelta;
+			}
+			else
+			{
+				delta = textDelta;
+			}
+
+			yDelta = delta;
+		}
+		else
+		{
+			yDelta = CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, smallDevFont);
+		}
+
+		return (float)yDelta * scale;
 	}
 
 	int get_free_variables()

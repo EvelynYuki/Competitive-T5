@@ -130,8 +130,13 @@ namespace game
 		int style
 	)> R_AddCmdDrawText{ 0x6D6460 };
 
-	// debug ScreenPlacement
-	WEAK symbol<struct ScreenPlacement*> ScrPlaceView{ 0xC78DA0 };
+	// debug drawing
+	WEAK symbol<float __cdecl(
+		int localClientNum,
+		const ScreenPlacement* scrPlace,
+		float y,
+		meminfo_t* meminfo
+	)> CG_DrawFPS{ 0x6779D0 };
 
 	WEAK symbol<int __cdecl(
 		struct ScreenPlacement* scrPlace,
@@ -149,7 +154,7 @@ namespace game
 		const char* text,
 		int maxChars,
 		Font_s* font
-	)> R_GetStringWidth{ 0x6D3110 };
+	)> R_TextWidth{ 0x6D3110 };
 
 	// Game Window
 	WEAK symbol<int> WindowWidth{ 0x39660E0 }; // alternatives: 0x3966148 or 0x3966150

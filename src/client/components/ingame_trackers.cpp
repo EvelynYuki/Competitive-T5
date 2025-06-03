@@ -201,6 +201,38 @@ namespace ingame_trackers
 				y = draw_box_error(x, y, scale, color);
 			}
 		}
+
+		float test_draw(game::ScreenPlacement* scrPlace, float y)
+		{
+			const char* label = "label";
+			const char* string = "string";
+
+			game::dvar_t* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
+			float color[4] = { 1.0f, 1.0f, 1.0f, 0.8f };
+
+			float farRight = (float)(scrPlace->virtualViewableMax[0] - scrPlace->virtualViewableMin[0])
+				+ cg_debugInfoCornerOffset->current.value;
+
+			return game::CG_CornerDebugPrint(farRight, y, string, label) + y;
+		}
+
+		void hk_CG_DrawUpperRightDebugInfo(int localClientNum)
+		{
+			game::dvar_t* cg_drawFPS = game::GetDvar("cg_drawFPS");
+			game::dvar_t* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
+			game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
+			game::meminfo_t meminfo;
+			
+			// global y
+			float y = cg_debugInfoCornerOffset->current.vector[1];
+
+			if (cg_drawFPS->current.integer)
+			{
+				y = game::CG_DrawFPS(localClientNum, scrPlaceFull, y, &meminfo);
+			}
+
+			y = test_draw(scrPlaceFull, y);
+		}
 	}
 
 	class component final : public client_component
@@ -208,7 +240,7 @@ namespace ingame_trackers
 	public:
 		void pre_load() override
 		{
-			scheduler::loop(draw_debug_info, scheduler::debug_info_renderer);
+			Detours::X86::DetourFunction(0x5BF0F0, (uintptr_t)hk_CG_DrawUpperRightDebugInfo);
 		}
 	};
 }

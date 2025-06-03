@@ -106,7 +106,7 @@ namespace game_identifier
 				return;
 			}
 
-			const float x = game::R_GetStringWidth(T5M_WATERMARK_SHORT, 7, game::smallFont) - 3;
+			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, game::smallFont) - 3;
 			const float y = 35.0f;
 			float scale = 0.90f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 0.5f };

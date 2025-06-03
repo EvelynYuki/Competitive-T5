@@ -182,7 +182,7 @@ namespace round_timer
             std::string round_ms = "." + get_round_ms();
 
             // calculate the width of each part
-            int time_width = static_cast<int>(game::R_GetStringWidth(round_time.c_str(),
+            int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(),
                 std::numeric_limits<int>::max(), font) * scale);
             float ms_width = game::get_str_width(round_ms.c_str(), ms_scale);
             float total_width = time_width + ms_width;

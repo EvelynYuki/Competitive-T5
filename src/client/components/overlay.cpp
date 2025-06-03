@@ -748,7 +748,7 @@ namespace overlay
 				toggle_overlay();
 				key_pressed = true;
 			}
-			else if (!GetAsyncKeyState(VK_F9) & 1)
+			else if (!(GetAsyncKeyState(VK_F9) & 1))
 			{
 				key_pressed = false;
 			}

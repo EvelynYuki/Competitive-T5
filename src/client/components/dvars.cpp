@@ -27,6 +27,9 @@ namespace dvars
 			game::RegisterDvarInt("cg_drawGSpawn", 0, 0, 1, DVAR_ARCHIVE,
 				"Draws the current amount of entities towards the G_Spawn error.");
 
+			game::RegisterDvarInt("cg_drawClaymores", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws the current amount of claymores/betties on the map.");
+
 			game::RegisterDvarInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE,
 				"Draws current frame time for the 25 day black screen.");
 

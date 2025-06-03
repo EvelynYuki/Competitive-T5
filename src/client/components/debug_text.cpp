@@ -37,6 +37,21 @@ namespace debug_text
 				default: return 1.2f; // this scale looks the best
 			}
 		}
+		
+		float draw_clays(float x, float y, float scale, float color[4])
+		{
+			int clays = game::get_claymore_count();
+
+#if T5M_DEBUG == 2
+			clays = 100;
+#endif
+
+			y += 13.5f;
+			std::string clays_text = game::label_text(std::to_string(clays), "clays/betties");
+			game::draw_centered_text(clays_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+
+			return y;
+		}
 
 		float draw_box_error(float x, float y, float scale, float color[4])
 		{
@@ -147,6 +162,12 @@ namespace debug_text
 			{
 				y = draw_g_spawn(x, y, scale, color);
 				y += 2;
+			}
+			
+			// claymore/betties counter
+			if (game::GetDvarInt("cg_drawClaymores") == 1)
+			{
+				y = draw_clays(x, y, scale, color);
 			}
 
 			// frame time tracker

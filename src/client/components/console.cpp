@@ -41,25 +41,6 @@ namespace enable_console
 
 		void null_call() { }
 
-		int t5m_SV_GameSendServerCommand(int client_num, int type, const char* command)
-		{
-			LOG("client_num: %i", client_num);
-			LOG("cmd: %s", command);
-			LOG("cmd type: %i", type);
-
-			if (client_num == -1)
-			{
-				return game::SV_FormatGameCommand(0, type, "%s", command);
-			}
-			
-			if (client_num >= 0 && client_num < 4)
-			{
-				return game::SV_FormatGameCommand(*reinterpret_cast<int*>(0x0286D01C) + 263872 * client_num, type, "%s", command);
-			}
-			
-			return client_num;
-		}
-
 		enum class PrintColor
 		{
 			Default,
@@ -187,8 +168,6 @@ namespace enable_console
 			utils::memory::patch_bytes(0x0043C6DB, "\x90\x90\x90\x90\x90", 5); // "Clearing migration data\n"
 			utils::memory::patch_bytes(0x0051B809, "\x90\x90\x90\x90\x90", 5); // "Failed to log on.\n"
 			utils::memory::patch_bytes(0x00659EDC, "\x90\x90\x90\x90\x90", 5); // "Live_UpdateUiPopup: %s\n"
-
-			// Detours::X86::DetourFunction(0x543CF0, (uintptr_t)t5m_SV_GameSendServerCommand);
 
 #if T5M_DEBUG == 1
 			// redirect printing to our own console

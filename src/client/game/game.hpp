@@ -61,6 +61,7 @@ namespace game
 	// internal game data
 	int get_free_variables();
 	int get_num_ents();
+	int get_claymore_count();
 
 	std::string time_til_reset();
 	std::string level_time_str();

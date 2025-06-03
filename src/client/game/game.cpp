@@ -177,6 +177,7 @@ namespace game
 
 		while (index < *G_EntitiesAllocated)
 		{
+			// check if the entity is actually valid
 			if (*reinterpret_cast<int*>(current_ent - 71) != 0)
 			{
 				active_ents++;
@@ -187,6 +188,30 @@ namespace game
 		}
 
 		return active_ents;
+	}
+
+	int get_claymore_count()
+	{
+		int current_ent = 0x1A7981C;
+		int index = 0;
+		int ent_count = 0;
+
+		while (index < *G_EntitiesAllocated)
+		{
+			// check if the entity is actually valid
+			// also check the entity type for 4
+			// this does also take grenades into account but its mostly claymores
+			if (*reinterpret_cast<int*>(current_ent - 71) != 0
+				&& *reinterpret_cast<uint16_t*>(current_ent - 102) == 4)
+			{
+				ent_count++;
+			}
+
+			current_ent += 844;
+			index++;
+		}
+
+		return ent_count;
 	}
 
 	std::string time_til_reset()

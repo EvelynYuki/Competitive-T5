@@ -480,6 +480,17 @@ namespace overlay
 				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
 			}
 
+			// claymores counter
+			bool draw_claymores = game::GetDvarInt("cg_drawClaymores");
+			if (ImGui::Checkbox("Claymores/Betties Tracker", &draw_claymores))
+			{
+				game::SetDvarInt("cg_drawClaymores", draw_claymores ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Because of how the game works, this will increase from other things such as grenades.");
+			}
+
 			// black screen
 			bool draw_frame_time = game::GetDvarInt("cg_drawFrameTime");
 			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))

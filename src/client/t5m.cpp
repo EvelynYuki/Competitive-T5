@@ -24,7 +24,7 @@ namespace t5m
 			ExitProcess(code);
 		}
 
-		void wait_frontend_load()
+		void waittil_frontend_load()
 		{
 			while (game::GetDvarInt("introscreen") == 0)
 			{
@@ -32,9 +32,8 @@ namespace t5m
 			}
 		}
 
-		void external_debug_console()
+		void external_console()
 		{
-			/* external debug console */
 			if (AllocConsole())
 			{
 				freopen("CONOUT$", "w", stdout);
@@ -61,7 +60,7 @@ namespace t5m
 			setvbuf(stdout, nullptr, _IONBF, 0);
 
 #if T5M_DEBUG == 1
-			external_debug_console();
+			external_console();
 #endif
 			bool is_mp = *reinterpret_cast<int*>(0x401337) == 0x281488C0; // hah 1337
 
@@ -90,7 +89,7 @@ namespace t5m
 			}
 
 			// wait til intro cutscene complete
-			wait_frontend_load();
+			waittil_frontend_load();
 
 			// load game fonts
 			game::init_fonts();

@@ -35,8 +35,4 @@ namespace scheduler
 	void once(const std::function<void()>& callback, pipeline type,
 		std::chrono::milliseconds delay = std::chrono::milliseconds(0)
 	);
-	
-	void on_game_initialized(const std::function<void()>& callback, pipeline type,
-		std::chrono::milliseconds delay = std::chrono::milliseconds(0)
-	);
 }

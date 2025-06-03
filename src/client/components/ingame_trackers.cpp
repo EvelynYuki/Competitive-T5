@@ -6,7 +6,7 @@
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
 
-namespace debug_text
+namespace ingame_trackers
 {
 	namespace
 	{
@@ -34,7 +34,7 @@ namespace debug_text
 				case 15: return 1.7f; // 1768x992
 				case 16: return 1.7f; // 1920x1080
 
-				default: return 1.2f; // this scale looks the best
+				default: return 1.7f; // this scale looks the best
 			}
 		}
 		
@@ -47,8 +47,10 @@ namespace debug_text
 #endif
 
 			y += 13.5f;
-			std::string clays_text = game::label_text(std::to_string(clays), "clays/betties");
-			game::draw_centered_text(clays_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			std::string clays_text = game::label_text(std::to_string(clays),
+				"clays/betties");
+			game::draw_centered_text(clays_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			return y;
 		}
@@ -64,14 +66,18 @@ namespace debug_text
 			box_hits_left = 99999;
 #endif
 
-			std::string vars_text = game::label_text(std::to_string(used_vars) + "/" + std::to_string(VAR_MAX), "taken vars");
-			std::string hits_text = game::label_text(std::to_string(box_hits_left), "box hits left");
+			std::string vars_text = game::label_text(std::to_string(used_vars) +
+				"/" + std::to_string(VAR_MAX), "taken vars");
+			std::string hits_text = game::label_text(std::to_string(box_hits_left),
+				"box hits left");
 
 			y += 13.5f;
-			game::draw_centered_text(vars_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			game::draw_centered_text(vars_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			y += 13.5f;
-			game::draw_centered_text(hits_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			game::draw_centered_text(hits_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			return y;
 		}
@@ -86,13 +92,17 @@ namespace debug_text
 
 			// entity counter
 			y += 13.5f;
-			std::string entities_text = game::label_text(std::to_string(snap_entities) + "/2147483647", "snap_entities");
-			game::draw_centered_text(entities_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			std::string entities_text = game::label_text(std::to_string(snap_entities)
+				+ "/2147483647", "snap_entities");
+			game::draw_centered_text(entities_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			// reset time estimate
 			y += 13.5f;
-			std::string estimate_text = game::label_text(game::time_til_reset(), "time til reset");
-			game::draw_centered_text(estimate_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			std::string estimate_text = game::label_text(game::time_til_reset(),
+				"time til reset");
+			game::draw_centered_text(estimate_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			return y;
 		}
@@ -109,7 +119,8 @@ namespace debug_text
 			y += 13.5f;
 			std::string g_spawn_text = game::label_text(std::to_string(num_entities) +
 				"/" + std::to_string(max_entities), "g_spawn");
-			game::draw_centered_text(g_spawn_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			game::draw_centered_text(g_spawn_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			return y;
 		}
@@ -124,8 +135,10 @@ namespace debug_text
 
 			// set the text
 			y += 13.5f;
-			std::string frame_time_text = game::label_text(std::to_string(com_frameTime) + "/2147483647", "frame time");
-			game::draw_centered_text(frame_time_text.c_str(), game::smallDevFont, x, y, scale, color, false);
+			std::string frame_time_text = game::label_text(std::to_string(com_frameTime)
+				+ "/2147483647", "frame time");
+			game::draw_centered_text(frame_time_text.c_str(), game::smallDevFont,
+				x, y, scale, color, false);
 
 			return y;
 		}
@@ -200,4 +213,4 @@ namespace debug_text
 	};
 }
 
-REGISTER_COMPONENT(debug_text::component)
+REGISTER_COMPONENT(ingame_trackers::component)

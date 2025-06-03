@@ -28,7 +28,6 @@ namespace sound_monitor
             }
         }
 
-        // vox_plr_0_nomoney_2
         void add_listener(std::string sound_name, std::function<void()> callback)
         {
             std::lock_guard lock(listener_mutex);

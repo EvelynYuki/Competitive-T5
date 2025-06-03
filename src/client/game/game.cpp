@@ -119,66 +119,23 @@ namespace game
 		draw_text(text, font, x, y, scale, color, shadow);
 	}
 
-	float CG_CornerDebugPrint(
-		float x,
+	float draw_corner_text(
 		float y,
-		const char* text,
-		const char* label
+		const char* text
 	)
 	{
-		int delta;
-		int textDelta;
-		int yDelta;
-		int labelDelta;
-
-		float color[4] = { 1.0f, 1.0f, 1.0f, 0.8f };
-		game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
-		game::dvar_t* cg_drawFPSLabels = game::GetDvar("cg_drawFPSLabels");
 		float scale = 0.75f;
-		float label_width = game::R_TextWidth(label, 0, game::smallDevFont) * scale;
+		float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
+		
+		game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
+		game::dvar_t* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
 
-		if (cg_drawFPSLabels->current.enabled)
-		{
-			textDelta = CG_DrawDevString(
-				scrPlaceFull,
-				x - label_width,
-				y,
-				scale,
-				scale,
-				text,
-				color,
-				6,
-				smallDevFont
-			);
-			labelDelta = CG_DrawDevString(
-				scrPlaceFull,
-				x - label_width,
-				y,
-				scale,
-				scale,
-				label,
-				color,
-				5,
-				smallDevFont
-			);
+		// base the x off the screen placement and debug corner offset
+		float x = (float)(scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0])
+			+ cg_debugInfoCornerOffset->current.value;
 
-			if (textDelta < labelDelta)
-			{
-				delta = labelDelta;
-			}
-			else
-			{
-				delta = textDelta;
-			}
-
-			yDelta = delta;
-		}
-		else
-		{
-			yDelta = CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, smallDevFont);
-		}
-
-		return (float)yDelta * scale;
+		// draw the text
+		return CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, smallDevFont) * scale;
 	}
 
 	int get_free_variables()

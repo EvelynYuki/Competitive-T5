@@ -55,11 +55,9 @@ namespace game
 	void draw_centered_text(const char* text, Font_s* font, float x, float y,
 		float scale, const float color[4], bool shadow);
 
-	float CG_CornerDebugPrint(
-		float x,
+	float draw_corner_text(
 		float y,
-		const char* text,
-		const char* label
+		const char* text
 	);
 
 	// internal game data

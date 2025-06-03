@@ -95,7 +95,7 @@ namespace game_identifier
 			const float x = *game::WindowWidth - 100;
 			const float y = 32.0f;
 			float scale = 0.70f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			float color[4] = { 1.0f, 1.0f, 1.0f, 0.5f };
 			game::draw_centered_text(identifier.c_str(), game::smallFont, x, y, scale, color, true);
 		}
 

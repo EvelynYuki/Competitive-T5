@@ -29,7 +29,7 @@ namespace watermark
 			const float y = 32.0f;
 			float scale = 0.80f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_text(T5M_WATERMARK_SHORT, game::smallFont, x, y, scale, color, true);
+			game::draw_text(T5M_WATERMARK_SHORT, game::fonts::smallFont, x, y, scale, color, true);
 		}
 	}
 

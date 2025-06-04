@@ -172,8 +172,8 @@ namespace round_timer
             float scale = scale_value;
             float ms_scale = 0.85f * scale_value;
             float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-            game::Font_s* font = game::bigDevFont;
 
+            game::Font_s* font = game::fonts::bigDevFont;
             if (!font)
             {
                 return;

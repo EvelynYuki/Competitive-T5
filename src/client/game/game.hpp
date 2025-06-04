@@ -35,12 +35,16 @@ namespace game
 		}
 	};
 
-	extern Font_s* bigDevFont;
-	extern Font_s* smallDevFont;
-	extern Font_s* extraBigFont;
-	extern Font_s* bigFont;
-	extern Font_s* boldFont;
-	extern Font_s* smallFont;
+	namespace fonts
+	{
+		extern Font_s* bigDevFont;
+		extern Font_s* smallDevFont;
+		extern Font_s* extraBigFont;
+		extern Font_s* bigFont;
+		extern Font_s* boldFont;
+		extern Font_s* smallFont;
+		extern Font_s* normalFont;
+	}
 
 	void init_fonts();
 
@@ -50,9 +54,6 @@ namespace game
 	std::string label_text(std::string text, std::string label);
 
 	void draw_text(const char* text, Font_s* font, float x, float y,
-		float scale, const float color[4], bool shadow);
-
-	void draw_centered_text(const char* text, Font_s* font, float x, float y,
 		float scale, const float color[4], bool shadow);
 
 	float draw_corner_text(

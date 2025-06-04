@@ -7,12 +7,16 @@
 
 namespace game
 {
-	Font_s* bigDevFont = nullptr;
-	Font_s* smallDevFont = nullptr;
-	Font_s* extraBigFont = nullptr;
-	Font_s* bigFont = nullptr;
-	Font_s* boldFont = nullptr;
-	Font_s* smallFont = nullptr;
+	namespace fonts
+	{
+		Font_s* bigDevFont = nullptr;
+		Font_s* smallDevFont = nullptr;
+		Font_s* extraBigFont = nullptr;
+		Font_s* bigFont = nullptr;
+		Font_s* boldFont = nullptr;
+		Font_s* smallFont = nullptr;
+		Font_s* normalFont = nullptr;
+	}
 
 	namespace
 	{
@@ -31,12 +35,13 @@ namespace game
 
 	void init_fonts()
 	{
-		bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);
-		smallDevFont = R_RegisterFont("fonts/smallDevFont", 1);
-		extraBigFont = R_RegisterFont("fonts/extrabigfont", 1);
-		bigFont = R_RegisterFont("fonts/bigfont", 1);
-		boldFont = R_RegisterFont("fonts/boldfont", 1);
-		smallFont = R_RegisterFont("fonts/smallfont", 1);
+		fonts::bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);
+		fonts::smallDevFont = R_RegisterFont("fonts/smallDevFont", 1);
+		fonts::extraBigFont = R_RegisterFont("fonts/extrabigfont", 1);
+		fonts::bigFont = R_RegisterFont("fonts/bigfont", 1);
+		fonts::boldFont = R_RegisterFont("fonts/boldfont", 1);
+		fonts::smallFont = R_RegisterFont("fonts/smallfont", 1);
+		fonts::normalFont = R_RegisterFont("fonts/normalfont", 1);
 	}
 
 	float get_str_width(const char* text, float scale)
@@ -112,13 +117,6 @@ namespace game
 		}
 	}
 
-	void draw_centered_text(const char* text, Font_s* font, float x, float y,
-		float scale, const float color[4], bool shadow)
-	{
-		x -= get_str_width(text, scale);
-		draw_text(text, font, x, y, scale, color, shadow);
-	}
-
 	float draw_corner_text(
 		float y,
 		const char* text
@@ -135,7 +133,7 @@ namespace game
 			+ cg_debugInfoCornerOffset->current.value;
 
 		// draw the text
-		return CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, smallDevFont) * scale;
+		return CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, fonts::smallDevFont) * scale;
 	}
 
 	int get_free_variables()

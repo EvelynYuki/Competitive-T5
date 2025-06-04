@@ -92,11 +92,20 @@ namespace game_identifier
 				+ "-"
 				+ std::to_string(get_unix_timestamp());
 
-			const float x = *game::WindowWidth - 100;
-			const float y = 32.0f;
+			game::Font_s* font = game::fonts::smallFont;
+			if (!font)
+			{
+				return;
+			}
+
+			const char* text = identifier.c_str();
+			int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);;
+			float x = *game::WindowWidth - text_width - 100;
+			float y = 32.0f;
 			float scale = 0.70f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.5f };
-			game::draw_centered_text(identifier.c_str(), game::smallFont, x, y, scale, color, true);
+
+			game::draw_text(text, font, x, y, scale, color, true);
 		}
 
 		void draw_cheats_identifier()
@@ -106,11 +115,17 @@ namespace game_identifier
 				return;
 			}
 
-			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, game::smallFont) - 3;
+			game::Font_s* font = game::fonts::smallFont;
+			if (!font)
+			{
+				return;
+			}
+
+			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, font) - 3;
 			const float y = 35.0f;
 			float scale = 0.90f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 0.5f };
-			game::draw_text("*", game::smallFont, x, y, scale, color, true);
+			game::draw_text("*", font, x, y, scale, color, true);
 		}
 	}
 

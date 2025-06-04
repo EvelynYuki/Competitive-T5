@@ -8,11 +8,10 @@
 // splice prevention
 namespace game_identifier
 {
-	bool map_loaded = false;
-
 	std::string unique_id = "";
 	std::string map_load_time = "";
-
+	int last_level_time = 0;
+	bool map_loaded = false;
 	bool draw_cheats = false;
 
 	namespace
@@ -55,27 +54,23 @@ namespace game_identifier
 
 		void update_identifier()
 		{
-			// current level time
-			int ticks = *game::G_LevelTime;
-
-			// check for level time changes
-			if (ticks == 0)
-			{
-				if (map_loaded)
-				{
-					map_loaded = false;
-				}
-			}
-			else if (!map_loaded)
-			{
-				map_loaded = true;
-				refresh_identifier();
-			}
 			// set cheats identifier
-			else if (game::GetDvarInt("sv_cheats") == 1)
+			if (game::GetDvarInt("sv_cheats") == 1)
 			{
 				draw_cheats = true;
 			}
+
+			// refresh identifier on level restart
+			int level_time = *game::G_LevelTime;
+			if (level_time < last_level_time)
+			{
+				last_level_time = level_time;
+				refresh_identifier();
+				return;
+			}
+
+			// set the last level time
+			last_level_time = level_time;
 		}
 
 		void draw_identifier()
@@ -99,11 +94,11 @@ namespace game_identifier
 			}
 
 			const char* text = identifier.c_str();
-			int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);;
-			float x = *game::WindowWidth - text_width - 100;
+			int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);
+			float x = (float)(*game::WindowWidth - (text_width / 2) - 150);
 			float y = 32.0f;
 			float scale = 0.70f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 0.5f };
+			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 
 			game::draw_text(text, font, x, y, scale, color, true);
 		}
@@ -124,7 +119,7 @@ namespace game_identifier
 			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, font) - 3;
 			const float y = 35.0f;
 			float scale = 0.90f;
-			float color[4] = { 1.0f, 1.0f, 0.0f, 0.5f };
+			float color[4] = { 1.0f, 1.0f, 0.0f, 0.3f };
 			game::draw_text("*", font, x, y, scale, color, true);
 		}
 	}

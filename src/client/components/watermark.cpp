@@ -13,7 +13,7 @@ namespace watermark
 		{
 			// console prefix
 			char buffer[1025];
-			snprintf(buffer, sizeof(buffer), "%s %s> ", T5M_WATERMARK_SHORT, T5M_CONSOLE_PREFIX);
+			snprintf(buffer, sizeof(buffer), "%s %s > ", T5M_WATERMARK_SHORT, T5M_CONSOLE_PREFIX);
 			utils::memory::patch_string(0xA20774, buffer);
 
 			// window title

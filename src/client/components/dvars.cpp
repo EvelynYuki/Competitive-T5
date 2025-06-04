@@ -34,7 +34,7 @@ namespace dvars
 			game::RegisterDvarInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws an automatic game timer.");
 
-			game::RegisterDvarInt("cg_gameTimerShadow", 0, 0, 1, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_gameTimerShadow", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws a text shadow behind the game timer.");
 
 			game::RegisterDvarString("cg_gameTimerFont", "Large Debug", DVAR_ARCHIVE,
@@ -52,14 +52,19 @@ namespace dvars
 			game::RegisterDvarInt("cg_gameTimerY", 50, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the game timer.");
 
-			game::RegisterDvarFloat("cg_gameTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Game timer red.");
-			game::RegisterDvarFloat("cg_gameTimerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Game timer green.");
-			game::RegisterDvarFloat("cg_gameTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Game timer blue.");
+			game::RegisterDvarFloat("cg_gameTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Game timer red.");
+
+			game::RegisterDvarFloat("cg_gameTimerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Game timer green.");
+
+			game::RegisterDvarFloat("cg_gameTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Game timer blue.");
 
 			game::RegisterDvarInt("cg_drawRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic round timer. Disabled on Moon.");
 
-			game::RegisterDvarInt("cg_roundTimerShadow", 0, 0, 1, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_roundTimerShadow", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws a text shadow behind the round timer.");
 
 			game::RegisterDvarString("cg_roundTimerFont", "Large Debug", DVAR_ARCHIVE,
@@ -77,9 +82,14 @@ namespace dvars
 			game::RegisterDvarInt("cg_roundTimerY", 75, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the round timer.");
 
-			game::RegisterDvarFloat("cg_roundTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Round timer red.");
-			game::RegisterDvarFloat("cg_roundTimerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Round timer green.");
-			game::RegisterDvarFloat("cg_roundTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Round timer blue.");
+			game::RegisterDvarFloat("cg_roundTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Round timer red.");
+
+			game::RegisterDvarFloat("cg_roundTimerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Round timer green.");
+
+			game::RegisterDvarFloat("cg_roundTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Round timer blue.");
 
 			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,
 				"Changes the backspeed values to match console.");

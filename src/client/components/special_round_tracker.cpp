@@ -42,6 +42,7 @@ namespace special_round_tracker
 		}
 
 		int index = 0;
+		int total = static_cast<int>(special_rounds.size());
 		for (int sr : special_rounds)
 		{
 			// get information about the round
@@ -52,6 +53,12 @@ namespace special_round_tracker
 			if (missed)
 			{
 				round_str += "*";
+			}
+
+			// add comma after
+			if (index < total - 1)
+			{
+				round_str += ",";
 			}
 
 			// draw the round

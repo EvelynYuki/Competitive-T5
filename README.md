@@ -2,7 +2,7 @@
 
 A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
 
-# [Download (r1142)](https://gitlab.com/-/project/69669518/uploads/dfbf4eca86ad83584b9c7fd08b95847b/steam_api.dll)
+# [Download (r1177)](https://gitlab.com/-/project/69669518/uploads/e2d74a5a38f1ca85065efb664623ec6c/steam_api.dll)
 
 # Installing
 1. Download the `steam_api.dll` file from the download button above.
@@ -20,7 +20,7 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Fixed the aspect ratio on ultrawide monitors.
 - In-Game overlay, can be used to change settings of each feature within the mod.
 - You can now change your in-game name using the `name` dvar.
-- Game identifier - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
+- Game Identifier - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
 	- Map load Unix timestamp
 	- Random Unique ID, re-generated every map-load/restart
 	- Current Unix timestamp

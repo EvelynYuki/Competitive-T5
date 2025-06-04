@@ -43,6 +43,7 @@ namespace overlay
 
 				switch (uMsg)
 				{
+					case WM_MOUSEWHEEL:
 					case WM_LBUTTONDOWN:
 					case WM_LBUTTONUP:
 					case WM_RBUTTONDOWN:

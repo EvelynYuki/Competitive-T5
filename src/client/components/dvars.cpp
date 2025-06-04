@@ -8,8 +8,6 @@ namespace dvars
 {
 	namespace
 	{
-		std::vector<const char*> protected_dvars = {};
-
 		void register_custom_dvars()
 		{
 			game::RegisterDvarInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE,
@@ -84,7 +82,6 @@ namespace dvars
 			}
 
 			game::add_dvar_flags(dvar, DVAR_CHEAT);
-			protected_dvars.push_back(dvar_name);
 		}
 
 		void protect_vanilla_dvars()

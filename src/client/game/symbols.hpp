@@ -41,18 +41,19 @@ namespace game
 	WEAK symbol<unsigned int __cdecl(const char*)> GetDvarInt{ 0x636670 };
 	WEAK symbol<const char* __cdecl(const char*)> GetDvarString{ 0x57FF80 };
 	WEAK symbol<bool __cdecl(const char*)> GetDvarBool{ 0x68B030 };
-	WEAK symbol<double __cdecl(const char*)> GetDvarDouble{ 0x561EB0 };
+	WEAK symbol<double __cdecl(const char*)> GetDvarFloat{ 0x561EB0 };
 
 	// Dvar value setters
 	WEAK symbol<void __cdecl(const char*, int)> SetDvarInt{ 0x500100 };
 	WEAK symbol<void __cdecl(const char*, const char*)> SetDvarString{ 0x666F30 };
 	WEAK symbol<void __cdecl(dvar_t*, bool)> SetDvarBool{ 0x4B0C10 };
 	WEAK symbol<void __cdecl(dvar_t*, float)> SetDvarFloat{ 0x61F7A9 };
+	WEAK symbol<void __cdecl(const char*, float)> SetDvarFloatByName{ 0x441470 };
 	WEAK symbol<void __cdecl(bool)> SetDvarInAutoExec{ 0x53D190 };
 
 	WEAK symbol<dvar_t* __cdecl(const char*,
-		const char*,
-		DvarSetSource,
+		const char* dvar_name,
+		DvarSetSource source,
 		unsigned int flags
 	)> SetDvarFromStringByNameFromSource{ 0x426820 };
 

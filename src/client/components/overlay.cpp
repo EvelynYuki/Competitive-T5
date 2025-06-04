@@ -227,10 +227,10 @@ namespace overlay
 			ImVec4* colors = style.Colors;
 
 			// dark gray shades
-			float alpha = 0.75f;
+			float alpha = 0.80f;
 			ImVec4 bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
-			ImVec4 bg_medium = ImVec4(0.10f, 0.10f, 0.10f, alpha);
-			ImVec4 bg_light = ImVec4(0.20f, 0.20f, 0.20f, alpha);
+			ImVec4 bg_medium = ImVec4(0.15f, 0.15f, 0.15f, alpha);
+			ImVec4 bg_light = ImVec4(0.25f, 0.25f, 0.25f, alpha);
 			ImVec4 accent = ImVec4(0.30f, 0.30f, 0.30f, alpha);
 			ImVec4 white = ImVec4(1.00f, 1.00f, 1.00f, alpha);
 			ImVec4 mid_white = ImVec4(0.55f, 0.55f, 0.55f, alpha);
@@ -244,9 +244,9 @@ namespace overlay
 			colors[ImGuiCol_Border] = bg_light;
 
 			// title bars
-			colors[ImGuiCol_TitleBg] = bg_darker;
+			colors[ImGuiCol_TitleBg] = bg_dark;
 			colors[ImGuiCol_TitleBgActive] = bg_medium;
-			colors[ImGuiCol_TitleBgCollapsed] = bg_darker;
+			colors[ImGuiCol_TitleBgCollapsed] = bg_dark;
 
 			// tabs
 			colors[ImGuiCol_Tab] = bg_medium;
@@ -310,6 +310,7 @@ namespace overlay
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
 			bool changed = ImGui::SliderInt((std::string("##Slider_") + dvar_name).c_str(), &value, min, max);
 			ImGui::PopItemWidth();
+			ImGui::SameLine();
 
 			// input directly below
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
@@ -352,12 +353,13 @@ namespace overlay
 
 			// slider
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			bool changed = ImGui::SliderFloat((std::string("##Slider_") + dvar_name).c_str(), &value, min, max);
+			bool changed = ImGui::SliderFloat((std::string("##Slider_") + dvar_name).c_str(), &value, min, max, "%.2f");
 			ImGui::PopItemWidth();
 
 			// input directly below
+			ImGui::SameLine();
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			changed |= ImGui::InputFloat((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast);
+			changed |= ImGui::InputFloat((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast, "%.2f");
 			ImGui::PopItemWidth();
 
 			if (changed && value != original)
@@ -419,45 +421,94 @@ namespace overlay
 
 		void draw_timer_settings(int window_width, int window_height)
 		{
+			ImGui::Text("Game Timer Settings");
+			ImGui::Separator();
+			ImGui::Spacing();
+
 			// game timer toggle
-			bool draw_game_timer = game::GetDvarInt("cg_drawTimer");
-			if (ImGui::Checkbox("Draw Game Timer", &draw_game_timer))
+			bool draw_game_timer = game::GetDvarInt("cg_drawGameTimer");
+			if (ImGui::Checkbox("Enabled##draw_game_timer", &draw_game_timer))
 			{
-				game::SetDvarInt("cg_drawTimer", draw_game_timer ? 1 : 0);
+				game::SetDvarInt("cg_drawGameTimer", draw_game_timer ? 1 : 0);
 			}
 
 			if (draw_game_timer)
 			{
-				// game timer orientation
-				const char* values[] = { "left", "right", "center" };
-				dvar_combo("Draw Orientation", "cg_timerOrientation", values, IM_ARRAYSIZE(values));
+				// game timer shadow
+				bool game_timer_shadow = game::GetDvarInt("cg_gameTimerShadow");
+				if (ImGui::Checkbox("Text Shadow##game_timer_shadow", &game_timer_shadow))
+				{
+					game::SetDvarInt("cg_gameTimerShadow", game_timer_shadow ? 1 : 0);
+				}
 
-				// game timer x
-				dvar_int_slider("X Position", "cg_timerX", 0, window_width);
+				// game timer font
+				const char* fonts[] =
+				{ 
+					"Large Debug", "Small Debug",
+					"Extra Large", "Large", "Bold", "Normal", "Small"
+				};
+				dvar_combo("Font", "cg_gameTimerFont", fonts, IM_ARRAYSIZE(fonts));
 
-				// game timer y
-				dvar_int_slider("Y Position", "cg_timerY", 0, window_height);
+				// game timer anchor
+				const char* anchors[] = { "Left", "Right", "Center" };
+				dvar_combo("Anchor", "cg_gameTimerAnchor", anchors, IM_ARRAYSIZE(anchors));
 
 				// scale
-				dvar_float_slider("Scale", "cg_timerScale", 0.5f, 2.0f, 0.1f, 0.5f);
+				dvar_float_slider("Scale", "cg_gameTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
 
+				// game timer x
+				dvar_int_slider("X Position", "cg_gameTimerX", 0, window_width);
+
+				// game timer y
+				dvar_int_slider("Y Position", "cg_gameTimerY", 0, window_height);
+
+				// game timer color
 				ImGui::Spacing();
+				ImGui::Text("Color");
+
+				static float color[3] = { 1.0f, 1.0f, 1.0f };
+				if (ImGui::ColorEdit3("##game_timer_color", color))
+				{
+					game::SetDvarFloatByName("cg_gameTimerColorR", color[0]);
+					game::SetDvarFloatByName("cg_gameTimerColorG", color[1]);
+					game::SetDvarFloatByName("cg_gameTimerColorB", color[2]);
+				}
 			}
 
+			ImGui::Text("Round Timer Settings");
+			ImGui::Separator();
 			ImGui::Spacing();
 
 			// round timer toggle
 			bool draw_round_timer = game::GetDvarInt("cg_drawRoundTimer");
-			if (ImGui::Checkbox("Draw Round Timer", &draw_round_timer))
+			if (ImGui::Checkbox("Enabled##draw_round_timer", &draw_round_timer))
 			{
 				game::SetDvarInt("cg_drawRoundTimer", draw_round_timer ? 1 : 0);
 			}
 
 			if (draw_round_timer)
 			{
-				// round timer orientation
-				const char* values[] = { "left", "right", "center" };
-				dvar_combo("Draw Orientation", "cg_roundTimerOrientation", values, IM_ARRAYSIZE(values));
+				// round timer shadow
+				bool round_timer_shadow = game::GetDvarInt("cg_roundTimerShadow");
+				if (ImGui::Checkbox("Text Shadow##round_timer_shadow", &round_timer_shadow))
+				{
+					game::SetDvarInt("cg_roundTimerShadow", round_timer_shadow ? 1 : 0);
+				}
+
+				// round timer font
+				const char* fonts[] =
+				{
+					"Large Debug", "Small Debug",
+					"Extra Large", "Large", "Bold", "Normal", "Small"
+				};
+				dvar_combo("Font", "cg_roundTimerFont", fonts, IM_ARRAYSIZE(fonts));
+
+				// round timer anchor
+				const char* anchors[] = { "Left", "Right", "Center" };
+				dvar_combo("Anchor", "cg_roundTimerAnchor", anchors, IM_ARRAYSIZE(anchors));
+
+				// scale
+				dvar_float_slider("Scale", "cg_roundTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
 
 				// x coords
 				dvar_int_slider("X Position", "cg_roundTimerX", 0, window_width);
@@ -465,15 +516,29 @@ namespace overlay
 				// y coords
 				dvar_int_slider("Y Position", "cg_roundTimerY", 0, window_height);
 
-				// scale
-				dvar_float_slider("Scale", "cg_roundTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
-
+				// round timer color
 				ImGui::Spacing();
+				ImGui::Text("Color");
+
+				static float color[3] = { 1.0f, 1.0f, 1.0f };
+				if (ImGui::ColorEdit3("##round_timer_color", color))
+				{
+					game::SetDvarFloatByName("cg_roundTimerColorR", color[0]);
+					game::SetDvarFloatByName("cg_roundTimerColorG", color[1]);
+					game::SetDvarFloatByName("cg_roundTimerColorB", color[2]);
+				}
 			}
 		}
 
 		void draw_tracker_settings(int window_width, int window_height)
 		{
+			// allow labels to be inverted
+			bool reverse_labels = game::GetDvarInt("cg_reverseLabels");
+			if (ImGui::Checkbox("Reverse Labels", &reverse_labels))
+			{
+				game::SetDvarInt("cg_reverseLabels", reverse_labels ? 1 : 0);
+			}
+
 			// vanilla fps counter
 			bool draw_fps = game::GetDvarInt("cg_drawFPS");
 			if (ImGui::Checkbox("FPS Counter", &draw_fps))
@@ -570,7 +635,7 @@ namespace overlay
 			int window_height = *game::WindowHeight;
 
 			// calculate size relative to the window
-			float size = 0.5f;
+			float size = 0.75f;
 			float overlay_width = window_width * size;
 			float overlay_height = window_height * size;
 
@@ -578,8 +643,8 @@ namespace overlay
 
 			// center position
 			ImVec2 center_pos = ImVec2(
-				(window_width - overlay_width) * size,
-				(window_height - overlay_height) * size
+				(window_width - overlay_width) * 0.5f,
+				(window_height - overlay_height) * 0.5f
 			);
 
 			ImGui::SetNextWindowSize(overlay_size, ImGuiCond_Always);
@@ -601,7 +666,7 @@ namespace overlay
 			if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
 			{
 				// general settings tab
-				if (ImGui::BeginTabItem("General Settings"))
+				if (ImGui::BeginTabItem("General"))
 				{
 					ImGui::Spacing();
 					draw_general_settings(static_cast<float>(window_width), static_cast<float>(window_height));
@@ -609,7 +674,7 @@ namespace overlay
 				}
 
 				// game and round timer settings
-				if (ImGui::BeginTabItem("Timer Settings"))
+				if (ImGui::BeginTabItem("Timers"))
 				{
 					ImGui::Spacing();
 					draw_timer_settings(static_cast<float>(window_width), static_cast<float>(window_height));
@@ -617,7 +682,7 @@ namespace overlay
 				}
 
 				// ingame trackers
-				if (ImGui::BeginTabItem("In-Game Trackers"))
+				if (ImGui::BeginTabItem("Trackers"))
 				{
 					ImGui::Spacing();
 					draw_tracker_settings(static_cast<float>(window_width), static_cast<float>(window_height));
@@ -638,7 +703,8 @@ namespace overlay
 				ImGui::EndTabBar();
 			}
 
-			// fix possible getting soft locked?
+			// closed from title close button
+			// give the game control back
 			if (!show_overlay)
 			{
 				set_overlay_pos = false;
@@ -706,17 +772,42 @@ namespace overlay
 		}
 
 		bool window_selected = false;
+		BOOL CALLBACK EnumWindowsProc(HWND hwnd, LPARAM lParam)
+		{
+			DWORD window_pid = 0;
+			GetWindowThreadProcessId(hwnd, &window_pid);
+
+			if (window_pid == GetCurrentProcessId())
+			{
+				wchar_t title[256];
+				GetWindowTextW(hwnd, title, sizeof(title) / sizeof(wchar_t));
+
+				// make sure its not the debug console
+				if (wcscmp(title, L"" T5M_WINDOW_TITLE) == 0)
+				{
+					*reinterpret_cast<HWND*>(lParam) = hwnd;
+					return FALSE;
+				}
+			}
+
+			return TRUE;
+		}
+
 		void init_overlay()
 		{
 			while (!window_selected)
 			{
-				DWORD ForegroundWindowProcessID;
-				GetWindowThreadProcessId(GetForegroundWindow(), &ForegroundWindowProcessID);
+				HWND hwnd = nullptr;
+				EnumWindows(EnumWindowsProc, reinterpret_cast<LPARAM>(&hwnd));
 
-				if (GetCurrentProcessId() == ForegroundWindowProcessID)
+				if (hwnd)
 				{
-					game_window = GetForegroundWindow();
+					game_window = hwnd;
 					window_selected = true;
+				}
+				else
+				{
+					Sleep(100);
 				}
 			}
 		}

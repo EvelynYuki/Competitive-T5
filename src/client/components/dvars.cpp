@@ -31,26 +31,45 @@ namespace dvars
 			game::RegisterDvarInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE,
 				"Draws current frame time for the 25 day black screen.");
 
-			game::RegisterDvarInt("cg_drawTimer", 1, 0, 1, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws an automatic game timer.");
 
-			game::RegisterDvarString("cg_timerOrientation", "left", DVAR_ARCHIVE,
-				"The draw orientation of the game timer.");
+			game::RegisterDvarInt("cg_gameTimerShadow", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws a text shadow behind the game timer.");
 
-			game::RegisterDvarInt("cg_timerX", 5, 0, 1280, DVAR_ARCHIVE,
-				"The X position of the game timer.");
+			game::RegisterDvarString("cg_gameTimerFont", "Large Debug", DVAR_ARCHIVE,
+				"The font used for the game timer.");
 
-			game::RegisterDvarInt("cg_timerY", 50, 0, 720, DVAR_ARCHIVE,
-				"The Y position of the game timer.");
-
-			game::RegisterDvarFloat("cg_timerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
+			game::RegisterDvarFloat("cg_gameTimerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the game timer.");
 
-			game::RegisterDvarInt("cg_drawRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
-				"Draw an automatic round timer. This gets disabled on Moon.");
+			game::RegisterDvarString("cg_gameTimerAnchor", "left", DVAR_ARCHIVE,
+				"Where the game timer starts drawing from.");
 
-			game::RegisterDvarString("cg_roundTimerOrientation", "left", DVAR_ARCHIVE,
-				"The draw orientation of the round timer.");
+			game::RegisterDvarInt("cg_gameTimerX", 5, 0, 1280, DVAR_ARCHIVE,
+				"The X position of the game timer.");
+
+			game::RegisterDvarInt("cg_gameTimerY", 50, 0, 720, DVAR_ARCHIVE,
+				"The Y position of the game timer.");
+
+			game::RegisterDvarFloat("cg_gameTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Game timer red.");
+			game::RegisterDvarFloat("cg_gameTimerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Game timer green.");
+			game::RegisterDvarFloat("cg_gameTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Game timer blue.");
+
+			game::RegisterDvarInt("cg_drawRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
+				"Draw an automatic round timer. Disabled on Moon.");
+
+			game::RegisterDvarInt("cg_roundTimerShadow", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws a text shadow behind the round timer.");
+
+			game::RegisterDvarString("cg_roundTimerFont", "Large Debug", DVAR_ARCHIVE,
+				"The font used for the round timer.");
+
+			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
+				"The scale of the round timer.");
+
+			game::RegisterDvarString("cg_roundTimerAnchor", "left", DVAR_ARCHIVE,
+				"Where the round timer starts drawing from.");
 
 			game::RegisterDvarInt("cg_roundTimerX", 5, 0, 1280, DVAR_ARCHIVE,
 				"The X position of the round timer.");
@@ -58,11 +77,12 @@ namespace dvars
 			game::RegisterDvarInt("cg_roundTimerY", 75, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the round timer.");
 
-			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
-				"The scale of the round timer.");
+			game::RegisterDvarFloat("cg_roundTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Round timer red.");
+			game::RegisterDvarFloat("cg_roundTimerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Round timer green.");
+			game::RegisterDvarFloat("cg_roundTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE, "Round timer blue.");
 
 			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,
-				"Toggles fixed backspeed to match Xbox 360/PS3.");
+				"Changes the backspeed values to match console.");
 
 			game::RegisterDvarInt("cg_alwaysDempsey", 0, 0, 1, DVAR_ARCHIVE,
 				"Toggles setting your character to the first one on every map.");

@@ -171,9 +171,17 @@ namespace round_timer
             float base_y = dvar_y->current.integer;
             float scale = scale_value;
             float ms_scale = 0.85f * scale_value;
-            float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 
-            game::Font_s* font = game::fonts::bigDevFont;
+            float r = game::GetDvarFloat("cg_roundTimerColorR");
+            float g = game::GetDvarFloat("cg_roundTimerColorG");
+            float b = game::GetDvarFloat("cg_roundTimerColorB");
+            float color[4] = { r, g, b, 1.0f };
+
+            bool shadow = game::GetDvarInt("cg_roundTimerShadow") == 1;
+            float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
+            float shadow_offset = 2.0f;
+
+            game::Font_s* font = game::get_optional_font("cg_roundTimerFont");
             if (!font)
             {
                 return;
@@ -190,19 +198,35 @@ namespace round_timer
                 std::numeric_limits<int>::max(), font) * ms_scale);
             float total_width = time_width + ms_width;
 
-            // update x based on the orientation dvar
-            const char* orientation = game::GetDvarString("cg_roundTimerOrientation");
+            // update x based on the anchor dvar
+            const char* anchor = game::GetDvarString("cg_roundTimerAnchor");
             float draw_x = base_x; // default left aligned
-            if (utils::string::compare(orientation, "right"))
+            if (utils::string::compare(anchor, "Right"))
             {
                 draw_x = base_x - (time_width + ms_width);
             }
-            else if (utils::string::compare(orientation, "center"))
+            else if (utils::string::compare(anchor, "Center"))
             {
                 draw_x = base_x - (total_width / 2.0f);
             }
 
             // main round time
+            if (shadow)
+            {
+                game::R_AddCmdDrawText(
+                    round_time.c_str(),
+                    std::numeric_limits<int>::max(),
+                    font,
+                    draw_x + shadow_offset,
+                    (base_y * scale) + shadow_offset,
+                    scale,
+                    scale,
+                    0.0,
+                    shadow_color,
+                    0
+                );
+            }
+
             game::R_AddCmdDrawText(
                 round_time.c_str(),
                 std::numeric_limits<int>::max(),
@@ -218,12 +242,28 @@ namespace round_timer
 
             // round time milliseconds, slightly smaller
             float ms_draw_x = draw_x + time_width;
+            if (shadow)
+            {
+                game::R_AddCmdDrawText(
+                    round_ms.c_str(),
+                    std::numeric_limits<int>::max(),
+                    font,
+                    ms_draw_x + shadow_offset,
+                    (base_y * scale) - 1 + shadow_offset,
+                    ms_scale,
+                    ms_scale,
+                    0.0,
+                    shadow_color,
+                    0
+                );
+            }
+
             game::R_AddCmdDrawText(
                 round_ms.c_str(),
                 std::numeric_limits<int>::max(),
                 font,
                 ms_draw_x,
-                (base_y - 1) * scale,
+                (base_y * scale) - 1,
                 ms_scale,
                 ms_scale,
                 0.0,

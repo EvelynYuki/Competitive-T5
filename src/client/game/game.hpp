@@ -42,8 +42,8 @@ namespace game
 		extern Font_s* extraBigFont;
 		extern Font_s* bigFont;
 		extern Font_s* boldFont;
-		extern Font_s* smallFont;
 		extern Font_s* normalFont;
+		extern Font_s* smallFont;
 	}
 
 	void init_fonts();
@@ -56,6 +56,8 @@ namespace game
 
 	float draw_corner_text(float y, const char* text);
 
+	Font_s* get_optional_font(const char* dvar_name);
+
 	// internal game data
 	int get_free_variables();
 	int get_num_ents();
@@ -67,7 +69,6 @@ namespace game
 
 	bool add_dvar_flags(dvar_t* dvar, int flags_to_add);
 	bool remove_dvar_flags(dvar_t* dvar, int flags_to_remove);
-
 	bool in_zombies_map();
 
 	void set_mouse_control(bool state);

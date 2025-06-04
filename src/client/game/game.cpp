@@ -2,6 +2,7 @@
 
 #include "game.hpp"
 
+#include <utils/string.hpp>
 #include <utils/flags.hpp>
 #include <utils/finally.hpp>
 
@@ -14,8 +15,8 @@ namespace game
 		Font_s* extraBigFont = nullptr;
 		Font_s* bigFont = nullptr;
 		Font_s* boldFont = nullptr;
-		Font_s* smallFont = nullptr;
 		Font_s* normalFont = nullptr;
+		Font_s* smallFont = nullptr;
 	}
 
 	namespace
@@ -42,6 +43,43 @@ namespace game
 		fonts::boldFont = R_RegisterFont("fonts/boldfont", 1);
 		fonts::smallFont = R_RegisterFont("fonts/smallfont", 1);
 		fonts::normalFont = R_RegisterFont("fonts/normalfont", 1);
+	}
+
+	Font_s* get_optional_font(const char* dvar_name)
+	{
+		const char* font = GetDvarString(dvar_name);
+
+		if (utils::string::compare(font, "Large Debug"))
+		{
+			return fonts::bigDevFont;
+		}
+		else if (utils::string::compare(font, "Small Debug"))
+		{
+			return fonts::smallDevFont;
+		}
+		else if (utils::string::compare(font, "Extra Large"))
+		{
+			return fonts::extraBigFont;
+		}
+		else if (utils::string::compare(font, "Large"))
+		{
+			return fonts::bigFont;
+		}
+		else if (utils::string::compare(font, "Bold"))
+		{
+			return fonts::boldFont;
+		}
+		else if (utils::string::compare(font, "Normal"))
+		{
+			return fonts::normalFont;
+		}
+		else if (utils::string::compare(font, "Small"))
+		{
+			return fonts::smallFont;
+		}
+
+		// in case they set it to some random garbage
+        return fonts::normalFont;
 	}
 
 	std::string label_text(std::string text, std::string label)
@@ -73,24 +111,10 @@ namespace game
 			return;
 		}
 
-		// draw normal text
-		game::R_AddCmdDrawText(
-			text,
-			std::numeric_limits<int>::max(),
-			font,
-			x,
-			y * scale,
-			scale,
-			scale,
-			0.0,
-			color,
-			0
-		);
-
 		// draw text shadow
 		if (shadow)
 		{
-			float color[4] = { 0.0f, 0.0f, 0.0f, 0.1f };
+			float color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
 			game::R_AddCmdDrawText(
 				text,
 				std::numeric_limits<int>::max(),
@@ -104,6 +128,20 @@ namespace game
 				0
 			);
 		}
+
+		// draw normal text
+		game::R_AddCmdDrawText(
+			text,
+			std::numeric_limits<int>::max(),
+			font,
+			x,
+			y * scale,
+			scale,
+			scale,
+			0.0,
+			color,
+			0
+		);
 	}
 
 	float draw_corner_text(float y, const char* text)

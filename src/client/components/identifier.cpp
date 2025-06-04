@@ -95,7 +95,7 @@ namespace game_identifier
 
 			const char* text = identifier.c_str();
 			int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);
-			float x = (float)(*game::WindowWidth - (text_width / 2) - 150);
+			float x = (float)(*game::WindowWidth - (text_width / 2) - 125);
 			float y = 32.0f;
 			float scale = 0.70f;
 			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };

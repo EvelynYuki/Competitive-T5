@@ -227,14 +227,15 @@ namespace overlay
 			ImVec4* colors = style.Colors;
 
 			// dark gray shades
-			ImVec4 bg_dark = ImVec4(0.05f, 0.05f, 0.05f, 0.85f);
-			ImVec4 bg_medium = ImVec4(0.10f, 0.10f, 0.10f, 0.85f);
-			ImVec4 bg_light = ImVec4(0.20f, 0.20f, 0.20f, 0.85f);
-			ImVec4 accent = ImVec4(0.30f, 0.30f, 0.30f, 0.85f);
-			ImVec4 white = ImVec4(1.00f, 1.00f, 1.00f, 0.85f);
-			ImVec4 mid_white = ImVec4(0.55f, 0.55f, 0.55f, 0.85f);
-			ImVec4 semi_white = ImVec4(0.85f, 0.85f, 0.85f, 0.85f);
-			ImVec4 bg_darker = ImVec4(0.05f, 0.05f, 0.05f, 0.85f);
+			float alpha = 0.75f;
+			ImVec4 bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
+			ImVec4 bg_medium = ImVec4(0.10f, 0.10f, 0.10f, alpha);
+			ImVec4 bg_light = ImVec4(0.20f, 0.20f, 0.20f, alpha);
+			ImVec4 accent = ImVec4(0.30f, 0.30f, 0.30f, alpha);
+			ImVec4 white = ImVec4(1.00f, 1.00f, 1.00f, alpha);
+			ImVec4 mid_white = ImVec4(0.55f, 0.55f, 0.55f, alpha);
+			ImVec4 semi_white = ImVec4(0.85f, 0.85f, 0.85f, alpha);
+			ImVec4 bg_darker = ImVec4(0.05f, 0.05f, 0.05f, alpha);
 
 			// windows
 			colors[ImGuiCol_WindowBg] = bg_dark;

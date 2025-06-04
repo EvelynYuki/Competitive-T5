@@ -343,3 +343,10 @@ VANILLA_DVAR(com_wideScreen, 0x024817A8);
 VANILLA_DVAR(r_reflectionProbeGenerate, 0x03B35038);
 VANILLA_DVAR(r_reflectionProbeGenerateExit, 0x03B3503C);
 VANILLA_DVAR(r_reflectionProbeRegenerateAll, 0x03B20030);
+
+VANILLA_DVAR(aim_automelee_enabled, 0xba62f0);
+VANILLA_DVAR(cg_drawFPS, 0x2f67b68);
+VANILLA_DVAR(cg_drawFPSLabels, 0x2ff6840);
+VANILLA_DVAR(player_backSpeedScale, 0xbcd0dc);
+VANILLA_DVAR(player_strafeSpeedScale, 0xbcd1bc);
+VANILLA_DVAR(cg_debugInfoCornerOffset, 0x2ff6850);

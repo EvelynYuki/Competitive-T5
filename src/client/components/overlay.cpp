@@ -34,29 +34,30 @@ namespace overlay
 		{
 			if (show_overlay)
 			{
-				// let imgui handle window messages
 				if (ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam))
 				{
 					return TRUE;
 				}
 
-				// take away the ability to click in-game menus
-				if (uMsg)
+				ImGuiIO& io = ImGui::GetIO();
+
+				switch (uMsg)
 				{
-					switch (uMsg)
-					{
-					case WM_MOUSEMOVE:
 					case WM_LBUTTONDOWN:
 					case WM_LBUTTONUP:
 					case WM_RBUTTONDOWN:
 					case WM_RBUTTONUP:
 					case WM_KEYDOWN:
 					case WM_KEYUP:
-						return FALSE;
-					}
+						if (io.WantCaptureMouse || io.WantCaptureKeyboard)
+						{
+							return TRUE;
+						}
+						break;
+					default:
+						break;
 				}
 			}
-
 			return CallWindowProc(o_WndProc, hwnd, uMsg, wParam, lParam);
 		}
 
@@ -203,6 +204,7 @@ namespace overlay
 				ImGuiIO& io = ImGui::GetIO(); (void)io;
 				io.IniFilename = nullptr;
 				io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+				io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
 
 				ImGui_ImplWin32_Init(game_window);
 				ImGui_ImplDX9_Init(pDevice);
@@ -224,14 +226,14 @@ namespace overlay
 			ImVec4* colors = style.Colors;
 
 			// dark gray shades
-			ImVec4 bg_dark = ImVec4(0.10f, 0.10f, 0.10f, 0.85f);
-			ImVec4 bg_medium = ImVec4(0.20f, 0.20f, 0.20f, 1.00f);
-			ImVec4 bg_light = ImVec4(0.30f, 0.30f, 0.30f, 1.00f);
-			ImVec4 accent = ImVec4(0.40f, 0.40f, 0.40f, 1.00f);
-			ImVec4 white = ImVec4(1.00f, 1.00f, 1.00f, 1.00f);
-			ImVec4 mid_white = ImVec4(0.55f, 0.55f, 0.55f, 1.00f);
-			ImVec4 semi_white = ImVec4(0.85f, 0.85f, 0.85f, 1.00f);
-			ImVec4 bg_darker = ImVec4(0.08f, 0.08f, 0.08f, 1.00f);
+			ImVec4 bg_dark = ImVec4(0.05f, 0.05f, 0.05f, 0.85f);
+			ImVec4 bg_medium = ImVec4(0.10f, 0.10f, 0.10f, 0.85f);
+			ImVec4 bg_light = ImVec4(0.20f, 0.20f, 0.20f, 0.85f);
+			ImVec4 accent = ImVec4(0.30f, 0.30f, 0.30f, 0.85f);
+			ImVec4 white = ImVec4(1.00f, 1.00f, 1.00f, 0.85f);
+			ImVec4 mid_white = ImVec4(0.55f, 0.55f, 0.55f, 0.85f);
+			ImVec4 semi_white = ImVec4(0.85f, 0.85f, 0.85f, 0.85f);
+			ImVec4 bg_darker = ImVec4(0.05f, 0.05f, 0.05f, 0.85f);
 
 			// windows
 			colors[ImGuiCol_WindowBg] = bg_dark;
@@ -566,15 +568,16 @@ namespace overlay
 			int window_height = *game::WindowHeight;
 
 			// calculate size relative to the window
-			float overlay_width = window_width * 0.5f;
-			float overlay_height = window_height * 0.5f;
+			float size = 0.5f;
+			float overlay_width = window_width * size;
+			float overlay_height = window_height * size;
 
 			ImVec2 overlay_size(overlay_width, overlay_height);
 
 			// center position
 			ImVec2 center_pos = ImVec2(
-				(window_width - overlay_width) * 0.5f,
-				(window_height - overlay_height) * 0.5f
+				(window_width - overlay_width) * size,
+				(window_height - overlay_height) * size
 			);
 
 			ImGui::SetNextWindowSize(overlay_size, ImGuiCond_Always);
@@ -633,13 +636,14 @@ namespace overlay
 				ImGui::EndTabBar();
 			}
 
-			ImGui::End();
-
+			// fix possible getting soft locked?
 			if (!show_overlay)
 			{
 				set_overlay_pos = false;
 				game::set_mouse_control(true);
 			}
+
+			ImGui::End();
 		}
 
 		void start_overlay(IDirect3DDevice9* pDevice)
@@ -724,14 +728,12 @@ namespace overlay
 			if (show_overlay)
 			{
 				game::set_mouse_control(false);
-				game::Com_Printf(1, "Took the game's mouse access.\n");
 				ImGui::GetIO().MouseDrawCursor = true;
 			}
 			else
 			{
 				ImGui::GetIO().MouseDrawCursor = false;
 				game::set_mouse_control(true);
-				game::Com_Printf(1, "Gave the game mouse access.\n");
 				set_overlay_pos = false;
 			}
 
@@ -746,7 +748,13 @@ namespace overlay
 		bool key_pressed = false;
 		bool last_show_state = false;
         void check_toggle_key()
-        {
+		{
+			// prevnt toggling overlay too early
+			if (!imgui_initialized)
+			{
+				return;
+			}
+
 			// are we closing? let's write the config then
 			if (last_show_state != show_overlay)
 			{

@@ -186,7 +186,8 @@ namespace round_timer
             // calculate the width of each part
             int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(),
                 std::numeric_limits<int>::max(), font) * scale);
-            float ms_width = game::get_str_width(round_ms.c_str(), ms_scale);
+            int ms_width = static_cast<int>(game::R_TextWidth(round_ms.c_str(),
+                std::numeric_limits<int>::max(), font) * ms_scale);
             float total_width = time_width + ms_width;
 
             // update x based on the orientation dvar

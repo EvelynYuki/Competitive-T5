@@ -41,7 +41,8 @@ namespace timer
             // calculate the width of each part
             int time_width = static_cast<int>(game::R_TextWidth(time_text.c_str(),
                 std::numeric_limits<int>::max(), font) * scale);
-            int ms_width = game::get_str_width(ms_text.c_str(), ms_scale);
+            int ms_width = static_cast<int>(game::R_TextWidth(ms_text.c_str(),
+                std::numeric_limits<int>::max(), font) * ms_scale);
             float total_width = time_width + ms_width;
 
             // update x based on the orientation dvar

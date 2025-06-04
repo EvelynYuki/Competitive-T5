@@ -44,17 +44,6 @@ namespace game
 		fonts::normalFont = R_RegisterFont("fonts/normalfont", 1);
 	}
 
-	float get_str_width(const char* text, float scale)
-	{
-		float str_width = 0.0f;
-		for (int i = 0; text[i] != '\0'; ++i)
-		{
-			str_width += 9.0f;
-		}
-
-		return str_width * scale;
-	}
-
 	std::string label_text(std::string text, std::string label)
 	{
 		// vanilla t5 labels toggle dvar
@@ -117,10 +106,7 @@ namespace game
 		}
 	}
 
-	float draw_corner_text(
-		float y,
-		const char* text
-	)
+	float draw_corner_text(float y, const char* text)
 	{
 		float scale = 0.75f;
 		float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };

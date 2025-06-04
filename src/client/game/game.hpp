@@ -49,17 +49,12 @@ namespace game
 	void init_fonts();
 
 	// drawing
-	float get_str_width(const char* text, float scale);
-
 	std::string label_text(std::string text, std::string label);
 
 	void draw_text(const char* text, Font_s* font, float x, float y,
 		float scale, const float color[4], bool shadow);
 
-	float draw_corner_text(
-		float y,
-		const char* text
-	);
+	float draw_corner_text(float y, const char* text);
 
 	// internal game data
 	int get_free_variables();

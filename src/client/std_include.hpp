@@ -53,6 +53,7 @@
 #include <utility>
 #include <random>
 #include <array>
+#include <unordered_set>
 
 // t5m
 #include "game/structs.hpp"

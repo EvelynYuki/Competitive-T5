@@ -4,6 +4,7 @@
 #include "round_timer.hpp"
 
 #include "components/scheduler.hpp"
+#include "special_round_tracker.hpp"
 
 #include <utils/string.hpp>
 
@@ -120,6 +121,7 @@ namespace round_timer
                 round_timer::reset();
                 last_level_time = level_time;
                 round_number = 0;
+                special_round_tracker::clear_tracked_rounds();
                 return;
             }
 
@@ -243,10 +245,16 @@ namespace round_timer
         paused = true;
     }
 
-    void round_start(int round_start_pause)
+    void round_start(int start_delay, bool special_round)
     {
         reset();
         round_number++;
+
+        // track special rounds from here, way easier
+        if (special_round)
+        {
+            special_round_tracker::track_special_round(round_number);
+        }
 
         if (round_number == 1)
         {
@@ -256,7 +264,7 @@ namespace round_timer
         else
         {
             // round start sounds are a bit early
-            sleep_while_unpaused(round_start_pause);
+            sleep_while_unpaused(start_delay);
         }
 
         paused = false;
@@ -264,17 +272,17 @@ namespace round_timer
 
     void round_start_dog_or_doc()
     {
-        round_start(0);
+        round_start(0, true);
     }
 
     void round_start_monks()
     {
-        round_start(1500);
+        round_start(1500, true);
     }
 
     void round_start_normal()
     {
-        round_start(3100);
+        round_start(3100, false);
     }
 
     class component final : public client_component

@@ -3,6 +3,8 @@
 
 #include "components/scheduler.hpp"
 
+#include "special_round_tracker.hpp"
+
 #include <utils/string.hpp>
 
 #define COMPONENT_WIDTH 200.0f
@@ -468,7 +470,7 @@ namespace overlay
 
 		void draw_tracker_settings(int window_width, int window_height)
 		{
-			// fps
+			// vanilla fps counter
 			bool draw_fps = game::GetDvarInt("cg_drawFPS");
 			if (ImGui::Checkbox("FPS Counter", &draw_fps))
 			{
@@ -513,6 +515,18 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
 			}
+
+			// special round tracker
+			bool show_special_rounds = game::GetDvarInt("cg_trackSpecialRounds");
+			if (ImGui::Checkbox("Special Round Tracker", &show_special_rounds))
+			{
+				game::SetDvarInt("cg_trackSpecialRounds", show_special_rounds ? 1 : 0);
+			}
+
+			if (show_special_rounds)
+			{
+				special_round_tracker::draw_special_rounds();
+			}
 		}
 
 		void draw_general_settings(int window_width, int window_height)
@@ -548,13 +562,6 @@ namespace overlay
 
 		void draw_overlay()
 		{
-			RECT rect;
-			if (!GetClientRect(game_window, &rect))
-			{
-				show_overlay = false;
-				return;
-			}
-
 			int window_width = *game::WindowWidth;
 			int window_height = *game::WindowHeight;
 
@@ -627,6 +634,12 @@ namespace overlay
 			}
 
 			ImGui::End();
+
+			if (!show_overlay)
+			{
+				set_overlay_pos = false;
+				game::set_mouse_control(true);
+			}
 		}
 
 		void start_overlay(IDirect3DDevice9* pDevice)
@@ -711,12 +724,14 @@ namespace overlay
 			if (show_overlay)
 			{
 				game::set_mouse_control(false);
+				game::Com_Printf(1, "Took the game's mouse access.\n");
 				ImGui::GetIO().MouseDrawCursor = true;
 			}
 			else
 			{
 				ImGui::GetIO().MouseDrawCursor = false;
 				game::set_mouse_control(true);
+				game::Com_Printf(1, "Gave the game mouse access.\n");
 				set_overlay_pos = false;
 			}
 

@@ -68,6 +68,9 @@ namespace dvars
 
 			game::RegisterDvarInt("cg_alwaysDempsey", 0, 0, 1, DVAR_ARCHIVE,
 				"Toggles setting your character to the first one on every map.");
+
+			game::RegisterDvarInt("cg_trackSpecialRounds", 0, 0, 1, DVAR_ARCHIVE,
+				"Tracks all special rounds in your current game.");
 		}
 
 		void protect_dvar(const char* dvar_name)

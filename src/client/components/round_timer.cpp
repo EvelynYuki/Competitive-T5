@@ -2,7 +2,7 @@
 #include "loader/component_loader.hpp"
 
 #include "round_timer.hpp"
-
+#include "sound_monitor.hpp"
 #include "components/scheduler.hpp"
 #include "special_round_tracker.hpp"
 
@@ -331,8 +331,52 @@ namespace round_timer
     public:
         void pre_load() override
         {
+            // drawing
             scheduler::loop(draw_round_timer, scheduler::renderer);
             scheduler::loop(update_round_timer, scheduler::async);
+
+            // normal round start
+            sound_monitor::add_listener("mus_zombie_round_start", []() {
+                std::thread thread = std::thread{ round_start_normal };
+                thread.detach();
+            });
+
+            // dog and doc round start
+            sound_monitor::add_listener("mus_zombie_dog_start", []() {
+                std::thread thread = std::thread{ round_start_dog_or_doc };
+                thread.detach();
+            });
+
+            // monkey round start
+            sound_monitor::add_listener("zmb_ape_intro_sonicboom_fnt", []() {
+                if (*game::G_LevelId != 189)
+                {
+                    return;
+                }
+
+                std::thread thread = std::thread{ round_start_monks };
+                thread.detach();
+            });
+
+            // normal round end
+            sound_monitor::add_listener("mus_zombie_round_over", []() {
+                round_end();
+            });
+
+            // monkey and dog round end
+            sound_monitor::add_listener("mus_zombie_dog_end", []() {
+                round_end();
+            });
+
+            // five doc bad round end
+            sound_monitor::add_listener("zmb_vox_pentann_thiefend_bad", []() {
+                round_end();
+            });
+
+            // five doc good round end
+            sound_monitor::add_listener("zmb_vox_pentann_thiefend_good", []() {
+                round_end();
+            });
         }
     };
 }

@@ -1,8 +1,8 @@
 #include <std_include.hpp>
 #include "loader/component_loader.hpp"
 
+#include "sound_monitor.hpp"
 #include "components/scheduler.hpp"
-
 #include "round_timer.hpp"
 
 #include <utils/string.hpp>
@@ -17,6 +17,11 @@ namespace sound_monitor
         // get all functions assigned to the value of sound_name and call them
         void process_sound(const char* sound_name)
         {
+            if (!sound_name)
+            {
+                return;
+            }
+
             std::lock_guard lock(listener_mutex);
             auto it = sound_listeners.find(sound_name);
             if (it != sound_listeners.end())
@@ -28,27 +33,34 @@ namespace sound_monitor
             }
         }
 
-        void add_listener(std::string sound_name, std::function<void()> callback)
-        {
-            std::lock_guard lock(listener_mutex);
-            sound_listeners[sound_name].emplace_back(std::move(callback));
-        }
-
-        int(__cdecl* original_play_sound)(int*, LONG);
-        int hooked_play_sound(int* alias_ptr, LONG target)
+        int(__cdecl* o_SD_StartAlias)(game::SndStartAliasInfo* startAliasInfo, LONG voice);
+        int hk_SD_StartAlias(game::SndStartAliasInfo* startAliasInfo, LONG voice)
         {
             // get the sound alias and run it through our listeners
-            int temp_ptr = *alias_ptr;
-            const char* sound_alias = *(const char**)temp_ptr;
-            sound_monitor::process_sound(sound_alias);
+            const char* sound_alias = startAliasInfo->alias->name;
 
-#if T5M_DEBUG == 1
-            game::Com_Printf(1, "Sound played: %s\n", sound_alias);
+            if (sound_alias)
+            {
+                sound_monitor::process_sound(sound_alias);
+            }
+
+#if T5M_DEBUG == 2
+            const char* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
+
+            if (sound_alias && sound_path)
+            {
+                game::Com_Printf(1, "Sound played: %s, path: %s\n", sound_alias, sound_path);
+            }
 #endif
 
-            // call the original play sound
-            return original_play_sound(alias_ptr, target);
+            return o_SD_StartAlias(startAliasInfo, voice);
         }
+    }
+
+    void add_listener(std::string sound_name, std::function<void()> callback)
+    {
+        std::lock_guard lock(listener_mutex);
+        sound_listeners[sound_name].emplace_back(std::move(callback));
     }
 
     class component final : public client_component
@@ -56,59 +68,10 @@ namespace sound_monitor
     public:
         void pre_load() override
         {
-            // hook the function that plays sounds
-            original_play_sound = reinterpret_cast<decltype(original_play_sound)>(
-                Detours::X86::DetourFunction(0x40DEE0, (uintptr_t)hooked_play_sound)
+            // hook function that plays sounds
+            o_SD_StartAlias = reinterpret_cast<decltype(o_SD_StartAlias)>(
+                Detours::X86::DetourFunction(0x5642B0, (uintptr_t)hk_SD_StartAlias)
             );
-
-            // normal round start
-            add_listener("mus_zombie_round_start", []() {
-                std::thread thread = std::thread {
-                    round_timer::round_start_normal
-                };
-                thread.detach();
-            });
-
-            // dog and doc round start
-            add_listener("mus_zombie_dog_start", []() {
-                std::thread thread = std::thread {
-                    round_timer::round_start_dog_or_doc
-                };
-                thread.detach();
-            });
-
-            // monkey round start
-            add_listener("zmb_ape_intro_sonicboom_fnt", []() {
-                if (*game::G_LevelId != 189)
-                {
-                    return;
-                }
-
-                std::thread thread = std::thread {
-                    round_timer::round_start_monks
-                };
-                thread.detach();
-            });
-
-            // normal round end
-            add_listener("mus_zombie_round_over", []() {
-                round_timer::round_end();
-            });
-
-            // monkey and dog round end
-            add_listener("mus_zombie_dog_end", []() {
-                round_timer::round_end();
-            });
-
-            // five doc bad round end
-            add_listener("zmb_vox_pentann_thiefend_bad", []() {
-                round_timer::round_end();
-            });
-
-            // five doc good round end
-            add_listener("zmb_vox_pentann_thiefend_good", []() {
-                round_timer::round_end();
-            });
         }
     };
 }

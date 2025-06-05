@@ -99,6 +99,209 @@ namespace game
 #define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
 #define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
 
+	enum scriptInstance_t
+	{
+		    SCRIPTINSTANCE_SERVER = 0x0,
+		    SCRIPTINSTANCE_CLIENT = 0x1,
+		    SCRIPT_INSTANCE_MAX = 0x2,
+	};
+
+	union VariableUnion
+	{
+		int intValue;
+		float floatValue;
+		unsigned int stringValue;
+		const float* vectorValue;
+		const char* codePosValue;
+		unsigned int pointerValue;
+		struct VariableStackBuffer* stackValue;
+		unsigned int entityOffset;
+	};
+
+	struct VariableValue
+	{
+		VariableUnion u;
+		int type;
+	};
+
+	//
+	// sounds
+	//
+
+	enum snd_asset_format : __int32
+	{
+		SND_ASSET_FORMAT_PCMS16 = 0x0,
+		SND_ASSET_FORMAT_PCMS24 = 0x1,
+		SND_ASSET_FORMAT_PCMS32 = 0x2,
+		SND_ASSET_FORMAT_IEEE = 0x3,
+		SND_ASSET_FORMAT_XMA4 = 0x4,
+		SND_ASSET_FORMAT_MP3 = 0x5,
+		SND_ASSET_FORMAT_MSADPCM = 0x6,
+		SND_ASSET_FORMAT_WMA = 0x7,
+	};
+
+	enum snd_asset_channel : __int32
+	{
+		SND_ASSET_CHANNEL_L = 0x1,
+		SND_ASSET_CHANNEL_R = 0x2,
+		SND_ASSET_CHANNEL_C = 0x4,
+		SND_ASSET_CHANNEL_LFE = 0x8,
+		SND_ASSET_CHANNEL_LS = 0x10,
+		SND_ASSET_CHANNEL_RS = 0x20,
+		SND_ASSET_CHANNEL_LB = 0x40,
+		SND_ASSET_CHANNEL_RB = 0x80,
+	};
+
+	enum snd_asset_flags : __int32
+	{
+		SND_ASSET_FLAG_DEFAULT = 0x0,
+		SND_ASSET_FLAG_LOOPING = 0x1,
+		SND_ASSET_FLAG_PAD_LOOP_BUFFER = 0x2,
+	};
+
+	struct snd_asset
+	{
+		unsigned int version;
+		unsigned int frame_count;
+		unsigned int frame_rate;
+		unsigned int channel_count;
+		unsigned int header_size;
+		unsigned int block_size;
+		unsigned int buffer_size;
+		snd_asset_format format;
+		snd_asset_channel channel_flags;
+		snd_asset_flags flags;
+		unsigned int seek_table_count;
+		unsigned int* seek_table;
+		unsigned int data_size;
+		char* data;
+	};
+
+	struct PrimedSound
+	{
+		const char* name;
+		char* buffer;
+		unsigned int size;
+	};
+
+	struct StreamedSound
+	{
+		char* filename;
+		PrimedSound* primeSnd;
+	};
+
+	struct LoadedSound
+	{
+		const char* name;
+		snd_asset sound;
+	};
+
+	union SoundFileRef
+	{
+		LoadedSound* loadSnd;
+		StreamedSound* streamSnd;
+	};
+
+	struct __declspec(align(4)) SoundFile
+	{
+		SoundFileRef u;
+		unsigned __int8 type;
+		unsigned __int8 exists;
+	};
+
+	struct snd_alias_t
+	{
+		const char* name;
+		unsigned int id;
+		const char* subtitle;
+		const char* secondaryname;
+		SoundFile* soundFile;
+		unsigned int flags;
+		unsigned int duck;
+		unsigned int contextType;
+		unsigned int contextValue;
+		unsigned __int16 fluxTime;
+		unsigned __int16 startDelay;
+		unsigned __int16 reverbSend;
+		unsigned __int16 centerSend;
+		unsigned __int16 volMin;
+		unsigned __int16 volMax;
+		unsigned __int16 teamVolMod;
+		unsigned __int16 pitchMin;
+		unsigned __int16 pitchMax;
+		unsigned __int16 teamPitchMod;
+		unsigned __int16 distMin;
+		unsigned __int16 distMax;
+		unsigned __int16 distReverbMax;
+		unsigned __int16 envelopMin;
+		unsigned __int16 envelopMax;
+		unsigned __int16 envelopPercentage;
+		unsigned __int8 minPriorityThreshold;
+		unsigned __int8 maxPriorityThreshold;
+		unsigned __int8 probability;
+		unsigned __int8 occlusionLevel;
+		unsigned __int8 occlusionWetDry;
+		unsigned __int8 minPriority;
+		unsigned __int8 maxPriority;
+		unsigned __int8 pan;
+		unsigned __int8 dryCurve;
+		unsigned __int8 wetCurve;
+		unsigned __int8 dryMinCurve;
+		unsigned __int8 wetMinCurve;
+		unsigned __int8 limitCount;
+		unsigned __int8 entityLimitCount;
+		unsigned __int8 snapshotGroup;
+	};
+
+	union SndEntHandle
+	{
+		struct
+		{
+			unsigned __int32 entIndex : 12;
+			unsigned __int32 useCount : 7;
+			unsigned __int32 localClientNum : 2;
+			unsigned __int32 isStationary : 1;
+			unsigned __int32 isInKillCam : 1;
+			unsigned __int32 team : 3;
+			unsigned __int32 tag : 6;
+		} field;
+		int handle;
+	};
+
+	struct __declspec(align(4)) snd_occlusion_start_cache
+	{
+		float position[3];
+		float value;
+		bool valid;
+	};
+
+	struct snd_playback
+	{
+		int id;
+		float attenuation;
+		int lengthMs;
+		int playedMs;
+	};
+
+	struct SndStartAliasInfo
+	{
+		const snd_alias_t* alias;
+		SndEntHandle sndEnt;
+		float org[3];
+		float dir[3];
+		float volModStart;
+		int timeshift;
+		float fadetime;
+		int startDelay;
+		snd_occlusion_start_cache* ocache;
+		snd_playback* playback;
+		int playbackId;
+	};
+
+	//
+	// dvars
+	//
+
 	enum DvarType
 	{
 		DVAR_TYPE_INVALID = 0x0,

@@ -12,7 +12,9 @@ namespace game
 	WEAK symbol<void __cdecl(int, const char*, int)> PrintToConsole{ 0x43c520 };
 	WEAK symbol<void __cdecl(const char*)> Com_ShowError{ 0x4C9B60 };
 	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
-	WEAK symbol<void(int* alias_ptr, const char* buffer, size_t buffer_len)> GetSoundPathFromAlias{ 0x5050A0 };
+
+	// Sounds
+	WEAK symbol<void __cdecl(const snd_alias_t* alias, const char* filename, int size)> SND_AliasGetFileName{ 0x5050A0 };
 
 	// Console
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
@@ -97,10 +99,45 @@ namespace game
 	WEAK symbol<dvar_t* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
 
 	// Player
-	WEAK symbol<int> Client0_States{ 0x1A79868 };
-	WEAK symbol<int> Client1_States{ 0x1A79BB4 };
-	WEAK symbol<int> Client2_States{ 0x1A79F00 };
-	WEAK symbol<int> Client3_States{ 0x1A7A24C };
+	WEAK symbol<int> WhitePlayerWeaponSlot1{ 0x01C08EFC };
+	WEAK symbol<int> WhitePlayerWeaponSlot2{ 0x01C08F04 };
+	WEAK symbol<int> WhitePlayerWeaponSlot3{ 0x01C08F0C };
+	WEAK symbol<int> WhitePlayerWeaponSlot4{ 0x01C08F14 };
+	WEAK symbol<int> WhitePlayerWeaponSlot5{ 0x01C08F1C };
+	WEAK symbol<int> WhitePlayerWeaponSlot6{ 0x01C08F24 };
+	WEAK symbol<int> WhitePlayerWeaponSlot7{ 0x01C08F2C };
+	WEAK symbol<int> WhitePlayerWeaponSlot8{ 0x01C08F34 };
+	WEAK symbol<int> WhitePlayerWeaponSlot9{ 0x01C08F3C };
+
+	WEAK symbol<int> BluePlayerWeaponSlot1{ 0x01C0AC24 };
+	WEAK symbol<int> BluePlayerWeaponSlot2{ 0x01C0AC2C };
+	WEAK symbol<int> BluePlayerWeaponSlot3{ 0x01C0AC34 };
+	WEAK symbol<int> BluePlayerWeaponSlot4{ 0x01C0AC3C };
+	WEAK symbol<int> BluePlayerWeaponSlot5{ 0x01C0AC44 };
+	WEAK symbol<int> BluePlayerWeaponSlot6{ 0x01C0AC4C };
+	WEAK symbol<int> BluePlayerWeaponSlot7{ 0x01C0AC54 };
+	WEAK symbol<int> BluePlayerWeaponSlot8{ 0x01C0AC5C };
+	WEAK symbol<int> BluePlayerWeaponSlot9{ 0x01C0AC64 };
+
+	WEAK symbol<int> YellowPlayerWeaponSlot1{ 0x01C0C94C };
+	WEAK symbol<int> YellowPlayerWeaponSlot2{ 0x01C0C954 };
+	WEAK symbol<int> YellowPlayerWeaponSlot3{ 0x01C0C95C };
+	WEAK symbol<int> YellowPlayerWeaponSlot4{ 0x01C0C964 };
+	WEAK symbol<int> YellowPlayerWeaponSlot5{ 0x01C0C96C };
+	WEAK symbol<int> YellowPlayerWeaponSlot6{ 0x01C0C974 };
+	WEAK symbol<int> YellowPlayerWeaponSlot7{ 0x01C0C97C };
+	WEAK symbol<int> YellowPlayerWeaponSlot8{ 0x01C0C984 };
+	WEAK symbol<int> YellowPlayerWeaponSlot9{ 0x01C0C98C };
+
+	WEAK symbol<int> GreenPlayerWeaponSlot1{ 0x01C0E674 };
+	WEAK symbol<int> GreenPlayerWeaponSlot2{ 0x01C0E67C };
+	WEAK symbol<int> GreenPlayerWeaponSlot3{ 0x01C0E684 };
+	WEAK symbol<int> GreenPlayerWeaponSlot4{ 0x01C0E68C };
+	WEAK symbol<int> GreenPlayerWeaponSlot5{ 0x01C0E694 };
+	WEAK symbol<int> GreenPlayerWeaponSlot6{ 0x01C0E69C };
+	WEAK symbol<int> GreenPlayerWeaponSlot7{ 0x01C0E6A4 };
+	WEAK symbol<int> GreenPlayerWeaponSlot8{ 0x01C0E6AC };
+	WEAK symbol<int> GreenPlayerWeaponSlot9{ 0x01C0E6B4 };
 
 	// Server
 	WEAK symbol<int> G_LevelId{ 0x2F67B6C };

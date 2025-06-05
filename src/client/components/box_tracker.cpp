@@ -3,12 +3,15 @@
 
 #include "box_tracker.hpp"
 #include "sound_monitor.hpp"
+
+#include "components/scheduler.hpp"
 #include <utils/string.hpp>
 
 namespace box_tracker
 {
-	int box_hits = 0;
-	bool track_averages = false;
+	int box_hits = 0; // total box hits
+	int current_box_hits = 0; // hits on the current box
+	bool track_averages = true; // "finish setup" in furret's tracker
 
 	PlayerInventory_s white_inventory;
 	PlayerInventory_s blue_inventory;
@@ -22,6 +25,94 @@ namespace box_tracker
 
 	namespace
 	{
+		void draw_bt_text(const char* text, game::Font_s* font, float x, float y, float scale)
+		{
+			if (!font)
+			{
+				return;
+			}
+
+			float r = static_cast<float>(game::GetDvarFloat("cg_boxTrackerColorR"));
+			float g = static_cast<float>(game::GetDvarFloat("cg_boxTrackerColorG"));
+			float b = static_cast<float>(game::GetDvarFloat("cg_boxTrackerColorB"));
+			float color[4] = { r, g, b, 1.0f };
+
+			bool shadow = game::GetDvarInt("cg_boxTrackerShadow") == 1;
+			float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
+			float shadow_offset = 1.7f;
+
+			if (shadow)
+			{
+				game::R_AddCmdDrawText(
+					text,
+					std::numeric_limits<int>::max(),
+					font,
+					x + shadow_offset,
+					(y * scale) + shadow_offset,
+					scale,
+					scale,
+					0.0,
+					shadow_color,
+					0
+				);
+			}
+
+			game::R_AddCmdDrawText(
+				text,
+				std::numeric_limits<int>::max(),
+				font,
+				x,
+				y * scale,
+				scale,
+				scale,
+				0.0,
+				color,
+				0
+			);
+		}
+
+		void draw_box_tracker()
+		{
+			if (game::GetDvarInt("cg_drawBoxTracker") == 0)
+			{
+				return;
+			}
+
+			game::dvar_t* dvar_x = game::GetDvar("cg_boxTrackerX");
+			game::dvar_t* dvar_y = game::GetDvar("cg_boxTrackerY");
+			game::dvar_t* dvar_scale = game::GetDvar("cg_boxTrackerScale");
+
+			float scale = dvar_scale->current.value;
+			float current_hits_scale = 0.75f * scale;
+			float x = static_cast<float>(dvar_x->current.integer);
+			float y = static_cast<float>(dvar_y->current.integer);
+
+			game::Font_s* font = game::get_optional_font("cg_boxTrackerFont");
+			if (!font)
+			{
+				return;
+			}
+
+			// total box hits
+			std::string box_hits_str = "Box Hits: " + std::to_string(box_hits);
+			draw_bt_text(box_hits_str.c_str(), font, x, y, scale);
+
+			// hits on the current box
+			if (game::GetDvarInt("cg_drawCurrentHits") == 1)
+			{
+				std::string current_hits_str = "Current: " + std::to_string(box_hits);
+				int y_offset = font != game::fonts::extraBigFont &&
+					font != game::fonts::bigFont ? 10 : 0;
+				y += (game::R_TextHeight(font) + 25 + y_offset);
+				draw_bt_text(current_hits_str.c_str(), font, x, y, current_hits_scale);
+			}
+
+			float averages_x = x + 5;
+			float averages_y = y + 15;
+
+			// weapon averages, allow up to 5 to be displayed, since this will probably be massive and in the game
+		}
+
 		bool compare_inventories(PlayerInventory_s previous, PlayerInventory_s current)
 		{
 			return previous.slot1 != current.slot1 ||
@@ -35,18 +126,11 @@ namespace box_tracker
 				previous.slot9 != current.slot9;
 		}
 
-		void draw_box_tracker()
-		{
-			// box hits, example: "Box Hits : 1000"
-
-			// weapon averages, allow up to 5 to be displayed, since this will probably be massive and in the game
-		}
-
 		void box_lid_changed(bool closing)
 		{
 			if (closing)
 			{
-				if (track_averages)
+				if (!track_averages)
 				{
 					return;
 				}
@@ -60,12 +144,14 @@ namespace box_tracker
 				if (white_changed || blue_changed || yellow_changed || green_changed)
 				{
 					// recalculate the weapon averages here
+
 				}
 			}
 			else
 			{
 				// update hits
 				box_hits++;
+				current_box_hits++;
 				
 				if (track_averages)
 				{
@@ -131,6 +217,9 @@ namespace box_tracker
 	public:
 		void pre_load() override
 		{
+			// drawing
+			scheduler::loop(draw_box_tracker, scheduler::renderer);
+
 			// box hit
 			sound_monitor::add_listener("zmb_music_box", []()
 			{
@@ -150,6 +239,16 @@ namespace box_tracker
 			{
 				get_current_inventories();
 				box_lid_changed(true);
+			});
+
+			sound_monitor::add_listener("zmb_box_poof", []()
+			{
+				if (current_box_hits > 0)
+				{
+					current_box_hits = 0;
+					game::Com_Printf(1, "Box is moving.\n");
+					// add to the teddy bear average
+				}
 			});
 		}
 	};

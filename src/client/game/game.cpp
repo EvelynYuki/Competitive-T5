@@ -82,6 +82,16 @@ namespace game
         return fonts::normalFont;
 	}
 
+	// because the original crashes if font is nullptr
+	int R_TextHeight(Font_s* font)
+	{
+		if (!font)
+		{
+			return 0;
+		}
+		return font->pixelHeight;
+	}
+
 	std::string label_text(std::string text, std::string label)
 	{
 		// vanilla t5 labels toggle dvar

@@ -49,6 +49,8 @@ namespace game
 	void init_fonts();
 
 	// drawing
+	int R_TextHeight(Font_s* font);
+
 	std::string label_text(std::string text, std::string label);
 
 	void draw_text(const char* text, Font_s* font, float x, float y,

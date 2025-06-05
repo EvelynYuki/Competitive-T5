@@ -128,7 +128,6 @@ namespace game_timer
         }
     }
 
-
 	class component final : public client_component
 	{
 	public:

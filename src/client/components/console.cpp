@@ -186,6 +186,12 @@ namespace enable_console
 			utils::memory::patch_call(0x4775e7, reinterpret_cast<unsigned int>(null_call));
 			utils::memory::patch_call(0x477602, reinterpret_cast<unsigned int>(null_call));
 			utils::memory::patch_call(0x5efd7d, reinterpret_cast<unsigned int>(null_call));
+
+			// stop printing of ai path finding failures
+			utils::memory::patch_call(0x7bb4d0, reinterpret_cast<unsigned int>(null_call));
+
+			// stop printing of "no such bone tag" for weapons
+			utils::memory::patch_call(0x5b0d3a, reinterpret_cast<unsigned int>(null_call));
 #endif
 		}
 	};

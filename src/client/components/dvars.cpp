@@ -40,7 +40,7 @@ namespace dvars
 			game::RegisterDvarString("cg_gameTimerFont", "Large Debug", DVAR_ARCHIVE,
 				"The font used for the game timer.");
 
-			game::RegisterDvarFloat("cg_gameTimerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
+			game::RegisterDvarFloat("cg_gameTimerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the game timer.");
 
 			game::RegisterDvarString("cg_gameTimerAnchor", "left", DVAR_ARCHIVE,
@@ -70,7 +70,7 @@ namespace dvars
 			game::RegisterDvarString("cg_roundTimerFont", "Large Debug", DVAR_ARCHIVE,
 				"The font used for the round timer.");
 
-			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.85f, 2.0f, DVAR_ARCHIVE,
+			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the round timer.");
 
 			game::RegisterDvarString("cg_roundTimerAnchor", "left", DVAR_ARCHIVE,
@@ -99,6 +99,37 @@ namespace dvars
 
 			game::RegisterDvarInt("cg_trackSpecialRounds", 0, 0, 1, DVAR_ARCHIVE,
 				"Tracks all special rounds in your current game.");
+
+			// box tracker dvars
+			game::RegisterDvarInt("cg_drawBoxTracker", 0, 0, 1, DVAR_ARCHIVE,
+				"Draw an automatic box average tracker.");
+
+			game::RegisterDvarInt("cg_drawCurrentHits", 0, 0, 1, DVAR_ARCHIVE,
+				"Draw the total hits on the current box, resets when the box moves.");
+
+			game::RegisterDvarInt("cg_boxTrackerX", 5, 0, 1280, DVAR_ARCHIVE,
+				"The X position of the box tracker.");
+
+			game::RegisterDvarInt("cg_boxTrackerY", 5, 0, 1280, DVAR_ARCHIVE,
+				"The Y position of the box tracker.");
+
+			game::RegisterDvarFloat("cg_boxTrackerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
+				"The scale of the box tracker.");
+
+			game::RegisterDvarFloat("cg_boxTrackerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Box tracker red.");
+
+			game::RegisterDvarFloat("cg_boxTrackerColorG", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Box tracker red.");
+
+			game::RegisterDvarFloat("cg_boxTrackerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Box tracker red.");
+
+			game::RegisterDvarInt("cg_boxTrackerShadow", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws a text shadow behind the box tracker.");
+
+			game::RegisterDvarString("cg_boxTrackerFont", "Large Debug", DVAR_ARCHIVE,
+				"The font used for the box tracker.");
 		}
 
 		void protect_dvar(const char* dvar_name)

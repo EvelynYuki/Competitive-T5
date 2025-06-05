@@ -69,7 +69,7 @@ namespace box_tracker
 				
 				if (track_averages)
 				{
-					// increase weapon averages by 1 box hit, recalculate averages current
+					// add 1 hit to each weapon then recalculate averages
 				}
 			}
 		}

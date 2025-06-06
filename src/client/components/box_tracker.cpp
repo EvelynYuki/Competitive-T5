@@ -12,19 +12,41 @@ namespace box_tracker
 	int box_hits = 0; // total box hits
 	int current_box_hits = 0; // hits on the current box
 	bool track_averages = true; // "finish setup" in furret's tracker
+	std::unordered_map<int, WeaponAverageInfo_s> weapon_averages;
 
-	PlayerInventory_s white_inventory;
-	PlayerInventory_s blue_inventory;
-	PlayerInventory_s yellow_inventory;
-	PlayerInventory_s green_inventory;
-
-	PlayerInventory_s pre_box_white_inventory;
-	PlayerInventory_s pre_box_blue_inventory;
-	PlayerInventory_s pre_box_yellow_inventory;
-	PlayerInventory_s pre_box_green_inventory;
+	PlayerInventory_s current_inventory;
+	PlayerInventory_s pre_box_inventory;
 
 	namespace
 	{
+		template <typename T>
+		bool vector_contains(std::vector<T> vec, T value)
+		{
+			return std::find(vec.begin(), vec.end(), value) != vec.end();
+		}
+
+		std::vector<WeaponInfo_s> get_map_weapons()
+		{
+			int level_id = *game::G_LevelId;
+
+			switch (level_id)
+			{
+			//case THEATER_ID:	return kino_weapons;
+			//case PENTAGON_ID:	return five_weapons;
+			//case COSMODROME_ID: return asc_weapons;
+			case COAST_ID:		return cotd_weapons;
+			//case TEMPLE_ID:		return shang_weapons;
+			//case MOON_ID:		return moon_weapons;
+			//case PROTOTYPE_ID:	return nacht_weapons;
+			//case ASYLUM_ID:		return verruckt_weapons;
+			//case SUMPF_ID:		return snn_weapons;
+			//case FACTORY_ID:	return riese_weapons;
+			//case FRONTEND_ID:	return {};
+			}
+
+			return {}; // campaign mission probably
+		}
+
 		void draw_bt_text(const char* text, game::Font_s* font, float x, float y, float scale)
 		{
 			if (!font)
@@ -83,7 +105,7 @@ namespace box_tracker
 			game::dvar_t* dvar_scale = game::GetDvar("cg_boxTrackerScale");
 
 			float scale = dvar_scale->current.value;
-			float current_hits_scale = 0.75f * scale;
+			float smaller_scale = 0.75f * scale; // everything not total box hits
 			float x = static_cast<float>(dvar_x->current.integer);
 			float y = static_cast<float>(dvar_y->current.integer);
 
@@ -100,30 +122,130 @@ namespace box_tracker
 			// hits on the current box
 			if (game::GetDvarInt("cg_drawCurrentHits") == 1)
 			{
-				std::string current_hits_str = "Current: " + std::to_string(box_hits);
+				std::string current_hits_str = "Current: " + std::to_string(current_box_hits);
 				int y_offset = font != game::fonts::extraBigFont &&
 					font != game::fonts::bigFont ? 10 : 0;
+				x += 10;
 				y += (game::R_TextHeight(font) + 25 + y_offset);
-				draw_bt_text(current_hits_str.c_str(), font, x, y, current_hits_scale);
+				draw_bt_text(current_hits_str.c_str(), font, x, y, smaller_scale);
 			}
 
-			float averages_x = x + 5;
+			// weapon averages
+			float averages_x = x;
 			float averages_y = y + 15;
 
-			// weapon averages, allow up to 5 to be displayed, since this will probably be massive and in the game
+			char buffer[128];
+			std::vector<WeaponInfo_s> map_weapons = get_map_weapons();
+			for (WeaponInfo_s weapon_info : map_weapons)
+			{
+				const char* weapon_name = weapon_info.name;
+
+				// cotd testing
+				if (
+					!utils::string::compare(weapon_name, "VR-11") &&
+					!utils::string::compare(weapon_name, "Crossbow") &&
+					!utils::string::compare(weapon_name, "Scavenger") &&
+					!utils::string::compare(weapon_name, "Ray Gun") && 
+					!utils::string::compare(weapon_name, "M72 Law")
+				)
+				{
+					continue;
+				}
+
+				// calculate the average on render to make things easier
+				WeaponAverageInfo_s stats = weapon_averages[weapon_info.id];
+
+				float divider = (float)stats.times_gotten > 0 ? (float)stats.times_gotten : 1;
+				float average = (double)stats.hits / (double)divider;
+
+				snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_info.name, average);
+				draw_bt_text(buffer, font, averages_x, averages_y, smaller_scale);
+				averages_y += game::R_TextHeight(font) + 10;
+			}
 		}
 
-		bool compare_inventories(PlayerInventory_s previous, PlayerInventory_s current)
+		bool has_weapon(PlayerInventory_s inventory, int weapon_id)
 		{
-			return previous.slot1 != current.slot1 ||
-				previous.slot2 != current.slot2 ||
-				previous.slot3 != current.slot3 ||
-				previous.slot4 != current.slot4 ||
-				previous.slot5 != current.slot5 ||
-				previous.slot6 != current.slot6 ||
-				previous.slot7 != current.slot7 ||
-				previous.slot8 != current.slot8 ||
-				previous.slot9 != current.slot9;
+			return inventory.slot1 == weapon_id ||
+				inventory.slot2 == weapon_id ||
+				inventory.slot3 == weapon_id ||
+				inventory.slot4 == weapon_id ||
+				inventory.slot5 == weapon_id ||
+				inventory.slot6 == weapon_id ||
+				inventory.slot7 == weapon_id ||
+				inventory.slot8 == weapon_id ||
+				inventory.slot9 == weapon_id;
+		}
+
+		std::vector<int> get_changed_slots(PlayerInventory_s prev, PlayerInventory_s curr)
+		{
+			std::vector<int> changed = {};
+			
+			if (prev.slot1 != curr.slot1 && curr.slot1 != 0)
+			{
+				changed.push_back(curr.slot1);
+			}
+			
+			if (prev.slot2 != curr.slot2 && curr.slot2 != 0)
+			{
+				changed.push_back(curr.slot2);
+			}
+			
+			if (prev.slot3 != curr.slot3 && curr.slot3 != 0)
+			{
+				changed.push_back(curr.slot3);
+			}
+			
+			if (prev.slot4 != curr.slot4 && curr.slot4 != 0)
+			{
+				changed.push_back(curr.slot4);
+			}
+			
+			if (prev.slot5 != curr.slot5 && curr.slot5 != 0)
+			{
+				changed.push_back(curr.slot5);
+			}
+			
+			if (prev.slot6 != curr.slot6 && curr.slot6 != 0)
+			{
+				changed.push_back(curr.slot6);
+			}
+			
+			if (prev.slot7 != curr.slot7 && curr.slot7 != 0)
+			{
+				changed.push_back(curr.slot7);
+			}
+			
+			if (prev.slot8 != curr.slot8 && curr.slot8 != 0)
+			{
+				changed.push_back(curr.slot8);
+			}
+			
+			if (prev.slot9 != curr.slot9 && curr.slot9 != 0)
+			{
+				changed.push_back(curr.slot9);
+			}
+			
+			return changed;
+		}
+
+		void add_hit_to_weapons(PlayerInventory_s inventory)
+		{
+			std::vector<WeaponInfo_s> weapons = get_map_weapons();
+
+			for (WeaponInfo_s weapon_info : weapons)
+			{
+				int weapon_id = weapon_info.id;
+				int papped_weapon_id = weapon_info.papped_id;
+				const char* weapon_name = weapon_info.name;
+
+				// only increment if the player does not have any variation of the weapon
+				if (!has_weapon(inventory, weapon_id)
+					&& !has_weapon(inventory, papped_weapon_id))
+				{
+					weapon_averages[weapon_id].hits++;
+				}
+			}
 		}
 
 		void box_lid_changed(bool closing)
@@ -136,15 +258,23 @@ namespace box_tracker
 				}
 
 				// compare player inventories for changes
-				bool white_changed = compare_inventories(pre_box_white_inventory, white_inventory);
-				bool blue_changed = compare_inventories(pre_box_blue_inventory, blue_inventory);
-				bool yellow_changed = compare_inventories(pre_box_yellow_inventory, yellow_inventory);
-				bool green_changed = compare_inventories(pre_box_green_inventory, green_inventory);
+				auto slot_changes = get_changed_slots(pre_box_inventory, current_inventory);
 
-				if (white_changed || blue_changed || yellow_changed || green_changed)
+				// weapon picked up
+				if (!slot_changes.empty())
 				{
-					// recalculate the weapon averages here
+					std::vector<WeaponInfo_s> weapons = get_map_weapons();
 
+					for (WeaponInfo_s weapon_info : weapons)
+					{
+						int id = weapon_info.id;
+						const char* weapon_name = weapon_info.name;
+
+						if (vector_contains(slot_changes, id))
+						{
+							weapon_averages[id].times_gotten++;
+						}
+					}
 				}
 			}
 			else
@@ -152,17 +282,18 @@ namespace box_tracker
 				// update hits
 				box_hits++;
 				current_box_hits++;
-				
+
+				// box was hit so we need to increment each weapon's total hits
 				if (track_averages)
 				{
-					// add 1 hit to each weapon then recalculate averages
+					add_hit_to_weapons(current_inventory);
 				}
 			}
 		}
 
-		void get_current_inventories()
+		void get_current_inventory()
 		{
-			white_inventory = {
+			current_inventory = {
 				*game::WhitePlayerWeaponSlot1,
 				*game::WhitePlayerWeaponSlot2,
 				*game::WhitePlayerWeaponSlot3,
@@ -173,42 +304,32 @@ namespace box_tracker
 				*game::WhitePlayerWeaponSlot8,
 				*game::WhitePlayerWeaponSlot9
 			};
+		}
 
-			blue_inventory = {
-				*game::BluePlayerWeaponSlot1,
-				*game::BluePlayerWeaponSlot2,
-				*game::BluePlayerWeaponSlot3,
-				*game::BluePlayerWeaponSlot4,
-				*game::BluePlayerWeaponSlot5,
-				*game::BluePlayerWeaponSlot6,
-				*game::BluePlayerWeaponSlot7,
-				*game::BluePlayerWeaponSlot8,
-				*game::BluePlayerWeaponSlot9,
-			};
+		void reset_tracker()
+		{
+			weapon_averages.clear();
+			box_hits = 0;
+			current_box_hits = 0;
+		}
 
-			yellow_inventory = {
-				*game::YellowPlayerWeaponSlot1,
-				*game::YellowPlayerWeaponSlot2,
-				*game::YellowPlayerWeaponSlot3,
-				*game::YellowPlayerWeaponSlot4,
-				*game::YellowPlayerWeaponSlot5,
-				*game::YellowPlayerWeaponSlot6,
-				*game::YellowPlayerWeaponSlot7,
-				*game::YellowPlayerWeaponSlot8,
-				*game::YellowPlayerWeaponSlot9,
-			};
+		int last_level_time = 0; // level time tracking
+		
+		void update_weapons()
+		{
+			// get level time
+			int level_time = *game::G_LevelTime;
 
-			green_inventory = {
-				*game::GreenPlayerWeaponSlot1,
-				*game::GreenPlayerWeaponSlot2,
-				*game::GreenPlayerWeaponSlot3,
-				*game::GreenPlayerWeaponSlot4,
-				*game::GreenPlayerWeaponSlot5,
-				*game::GreenPlayerWeaponSlot6,
-				*game::GreenPlayerWeaponSlot7,
-				*game::GreenPlayerWeaponSlot8,
-				*game::GreenPlayerWeaponSlot9,
-			};
+			// reset averages on level restart
+			if (level_time < last_level_time)
+			{
+				last_level_time = level_time;
+				reset_tracker();
+				return;
+			}
+
+			// set the last level time
+			last_level_time = level_time;
 		}
 	}
 
@@ -217,6 +338,8 @@ namespace box_tracker
 	public:
 		void pre_load() override
 		{
+			scheduler::loop(update_weapons, scheduler::async);
+
 			// drawing
 			scheduler::loop(draw_box_tracker, scheduler::renderer);
 
@@ -224,30 +347,24 @@ namespace box_tracker
 			sound_monitor::add_listener("zmb_music_box", []()
 			{
 				// save inventories snapshot for comparison when the lid closes
-				get_current_inventories();
-				
-				pre_box_white_inventory = white_inventory;
-				pre_box_blue_inventory = blue_inventory;
-				pre_box_yellow_inventory = yellow_inventory;
-				pre_box_green_inventory = green_inventory;
-
+				get_current_inventory();
+				pre_box_inventory = current_inventory;
 				box_lid_changed(false);
 			});
 
 			// box closed
 			sound_monitor::add_listener("zmb_lid_close", []()
 			{
-				get_current_inventories();
+				get_current_inventory();
 				box_lid_changed(true);
 			});
 
-			sound_monitor::add_listener("zmb_box_poof", []()
+			sound_monitor::add_listener("zmb_laugh_child", []()
 			{
 				if (current_box_hits > 0)
 				{
 					current_box_hits = 0;
-					game::Com_Printf(1, "Box is moving.\n");
-					// add to the teddy bear average
+					// update the teddy bear average
 				}
 			});
 		}

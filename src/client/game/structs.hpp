@@ -39,6 +39,19 @@ namespace game
 		CON_BUILTIN_CHANNEL_COUNT = 0x1A,
 	};
 
+// Map IDs
+#define THEATER_ID 37
+#define PENTAGON_ID 77
+#define COSMODROME_ID 189
+#define COAST_ID 85
+#define TEMPLE_ID 129
+#define MOON_ID 163
+#define PROTOTYPE_ID 3
+#define ASYLUM_ID 50
+#define SUMPF_ID 99
+#define FACTORY_ID 90
+#define FRONTEND_ID 5
+
 // ScrVariable
 
 #define VAR_MAX 65533

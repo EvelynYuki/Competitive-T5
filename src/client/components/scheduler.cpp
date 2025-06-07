@@ -159,12 +159,11 @@ namespace scheduler
 
 		void pre_load() override
 		{
-			// some func called before R_EndFrame, maybe SND_EndFrame?
-			// note: this is the address of the function itself, not when it is called
+			// SND_EndFrame
 			r_end_frame_hook.create(0x55C2E0, r_end_frame_stub);
 
 			// Com_Frame_Try_Block_Function
-			// main_frame_hook.create(game::select(0x1420F8E00, 0x1405020E0), main_frame_stub);
+			main_frame_hook.create(0x82C850, main_frame_stub);
 		}
 
 		void pre_destroy() override

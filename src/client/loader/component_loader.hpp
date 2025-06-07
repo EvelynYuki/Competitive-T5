@@ -11,6 +11,7 @@ namespace component_loader
 	bool post_load();
 	bool pre_load();
 	void pre_destroy();
+	void level_restart();
 
 	[[noreturn]] void trigger_premature_shutdown();
 

@@ -3,7 +3,7 @@
 
 #include "components/scheduler.hpp"
 
-#include "special_round_tracker.hpp"
+#include "round_monitor.hpp"
 
 #include <utils/string.hpp>
 
@@ -655,7 +655,7 @@ namespace overlay
 
 			if (show_special_rounds)
 			{
-				special_round_tracker::draw_special_rounds();
+				round_monitor::draw_special_rounds();
 			}
 		}
 

@@ -1,23 +1,22 @@
 #include <std_include.hpp>
 #include "loader/component_loader.hpp"
 
-#include "round_timer.hpp"
 #include "sound_monitor.hpp"
 #include "components/scheduler.hpp"
-#include "special_round_tracker.hpp"
+#include "round_monitor.hpp"
 
 #include <utils/string.hpp>
 
 // round timer
 namespace round_timer
 {
-    bool paused = false;         // toggle for pausing
-    int round_number = 0;        // round number tracking
+    bool paused = false;
+    bool restarted = false;
+    std::atomic<int> round_id = 0;
 
     namespace
     {
-        int seconds = 0;         // total seconds elapsed
-        int last_level_time = 0; // level time tracking
+        int seconds = 0;
 
         std::chrono::steady_clock::time_point last_update = std::chrono::steady_clock::now();
 
@@ -45,6 +44,57 @@ namespace round_timer
 
                 Sleep(5);
             }
+        }
+
+        void reset_round_timer()
+        {
+            seconds = 0;
+            paused = true;
+            last_update = std::chrono::steady_clock::now();
+            round_id++;
+        }
+
+        void round_end()
+        {
+            paused = true;
+        }
+
+        void round_start(int start_delay, bool special_round)
+        {
+            const int this_session = round_id.load();
+
+            reset_round_timer();
+
+            if (round_monitor::round_number == 1)
+            {
+                // they start spawning wayyy later on round 1
+                sleep_while_unpaused(8075);
+            }
+            else
+            {
+                // round start sounds are a bit early
+                sleep_while_unpaused(start_delay);
+            }
+
+            if (round_id.load() == this_session + 1)
+            {
+                paused = false;
+            }
+        }
+
+        void round_start_dog_or_doc()
+        {
+            round_start(0, true);
+        }
+
+        void round_start_monks()
+        {
+            round_start(1500, true);
+        }
+
+        void round_start_normal()
+        {
+            round_start(3100, false);
         }
 
         std::string get_round_time()
@@ -108,25 +158,17 @@ namespace round_timer
             // moon can fuck it self
             if (is_frontend || is_moon || is_doa)
             {
-                round_timer::reset();
+                reset_round_timer();
                 return;
             }
-
-            // get level time
-            int level_time = *game::G_LevelTime;
 
             // reset timer on level restart
-            if (level_time < last_level_time)
+            if (restarted)
             {
-                round_timer::reset();
-                last_level_time = level_time;
-                round_number = 0;
-                special_round_tracker::clear_tracked_rounds();
+                reset_round_timer();
+                restarted = false;
                 return;
             }
-
-            // set the last level time
-            last_level_time = level_time;
 
             // increment seconds when not paused
             bool game_paused = *game::GamePaused == 4;
@@ -273,59 +315,6 @@ namespace round_timer
         }
     }
 
-    void reset()
-    {
-        seconds = 0;
-        paused = true;
-        last_update = std::chrono::steady_clock::now();
-        last_level_time = 0;
-    }
-
-    void round_end()
-    {
-        paused = true;
-    }
-
-    void round_start(int start_delay, bool special_round)
-    {
-        reset();
-        round_number++;
-
-        // track special rounds from here, way easier
-        if (special_round)
-        {
-            special_round_tracker::track_special_round(round_number);
-        }
-
-        if (round_number == 1)
-        {
-            // they start spawning wayyy later on round 1
-            sleep_while_unpaused(8075);
-        }
-        else
-        {
-            // round start sounds are a bit early
-            sleep_while_unpaused(start_delay);
-        }
-
-        paused = false;
-    }
-
-    void round_start_dog_or_doc()
-    {
-        round_start(0, true);
-    }
-
-    void round_start_monks()
-    {
-        round_start(1500, true);
-    }
-
-    void round_start_normal()
-    {
-        round_start(3100, false);
-    }
-
     class component final : public client_component
     {
     public:
@@ -377,6 +366,12 @@ namespace round_timer
             sound_monitor::add_listener("zmb_vox_pentann_thiefend_good", []() {
                 round_end();
             });
+        }
+
+        void level_restart() override
+        {
+            restarted = true;
+            reset_round_timer();
         }
     };
 }

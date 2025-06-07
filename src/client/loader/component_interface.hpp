@@ -37,6 +37,10 @@ struct generic_component
 	{
 	}
 
+	virtual void level_restart()
+	{
+	}
+
 	virtual component_priority priority() const
 	{
 		return component_priority::min;

@@ -25,11 +25,18 @@ namespace watermark
 
 		void draw_watermark()
 		{
-			const float x = 7.0f;
-			const float y = 32.0f;
-			float scale = 0.80f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_text(T5M_WATERMARK_SHORT, game::fonts::smallFont, x, y, scale, color, true);
+			game::Font_s* font = game::fonts::smallFont;
+
+			if (!font)
+			{
+				return;
+			}
+
+			const float scale = 0.75f;
+			const float x = 5;
+			const float y = game::R_TextHeight(font) - 5;
+			const float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			game::draw_text(T5M_WATERMARK_SHORT, font, x, y, scale, color, true);
 		}
 	}
 

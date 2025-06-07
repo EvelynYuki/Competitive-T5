@@ -81,29 +81,29 @@ namespace game_identifier
 				return;
 			}
 
-			std::string identifier = map_load_time
-				+ "-"
-				+ unique_id
-				+ "-"
-				+ std::to_string(get_unix_timestamp());
-
 			game::Font_s* font = game::fonts::smallFont;
 			if (!font)
 			{
 				return;
 			}
 
+			std::string identifier = map_load_time
+				+ "-"
+				+ unique_id
+				+ "-"
+				+ std::to_string(get_unix_timestamp());
+
 			const char* text = identifier.c_str();
-			int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);
-			float x = (float)(*game::WindowWidth - (text_width / 2) - 125);
-			float y = 32.0f;
-			float scale = 0.70f;
-			float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			const float scale = 0.75f;
+			const int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);
+			const float x = (float)(*game::WindowWidth - (text_width * scale)) - 5;
+			const float y = game::R_TextHeight(font) - 5;
+			const float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 
 			game::draw_text(text, font, x, y, scale, color, true);
 		}
 
-		void draw_cheats_identifier()
+		void draw_cheats_indicator()
 		{
 			if (!draw_cheats)
 			{
@@ -117,7 +117,7 @@ namespace game_identifier
 			}
 
 			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, font) - 3;
-			const float y = 35.0f;
+			const float y = game::R_TextHeight(font) - 3;
 			float scale = 0.90f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 0.3f };
 			game::draw_text("*", font, x, y, scale, color, true);
@@ -133,7 +133,7 @@ namespace game_identifier
 
 			scheduler::loop(update_identifier, scheduler::async);
 			scheduler::loop(draw_identifier, scheduler::renderer);
-			scheduler::loop(draw_cheats_identifier, scheduler::renderer);
+			scheduler::loop(draw_cheats_indicator, scheduler::renderer);
 		}
 	};
 }

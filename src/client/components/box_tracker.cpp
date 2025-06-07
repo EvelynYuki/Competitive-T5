@@ -70,7 +70,7 @@ namespace box_tracker
 					std::numeric_limits<int>::max(),
 					font,
 					x + shadow_offset,
-					(y * scale) + shadow_offset,
+					y + shadow_offset,
 					scale,
 					scale,
 					0.0,
@@ -84,7 +84,7 @@ namespace box_tracker
 				std::numeric_limits<int>::max(),
 				font,
 				x,
-				y * scale,
+				y,
 				scale,
 				scale,
 				0.0,
@@ -119,14 +119,15 @@ namespace box_tracker
 			std::string box_hits_str = "Box Hits: " + std::to_string(box_hits);
 			draw_bt_text(box_hits_str.c_str(), font, x, y, scale);
 
+			int y_offset = font != game::fonts::extraBigFont &&
+				font != game::fonts::bigFont ? 5 : 0;
+
 			// hits on the current box
 			if (game::GetDvarInt("cg_drawCurrentHits") == 1)
 			{
 				std::string current_hits_str = "Current: " + std::to_string(current_box_hits);
-				int y_offset = font != game::fonts::extraBigFont &&
-					font != game::fonts::bigFont ? 10 : 0;
-				x += 10;
-				y += (game::R_TextHeight(font) + 25 + y_offset);
+				x += 5;
+				y += (game::R_TextHeight(font) + y_offset);
 				draw_bt_text(current_hits_str.c_str(), font, x, y, smaller_scale);
 			}
 
@@ -158,7 +159,7 @@ namespace box_tracker
 
 				snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_name, average);
 				draw_bt_text(buffer, font, averages_x, averages_y, smaller_scale);
-				averages_y += game::R_TextHeight(font) + 10;
+				averages_y += game::R_TextHeight(font) + y_offset;
 			}
 		}
 

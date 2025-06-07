@@ -33,8 +33,8 @@ namespace box_tracker
 			{
 			//case THEATER_ID:	return kino_weapons;
 			//case PENTAGON_ID:	return five_weapons;
-			//case COSMODROME_ID: return asc_weapons;
-			case COAST_ID:		return cotd_weapons;
+			case COSMODROME_ID: return cosmodrome_weapons;
+			case COAST_ID:		return coast_weapons;
 			//case TEMPLE_ID:		return shang_weapons;
 			//case MOON_ID:		return moon_weapons;
 			//case PROTOTYPE_ID:	return nacht_weapons;
@@ -100,9 +100,9 @@ namespace box_tracker
 				return;
 			}
 
-			game::dvar_t* dvar_x = game::GetDvar("cg_boxTrackerX");
-			game::dvar_t* dvar_y = game::GetDvar("cg_boxTrackerY");
-			game::dvar_t* dvar_scale = game::GetDvar("cg_boxTrackerScale");
+			game::dvar_s* dvar_x = game::GetDvar("cg_boxTrackerX");
+			game::dvar_s* dvar_y = game::GetDvar("cg_boxTrackerY");
+			game::dvar_s* dvar_scale = game::GetDvar("cg_boxTrackerScale");
 
 			float scale = dvar_scale->current.value;
 			float smaller_scale = 0.75f * scale; // everything not total box hits
@@ -136,29 +136,27 @@ namespace box_tracker
 
 			char buffer[128];
 			std::vector<WeaponInfo_s> map_weapons = get_map_weapons();
-			for (WeaponInfo_s weapon_info : map_weapons)
+			for (const WeaponInfo_s& weapon_info : map_weapons)
 			{
 				const char* weapon_name = weapon_info.name;
+				int weapon_id = weapon_info.id;
 
-				// cotd testing
+				// testing
 				if (
-					!utils::string::compare(weapon_name, "VR-11") &&
-					!utils::string::compare(weapon_name, "Crossbow") &&
-					!utils::string::compare(weapon_name, "Scavenger") &&
-					!utils::string::compare(weapon_name, "Ray Gun") && 
-					!utils::string::compare(weapon_name, "M72 Law")
+					!utils::string::compare(weapon_name, "Thundergun") &&
+					!utils::string::compare(weapon_name, "Gersh")
 				)
 				{
 					continue;
 				}
 
 				// calculate the average on render to make things easier
-				WeaponAverageInfo_s stats = weapon_averages[weapon_info.id];
+				WeaponAverageInfo_s stats = weapon_averages[weapon_id];
 
 				float divider = (float)stats.times_gotten > 0 ? (float)stats.times_gotten : 1;
-				float average = (double)stats.hits / (double)divider;
+				float average = (float)stats.hits / (float)divider;
 
-				snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_info.name, average);
+				snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_name, average);
 				draw_bt_text(buffer, font, averages_x, averages_y, smaller_scale);
 				averages_y += game::R_TextHeight(font) + 10;
 			}
@@ -233,7 +231,7 @@ namespace box_tracker
 		{
 			std::vector<WeaponInfo_s> weapons = get_map_weapons();
 
-			for (WeaponInfo_s weapon_info : weapons)
+			for (const WeaponInfo_s& weapon_info : weapons)
 			{
 				int weapon_id = weapon_info.id;
 				int papped_weapon_id = weapon_info.papped_id;
@@ -265,14 +263,15 @@ namespace box_tracker
 				{
 					std::vector<WeaponInfo_s> weapons = get_map_weapons();
 
-					for (WeaponInfo_s weapon_info : weapons)
+					for (const WeaponInfo_s& weapon_info : weapons)
 					{
-						int id = weapon_info.id;
+						int weapon_id = weapon_info.id;
 						const char* weapon_name = weapon_info.name;
 
-						if (vector_contains(slot_changes, id))
+						if (vector_contains(slot_changes, weapon_id))
 						{
-							weapon_averages[id].times_gotten++;
+							game::Com_Printf(1, "Weapon picked up: %s (%i)\n", weapon_name, weapon_id);
+							weapon_averages[weapon_id].times_gotten++;
 						}
 					}
 				}
@@ -287,6 +286,9 @@ namespace box_tracker
 				if (track_averages)
 				{
 					add_hit_to_weapons(current_inventory);
+
+					// add hit to teddy bears
+					weapon_averages[TEDDY_BEAR_ID].hits++;
 				}
 			}
 		}
@@ -306,11 +308,15 @@ namespace box_tracker
 			};
 		}
 
-		void reset_tracker()
+		void reset()
 		{
 			weapon_averages.clear();
 			box_hits = 0;
 			current_box_hits = 0;
+
+			// set the teddy bear stats
+			weapon_averages[TEDDY_BEAR_ID].hits = 0;
+			weapon_averages[TEDDY_BEAR_ID].times_gotten = 0;
 		}
 
 		int last_level_time = 0; // level time tracking
@@ -324,7 +330,7 @@ namespace box_tracker
 			if (level_time < last_level_time)
 			{
 				last_level_time = level_time;
-				reset_tracker();
+				reset();
 				return;
 			}
 
@@ -338,6 +344,10 @@ namespace box_tracker
 	public:
 		void pre_load() override
 		{
+			// init stats
+			reset();
+
+			// for map restarts
 			scheduler::loop(update_weapons, scheduler::async);
 
 			// drawing
@@ -364,6 +374,7 @@ namespace box_tracker
 				if (current_box_hits > 0)
 				{
 					current_box_hits = 0;
+					weapon_averages[TEDDY_BEAR_ID].times_gotten++;
 					// update the teddy bear average
 				}
 			});

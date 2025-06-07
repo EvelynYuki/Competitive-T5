@@ -78,8 +78,8 @@ namespace ingame_trackers
 
 		void hk_CG_DrawUpperRightDebugInfo(int localClientNum)
 		{
-			game::dvar_t* cg_drawFPS = game::GetDvar("cg_drawFPS");
-			game::dvar_t* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
+			game::dvar_s* cg_drawFPS = game::GetDvar("cg_drawFPS");
+			game::dvar_s* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
 			game::ScreenPlacement* scrPlace = (game::ScreenPlacement*)0xC78E18;
 			game::meminfo_t meminfo;
 			float y = cg_debugInfoCornerOffset->current.vector[1];

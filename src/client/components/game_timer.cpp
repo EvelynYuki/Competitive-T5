@@ -17,9 +17,9 @@ namespace game_timer
                 return;
             }
 
-            game::dvar_t* dvar_x = game::GetDvar("cg_gameTimerX");
-            game::dvar_t* dvar_y = game::GetDvar("cg_gameTimerY");
-            game::dvar_t* dvar_scale = game::GetDvar("cg_gameTimerScale");
+            game::dvar_s* dvar_x = game::GetDvar("cg_gameTimerX");
+            game::dvar_s* dvar_y = game::GetDvar("cg_gameTimerY");
+            game::dvar_s* dvar_scale = game::GetDvar("cg_gameTimerScale");
             float scale_value = dvar_scale->current.value;
 
             float base_x = dvar_x->current.integer;

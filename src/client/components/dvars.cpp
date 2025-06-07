@@ -134,7 +134,7 @@ namespace dvars
 
 		void protect_dvar(const char* dvar_name)
 		{
-			game::dvar_t* dvar = game::GetDvar(dvar_name);
+			game::dvar_s* dvar = game::GetDvar(dvar_name);
 
 			// somehow this can be reached
 			if (!dvar)
@@ -171,10 +171,10 @@ namespace dvars
 
 		void set_fixed_backspeed()
 		{
-			game::dvar_t* backSpeedScale =
+			game::dvar_s* backSpeedScale =
 				game::GetDvar("player_backSpeedScale");
 
-			game::dvar_t* strafeSpeedScale =
+			game::dvar_s* strafeSpeedScale =
 				game::GetDvar("player_strafeSpeedScale");
 			
 			bool fixed_backspeed = game::GetDvarInt("cg_fixedBackspeed");
@@ -199,14 +199,14 @@ namespace dvars
 
 			if (current != value)
 			{
-				game::dvar_t* dvar = game::GetDvar("zombiefive_norandomchar");
+				game::dvar_s* dvar = game::GetDvar("zombiefive_norandomchar");
 				game::SetDvarBool(dvar, value);
 			}
 		}
 
 		void fix_sv_cheats()
 		{
-			game::dvar_t* sv_cheats = game::GetDvar("sv_cheats");
+			game::dvar_s* sv_cheats = game::GetDvar("sv_cheats");
 
 			if (!sv_cheats)
 			{
@@ -240,7 +240,7 @@ namespace dvars
 
 		void patch_devmap_cheats()
 		{
-			game::dvar_t* sv_cheats = game::GetDvar("sv_cheats");
+			game::dvar_s* sv_cheats = game::GetDvar("sv_cheats");
 			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
 			game::SetDvarBool(sv_cheats, false);
 		}

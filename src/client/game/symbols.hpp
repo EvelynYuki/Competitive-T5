@@ -48,25 +48,25 @@ namespace game
 	// Dvar value setters
 	WEAK symbol<void __cdecl(const char*, int)> SetDvarInt{ 0x500100 };
 	WEAK symbol<void __cdecl(const char*, const char*)> SetDvarString{ 0x666F30 };
-	WEAK symbol<void __cdecl(dvar_t*, bool)> SetDvarBool{ 0x4B0C10 };
-	WEAK symbol<void __cdecl(dvar_t*, float)> SetDvarFloat{ 0x61F7A9 };
+	WEAK symbol<void __cdecl(dvar_s*, bool)> SetDvarBool{ 0x4B0C10 };
+	WEAK symbol<void __cdecl(dvar_s*, float)> SetDvarFloat{ 0x61F7A9 };
 	WEAK symbol<void __cdecl(const char*, float)> SetDvarFloatByName{ 0x441470 };
 	WEAK symbol<void __cdecl(bool)> SetDvarInAutoExec{ 0x53D190 };
 
-	WEAK symbol<dvar_t* __cdecl(const char*,
+	WEAK symbol<dvar_s* __cdecl(const char*,
 		const char* dvar_name,
 		DvarSetSource source,
 		unsigned int flags
 	)> SetDvarFromStringByNameFromSource{ 0x426820 };
 
 	// Dvar registering
-	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
 		const char* value,
 		unsigned __int16 flags,
 		const char* description
 	)> RegisterDvarString{ 0x59B3B0 };
 
-	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
 		int value,
 		int min,
 		int max,
@@ -74,7 +74,7 @@ namespace game
 		const char* description
 	)> RegisterDvarInt{ 0x651910 };
 
-	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
 		float value,
 		float min,
 		float max,
@@ -82,13 +82,13 @@ namespace game
 		const char* description
 	)> RegisterDvarFloat{ 0x679020 };
 
-	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
 		bool value,
 		unsigned __int16 flags,
 		const char* description
 	)> RegisterDvarBool{ 0x45BB20 };
 
-	WEAK symbol<dvar_t* __cdecl(const char* dvarName,
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
 		const char** valueList,
 		int defaultIndex,
 		unsigned int flags,
@@ -96,7 +96,7 @@ namespace game
 	)> RegisterDvarEnum{ 0x51BD00 };
 
 	// Dvar finder
-	WEAK symbol<dvar_t* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
 
 	// Player
 	WEAK symbol<int> WhitePlayerWeaponSlot1{ 0x01C08EFC };

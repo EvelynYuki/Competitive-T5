@@ -162,9 +162,9 @@ namespace round_timer
                 return;
             }
 
-            game::dvar_t* dvar_x = game::GetDvar("cg_roundTimerX");
-            game::dvar_t* dvar_y = game::GetDvar("cg_roundTimerY");
-            game::dvar_t* dvar_scale = game::GetDvar("cg_roundTimerScale");
+            game::dvar_s* dvar_x = game::GetDvar("cg_roundTimerX");
+            game::dvar_s* dvar_y = game::GetDvar("cg_roundTimerY");
+            game::dvar_s* dvar_scale = game::GetDvar("cg_roundTimerScale");
             float scale_value = dvar_scale->current.value;
 
             float base_x = dvar_x->current.integer;

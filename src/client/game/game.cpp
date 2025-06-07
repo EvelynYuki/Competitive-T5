@@ -160,7 +160,7 @@ namespace game
 		float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
 		
 		game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
-		game::dvar_t* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
+		game::dvar_s* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
 
 		// base the x off the screen placement and debug corner offset
 		float x = (float)(scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0])
@@ -327,7 +327,7 @@ namespace game
 		return std::string(buffer);
 	}
 
-	bool add_dvar_flags(dvar_t* dvar, int flags_to_add)
+	bool add_dvar_flags(dvar_s* dvar, int flags_to_add)
 	{
 		if (!dvar)
 		{
@@ -348,7 +348,7 @@ namespace game
 		return true;
 	}
 
-	bool remove_dvar_flags(dvar_t* dvar, int flags_to_remove)
+	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove)
 	{
 		if (!dvar)
 		{

@@ -387,7 +387,7 @@ namespace game
 		} vector;
 	};
 
-	struct dvar_t
+	struct dvar_s
 	{
 		const char* name;
 		const char* description;
@@ -401,10 +401,10 @@ namespace game
 		DvarValue reset;
 		DvarValue saved;
 		DvarLimits limits;
-		dvar_t* hashNext;
+		dvar_s* hashNext;
 	};
-	STATIC_ASSERT_OFFSET(dvar_t, current, 0x18);
-	static_assert(sizeof(dvar_t) == 0x70, "The size is not correct");
+	STATIC_ASSERT_OFFSET(dvar_s, current, 0x18);
+	static_assert(sizeof(dvar_s) == 0x70, "The size is not correct");
 
 	// text and screen drawing stuff
 	struct ScreenPlacement
@@ -548,7 +548,7 @@ namespace game
 }
 
 // linkermod macros
-#define VANILLA_DVAR(NAME, ADDRESS) static game::dvar_t*& NAME = *(game::dvar_t **)ADDRESS;
+#define VANILLA_DVAR(NAME, ADDRESS) static game::dvar_s*& NAME = *(game::dvar_s **)ADDRESS;
 #define VANILLA_VALUE(NAME, TYPE, ADDRESS) static TYPE& NAME = *(TYPE*)ADDRESS;
 
 VANILLA_VALUE(vidConfig, game::vidConfig_t, 0x03966148);

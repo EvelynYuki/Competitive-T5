@@ -297,7 +297,7 @@ namespace overlay
 		void dvar_int_slider(const char* label, const char* dvar_name, int min, int max,
 			int step = 1, int step_fast = 25)
 		{
-			game::dvar_t* dvar = game::GetDvar(dvar_name);
+			game::dvar_s* dvar = game::GetDvar(dvar_name);
 			dvar->limits.integer.max = max; // set the max
 			dvar->limits.integer.min = min; // set the min
 			int value = dvar->current.integer;
@@ -342,7 +342,7 @@ namespace overlay
 		void dvar_float_slider(const char* label, const char* dvar_name, float min, float max,
 			float step = 0.5f, float step_fast = 1.0f)
 		{
-			game::dvar_t* dvar = game::GetDvar(dvar_name);
+			game::dvar_s* dvar = game::GetDvar(dvar_name);
 			dvar->limits.value.max = max; // set the max
 			dvar->limits.value.min = min; // set the min
 			float value = dvar->current.value;

@@ -134,6 +134,34 @@ namespace enable_console
 			PrintInternal(channel, PrintColor::Red, fmt, args);
 			va_end(args);
 		}
+
+		void(__cdecl* o_Console_Key)(int localClientNum, int key);
+		void hk_Console_Key(int localClientNum, int key)
+		{
+			// enter pressed, sending a command
+			if (key == 13)
+			{
+				char* buffer = game::g_consoleField->buffer;
+
+				// check if the start of the buffer meets the conditions
+				bool normal_slash = buffer[0] != '/';
+				bool double_slash = buffer[0] == '\\' && buffer[1] == '\\';
+				bool is_blank = buffer[0] == '\0';
+
+				if (!normal_slash && !double_slash && !is_blank)
+				{
+					size_t buffer_length = strlen(buffer);
+					if (buffer_length < 255)
+					{
+						memmove(buffer + 1, buffer, buffer_length + 1);
+						buffer[0] = '/'; // add the slash
+					}
+				}
+			}
+
+			// call the original
+			o_Console_Key(localClientNum, key);
+		}
 	}
 
 	class component final : public client_component
@@ -141,6 +169,12 @@ namespace enable_console
 	public:
 		void pre_load() override
 		{
+			// fix "/" requirement to run console commands
+			// does remove the chat messages from console though
+			o_Console_Key = reinterpret_cast<decltype(o_Console_Key)>(
+				Detours::X86::DetourFunction(0x511EE0, (uintptr_t)hk_Console_Key)
+			);
+
 			// fix crashes on moon
 			Detours::X86::DetourFunction(0x7D9590, (uintptr_t)&nullsub);
 			Detours::X86::DetourFunction(0x674C20, (uintptr_t)&nullsub);

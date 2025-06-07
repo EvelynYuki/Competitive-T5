@@ -130,6 +130,13 @@ namespace dvars
 
 			game::RegisterDvarString("cg_boxTrackerFont", "Large Debug", DVAR_ARCHIVE,
 				"The font used for the box tracker.");
+
+			// mirror world
+			game::RegisterDvarInt("r_mirrorWorld", 0, 0, 1, DVAR_ARCHIVE, 
+				"Inverts the game, creating a mirrored world effect."
+				"\n- Will only take effect upon a game restart."
+				"\n- Originally done by Plutonium as an April Fools joke."
+			);
 		}
 
 		void protect_dvar(const char* dvar_name)

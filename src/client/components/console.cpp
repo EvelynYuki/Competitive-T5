@@ -144,7 +144,7 @@ namespace enable_console
 				char* buffer = game::g_consoleField->buffer;
 
 				// check if the start of the buffer meets the conditions
-				bool normal_slash = buffer[0] != '/';
+				bool normal_slash = buffer[0] == '/';
 				bool double_slash = buffer[0] == '\\' && buffer[1] == '\\';
 				bool is_blank = buffer[0] == '\0';
 

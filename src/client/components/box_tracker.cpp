@@ -270,7 +270,7 @@ namespace box_tracker
 
 						if (vector_contains(slot_changes, weapon_id))
 						{
-							game::Com_Printf(1, "Weapon picked up: %s (%i)\n", weapon_name, weapon_id);
+							//game::Com_Printf(1, "Weapon picked up: %s (%i)\n", weapon_name, weapon_id);
 							weapon_averages[weapon_id].times_gotten++;
 						}
 					}

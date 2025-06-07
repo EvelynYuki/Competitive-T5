@@ -30,6 +30,7 @@ namespace round_monitor
 			if (level_time < last_level_time)
 			{
 				last_level_time = level_time;
+				round_number = 0;
 				component_loader::level_restart();
 				return;
 			}

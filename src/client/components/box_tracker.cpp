@@ -31,16 +31,16 @@ namespace box_tracker
 
 			switch (level_id)
 			{
-			//case THEATER_ID:	return kino_weapons;
-			//case PENTAGON_ID:	return five_weapons;
+			case THEATER_ID:	return theater_weapons;
+			case PENTAGON_ID:	return pentagon_weapons;
 			case COSMODROME_ID: return cosmodrome_weapons;
 			case COAST_ID:		return coast_weapons;
-			//case TEMPLE_ID:		return shang_weapons;
-			//case MOON_ID:		return moon_weapons;
-			//case PROTOTYPE_ID:	return nacht_weapons;
-			//case ASYLUM_ID:		return verruckt_weapons;
-			//case SUMPF_ID:		return snn_weapons;
-			//case FACTORY_ID:	return riese_weapons;
+			case TEMPLE_ID:		return temple_weapons;
+			case MOON_ID:		return moon_weapons;
+			case PROTOTYPE_ID:	return prototype_weapons;
+			case ASYLUM_ID:		return asylum_weapons;
+			case SUMPF_ID:		return sumpf_weapons;
+			case FACTORY_ID:	return factory_weapons;
 			//case FRONTEND_ID:	return {};
 			}
 
@@ -239,8 +239,10 @@ namespace box_tracker
 				const char* weapon_name = weapon_info.name;
 
 				// only increment if the player does not have any variation of the weapon
-				if (!has_weapon(inventory, weapon_id)
-					&& !has_weapon(inventory, papped_weapon_id))
+				if (
+					!has_weapon(inventory, weapon_id) &&
+					!has_weapon(inventory, papped_weapon_id)
+				)
 				{
 					weapon_averages[weapon_id].hits++;
 				}

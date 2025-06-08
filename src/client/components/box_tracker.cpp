@@ -104,10 +104,10 @@ namespace box_tracker
 			game::dvar_s* dvar_y = game::GetDvar("cg_boxTrackerY");
 			game::dvar_s* dvar_scale = game::GetDvar("cg_boxTrackerScale");
 
-			float scale = dvar_scale->current.value;
-			float smaller_scale = 0.75f * scale; // everything not total box hits
-			float x = static_cast<float>(dvar_x->current.integer);
-			float y = static_cast<float>(dvar_y->current.integer);
+			if (!dvar_x || !dvar_y || !dvar_scale)
+			{
+				return;
+			}
 
 			game::Font_s* font = game::get_optional_font("cg_boxTrackerFont");
 			if (!font)
@@ -115,51 +115,67 @@ namespace box_tracker
 				return;
 			}
 
+			// get the position
+			float scale = dvar_scale->current.value;
+			float small_scale = 0.80f * scale;
+			float x = static_cast<float>(dvar_x->current.integer);
+			float y = static_cast<float>(dvar_y->current.integer);
+			float line_height = static_cast<float>(game::R_TextHeight(font));
+
+			// these fonts are so big that they need this
+			if (font == game::fonts::extraBigFont || font == game::fonts::bigFont)
+			{
+				line_height -= 5.0f;
+			}
+
 			// total box hits
 			std::string box_hits_str = "Box Hits: " + std::to_string(box_hits);
 			draw_bt_text(box_hits_str.c_str(), font, x, y, scale);
+			y += line_height * scale;
 
-			int y_offset = font != game::fonts::extraBigFont &&
-				font != game::fonts::bigFont ? 5 : 0;
+			if (font != game::fonts::bigDevFont && font != game::fonts::smallDevFont)
+			{
+				y -= 15.0f;
+			}
+
+			// increase x for smaller strings
+			x += 10.0f * scale;
 
 			// hits on the current box
 			if (game::GetDvarInt("cg_drawCurrentHits") == 1)
 			{
 				std::string current_hits_str = "Current: " + std::to_string(current_box_hits);
-				x += 5;
-				y += (game::R_TextHeight(font) + y_offset);
-				draw_bt_text(current_hits_str.c_str(), font, x, y, smaller_scale);
+				draw_bt_text(current_hits_str.c_str(), font, x, y, small_scale);
+				y += line_height * scale;
 			}
 
 			// weapon averages
-			float averages_x = x;
-			float averages_y = y + 15;
-
-			char buffer[128];
 			std::vector<WeaponInfo_s> map_weapons = get_map_weapons();
+			char buffer[256];
+
 			for (const WeaponInfo_s& weapon_info : map_weapons)
 			{
+				/*if (is_displaying(weapon_info))
+				{
+					continue;
+				}*/
+
 				const char* weapon_name = weapon_info.name;
 				int weapon_id = weapon_info.id;
 
-				// testing
-				if (
-					!utils::string::compare(weapon_name, "Thundergun") &&
-					!utils::string::compare(weapon_name, "Gersh")
-				)
+				/*if (has_custom_name(index))
 				{
-					continue;
-				}
+					weapon_name = get_custom_name(index);
+				}*/
 
-				// calculate the average on render to make things easier
 				WeaponAverageInfo_s stats = weapon_averages[weapon_id];
 
-				float divider = (float)stats.times_gotten > 0 ? (float)stats.times_gotten : 1;
-				float average = (float)stats.hits / (float)divider;
+				float divider = stats.times_gotten > 0 ? static_cast<float>(stats.times_gotten) : 1.0f;
+				float average = static_cast<float>(stats.hits) / divider;
 
 				snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_name, average);
-				draw_bt_text(buffer, font, averages_x, averages_y, smaller_scale);
-				averages_y += game::R_TextHeight(font) + y_offset;
+				draw_bt_text(buffer, font, x, y, small_scale);
+				y += line_height * scale;
 			}
 		}
 

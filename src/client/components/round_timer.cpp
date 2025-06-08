@@ -222,37 +222,49 @@ namespace round_timer
 			game::dvar_s* dvar_x = game::GetDvar("cg_roundTimerX");
 			game::dvar_s* dvar_y = game::GetDvar("cg_roundTimerY");
 			game::dvar_s* dvar_scale = game::GetDvar("cg_roundTimerScale");
-			float scale_value = dvar_scale->current.value;
 
+			if (!dvar_x || !dvar_y || !dvar_scale)
+			{
+				return;
+			}
+
+			// get the position
+			float scale_value = dvar_scale->current.value;
 			float base_x = dvar_x->current.integer;
 			float base_y = dvar_y->current.integer;
 			float scale = scale_value;
 			float ms_scale = 0.85f * scale_value;
 
+			// get the color
 			float r = game::GetDvarFloat("cg_roundTimerColorR");
 			float g = game::GetDvarFloat("cg_roundTimerColorG");
 			float b = game::GetDvarFloat("cg_roundTimerColorB");
 			float color[4] = { r, g, b, 1.0f };
 
+			// get if we should draw a shadow
 			bool shadow = game::GetDvarInt("cg_roundTimerShadow") == 1;
 			float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
 			float shadow_offset = 2.0f;
 
+			// attempt to get the font
 			game::Font_s* font = game::get_optional_font("cg_roundTimerFont");
 			if (!font)
 			{
 				return;
 			}
 
+			// format the time
 			std::string round_time = get_round_time();
 			std::string round_ms = "." + get_round_ms();
 
+			// calculate the positions since we will render the milliseconds separately
 			int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(),
 				std::numeric_limits<int>::max(), font) * scale);
 			int ms_width = static_cast<int>(game::R_TextWidth(round_ms.c_str(),
 				std::numeric_limits<int>::max(), font) * ms_scale);
 			float total_width = time_width + ms_width;
 
+			// adjust the position based on the anchor
 			const char* anchor = game::GetDvarString("cg_roundTimerAnchor");
 			float draw_x = base_x;
 			if (utils::string::compare(anchor, "Right"))
@@ -264,6 +276,7 @@ namespace round_timer
 				draw_x = base_x - (total_width / 2.0f);
 			}
 
+			// finally draw the round timer
 			if (shadow)
 			{
 				game::R_AddCmdDrawText(
@@ -293,6 +306,7 @@ namespace round_timer
 				0
 			);
 
+			// milliseconds, slightly smaller
 			float ms_draw_x = draw_x + time_width;
 			if (shadow)
 			{

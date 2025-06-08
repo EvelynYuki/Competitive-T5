@@ -846,7 +846,8 @@ namespace overlay
 
 			// auto pause the game to prevent any issues
 			// also avoid pausing in the main menu
-			if (show_overlay && *game::GamePaused != 4 && *game::G_LevelId != 5)
+			bool frontend = utils::string::compare(game::GetDvarString("mapname"), "frontend");
+			if (show_overlay && game::GetDvarInt("cl_paused") == 0 && !frontend)
 			{
 				game::Cbuf_AddText(0, "pause");
 			}

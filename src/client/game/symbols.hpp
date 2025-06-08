@@ -12,6 +12,15 @@ namespace game
 	WEAK symbol<void __cdecl(int, const char*, int)> PrintToConsole{ 0x43c520 };
 	WEAK symbol<void __cdecl(const char*)> Com_ShowError{ 0x4C9B60 };
 	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
+	WEAK symbol<int __cdecl(int clientNum)> Com_LocalClient_GetControllerIndex{ 0x4F3C70 };
+
+	// Sys
+	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
+	WEAK symbol<void __cdecl()> Sys_ShowConsole{ 0x586100 };
+
+	// CL
+	WEAK symbol<int(bool)> CL_PauseGame{ 0x62C2A0 };
+	WEAK symbol<void __cdecl(int localClientNum, int state)> UI_Pause{ 0x4C2860 };
 
 	// Sounds
 	WEAK symbol<void __cdecl(const snd_alias_t* alias, const char* filename, int size)> SND_AliasGetFileName{ 0x5050A0 };
@@ -20,8 +29,6 @@ namespace game
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
 	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
-
-	WEAK symbol<int(int, int, const char*, ...)> SV_FormatGameCommand{ 0x6106E0 };
 
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommand{ 0x661400 };
@@ -36,16 +43,12 @@ namespace game
 	WEAK symbol<void __cdecl(int client_num, int controllerIndex)> Cbuf_Execute{ 0x639930 };
 	WEAK symbol<void __cdecl(int client_num, int controllerIndex, const char* buffer)> Cbuf_ExecuteBuffer{ 0x480A00 };
 
-	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
-	WEAK symbol<void __cdecl()> Sys_ShowConsole{ 0x586100 };
-
-	// Dvar value getters
+	// Dvars
 	WEAK symbol<unsigned int __cdecl(const char*)> GetDvarInt{ 0x636670 };
 	WEAK symbol<const char* __cdecl(const char*)> GetDvarString{ 0x57FF80 };
 	WEAK symbol<bool __cdecl(const char*)> GetDvarBool{ 0x68B030 };
 	WEAK symbol<double __cdecl(const char*)> GetDvarFloat{ 0x561EB0 };
 
-	// Dvar value setters
 	WEAK symbol<void __cdecl(const char*, int)> SetDvarInt{ 0x500100 };
 	WEAK symbol<void __cdecl(const char*, const char*)> SetDvarString{ 0x666F30 };
 	WEAK symbol<void __cdecl(dvar_s*, bool)> SetDvarBool{ 0x4B0C10 };
@@ -59,7 +62,6 @@ namespace game
 		unsigned int flags
 	)> SetDvarFromStringByNameFromSource{ 0x426820 };
 
-	// Dvar registering
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName,
 		const char* value,
 		unsigned __int16 flags,
@@ -95,52 +97,10 @@ namespace game
 		const char* description
 	)> RegisterDvarEnum{ 0x51BD00 };
 
-	// Dvar finder
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
 
-	// Player
-	WEAK symbol<int> WhitePlayerWeaponSlot1{ 0x01C08EFC };
-	WEAK symbol<int> WhitePlayerWeaponSlot2{ 0x01C08F04 };
-	WEAK symbol<int> WhitePlayerWeaponSlot3{ 0x01C08F0C };
-	WEAK symbol<int> WhitePlayerWeaponSlot4{ 0x01C08F14 };
-	WEAK symbol<int> WhitePlayerWeaponSlot5{ 0x01C08F1C };
-	WEAK symbol<int> WhitePlayerWeaponSlot6{ 0x01C08F24 };
-	WEAK symbol<int> WhitePlayerWeaponSlot7{ 0x01C08F2C };
-	WEAK symbol<int> WhitePlayerWeaponSlot8{ 0x01C08F34 };
-	WEAK symbol<int> WhitePlayerWeaponSlot9{ 0x01C08F3C };
-
-	WEAK symbol<int> BluePlayerWeaponSlot1{ 0x01C0AC24 };
-	WEAK symbol<int> BluePlayerWeaponSlot2{ 0x01C0AC2C };
-	WEAK symbol<int> BluePlayerWeaponSlot3{ 0x01C0AC34 };
-	WEAK symbol<int> BluePlayerWeaponSlot4{ 0x01C0AC3C };
-	WEAK symbol<int> BluePlayerWeaponSlot5{ 0x01C0AC44 };
-	WEAK symbol<int> BluePlayerWeaponSlot6{ 0x01C0AC4C };
-	WEAK symbol<int> BluePlayerWeaponSlot7{ 0x01C0AC54 };
-	WEAK symbol<int> BluePlayerWeaponSlot8{ 0x01C0AC5C };
-	WEAK symbol<int> BluePlayerWeaponSlot9{ 0x01C0AC64 };
-
-	WEAK symbol<int> YellowPlayerWeaponSlot1{ 0x01C0C94C };
-	WEAK symbol<int> YellowPlayerWeaponSlot2{ 0x01C0C954 };
-	WEAK symbol<int> YellowPlayerWeaponSlot3{ 0x01C0C95C };
-	WEAK symbol<int> YellowPlayerWeaponSlot4{ 0x01C0C964 };
-	WEAK symbol<int> YellowPlayerWeaponSlot5{ 0x01C0C96C };
-	WEAK symbol<int> YellowPlayerWeaponSlot6{ 0x01C0C974 };
-	WEAK symbol<int> YellowPlayerWeaponSlot7{ 0x01C0C97C };
-	WEAK symbol<int> YellowPlayerWeaponSlot8{ 0x01C0C984 };
-	WEAK symbol<int> YellowPlayerWeaponSlot9{ 0x01C0C98C };
-
-	WEAK symbol<int> GreenPlayerWeaponSlot1{ 0x01C0E674 };
-	WEAK symbol<int> GreenPlayerWeaponSlot2{ 0x01C0E67C };
-	WEAK symbol<int> GreenPlayerWeaponSlot3{ 0x01C0E684 };
-	WEAK symbol<int> GreenPlayerWeaponSlot4{ 0x01C0E68C };
-	WEAK symbol<int> GreenPlayerWeaponSlot5{ 0x01C0E694 };
-	WEAK symbol<int> GreenPlayerWeaponSlot6{ 0x01C0E69C };
-	WEAK symbol<int> GreenPlayerWeaponSlot7{ 0x01C0E6A4 };
-	WEAK symbol<int> GreenPlayerWeaponSlot8{ 0x01C0E6AC };
-	WEAK symbol<int> GreenPlayerWeaponSlot9{ 0x01C0E6B4 };
-
 	// Server
-	WEAK symbol<int> G_LevelId{ 0x2F67B6C };
+	WEAK symbol<int> G_LevelID{ 0x2F67B6C };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
 	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
@@ -154,7 +114,7 @@ namespace game
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
 
-	// Text Drawing
+	// Drawing
 	WEAK symbol<void __cdecl(
 		const char* text,
 		int maxChars,
@@ -167,14 +127,6 @@ namespace game
 		const float* color,
 		int style
 	)> R_AddCmdDrawText{ 0x6D6460 };
-
-	// debug drawing
-	WEAK symbol<float __cdecl(
-		int localClientNum,
-		const ScreenPlacement* scrPlace,
-		float y,
-		meminfo_t* meminfo
-	)> CG_DrawFPS{ 0x6779D0 };
 
 	WEAK symbol<int __cdecl(
 		struct ScreenPlacement* scrPlace,
@@ -194,8 +146,15 @@ namespace game
 		Font_s* font
 	)> R_TextWidth{ 0x6D3110 };
 
+	WEAK symbol<float __cdecl(
+		int localClientNum,
+		const ScreenPlacement* scrPlace,
+		float y,
+		meminfo_t* meminfo
+	)> CG_DrawFPS{ 0x6779D0 };
+
 	// Game Window
-	WEAK symbol<int> WindowWidth{ 0x39660E0 }; // alternatives: 0x3966148 or 0x3966150
-	WEAK symbol<int> WindowHeight{ 0x39660E4 }; // alternatives: 0x3966154 or 0x396614C
+	WEAK symbol<int> WindowWidth{ 0x39660E0 };
+	WEAK symbol<int> WindowHeight{ 0x39660E4 };
 
 } // game

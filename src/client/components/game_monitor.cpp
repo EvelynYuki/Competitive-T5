@@ -72,7 +72,7 @@ namespace game_monitor
 
 			// monkey round start
 			sound_monitor::add_listener("zmb_ape_intro_sonicboom_fnt", []() {
-				if (*game::G_LevelId != COSMODROME_ID)
+				if (*game::G_LevelID != COSMODROME_ID)
 				{
 					return;
 				}
@@ -173,6 +173,7 @@ namespace game_monitor
 		}
 
 		ImGui::Separator();
+		ImGui::Spacing();
 	}
 
 	void draw_drops_grabbed()

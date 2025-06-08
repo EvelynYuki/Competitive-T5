@@ -372,7 +372,7 @@ namespace round_timer
 
 			// monkey round start
 			sound_monitor::add_listener("zmb_ape_intro_sonicboom_fnt", []() {
-				if (*game::G_LevelId != 189)
+				if (*game::G_LevelID != 189)
 				{
 					return;
 				}

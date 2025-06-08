@@ -371,7 +371,7 @@ namespace game
 
 	bool in_zombies_map()
 	{
-		int map = *game::G_LevelId;
+		int map = *game::G_LevelID;
 		return map != 0 && map != -1 && map != 5;
 	}
 

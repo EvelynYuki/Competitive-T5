@@ -10,7 +10,6 @@ namespace game_identifier
 {
 	std::string unique_id = "";
 	std::string map_load_time = "";
-	int last_level_time = 0;
 	bool map_loaded = false;
 	bool draw_cheats = false;
 
@@ -52,25 +51,13 @@ namespace game_identifier
 			map_load_time = std::to_string(get_unix_timestamp());
 		}
 
-		void update_identifier()
+		void check_for_cheats()
 		{
 			// set cheats identifier
 			if (game::GetDvarInt("sv_cheats") == 1)
 			{
 				draw_cheats = true;
 			}
-
-			// refresh identifier on level restart
-			int level_time = *game::G_LevelTime;
-			if (level_time < last_level_time)
-			{
-				last_level_time = level_time;
-				refresh_identifier();
-				return;
-			}
-
-			// set the last level time
-			last_level_time = level_time;
 		}
 
 		void draw_identifier()
@@ -131,9 +118,14 @@ namespace game_identifier
 		{
 			refresh_identifier(); // pre-generate identifier
 
-			scheduler::loop(update_identifier, scheduler::async);
+			scheduler::loop(check_for_cheats, scheduler::async);
 			scheduler::loop(draw_identifier, scheduler::renderer);
 			scheduler::loop(draw_cheats_indicator, scheduler::renderer);
+		}
+
+		void level_restart()
+		{
+			refresh_identifier();
 		}
 	};
 }

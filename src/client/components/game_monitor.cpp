@@ -117,7 +117,12 @@ namespace game_monitor
 			});
 
 			// firesale
-			sound_monitor::add_listener("zmb_vox_ann_firesale", []() {
+			/*sound_monitor::add_listener("zmb_vox_ann_firesale", []() {
+				drops_grabbed.push_back("Fire Sale");
+			});*/ 
+
+			// firesale 2
+			sound_monitor::add_listener("zmb_vox_ann_firesale_short", []() {
 				drops_grabbed.push_back("Fire Sale");
 			});
 
@@ -136,6 +141,8 @@ namespace game_monitor
 		if (special_rounds.empty())
 		{
 			ImGui::Text("There have not been any special rounds to track yet.");
+			ImGui::Separator();
+			ImGui::Spacing();
 			return;
 		}
 

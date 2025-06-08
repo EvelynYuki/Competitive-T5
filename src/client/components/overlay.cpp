@@ -4,7 +4,6 @@
 #include "components/scheduler.hpp"
 
 #include "game_monitor.hpp"
-#include "box_tracker.hpp"
 
 #include <utils/string.hpp>
 
@@ -533,87 +532,6 @@ namespace overlay
 			}
 		}
 
-		void draw_box_tracker_settings(int window_width, int window_height)
-		{
-			// toggle
-			ImGui::Text("Box Tracker Settings - Weapons");
-			ImGui::Separator();
-			ImGui::Spacing();
-
-			// box tracker toggle
-			bool draw_box_tracker = game::GetDvarInt("cg_drawBoxTracker");
-			if (ImGui::Checkbox("Enabled##draw_box_tracker", &draw_box_tracker))
-			{
-				game::SetDvarInt("cg_drawBoxTracker", draw_box_tracker ? 1 : 0);
-			}
-
-			if (draw_box_tracker)
-			{
-				// hits on the current box
-				bool draw_current_hits = game::GetDvarInt("cg_drawCurrentHits");
-				if (ImGui::Checkbox("Show Current Hits", &draw_current_hits))
-				{
-					game::SetDvarInt("cg_drawCurrentHits", draw_current_hits ? 1 : 0);
-				}
-
-				// if we're wanting to track averages or not
-				bool track_averages = box_tracker::track_averages;
-				if (ImGui::Checkbox("Track Averages", &track_averages))
-				{
-					box_tracker::track_averages = track_averages;
-				}
-				if (ImGui::IsItemHovered())
-				{
-					ImGui::SetTooltip("Also known as the \"Finish Setup\" feature in Furret's box tracker.");
-				}
-
-				// weapon options
-				box_tracker::draw_display_options();
-				
-				ImGui::Spacing();
-				ImGui::Separator();
-				ImGui::Text("Box Tracker Settings - Visual");
-				ImGui::Separator();
-				ImGui::Spacing();
-
-				// shadow
-				bool box_tracker_shadow = game::GetDvarInt("cg_boxTrackerShadow");
-				if (ImGui::Checkbox("Text Shadow##box_tracker_shadow", &box_tracker_shadow))
-				{
-					game::SetDvarInt("cg_boxTrackerShadow", box_tracker_shadow ? 1 : 0);
-				}
-
-				// font
-				const char* fonts[] =
-				{
-					"Large Debug", "Small Debug",
-					"Extra Large", "Large", "Bold", "Normal", "Small"
-				};
-				dvar_combo("Font", "cg_boxTrackerFont", fonts, IM_ARRAYSIZE(fonts));
-
-				// scale
-				dvar_float_slider("Scale", "cg_boxTrackerScale", 0.5f, 2.0f, 0.1f, 0.5f);
-
-				// x
-				dvar_int_slider("X Position", "cg_boxTrackerX", 0, window_width);
-
-				// y
-				dvar_int_slider("Y Position", "cg_boxTrackerY", 0, window_height);
-
-				// color
-				ImGui::Spacing();
-				ImGui::Text("Color");
-
-				static float color[3] = { 1.0f, 1.0f, 1.0f };
-				if (ImGui::ColorEdit3("##box_tracker_color", color))
-				{
-					game::SetDvarFloatByName("cg_boxTrackerColorR", color[0]);
-					game::SetDvarFloatByName("cg_boxTrackerColorG", color[1]);
-					game::SetDvarFloatByName("cg_boxTrackerColorB", color[2]);
-				}
-			}
-		}
-
 		void draw_tracker_settings(int window_width, int window_height)
 		{
 			// allow labels to be inverted
@@ -762,14 +680,6 @@ namespace overlay
 				{
 					ImGui::Spacing();
 					draw_timer_settings(static_cast<float>(window_width), static_cast<float>(window_height));
-					ImGui::EndTabItem();
-				}
-
-				// box tracker settings
-				if (ImGui::BeginTabItem("Box Tracker"))
-				{
-					ImGui::Spacing();
-					draw_box_tracker_settings(static_cast<float>(window_width), static_cast<float>(window_height));
 					ImGui::EndTabItem();
 				}
 

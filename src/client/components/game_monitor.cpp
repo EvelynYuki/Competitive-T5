@@ -195,6 +195,8 @@ namespace game_monitor
 		//ImGui::Text("Drops spawned this round: %i", drops_spawned);
 		ImGui::Text("Drops grabbed this round: %i", total);
 
+		// wrap the text
+		ImGui::PushTextWrapPos(0.0f);
 		for (std::string drop : drops_grabbed)
 		{
 			// add comma after
@@ -209,6 +211,7 @@ namespace game_monitor
 
 			index++;
 		}
+		ImGui::PopTextWrapPos();
 	}
 	
 	class component final : public client_component

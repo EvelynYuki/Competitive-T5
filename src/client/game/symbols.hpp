@@ -157,4 +157,16 @@ namespace game
 	WEAK symbol<int> WindowWidth{ 0x39660E0 };
 	WEAK symbol<int> WindowHeight{ 0x39660E4 };
 
+	WEAK symbol<void __cdecl(
+		ScreenPlacement* scrPlace,
+		int viewportX,
+		int viewportY,
+		int viewportWidth,
+		int viewportHeight,
+		float aspect
+	)> ScrPlace_SetupViewport{ 0x44F440 };
+
+	WEAK symbol<float> G_AspectRatio{ 0x2EE752C };
+	WEAK symbol<int> RendererStarted{ 0x2B10C98 };
+
 } // game

@@ -9,18 +9,16 @@
 //
 // re-enable the console since they took that away from us on Steam
 //
-namespace enable_console
+namespace console
 {
 	namespace
 	{
-		// /client/cl_console.cpp:2568
 		bool Con_HasActiveAutoComplete()
 		{
 			// return conDrawInputGlob.matchIndex >= 0 && conDrawInputGlob.autoCompleteChoice[0];
 			return (*(int*)0xC48A48 >= 0 && ((BYTE*)0xC48A08)[0]);
 		}
 
-		// /client/cl_console.cpp:289
 		void Con_ToggleConsole()
 		{
 			game::Field_Clear(game::g_consoleField);
@@ -185,11 +183,13 @@ namespace enable_console
 			utils::memory::patch_nop(0x82EE63C, 6);
 
 			// toggle console is removed so replace calls to it
-			utils::memory::patch_call(0x587DC8, reinterpret_cast<unsigned int>(Con_ToggleConsole));
-			utils::memory::patch_call(0x587633, reinterpret_cast<unsigned int>(Con_ToggleConsole));
+			utils::memory::patch_call(0x587DC8,
+				reinterpret_cast<unsigned int>(Con_ToggleConsole));
+			utils::memory::patch_call(0x587633,
+				reinterpret_cast<unsigned int>(Con_ToggleConsole));
 			utils::memory::patch_bytes(0x58761C, "\xEB", 1);
 
-			// allow commands to be used
+			// allow commands to be used ("#dcr#" check)
 			utils::memory::patch_nop(0x829B42, 5);
 
 			// allow console to be opened during cinematics
@@ -197,38 +197,51 @@ namespace enable_console
 			utils::memory::patch_nop(0x51B0BD, 5);  // CL_InitCGame
 			utils::memory::patch_nop(0x445AA1, 5);  // CL_ParseGamestate
 
-			// remove annoying spam
-			utils::memory::patch_bytes(0x00887575, "\x90\x90\x90\x90\x90", 5); // "Party_StopParty"
-			utils::memory::patch_bytes(0x0043C6DB, "\x90\x90\x90\x90\x90", 5); // "Clearing migration data\n"
-			utils::memory::patch_bytes(0x0051B809, "\x90\x90\x90\x90\x90", 5); // "Failed to log on.\n"
-			utils::memory::patch_bytes(0x00659EDC, "\x90\x90\x90\x90\x90", 5); // "Live_UpdateUiPopup: %s\n"
+			// remove spam due to disconnecting from activision
+			utils::memory::patch_call(0x887575,
+				reinterpret_cast<unsigned int>(null_call)); // "Party_StopParty"
+			utils::memory::patch_call(0x43C6DB,
+				reinterpret_cast<unsigned int>(null_call)); // "Clearing migration data\n"
+			utils::memory::patch_call(0x51B809,
+				reinterpret_cast<unsigned int>(null_call)); // "Failed to log on.\n"
+			utils::memory::patch_call(0x659EDC,
+				reinterpret_cast<unsigned int>(null_call)); // "Live_UpdateUiPopup: %s\n"
 
-#if T5M_DEBUG == 1
-			// redirect printing to our own console
+			// redirect printing to external console
+			// also fixes potential va_end leak
 			Detours::X86::DetourFunction(0x43BF30, (uintptr_t)hk_Com_Printf);
 			Detours::X86::DetourFunction(0x51CE50, (uintptr_t)hk_Com_PrintWarning);
 			Detours::X86::DetourFunction(0x5DFC40, (uintptr_t)hk_Com_PrintError);
 
 			// get rid of the annoying "could not load ..." printing
-			utils::memory::patch_call(0x7a2e9b, reinterpret_cast<unsigned int>(null_call));
-			utils::memory::patch_call(0x7a2e82, reinterpret_cast<unsigned int>(null_call));
-			utils::memory::patch_call(0x7a2ec6, reinterpret_cast<unsigned int>(null_call));
-			utils::memory::patch_call(0x7a2e3c, reinterpret_cast<unsigned int>(null_call));
-			utils::memory::patch_call(0x7a499b, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2e9b,
+				reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2e82,
+				reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2ec6,
+				reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a2e3c,
+				reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7a499b,
+				reinterpret_cast<unsigned int>(null_call));
 
 			// stop printing of script paths when loading a zone
-			utils::memory::patch_call(0x4775e7, reinterpret_cast<unsigned int>(null_call));
-			utils::memory::patch_call(0x477602, reinterpret_cast<unsigned int>(null_call));
-			utils::memory::patch_call(0x5efd7d, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x4775e7,
+				reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x477602,
+				reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x5efd7d,
+				reinterpret_cast<unsigned int>(null_call));
 
 			// stop printing of ai path finding failures
-			utils::memory::patch_call(0x7bb4d0, reinterpret_cast<unsigned int>(null_call));
+			utils::memory::patch_call(0x7bb4d0,
+				reinterpret_cast<unsigned int>(null_call));
 
 			// stop printing of "no such bone tag" for weapons
-			utils::memory::patch_call(0x5b0d3a, reinterpret_cast<unsigned int>(null_call));
-#endif
+			utils::memory::patch_call(0x5b0d3a,
+				reinterpret_cast<unsigned int>(null_call));
 		}
 	};
 }
 
-REGISTER_COMPONENT(enable_console::component)
+REGISTER_COMPONENT(console::component)

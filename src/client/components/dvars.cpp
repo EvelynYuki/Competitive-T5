@@ -265,7 +265,6 @@ namespace dvars
 			// when mapname is updated we notify the box tracker
 			if (utils::string::compare(dvar_name, "mapname"))
 			{
-				game::Com_Printf(1, "mapname dvar updated to %s\n", value.string);
 				component_loader::level_load(value.string);
 			}
 

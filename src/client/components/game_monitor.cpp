@@ -114,14 +114,9 @@ namespace game_monitor
 			// nuke
 			sound_monitor::add_listener("zmb_vox_ann_nuke", []() {
 				drops_grabbed.push_back("Nuke");
-			});
+			}); 
 
-			// firesale
-			/*sound_monitor::add_listener("zmb_vox_ann_firesale", []() {
-				drops_grabbed.push_back("Fire Sale");
-			});*/ 
-
-			// firesale 2
+			// fire sale
 			sound_monitor::add_listener("zmb_vox_ann_firesale_short", []() {
 				drops_grabbed.push_back("Fire Sale");
 			});

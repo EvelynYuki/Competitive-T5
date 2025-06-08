@@ -17,6 +17,10 @@ namespace game_monitor
 
 	std::vector<int> special_rounds;
 
+	std::vector<std::string> drops_grabbed;
+
+	//int drops_spawned = 0;
+
 	namespace
 	{
 		int last_level_time = 0;
@@ -49,22 +53,21 @@ namespace game_monitor
 			special_rounds.push_back(round_number);
 		}
 
-		void clear_tracked_rounds()
-		{
-			special_rounds.clear();
-		}
-
-		void add_sound_listeners()
+		void add_round_listeners()
 		{
 			// normal round start
 			sound_monitor::add_listener("mus_zombie_round_start", []() {
 				round_number++;
+				drops_grabbed.clear();
+				//drops_spawned = 0;
 			});
 
 			// dog and doc round start
 			sound_monitor::add_listener("mus_zombie_dog_start", []() {
 				round_number++;
 				track_special_round();
+				drops_grabbed.clear();
+				//drops_spawned = 0;
 			});
 
 			// monkey round start
@@ -76,6 +79,51 @@ namespace game_monitor
 
 				round_number++;
 				track_special_round();
+				drops_grabbed.clear();
+				//drops_spawned = 0;
+			});
+		}
+
+		void add_drop_listeners()
+		{
+			// not sure how we feel about this one just yet
+			/*sound_monitor::add_listener("zmb_spawn_powerup", []() {
+				drops_spawned++;
+			});*/
+
+			// max
+			sound_monitor::add_listener("zmb_vox_ann_maxammo", []() {
+				drops_grabbed.push_back("Max Ammo");
+			});
+
+			// 2x
+			sound_monitor::add_listener("zmb_vox_ann_doublepoints", []() {
+				drops_grabbed.push_back("Double Points");
+			});
+
+			// carps
+			sound_monitor::add_listener("zmb_vox_ann_carpenter", []() {
+				drops_grabbed.push_back("Carpenter");
+			});
+
+			// insta
+			sound_monitor::add_listener("zmb_vox_ann_instakill", []() {
+				drops_grabbed.push_back("Insta Kill");
+			});
+
+			// nuke
+			sound_monitor::add_listener("zmb_vox_ann_nuke", []() {
+				drops_grabbed.push_back("Nuke");
+			});
+
+			// firesale
+			sound_monitor::add_listener("zmb_vox_ann_firesale", []() {
+				drops_grabbed.push_back("Fire Sale");
+			});
+
+			// dm
+			sound_monitor::add_listener("zmb_vox_ann_death_machine", []() {
+				drops_grabbed.push_back("Death Machine");
 			});
 		}
 	}
@@ -123,15 +171,58 @@ namespace game_monitor
 				ImGui::SameLine();
 			}
 		}
+
+		ImGui::Separator();
 	}
 
+	void draw_drops_grabbed()
+	{
+		ImGui::Separator();
+		ImGui::Spacing();
+
+		if (drops_grabbed.empty())
+		{
+			ImGui::Text("There have not been any drops grabbed this round yet.");
+			return;
+		}
+
+		int index = 0;
+		int total = static_cast<int>(drops_grabbed.size());
+
+		//ImGui::Text("Drops spawned this round: %i", drops_spawned);
+		ImGui::Text("Drops grabbed this round: %i", total);
+
+		for (std::string drop : drops_grabbed)
+		{
+			// add comma after
+			if (index < total - 1)
+			{
+				drop += ",";
+			}
+
+			// draw the drop
+			ImGui::Text("%s", drop.c_str());
+			ImGui::SameLine();
+
+			index++;
+		}
+	}
+	
 	class component final : public client_component
 	{
 	public:
 		void pre_load() override
 		{
 			scheduler::loop(check_for_restarts, scheduler::async);
-			add_sound_listeners();
+			add_round_listeners();
+			add_drop_listeners();
+		}
+
+		void level_restart() override
+		{
+			special_rounds.clear();
+			drops_grabbed.clear();
+			//int drops_spawned = 0;
 		}
 	};
 }

@@ -100,7 +100,10 @@ namespace dvars
 				"Toggles setting your character to the first one on every map.");
 
 			game::RegisterDvarInt("cg_trackSpecialRounds", 0, 0, 1, DVAR_ARCHIVE,
-				"Tracks all special rounds in your current game.");
+				"Tracks all special rounds in your current game."); // cg_trackDropsGrabbed
+
+			game::RegisterDvarInt("cg_trackDropsGrabbed", 0, 0, 1, DVAR_ARCHIVE,
+				"Tracks all drops that you grab on the current round.");
 
 			// mirror world
 			game::RegisterDvarInt("r_mirrorWorld", 0, 0, 1, DVAR_ARCHIVE, 

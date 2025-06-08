@@ -598,6 +598,18 @@ namespace overlay
 			{
 				game_monitor::draw_special_rounds();
 			}
+
+			// drops grabbed tracker
+			bool show_drops_grabbed = game::GetDvarInt("cg_trackDropsGrabbed");
+			if (ImGui::Checkbox("Drops Grabbed Tracker", &show_drops_grabbed))
+			{
+				game::SetDvarInt("cg_trackDropsGrabbed", show_drops_grabbed ? 1 : 0);
+			}
+
+			if (show_drops_grabbed)
+			{
+				game_monitor::draw_drops_grabbed();
+			}
 		}
 
 		void draw_general_settings(int window_width, int window_height)

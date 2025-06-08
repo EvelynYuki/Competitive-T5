@@ -3,7 +3,7 @@
 
 #include "components/scheduler.hpp"
 
-#include "round_monitor.hpp"
+#include "game_monitor.hpp"
 
 #include <utils/string.hpp>
 
@@ -553,6 +553,12 @@ namespace overlay
 					game::SetDvarInt("cg_drawCurrentHits", draw_current_hits ? 1 : 0);
 				}
 
+				// weapon 1
+				// weapon 2
+				// weapon 3
+				// weapon 4
+				// weapon 5
+
 				// shadow
 				bool box_tracker_shadow = game::GetDvarInt("cg_boxTrackerShadow");
 				if (ImGui::Checkbox("Text Shadow##box_tracker_shadow", &box_tracker_shadow))
@@ -655,7 +661,7 @@ namespace overlay
 
 			if (show_special_rounds)
 			{
-				round_monitor::draw_special_rounds();
+				game_monitor::draw_special_rounds();
 			}
 		}
 

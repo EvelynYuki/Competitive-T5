@@ -41,6 +41,10 @@ struct generic_component
 	{
 	}
 
+	virtual void level_load(const char* map_name)
+	{
+	}
+
 	virtual component_priority priority() const
 	{
 		return component_priority::min;

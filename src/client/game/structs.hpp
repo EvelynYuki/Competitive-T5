@@ -94,24 +94,6 @@ namespace game
 #define VAR_THREAD_LIST     0x18
 #define VAR_ENDON_LIST      0x19
 
-// Dvars
-#define DVAR_NOFLAG				0				// 0x0000
-#define DVAR_ARCHIVE            (1 << 0)        // 0x0001
-#define DVAR_USERINFO           (1 << 1)        // 0x0002
-#define DVAR_SERVERINFO         (1 << 2)        // 0x0004
-#define DVAR_SYSTEMINFO         (1 << 3)        // 0x0008
-#define DVAR_INIT               (1 << 4)        // 0x0010
-#define DVAR_LATCH              (1 << 5)        // 0x0020
-#define DVAR_ROM                (1 << 6)        // 0x0040
-#define DVAR_CHEAT              (1 << 7)        // 0x0080
-#define DVAR_DEVELOPER          (1 << 8)        // 0x0100
-#define DVAR_SAVED              (1 << 9)        // 0x0200
-#define DVAR_NORESTART          (1 << 10)       // 0x0400
-#define DVAR_CHANGEABLE_RESET   (1 << 12)       // 0x1000
-#define DVAR_EXTERNAL           (1 << 14)       // 0x4000
-#define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
-#define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
-
 	enum scriptInstance_t
 	{
 		    SCRIPTINSTANCE_SERVER = 0x0,
@@ -315,6 +297,23 @@ namespace game
 	// dvars
 	//
 
+#define DVAR_NOFLAG				0				// 0x0000
+#define DVAR_ARCHIVE            (1 << 0)        // 0x0001
+#define DVAR_USERINFO           (1 << 1)        // 0x0002
+#define DVAR_SERVERINFO         (1 << 2)        // 0x0004
+#define DVAR_SYSTEMINFO         (1 << 3)        // 0x0008
+#define DVAR_INIT               (1 << 4)        // 0x0010
+#define DVAR_LATCH              (1 << 5)        // 0x0020
+#define DVAR_ROM                (1 << 6)        // 0x0040
+#define DVAR_CHEAT              (1 << 7)        // 0x0080
+#define DVAR_DEVELOPER          (1 << 8)        // 0x0100
+#define DVAR_SAVED              (1 << 9)        // 0x0200
+#define DVAR_NORESTART          (1 << 10)       // 0x0400
+#define DVAR_CHANGEABLE_RESET   (1 << 12)       // 0x1000
+#define DVAR_EXTERNAL           (1 << 14)       // 0x4000
+#define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
+#define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
+
 	enum DvarType
 	{
 		DVAR_TYPE_INVALID = 0x0,
@@ -463,7 +462,7 @@ namespace game
 
 #define ASPECT_RATIO(W, H) (((float)W) / ((float)H))
 
-	enum /*r_aspectRatio*/
+	enum
 	{
 		ASPECT_RATIO_AUTO,
 		ASPECT_RATIO_STANDARD,

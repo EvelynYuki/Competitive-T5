@@ -33,7 +33,7 @@ namespace box_tracker
 
 	// for some reason the weapon ids are different on each map
 	// todo: use the player states so we can go based off of actual weapon names
-	std::vector<WeaponInfo_s> theater_weapons = {
+    inline std::vector<WeaponInfo_s> theater_weapons = {
         {  9, 10, "Python" },
         { 11, 12, "CZ75" },
         { 18, 19, "G11" },
@@ -59,7 +59,7 @@ namespace box_tracker
         { 78, 79, "Ballistic Knife (Special)" }
 	};
 
-	std::vector<WeaponInfo_s> pentagon_weapons = {
+    inline std::vector<WeaponInfo_s> pentagon_weapons = {
         {  8,  9, "Python" },
         { 10, 11, "CZ75" },
         { 17, 18, "G11" },
@@ -85,7 +85,7 @@ namespace box_tracker
         { 76, 77, "Ballistic Knife (Special)" }
 	};
 
-	std::vector<WeaponInfo_s> cosmodrome_weapons = {
+	inline std::vector<WeaponInfo_s> cosmodrome_weapons = {
         {  7,  8, "Python" },
         {  9, 10, "CZ75" },
         { 16, 17, "G11" },
@@ -113,7 +113,7 @@ namespace box_tracker
         { 75, 76, "Ballistic Knife (Special)" }
 	};
 
-	std::vector<WeaponInfo_s> coast_weapons = {
+    inline std::vector<WeaponInfo_s> coast_weapons = {
         {  8,  9, "Python" },
         { 10, 11, "CZ75" },
         { 17, 18, "G11" },
@@ -140,7 +140,7 @@ namespace box_tracker
         { 79, 80, "Ballistic Knife (Special)" }
 	};
 
-	std::vector<WeaponInfo_s> temple_weapons = {
+    inline std::vector<WeaponInfo_s> temple_weapons = {
         {  8,  9, "Python" },
         { 10, 11, "CZ75" },
         { 17, 18, "G11" },
@@ -166,7 +166,7 @@ namespace box_tracker
         { 75, 76, "Ballistic Knife (Special)" }
 	};
 
-	std::vector<WeaponInfo_s> moon_weapons = {
+    inline std::vector<WeaponInfo_s> moon_weapons = {
         {  9, 10, "Python" },
         { 11, 12, "CZ75" },
         { 18, 19, "G11" },
@@ -193,7 +193,7 @@ namespace box_tracker
         { 78, 81, "Wavegun" }
 	};
 
-	std::vector<WeaponInfo_s> prototype_weapons = {
+    inline std::vector<WeaponInfo_s> prototype_weapons = {
         {  5, NO_PAP_ID, "Python" },
         {  6, NO_PAP_ID, "CZ75" },
         {  7, NO_PAP_ID, "G11" },
@@ -218,7 +218,7 @@ namespace box_tracker
         { 37, NO_PAP_ID, "Thundergun" }
 	};
 
-	std::vector<WeaponInfo_s> asylum_weapons = {
+    inline std::vector<WeaponInfo_s> asylum_weapons = {
         {  5, NO_PAP_ID, "Python" },
         {  6, NO_PAP_ID, "CZ75" },
         {  7, NO_PAP_ID, "G11" },
@@ -243,7 +243,7 @@ namespace box_tracker
         { 39, NO_PAP_ID, "Winter's Howl" }
 	};
 
-	std::vector<WeaponInfo_s> sumpf_weapons = {
+    inline std::vector<WeaponInfo_s> sumpf_weapons = {
         {  6, NO_PAP_ID, "Python" },
         {  7, NO_PAP_ID, "CZ75" },
         {  8, NO_PAP_ID, "G11" },
@@ -268,7 +268,7 @@ namespace box_tracker
         { 39, NO_PAP_ID, "Wunderwaffe DG-2" }
 	};
 
-	std::vector<WeaponInfo_s> factory_weapons = {
+    inline std::vector<WeaponInfo_s> factory_weapons = {
         {  6, 31, "Python" },
         {  7, 32, "CZ75" },
         {  8, 33, "G11" },

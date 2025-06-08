@@ -172,6 +172,21 @@ namespace component_loader
 		}
 	}
 
+	void level_load(const char* map_name)
+	{
+		try
+		{
+			for (const auto& component : get_components())
+			{
+				component->level_load(map_name);
+			}
+		}
+		catch (const std::exception& e)
+		{
+			SHOW_ERROR(e.what());
+		}
+	}
+
 	void trigger_premature_shutdown()
 	{
 		throw premature_shutdown_trigger();

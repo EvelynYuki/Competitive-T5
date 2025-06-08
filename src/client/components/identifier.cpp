@@ -120,7 +120,8 @@ namespace game_identifier
 			const float y = game::R_TextHeight(font) - 3;
 			float scale = 0.90f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 0.3f };
-			game::draw_text("*", font, x, y, scale, color, true);
+			const char* mapname = game::GetDvarString("mapname");
+			game::draw_text(mapname, font, x, y, scale, color, true);
 		}
 	}
 

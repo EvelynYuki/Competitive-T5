@@ -12,39 +12,26 @@ namespace box_tracker
 	int box_hits = 0; // total box hits
 	int current_box_hits = 0; // hits on the current box
 	bool track_averages = true; // "finish setup" in furret's tracker
+
 	std::unordered_map<int, WeaponAverageInfo_s> weapon_averages;
+	std::vector<WeaponInfo_s> map_weapons;
 
 	PlayerInventory_s current_inventory;
 	PlayerInventory_s pre_box_inventory;
 
+	std::unordered_set<int> displaying_averages;
+
 	namespace
 	{
+		bool is_displaying(WeaponInfo_s weapon_info)
+		{
+			return displaying_averages.contains(weapon_info.id);
+		}
+
 		template <typename T>
 		bool vector_contains(std::vector<T> vec, T value)
 		{
 			return std::find(vec.begin(), vec.end(), value) != vec.end();
-		}
-
-		std::vector<WeaponInfo_s> get_map_weapons()
-		{
-			int level_id = *game::G_LevelId;
-
-			switch (level_id)
-			{
-			case THEATER_ID:	return theater_weapons;
-			case PENTAGON_ID:	return pentagon_weapons;
-			case COSMODROME_ID: return cosmodrome_weapons;
-			case COAST_ID:		return coast_weapons;
-			case TEMPLE_ID:		return temple_weapons;
-			case MOON_ID:		return moon_weapons;
-			case PROTOTYPE_ID:	return prototype_weapons;
-			case ASYLUM_ID:		return asylum_weapons;
-			case SUMPF_ID:		return sumpf_weapons;
-			case FACTORY_ID:	return factory_weapons;
-			//case FRONTEND_ID:	return {};
-			}
-
-			return {}; // campaign mission probably
 		}
 
 		void draw_bt_text(const char* text, game::Font_s* font, float x, float y, float scale)
@@ -150,18 +137,18 @@ namespace box_tracker
 			}
 
 			// weapon averages
-			std::vector<WeaponInfo_s> map_weapons = get_map_weapons();
 			char buffer[256];
+			std::vector<WeaponInfo_s> weapons = map_weapons;
 
-			for (const WeaponInfo_s& weapon_info : map_weapons)
+			for (const WeaponInfo_s& weapon_info : weapons)
 			{
-				/*if (is_displaying(weapon_info))
-				{
-					continue;
-				}*/
-
 				const char* weapon_name = weapon_info.name;
 				int weapon_id = weapon_info.id;
+
+				if (!is_displaying(weapon_info))
+				{
+					continue;
+				}
 
 				/*if (has_custom_name(index))
 				{
@@ -195,58 +182,58 @@ namespace box_tracker
 		std::vector<int> get_changed_slots(PlayerInventory_s prev, PlayerInventory_s curr)
 		{
 			std::vector<int> changed = {};
-			
+
 			if (prev.slot1 != curr.slot1 && curr.slot1 != 0)
 			{
 				changed.push_back(curr.slot1);
 			}
-			
+
 			if (prev.slot2 != curr.slot2 && curr.slot2 != 0)
 			{
 				changed.push_back(curr.slot2);
 			}
-			
+
 			if (prev.slot3 != curr.slot3 && curr.slot3 != 0)
 			{
 				changed.push_back(curr.slot3);
 			}
-			
+
 			if (prev.slot4 != curr.slot4 && curr.slot4 != 0)
 			{
 				changed.push_back(curr.slot4);
 			}
-			
+
 			if (prev.slot5 != curr.slot5 && curr.slot5 != 0)
 			{
 				changed.push_back(curr.slot5);
 			}
-			
+
 			if (prev.slot6 != curr.slot6 && curr.slot6 != 0)
 			{
 				changed.push_back(curr.slot6);
 			}
-			
+
 			if (prev.slot7 != curr.slot7 && curr.slot7 != 0)
 			{
 				changed.push_back(curr.slot7);
 			}
-			
+
 			if (prev.slot8 != curr.slot8 && curr.slot8 != 0)
 			{
 				changed.push_back(curr.slot8);
 			}
-			
+
 			if (prev.slot9 != curr.slot9 && curr.slot9 != 0)
 			{
 				changed.push_back(curr.slot9);
 			}
-			
+
 			return changed;
 		}
 
 		void add_hit_to_weapons(PlayerInventory_s inventory)
 		{
-			std::vector<WeaponInfo_s> weapons = get_map_weapons();
+			std::vector<WeaponInfo_s> weapons = map_weapons;
 
 			for (const WeaponInfo_s& weapon_info : weapons)
 			{
@@ -258,7 +245,7 @@ namespace box_tracker
 				if (
 					!has_weapon(inventory, weapon_id) &&
 					!has_weapon(inventory, papped_weapon_id)
-				)
+					)
 				{
 					weapon_averages[weapon_id].hits++;
 				}
@@ -280,7 +267,7 @@ namespace box_tracker
 				// weapon picked up
 				if (!slot_changes.empty())
 				{
-					std::vector<WeaponInfo_s> weapons = get_map_weapons();
+					std::vector<WeaponInfo_s> weapons = map_weapons;
 
 					for (const WeaponInfo_s& weapon_info : weapons)
 					{
@@ -339,7 +326,7 @@ namespace box_tracker
 		}
 
 		int last_level_time = 0; // level time tracking
-		
+
 		void update_weapons()
 		{
 			// get level time
@@ -374,29 +361,78 @@ namespace box_tracker
 
 			// box hit
 			sound_monitor::add_listener("zmb_music_box", []()
-			{
-				// save inventories snapshot for comparison when the lid closes
-				get_current_inventory();
-				pre_box_inventory = current_inventory;
-				box_lid_changed(false);
-			});
+				{
+					// save inventories snapshot for comparison when the lid closes
+					get_current_inventory();
+					pre_box_inventory = current_inventory;
+					box_lid_changed(false);
+				});
 
 			// box closed
 			sound_monitor::add_listener("zmb_lid_close", []()
-			{
-				get_current_inventory();
-				box_lid_changed(true);
-			});
+				{
+					get_current_inventory();
+					box_lid_changed(true);
+				});
 
 			sound_monitor::add_listener("zmb_laugh_child", []()
-			{
-				if (current_box_hits > 0)
 				{
-					current_box_hits = 0;
-					weapon_averages[TEDDY_BEAR_ID].times_gotten++;
-					// update the teddy bear average
-				}
-			});
+					if (current_box_hits > 0)
+					{
+						current_box_hits = 0;
+						weapon_averages[TEDDY_BEAR_ID].times_gotten++;
+						// update the teddy bear average
+					}
+				});
+		}
+
+		void level_load(const char* map_name) override
+		{
+			if (!std::strcmp(map_name, "zombie_theater"))
+			{
+				map_weapons = theater_weapons;
+				displaying_averages = { 72 };
+			}
+			else if (!std::strcmp(map_name, "zombie_pentagon"))
+			{
+				map_weapons = pentagon_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_cosmodrome"))
+			{
+				map_weapons = cosmodrome_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_coast"))
+			{
+				map_weapons = coast_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_temple"))
+			{
+				map_weapons = temple_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_moon"))
+			{
+				map_weapons = moon_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_cod5_prototype"))
+			{
+				map_weapons = prototype_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_cod5_asylum"))
+			{
+				map_weapons = asylum_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_cod5_sumpf"))
+			{
+				map_weapons = sumpf_weapons;
+			}
+			else if (!std::strcmp(map_name, "zombie_cod5_factory"))
+			{
+				map_weapons = factory_weapons;
+			}
+			else
+			{
+				map_weapons = {}; // probably campaign mission or something
+			}
 		}
 	};
 }

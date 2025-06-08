@@ -6,7 +6,6 @@
 namespace utils {
 	namespace ceg
 	{
-		/* from linkermod */
 		void patch() {
 			// Kill Steam DRM IPC creation
 			utils::memory::patch_bytes(0x662F20, "\xB8\x01\x00\x00\x00\xC3", 6);

@@ -3,7 +3,7 @@
 
 #include "sound_monitor.hpp"
 #include "components/scheduler.hpp"
-#include "round_monitor.hpp"
+#include "game_monitor.hpp"
 
 #include <utils/string.hpp>
 #include <atomic>
@@ -81,7 +81,7 @@ namespace round_timer
 			// reset timer just in case
 			reset_round_timer();
 
-			if (round_monitor::round_number == 1)
+			if (game_monitor::round_number == 1)
 			{
 				// they start spawning wayyy later on round 1
 				sleep_while_unpaused(8075, local_generation);

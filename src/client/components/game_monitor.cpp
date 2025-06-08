@@ -2,10 +2,10 @@
 #include "loader/component_loader.hpp"
 
 #include "scheduler.hpp"
-#include "round_monitor.hpp"
+#include "game_monitor.hpp"
 #include "sound_monitor.hpp"
 
-namespace round_monitor
+namespace game_monitor
 {
 	int round_number = 0;
 
@@ -49,6 +49,11 @@ namespace round_monitor
 			special_rounds.push_back(round_number);
 		}
 
+		void clear_tracked_rounds()
+		{
+			special_rounds.clear();
+		}
+
 		void add_sound_listeners()
 		{
 			// normal round start
@@ -73,11 +78,6 @@ namespace round_monitor
 				track_special_round();
 			});
 		}
-	}
-
-	void clear_tracked_rounds()
-	{
-		special_rounds.clear();
 	}
 
 	void draw_special_rounds()
@@ -136,4 +136,4 @@ namespace round_monitor
 	};
 }
 
-REGISTER_COMPONENT(round_monitor::component)
+REGISTER_COMPONENT(game_monitor::component)

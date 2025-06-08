@@ -2,6 +2,10 @@
 
 namespace box_tracker
 {
+    extern bool track_averages;
+
+    void draw_display_options();
+
 #define TEDDY_BEAR_ID -100
 #define NO_PAP_ID -200
 

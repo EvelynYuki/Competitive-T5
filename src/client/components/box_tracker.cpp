@@ -11,15 +11,15 @@ namespace box_tracker
 {
 	int box_hits = 0; // total box hits
 	int current_box_hits = 0; // hits on the current box
-	bool track_averages = true; // "finish setup" in furret's tracker
+	bool track_averages = false; // "finish setup" in furret's tracker
+	bool show_averages = true;
 
+	std::unordered_set<int> displaying_averages;
 	std::unordered_map<int, WeaponAverageInfo_s> weapon_averages;
 	std::vector<WeaponInfo_s> map_weapons;
 
 	PlayerInventory_s current_inventory;
 	PlayerInventory_s pre_box_inventory;
-
-	std::unordered_set<int> displaying_averages;
 
 	namespace
 	{
@@ -137,30 +137,40 @@ namespace box_tracker
 			}
 
 			// weapon averages
-			char buffer[256];
+			if (!show_averages)
+			{
+				return;
+			}
+
 			std::vector<WeaponInfo_s> weapons = map_weapons;
 
-			for (const WeaponInfo_s& weapon_info : weapons)
+			for (int weapon_id : displaying_averages)
 			{
-				const char* weapon_name = weapon_info.name;
-				int weapon_id = weapon_info.id;
+				// Find weapon info
+				auto it = std::find_if(map_weapons.begin(), map_weapons.end(), [weapon_id](const WeaponInfo_s& weapon_info) {
+					return weapon_info.id == weapon_id;
+				});
 
-				if (!is_displaying(weapon_info))
+				if (it == map_weapons.end())
 				{
 					continue;
 				}
 
-				/*if (has_custom_name(index))
-				{
-					weapon_name = get_custom_name(index);
-				}*/
+				const WeaponInfo_s& weapon_info = *it;
+				const char* weapon_name = weapon_info.name;
 
-				WeaponAverageInfo_s stats = weapon_averages[weapon_id];
+				if (!weapon_name)
+				{
+					continue;
+				}
+
+				const auto& stats = weapon_averages[weapon_id];
 
 				float divider = stats.times_gotten > 0 ? static_cast<float>(stats.times_gotten) : 1.0f;
 				float average = static_cast<float>(stats.hits) / divider;
 
-				snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_name, average);
+				char buffer[256];
+				std::snprintf(buffer, sizeof(buffer), "%s avg: %.2f", weapon_name, average);
 				draw_bt_text(buffer, font, x, y, small_scale);
 				y += line_height * scale;
 			}
@@ -276,7 +286,6 @@ namespace box_tracker
 
 						if (vector_contains(slot_changes, weapon_id))
 						{
-							//game::Com_Printf(1, "Weapon picked up: %s (%i)\n", weapon_name, weapon_id);
 							weapon_averages[weapon_id].times_gotten++;
 						}
 					}
@@ -324,25 +333,20 @@ namespace box_tracker
 			weapon_averages[TEDDY_BEAR_ID].hits = 0;
 			weapon_averages[TEDDY_BEAR_ID].times_gotten = 0;
 		}
+	}
 
-		int last_level_time = 0; // level time tracking
+	// the imgui options
+	void draw_display_options()
+	{
+		// show averages?
+		//ImGui::Checkbox("Show Averages", &show_averages);
 
-		void update_weapons()
+		if (!show_averages)
 		{
-			// get level time
-			int level_time = *game::G_LevelTime;
-
-			// reset averages on level restart
-			if (level_time < last_level_time)
-			{
-				last_level_time = level_time;
-				reset();
-				return;
-			}
-
-			// set the last level time
-			last_level_time = level_time;
+			return;
 		}
+
+		// todo: 5 total drop down options of every weapon
 	}
 
 	class component final : public client_component
@@ -353,37 +357,39 @@ namespace box_tracker
 			// init stats
 			reset();
 
-			// for map restarts
-			scheduler::loop(update_weapons, scheduler::async);
-
 			// drawing
 			scheduler::loop(draw_box_tracker, scheduler::renderer);
 
 			// box hit
 			sound_monitor::add_listener("zmb_music_box", []()
-				{
-					// save inventories snapshot for comparison when the lid closes
-					get_current_inventory();
-					pre_box_inventory = current_inventory;
-					box_lid_changed(false);
-				});
+			{
+				// save inventories snapshot for comparison when the lid closes
+				get_current_inventory();
+				pre_box_inventory = current_inventory;
+				box_lid_changed(false);
+			});
 
 			// box closed
 			sound_monitor::add_listener("zmb_lid_close", []()
-				{
-					get_current_inventory();
-					box_lid_changed(true);
-				});
+			{
+				get_current_inventory();
+				box_lid_changed(true);
+			});
 
 			sound_monitor::add_listener("zmb_laugh_child", []()
+			{
+				if (current_box_hits > 0)
 				{
-					if (current_box_hits > 0)
-					{
-						current_box_hits = 0;
-						weapon_averages[TEDDY_BEAR_ID].times_gotten++;
-						// update the teddy bear average
-					}
-				});
+					current_box_hits = 0;
+					weapon_averages[TEDDY_BEAR_ID].times_gotten++;
+					// update the teddy bear average
+				}
+			});
+		}
+
+		void level_restart() override
+		{
+			reset();
 		}
 
 		void level_load(const char* map_name) override
@@ -396,42 +402,53 @@ namespace box_tracker
 			else if (!std::strcmp(map_name, "zombie_pentagon"))
 			{
 				map_weapons = pentagon_weapons;
+				displaying_averages = { 67, 69, 62 };
 			}
 			else if (!std::strcmp(map_name, "zombie_cosmodrome"))
 			{
 				map_weapons = cosmodrome_weapons;
+				displaying_averages = { 69, 65 };
 			}
 			else if (!std::strcmp(map_name, "zombie_coast"))
 			{
 				map_weapons = coast_weapons;
+				displaying_averages = { 72, 74, 68, 64, 70 };
 			}
 			else if (!std::strcmp(map_name, "zombie_temple"))
 			{
 				map_weapons = temple_weapons;
+				displaying_averages = { 69 };
 			}
 			else if (!std::strcmp(map_name, "zombie_moon"))
 			{
 				map_weapons = moon_weapons;
+				displaying_averages = { 78, 73, 76 };
 			}
 			else if (!std::strcmp(map_name, "zombie_cod5_prototype"))
 			{
 				map_weapons = prototype_weapons;
+				displaying_averages = { 37 };
 			}
 			else if (!std::strcmp(map_name, "zombie_cod5_asylum"))
 			{
 				map_weapons = asylum_weapons;
+				displaying_averages = { 37 };
 			}
 			else if (!std::strcmp(map_name, "zombie_cod5_sumpf"))
 			{
 				map_weapons = sumpf_weapons;
+				displaying_averages = { 25, 39, 22 };
 			}
 			else if (!std::strcmp(map_name, "zombie_cod5_factory"))
 			{
 				map_weapons = factory_weapons;
+				displaying_averages = { 78 };
 			}
 			else
 			{
-				map_weapons = {}; // probably campaign mission or something
+				// probably campaign mission or something
+				map_weapons = {};
+				displaying_averages = {};
 			}
 		}
 	};

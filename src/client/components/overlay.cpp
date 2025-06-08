@@ -4,6 +4,7 @@
 #include "components/scheduler.hpp"
 
 #include "game_monitor.hpp"
+#include "box_tracker.hpp"
 
 #include <utils/string.hpp>
 
@@ -475,6 +476,8 @@ namespace overlay
 				}
 			}
 
+			ImGui::Spacing();
+			ImGui::Separator();
 			ImGui::Text("Round Timer Settings");
 			ImGui::Separator();
 			ImGui::Spacing();
@@ -533,7 +536,7 @@ namespace overlay
 		void draw_box_tracker_settings(int window_width, int window_height)
 		{
 			// toggle
-			ImGui::Text("Box Tracker Settings");
+			ImGui::Text("Box Tracker Settings - Weapons");
 			ImGui::Separator();
 			ImGui::Spacing();
 
@@ -548,16 +551,30 @@ namespace overlay
 			{
 				// hits on the current box
 				bool draw_current_hits = game::GetDvarInt("cg_drawCurrentHits");
-				if (ImGui::Checkbox("Draw Current Hits", &draw_current_hits))
+				if (ImGui::Checkbox("Show Current Hits", &draw_current_hits))
 				{
 					game::SetDvarInt("cg_drawCurrentHits", draw_current_hits ? 1 : 0);
 				}
 
-				// weapon 1
-				// weapon 2
-				// weapon 3
-				// weapon 4
-				// weapon 5
+				// if we're wanting to track averages or not
+				bool track_averages = box_tracker::track_averages;
+				if (ImGui::Checkbox("Track Averages", &track_averages))
+				{
+					box_tracker::track_averages = track_averages;
+				}
+				if (ImGui::IsItemHovered())
+				{
+					ImGui::SetTooltip("Also known as the \"Finish Setup\" feature in Furret's box tracker.");
+				}
+
+				// weapon options
+				box_tracker::draw_display_options();
+				
+				ImGui::Spacing();
+				ImGui::Separator();
+				ImGui::Text("Box Tracker Settings - Visual");
+				ImGui::Separator();
+				ImGui::Spacing();
 
 				// shadow
 				bool box_tracker_shadow = game::GetDvarInt("cg_boxTrackerShadow");

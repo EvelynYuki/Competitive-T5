@@ -100,17 +100,17 @@ namespace dvars
 				"Toggles setting your character to the first one on every map.");
 
 			game::RegisterDvarInt("cg_trackSpecialRounds", 0, 0, 1, DVAR_ARCHIVE,
-				"Tracks all special rounds in your current game."); // cg_trackDropsGrabbed
+				"Tracks all special rounds in your current game.");
 
 			game::RegisterDvarInt("cg_trackDropsGrabbed", 0, 0, 1, DVAR_ARCHIVE,
 				"Tracks all drops that you grab on the current round.");
 
 			// mirror world
-			game::RegisterDvarInt("r_mirrorWorld", 0, 0, 1, DVAR_ARCHIVE, 
+			/*game::RegisterDvarInt("r_mirrorWorld", 0, 0, 1, DVAR_ARCHIVE, 
 				"Inverts the game, creating a mirrored world effect."
 				"\n- Will only take effect upon a game restart."
 				"\n- Originally done by Plutonium as an April Fools joke."
-			);
+			);*/
 		}
 
 		void protect_dvar(const char* dvar_name)

@@ -105,7 +105,7 @@ namespace aspect_ratio
 	public:
 		void pre_load() override
 		{
-			Detours::X86::DetourFunction((uintptr_t)0x6B68D0, (uintptr_t)&hk_R_StoreWindowSettings);
+			Detours::X86::DetourFunction(0x6B68D0, (uintptr_t)&hk_R_StoreWindowSettings);
 		}
 	};
 }

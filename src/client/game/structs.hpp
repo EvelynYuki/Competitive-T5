@@ -446,6 +446,8 @@ namespace game
 		ALIGN_MIDDLE = 0xC
 	};
 
+	// video
+
 	struct GfxWindowParms
 	{
 		HWND__* hwnd;
@@ -459,6 +461,7 @@ namespace game
 		int displayHeight;
 		int aaSamples;
 	};
+	static_assert(sizeof(GfxWindowParms) == 0x28);
 
 #define ASPECT_RATIO(W, H) (((float)W) / ((float)H))
 
@@ -511,6 +514,342 @@ namespace game
 		bool resizeWindow;
 	};
 
+	struct Material;
+	struct GfxLightDef;
+
+	/* 1661 */
+	struct GfxFilm
+	{
+		float filmMidStart;
+		float filmMidEnd;
+		float filmDarkFeather;
+		float filmLightFeather;
+		float filmBleach[3];
+		float filmColorTemp[3];
+		float filmHue[3];
+		float filmSaturation[3];
+		float filmDarkTint[3];
+		float filmMidTint[3];
+		float filmLightTint[3];
+		float filmContrast[3];
+		bool enabled;
+		float filmLut;
+		float sCurveEnable;
+		float sCurveShoulderStrength;
+		float sCurveLinearStrength;
+		float sCurveLinearAngle;
+		float sCurveToeStrength;
+		float sCurveToeNumerator;
+		float sCurveToeDenominator;
+	};
+
+	/* 1662 */
+	struct GfxBloom
+	{
+		float bloomTintWeights[4];
+		float bloomColorScale[4];
+		float bloomTintScale[4];
+		float bloomCurveBreakpoint[4];
+		float bloomCurveLoBlack[4];
+		float bloomCurveLoGamma[4];
+		float bloomCurveLoWhite[4];
+		float bloomCurveLoRemapBlack[4];
+		float bloomCurveLoRemapWhite[4];
+		float bloomCurveHiBlack[4];
+		float bloomCurveHiGamma[4];
+		float bloomCurveHiWhite[4];
+		float bloomCurveHiRemapBlack[4];
+		float bloomCurveHiRemapWhite[4];
+		float bloomExpansionControl[4];
+		float bloomExpansionWeights[4];
+		int bloomExpansionSource;
+		float bloomBlurRadius;
+		float bloomPersistence;
+		float bloomStreakXLevels0[4];
+		float bloomStreakXLevels1[4];
+		float bloomStreakXInnerTint[3];
+		float bloomStreakXOuterTint[3];
+		float bloomStreakXTintControl[4];
+		float bloomStreakXTint[3];
+		float bloomStreakYLevels0[4];
+		float bloomStreakYLevels1[4];
+		float bloomStreakYInnerTint[3];
+		float bloomStreakYOuterTint[3];
+		float bloomStreakYTintControl[4];
+		float bloomStreakYTint[3];
+	};
+
+	/* 1663 */
+	struct GfxReviveFx
+	{
+		bool enabled;
+		float reviveEdgeColorTemp;
+		float reviveEdgeSaturation;
+		float reviveEdgeScale[3];
+		float reviveEdgeContrast[3];
+		float reviveEdgeOffset[3];
+		float reviveEdgeMaskAdjust;
+		float reviveEdgeAmount;
+	};
+
+	/* 1664 */
+	struct GfxLightScale
+	{
+		float diffuseScale;
+		float specularScale;
+	};
+
+	/* 1665 */
+	struct GfxVisionSet
+	{
+		GfxFilm film;
+		GfxBloom bloom;
+		GfxReviveFx reviveFx;
+		GfxLightScale charPrimaryLightScale;
+	};
+
+	/* 1666 */
+	struct GfxDepthOfField
+	{
+		float viewModelStart;
+		float viewModelEnd;
+		float nearStart;
+		float nearEnd;
+		float farStart;
+		float farEnd;
+		float nearBlur;
+		float farBlur;
+	};
+
+	/* 1667 */
+	struct GfxDoubleVision
+	{
+		float direction[3];
+		float motionBlurMagnitude;
+		float deltaPerMS;
+		float cur;
+		float targ;
+	};
+
+	/* 1668 */
+	struct __declspec(align(4)) GfxCompositeFx
+	{
+		float distortionScale[2];
+		float blurRadius;
+		float distortionMagnitude;
+		float frameRate;
+		int lastUpdate;
+		int frame;
+		int startMSec;
+		int currentTime;
+		int duration;
+		bool enabled;
+		bool scriptEnabled;
+	};
+
+	/* 1669 */
+	struct GfxGenericFilter
+	{
+		bool passEnabled[3][16];
+		Material* passMaterial[3][16];
+		int passTarget[3][16];
+		int passSampler0[3][16];
+		int passSampler1[3][16];
+		float passParam[3][16][16];
+		int passQuads[3][16];
+		float passFlareOcclusion[3][16];
+		float sunPosition[3];
+	};
+
+	/* 1670 */
+	struct GfxPoison
+	{
+		float curAmountTarget;
+		float curAmount;
+	};
+
+	/* 1671 */
+	struct __declspec(align(4)) GfxSaveScreenParam
+	{
+		float s0;
+		float t0;
+		float ds;
+		float dt;
+		int screenTimerId;
+		unsigned __int8 mode;
+	};
+
+	/* 1672 */
+	struct __declspec(align(4)) GfxBlendSaveScreenBlurredParam
+	{
+		int fadeMsec;
+		float s0;
+		float t0;
+		float ds;
+		float dt;
+		int screenTimerId;
+		unsigned __int8 enabled;
+	};
+
+	/* 1673 */
+	struct __declspec(align(4)) GfxBlendSaveScreenFlashedParam
+	{
+		float intensityWhiteout;
+		float intensityScreengrab;
+		float s0;
+		float t0;
+		float ds;
+		float dt;
+		int screenTimerId;
+		unsigned __int8 enabled;
+	};
+
+	/* 1674 */
+	struct GfxSaveScreenFx
+	{
+		GfxSaveScreenParam saveScreenParam;
+		GfxBlendSaveScreenBlurredParam blendBlurredParam;
+		GfxBlendSaveScreenFlashedParam blendFlashedParam;
+	};
+
+	/* 1675 */
+	union $ED5082F4EF9C51C3CAAE283CF5E38ECF
+	{
+		float m[4][4];
+		float member[16];
+	};
+
+	/* 1676 */
+	struct float44
+	{
+		$ED5082F4EF9C51C3CAAE283CF5E38ECF ___u0;
+	};
+
+	/* 1679 */
+	struct __declspec(align(16)) GfxLight
+	{
+		unsigned __int8 type;
+		unsigned __int8 canUseShadowMap;
+		__int16 cullDist;
+		float color[3];
+		float dir[3];
+		float origin[3];
+		float radius;
+		float cosHalfFovOuter;
+		float cosHalfFovInner;
+		int exponent;
+		unsigned int spotShadowIndex;
+		float angles[3];
+		float spotShadowHiDistance;
+		float diffuseColor[4];
+		float specularColor[4];
+		float shadowColor[4];
+		float falloff[4];
+		float attenuation[4];
+		float aAbB[4];
+		float cookieControl0[4];
+		float cookieControl1[4];
+		float cookieControl2[4];
+		__declspec(align(8)) float44 viewMatrix;
+		float44 projMatrix;
+		GfxLightDef* def;
+	};
+
+	/* 1680 */
+	struct GfxViewport
+	{
+		int x;
+		int y;
+		int width;
+		int height;
+	};
+
+	/* 1681 */
+	struct GfxExposureValue
+	{
+		float blackPoint[4];
+		float whitePoint[4];
+		float linearStart[4];
+		float linearEnd[4];
+		float remapStart[4];
+		float remapEnd[4];
+		float scurveStart[4];
+		float scurveEnd[4];
+		float bloomCurveLDR[4];
+		float bloomCurveHDR[4];
+		float bloomScale[4];
+	};
+
+	/* 1682 */
+	struct WaterFogDef
+	{
+		int startTime;
+		int finishTime;
+		float color[4];
+		float fogStart;
+		float density;
+		float heightDensity;
+		float baseHeight;
+		float sunFogColor[4];
+		float sunFogDir[3];
+		float sunFogStartAng;
+		float sunFogEndAng;
+	};
+
+	/* 1683 */
+	struct __declspec(align(16)) refdef_s
+	{
+		unsigned int x;
+		unsigned int y;
+		unsigned int width;
+		unsigned int height;
+		float tanHalfFovX;
+		float tanHalfFovY;
+		float fov_x;
+		float vieworg[3];
+		float yaw;
+		float viewaxis[3][3];
+		int time;
+		float zNear;
+		float zFar;
+		GfxVisionSet visionset;
+		float blurRadius;
+		GfxDepthOfField dof;
+		GfxDoubleVision doubleVision;
+		GfxCompositeFx flameFx;
+		GfxCompositeFx waterSheetingFx;
+		GfxGenericFilter genericFilter;
+		GfxPoison poisonFx;
+		GfxCompositeFx electrifiedFx;
+		GfxCompositeFx transportedFx;
+		GfxSaveScreenFx saveScreenFx;
+		float sunVisibility;
+		GfxLight primaryLights[255];
+		GfxViewport scissorViewport;
+		bool useScissorViewport;
+		int localClientNum;
+		int hideMatureContent;
+		int splitscreen;
+		int playerTeleported;
+		int oldExposureId;
+		int newExposureId;
+		GfxExposureValue exposureValue;
+		float lerpcount;
+		int lastTime;
+		unsigned int exposureMode;
+		float exposure;
+		float postEmissiveBrightening;
+		bool noLodCullOut;
+		WaterFogDef waterFog;
+		float extraCamPos[3];
+		bool extraCamPosValid;
+		bool extraCamLargeFrame;
+		float preExtraCamVieworg[3];
+		float preExtraCamViewaxis[3][3];
+		float preExtraCamTanHalfFovX;
+		float preExtraCamTanHalfFovY;
+	};
+
 	// Console
 	struct field_t
 	{
@@ -550,8 +889,9 @@ namespace game
 #define VANILLA_DVAR(NAME, ADDRESS) static game::dvar_s*& NAME = *(game::dvar_s **)ADDRESS;
 #define VANILLA_VALUE(NAME, TYPE, ADDRESS) static TYPE& NAME = *(TYPE*)ADDRESS;
 
-VANILLA_VALUE(vidConfig, game::vidConfig_t, 0x03966148);
-VANILLA_VALUE(dx, game::DxGlobals, 0x03963440);
+VANILLA_VALUE(vidConfig, game::vidConfig_t, 0x3966148);
+VANILLA_VALUE(cls_vidConfig, game::vidConfig_t, 0x2EE750C);
+VANILLA_VALUE(dx, game::DxGlobals, 0x3963440);
 
 VANILLA_DVAR(r_aspectRatio, 0x03B1FF88);
 VANILLA_DVAR(com_wideScreen, 0x024817A8);

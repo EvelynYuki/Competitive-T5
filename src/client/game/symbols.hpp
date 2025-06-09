@@ -99,18 +99,17 @@ namespace game
 
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
 
-	// Server
-	WEAK symbol<int> G_LevelID{ 0x2F67B6C };
-	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
+	// misc game values
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
 	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
+	WEAK symbol<int> G_LevelID{ 0x2F67B6C };
+	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
-
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
 	WEAK symbol<byte> RoundChange{ 0x1a5695d };
 
-	// Font Registering
+	// Font registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont{ 0x4DD5F0 };

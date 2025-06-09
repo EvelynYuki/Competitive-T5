@@ -19,21 +19,6 @@ namespace game
 		Font_s* smallFont = nullptr;
 	}
 
-	namespace
-	{
-		Font_s* __cdecl R_RegisterFont(const char* name, int imageTrack)
-		{
-			if (GetDvarInt("useFastFile") == 1)
-			{
-				return R_RegisterFont_FastFile(name, imageTrack);
-			}
-			else
-			{
-				return R_RegisterFont_LoadObj(name, imageTrack);
-			}
-		}
-	}
-
 	void init_fonts()
 	{
 		fonts::bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);

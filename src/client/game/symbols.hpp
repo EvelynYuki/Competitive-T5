@@ -113,6 +113,7 @@ namespace game
 	// Font Registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
+	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont{ 0x4DD5F0 };
 
 	// Drawing
 	WEAK symbol<void __cdecl(

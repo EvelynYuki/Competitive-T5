@@ -517,7 +517,6 @@ namespace game
 	struct Material;
 	struct GfxLightDef;
 
-	/* 1661 */
 	struct GfxFilm
 	{
 		float filmMidStart;
@@ -543,7 +542,6 @@ namespace game
 		float sCurveToeDenominator;
 	};
 
-	/* 1662 */
 	struct GfxBloom
 	{
 		float bloomTintWeights[4];
@@ -579,7 +577,6 @@ namespace game
 		float bloomStreakYTint[3];
 	};
 
-	/* 1663 */
 	struct GfxReviveFx
 	{
 		bool enabled;
@@ -592,14 +589,12 @@ namespace game
 		float reviveEdgeAmount;
 	};
 
-	/* 1664 */
 	struct GfxLightScale
 	{
 		float diffuseScale;
 		float specularScale;
 	};
 
-	/* 1665 */
 	struct GfxVisionSet
 	{
 		GfxFilm film;
@@ -608,7 +603,6 @@ namespace game
 		GfxLightScale charPrimaryLightScale;
 	};
 
-	/* 1666 */
 	struct GfxDepthOfField
 	{
 		float viewModelStart;
@@ -621,7 +615,6 @@ namespace game
 		float farBlur;
 	};
 
-	/* 1667 */
 	struct GfxDoubleVision
 	{
 		float direction[3];
@@ -631,7 +624,6 @@ namespace game
 		float targ;
 	};
 
-	/* 1668 */
 	struct __declspec(align(4)) GfxCompositeFx
 	{
 		float distortionScale[2];
@@ -647,7 +639,6 @@ namespace game
 		bool scriptEnabled;
 	};
 
-	/* 1669 */
 	struct GfxGenericFilter
 	{
 		bool passEnabled[3][16];
@@ -661,14 +652,12 @@ namespace game
 		float sunPosition[3];
 	};
 
-	/* 1670 */
 	struct GfxPoison
 	{
 		float curAmountTarget;
 		float curAmount;
 	};
 
-	/* 1671 */
 	struct __declspec(align(4)) GfxSaveScreenParam
 	{
 		float s0;
@@ -679,7 +668,6 @@ namespace game
 		unsigned __int8 mode;
 	};
 
-	/* 1672 */
 	struct __declspec(align(4)) GfxBlendSaveScreenBlurredParam
 	{
 		int fadeMsec;
@@ -691,7 +679,6 @@ namespace game
 		unsigned __int8 enabled;
 	};
 
-	/* 1673 */
 	struct __declspec(align(4)) GfxBlendSaveScreenFlashedParam
 	{
 		float intensityWhiteout;
@@ -704,7 +691,6 @@ namespace game
 		unsigned __int8 enabled;
 	};
 
-	/* 1674 */
 	struct GfxSaveScreenFx
 	{
 		GfxSaveScreenParam saveScreenParam;
@@ -712,20 +698,17 @@ namespace game
 		GfxBlendSaveScreenFlashedParam blendFlashedParam;
 	};
 
-	/* 1675 */
 	union $ED5082F4EF9C51C3CAAE283CF5E38ECF
 	{
 		float m[4][4];
 		float member[16];
 	};
 
-	/* 1676 */
 	struct float44
 	{
 		$ED5082F4EF9C51C3CAAE283CF5E38ECF ___u0;
 	};
 
-	/* 1679 */
 	struct __declspec(align(16)) GfxLight
 	{
 		unsigned __int8 type;
@@ -755,7 +738,6 @@ namespace game
 		GfxLightDef* def;
 	};
 
-	/* 1680 */
 	struct GfxViewport
 	{
 		int x;
@@ -764,7 +746,6 @@ namespace game
 		int height;
 	};
 
-	/* 1681 */
 	struct GfxExposureValue
 	{
 		float blackPoint[4];
@@ -780,7 +761,6 @@ namespace game
 		float bloomScale[4];
 	};
 
-	/* 1682 */
 	struct WaterFogDef
 	{
 		int startTime;
@@ -796,7 +776,6 @@ namespace game
 		float sunFogEndAng;
 	};
 
-	/* 1683 */
 	struct __declspec(align(16)) refdef_s
 	{
 		unsigned int x;
@@ -848,6 +827,24 @@ namespace game
 		float preExtraCamViewaxis[3][3];
 		float preExtraCamTanHalfFovX;
 		float preExtraCamTanHalfFovY;
+	};
+
+	struct GfxMatrix
+	{
+		float m[4][4];
+	};
+
+	struct GfxViewParms
+	{
+		GfxMatrix viewMatrix;
+		GfxMatrix projectionMatrix;
+		GfxMatrix viewProjectionMatrix;
+		GfxMatrix inverseViewProjectionMatrix;
+		float origin[4];
+		float axis[3][3];
+		float depthHackNearClip;
+		float zNear;
+		float zFar;
 	};
 
 	// Console

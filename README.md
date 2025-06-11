@@ -29,6 +29,8 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Always Dempsey toggle, on COTD/Five your character will be Sarah/JFK.
 - Toggle for an automatic game timer.
 - Toggle for an automatic round timer.
+- FOV will no longer reset from doing certain things ingame, such as taking a zipline.
+- Removed the need to type a `/` to enter console commands.
 
 ### In-Game Trackers
 - Draw FPS - toggles the `cg_drawFPS` dvar.
@@ -37,6 +39,8 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Black Screen Tracker - displays the current frame time for the 25 day black screen.
 - Reset Tracker - displays the current snapshot entities and an estimated reset time.
 - Box Error Tracker - displays your used variables and box hits left.
+- Special Round Tracker - Tracks all special rounds throughout the game.
+- Drops Grabbed Tracker - Tracks all drops grabbed during the round, will also display the exact drops in order.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box error tracker

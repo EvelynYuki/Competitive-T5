@@ -53,8 +53,15 @@ namespace game
 
 	std::string label_text(std::string text, std::string label);
 
-	void draw_text(const char* text, Font_s* font, float x, float y,
-		float scale, const float color[4], bool shadow);
+	void draw_text(
+		const char* text,
+		Font_s* font,
+		float x,
+		float y,
+		float scale,
+		const float color[4],
+		bool shadow
+	);
 
 	float draw_corner_text(float y, const char* text);
 

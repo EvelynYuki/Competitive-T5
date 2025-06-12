@@ -12,25 +12,51 @@
 // round timer
 namespace round_timer
 {
-	bool paused = false;
-	bool restarted = false;
 	std::atomic<int> round_id = 0;
 	std::atomic<int> generation = 0;
 
 	namespace
 	{
-		int seconds = 0;
-		std::chrono::steady_clock::time_point last_update = std::chrono::steady_clock::now();
+		std::chrono::steady_clock::time_point round_start_time;
+		std::chrono::steady_clock::time_point last_pause_time;
+		std::chrono::milliseconds total_paused_duration{ 0 };
+		std::atomic<bool> paused = true;
 
-		void sleep_while_unpaused(int sleep_time, int local_generation)
+		void reset_round_timer()
 		{
+			round_start_time = {};
+			last_pause_time = {};
+			total_paused_duration = std::chrono::milliseconds(0);
+			paused = true;
+		}
+
+		void round_end()
+		{
+			paused = true;
+			last_pause_time = std::chrono::steady_clock::now();
+		}
+
+		void round_start(int this_round, int start_delay_ms)
+		{
+			if (round_id.load() != this_round)
+			{
+				return;
+			}
+
+			int local_generation = generation.load();
+
+			reset_round_timer();
+
+			if (game_monitor::round_number == 1)
+			{
+				start_delay_ms = 8075;
+			}
+
 			int elapsed = 0;
 			auto last = std::chrono::steady_clock::now();
 
-			while (elapsed < sleep_time)
+			while (elapsed < start_delay_ms)
 			{
-				// check if the start of the buffer meets the conditions
-				// cancel if this thread is outdated (generation changed)
 				if (generation.load() != local_generation)
 				{
 					return;
@@ -40,93 +66,69 @@ namespace round_timer
 				if (!game_paused)
 				{
 					auto now = std::chrono::steady_clock::now();
-					auto delta = std::chrono::duration_cast<std::chrono::milliseconds>(now - last).count();
-
-					elapsed += static_cast<int>(delta);
+					elapsed += static_cast<int>(
+						std::chrono::duration_cast<std::chrono::milliseconds>(now - last).count()
+					);
 					last = now;
 				}
 				else
 				{
-					// reset timer to avoid counting paused time
 					last = std::chrono::steady_clock::now();
 				}
 
 				Sleep(5);
 			}
-		}
 
-		void reset_round_timer()
-		{
-			seconds = 0;
-			paused = true;
-			last_update = std::chrono::steady_clock::now();
-		}
-
-		void round_end()
-		{
-			paused = true;
-		}
-
-		void round_start(int this_round, int start_delay, bool special_round)
-		{
-			// dont start if this round doesnt match
-			if (round_id.load() != this_round)
-			{
-				return;
-			}
-
-			// store generation for this thread instance
-			int local_generation = generation.load();
-
-			// reset timer just in case
-			reset_round_timer();
-
-			if (game_monitor::round_number == 1)
-			{
-				// they start spawning wayyy later on round 1
-				sleep_while_unpaused(8075, local_generation);
-			}
-			else
-			{
-				// round start sounds are a bit early
-				sleep_while_unpaused(start_delay, local_generation);
-			}
-
-			// before unpausing check if thread is still valid
 			if (generation.load() != local_generation)
 			{
 				return;
 			}
 
+			round_start_time = std::chrono::steady_clock::now();
+			last_pause_time = {};
+			total_paused_duration = std::chrono::milliseconds(0);
 			paused = false;
-		}
-
-		void round_start_dog_or_doc(int this_round)
-		{
-			round_start(this_round, 0, true);
-		}
-
-		void round_start_monks(int this_round)
-		{
-			round_start(this_round, 1500, true);
 		}
 
 		void round_start_normal(int this_round)
 		{
-			round_start(this_round, 3100, false);
+			round_start(this_round, 3100);
+		}
+
+		void round_start_dog_or_doc(int this_round)
+		{
+			round_start(this_round, 0);
+		}
+
+		void round_start_monks(int this_round)
+		{
+			round_start(this_round, 1500);
+		}
+
+		std::chrono::milliseconds get_elapsed_round_time()
+		{
+			if (round_start_time.time_since_epoch().count() == 0)
+			{
+				return std::chrono::milliseconds(0);
+			}
+
+			auto now = std::chrono::steady_clock::now();
+			std::chrono::milliseconds current_pause_offset{ 0 };
+
+			bool game_paused = *game::GamePaused == 4;
+			if ((paused || game_paused) && last_pause_time.time_since_epoch().count() != 0)
+			{
+				current_pause_offset = std::chrono::duration_cast<std::chrono::milliseconds>(now - last_pause_time);
+			}
+
+			return std::chrono::duration_cast<std::chrono::milliseconds>(now - round_start_time)
+				- total_paused_duration
+				- current_pause_offset;
 		}
 
 		std::string get_round_time()
 		{
-			int secs = seconds;
-
-			if (secs == 0)
-			{
-				return "0";
-			}
-
-			auto round_time = static_cast<int64_t>(secs) * 500000LL;
-			auto ms_val = round_time / 10000;
+			int64_t ms_val = get_elapsed_round_time().count();
 
 			int hours = static_cast<int>(ms_val / (1000 * 60 * 60));
 			int minutes = static_cast<int>((ms_val % (1000 * 60 * 60)) / (1000 * 60));
@@ -151,191 +153,107 @@ namespace round_timer
 
 		std::string get_round_ms()
 		{
-			int secs = seconds;
-
-			if (secs == 0)
-			{
-				return "00";
-			}
-
-			auto round_time = static_cast<int64_t>(secs) * 500000LL;
-			auto ms_val = round_time / 10000;
-			int milliseconds = static_cast<int>((ms_val % 1000) / 10);
-
+			int milliseconds = static_cast<int>((get_elapsed_round_time().count() % 1000) / 10);
 			char buffer[8];
 			sprintf_s(buffer, "%02d", milliseconds);
 			return std::string(buffer);
 		}
 
-		void update_round_timer()
+		void draw_round_timer()
 		{
-			const char* mapname = game::GetDvarString("mapname");
-			bool is_frontend = utils::string::compare(mapname, "frontend");
-			bool is_moon = utils::string::compare(mapname, "zombie_moon");
-			bool is_doa = utils::string::compare(mapname, "zombietron");
-
-			if (is_frontend || is_moon || is_doa)
-			{
-				reset_round_timer();
-				return;
-			}
-
-			// reset timer on level restart
-			if (restarted)
-			{
-				reset_round_timer();
-				restarted = false;
-				return;
-			}
-
-			// increment seconds when not paused
+			// handle pause state
 			bool game_paused = *game::GamePaused == 4;
-			bool pause_timer = game_paused || paused;
-			auto now = std::chrono::steady_clock::now();
 
-			if (pause_timer)
+			if (game_paused && !paused)
 			{
-				last_update = now;
+				paused = true;
+				last_pause_time = std::chrono::steady_clock::now();
 			}
-			else
+			else if (!game_paused && paused)
 			{
-				auto elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(now - last_update).count();
-
-				if (elapsed_ms >= 50)
+				paused = false;
+				if (last_pause_time.time_since_epoch().count() != 0)
 				{
-					int ticks = static_cast<int>(elapsed_ms / 50);
-					seconds += ticks;
-					last_update += std::chrono::milliseconds(ticks * 50);
+					total_paused_duration += std::chrono::duration_cast<std::chrono::milliseconds>(
+						std::chrono::steady_clock::now() - last_pause_time);
+					last_pause_time = {};
 				}
 			}
 
-			Sleep(5);
-		}
-
-		void draw_round_timer()
-		{
 			if (game::GetDvarInt("cg_drawRoundTimer") == 0)
 			{
 				return;
 			}
 
-			game::dvar_s* dvar_x = game::GetDvar("cg_roundTimerX");
-			game::dvar_s* dvar_y = game::GetDvar("cg_roundTimerY");
-			game::dvar_s* dvar_scale = game::GetDvar("cg_roundTimerScale");
+			auto* dvar_x = game::GetDvar("cg_roundTimerX");
+			auto* dvar_y = game::GetDvar("cg_roundTimerY");
+			auto* dvar_scale = game::GetDvar("cg_roundTimerScale");
 
 			if (!dvar_x || !dvar_y || !dvar_scale)
 			{
 				return;
 			}
 
-			// get the position
-			float scale_value = dvar_scale->current.value;
-			float base_x = dvar_x->current.integer;
-			float base_y = dvar_y->current.integer;
-			float scale = scale_value;
-			float ms_scale = 0.85f * scale_value;
+			float scale = dvar_scale->current.value;
+			float x = dvar_x->current.integer;
+			float y = dvar_y->current.integer;
+			float ms_scale = 0.85f * scale;
 
-			// get the color
 			float r = game::GetDvarFloat("cg_roundTimerColorR");
 			float g = game::GetDvarFloat("cg_roundTimerColorG");
 			float b = game::GetDvarFloat("cg_roundTimerColorB");
 			float color[4] = { r, g, b, 1.0f };
 
-			// get if we should draw a shadow
 			bool shadow = game::GetDvarInt("cg_roundTimerShadow") == 1;
 			float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
 			float shadow_offset = 2.0f;
 
-			// attempt to get the font
-			game::Font_s* font = game::get_optional_font("cg_roundTimerFont");
+			auto* font = game::get_optional_font("cg_roundTimerFont");
 			if (!font)
 			{
 				return;
 			}
 
-			// format the time
 			std::string round_time = get_round_time();
 			std::string round_ms = "." + get_round_ms();
 
-			// calculate the positions since we will render the milliseconds separately
-			int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(),
-				std::numeric_limits<int>::max(), font) * scale);
-			int ms_width = static_cast<int>(game::R_TextWidth(round_ms.c_str(),
-				std::numeric_limits<int>::max(), font) * ms_scale);
+			int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(), INT_MAX, font) * scale);
+			int ms_width = static_cast<int>(game::R_TextWidth(round_ms.c_str(), INT_MAX, font) * ms_scale);
 			float total_width = time_width + ms_width;
 
-			// adjust the position based on the anchor
 			const char* anchor = game::GetDvarString("cg_roundTimerAnchor");
-			float draw_x = base_x;
+			float draw_x = x;
+
 			if (utils::string::compare(anchor, "Right"))
 			{
-				draw_x = base_x - (time_width + ms_width);
+				draw_x = x - total_width;
 			}
 			else if (utils::string::compare(anchor, "Center"))
 			{
-				draw_x = base_x - (total_width / 2.0f);
+				draw_x = x - (total_width / 2.0f);
 			}
 
-			// finally draw the round timer
 			if (shadow)
 			{
-				game::R_AddCmdDrawText(
-					round_time.c_str(),
-					std::numeric_limits<int>::max(),
-					font,
-					draw_x + shadow_offset,
-					(base_y * scale) + shadow_offset,
-					scale,
-					scale,
-					0.0,
-					shadow_color,
-					0
-				);
+				game::R_AddCmdDrawText(round_time.c_str(), INT_MAX, font,
+					draw_x + shadow_offset, (y * scale) + shadow_offset,
+					scale, scale, 0.0, shadow_color, 0);
 			}
 
-			game::R_AddCmdDrawText(
-				round_time.c_str(),
-				std::numeric_limits<int>::max(),
-				font,
-				draw_x,
-				base_y * scale,
-				scale,
-				scale,
-				0.0,
-				color,
-				0
-			);
+			game::R_AddCmdDrawText(round_time.c_str(), INT_MAX, font,
+				draw_x, y * scale,
+				scale, scale, 0.0, color, 0);
 
-			// milliseconds, slightly smaller
-			float ms_draw_x = draw_x + time_width;
 			if (shadow)
 			{
-				game::R_AddCmdDrawText(
-					round_ms.c_str(),
-					std::numeric_limits<int>::max(),
-					font,
-					ms_draw_x + shadow_offset,
-					(base_y * scale) - 1 + shadow_offset,
-					ms_scale,
-					ms_scale,
-					0.0,
-					shadow_color,
-					0
-				);
+				game::R_AddCmdDrawText(round_ms.c_str(), INT_MAX, font,
+					draw_x + time_width + shadow_offset, (y * scale) - 1 + shadow_offset,
+					ms_scale, ms_scale, 0.0, shadow_color, 0);
 			}
 
-			game::R_AddCmdDrawText(
-				round_ms.c_str(),
-				std::numeric_limits<int>::max(),
-				font,
-				ms_draw_x,
-				(base_y * scale) - 1,
-				ms_scale,
-				ms_scale,
-				0.0,
-				color,
-				0
-			);
+			game::R_AddCmdDrawText(round_ms.c_str(), INT_MAX, font,
+				draw_x + time_width, (y * scale) - 1,
+				ms_scale, ms_scale, 0.0, color, 0);
 		}
 	}
 
@@ -344,76 +262,54 @@ namespace round_timer
 	public:
 		void pre_load() override
 		{
+			// draw the timer
 			scheduler::loop(draw_round_timer, scheduler::renderer);
-			scheduler::loop(update_round_timer, scheduler::async);
 
-			// normal round start
+			// round starts
 			sound_monitor::add_listener("mus_zombie_round_start", []() {
-				// increment round id first
 				const int this_round = round_id.fetch_add(1) + 1;
-
-				// increment generation to cancel old threads
 				generation.fetch_add(1);
 
 				std::thread([this_round]() {
 					round_start_normal(this_round);
-					}).detach();
+				}).detach();
 			});
 
-			// dog and doc round start
 			sound_monitor::add_listener("mus_zombie_dog_start", []() {
 				const int this_round = round_id.fetch_add(1) + 1;
 				generation.fetch_add(1);
 
 				std::thread([this_round]() {
 					round_start_dog_or_doc(this_round);
-					}).detach();
+				}).detach();
 			});
 
-			// monkey round start
 			sound_monitor::add_listener("zmb_ape_intro_sonicboom_fnt", []() {
-				if (*game::G_LevelID != 189)
+				if (*game::G_LevelID != COSMODROME_ID)
 				{
 					return;
 				}
+
 				const int this_round = round_id.fetch_add(1) + 1;
 				generation.fetch_add(1);
 
 				std::thread([this_round]() {
 					round_start_monks(this_round);
-					}).detach();
+				}).detach();
 			});
 
-			// normal round end
-			sound_monitor::add_listener("mus_zombie_round_over", []() {
-				round_end();
-			});
-
-			// monkey and dog round end
-			sound_monitor::add_listener("mus_zombie_dog_end", []() {
-				round_end();
-			});
-
-			// five doc bad round end
-			sound_monitor::add_listener("zmb_vox_pentann_thiefend_bad", []() {
-				round_end();
-			});
-
-			// five doc good round end
-			sound_monitor::add_listener("zmb_vox_pentann_thiefend_good", []() {
-				round_end();
-			});
+			// round end sounds
+			sound_monitor::add_listener("mus_zombie_round_over", round_end);
+			sound_monitor::add_listener("mus_zombie_dog_end", round_end);
+			sound_monitor::add_listener("zmb_vox_pentann_thiefend_bad", round_end);
+			sound_monitor::add_listener("zmb_vox_pentann_thiefend_good", round_end);
 		}
 
 		void level_restart() override
 		{
-			restarted = true;
-
-			// cancel old threads by bumping generation
 			generation.fetch_add(1);
-
-			// reset round id so new rounds start fresh
 			round_id.store(0);
+			reset_round_timer();
 		}
 	};
 }

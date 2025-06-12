@@ -46,7 +46,7 @@ namespace console
 			Red
 		};
 
-		void PrintInternal(int channel, PrintColor color, const char* fmt, va_list args)
+		void print_internal(int channel, PrintColor color, const char* fmt, va_list args)
 		{
 			if (channel >= 31)
 			{
@@ -113,7 +113,7 @@ namespace console
 		{
 			va_list args;
 			va_start(args, fmt);
-			PrintInternal(channel, PrintColor::Default, fmt, args);
+			print_internal(channel, PrintColor::Default, fmt, args);
 			va_end(args);
 		}
 
@@ -121,7 +121,7 @@ namespace console
 		{
 			va_list args;
 			va_start(args, fmt);
-			PrintInternal(channel, PrintColor::Yellow, fmt, args);
+			print_internal(channel, PrintColor::Yellow, fmt, args);
 			va_end(args);
 		}
 
@@ -129,7 +129,7 @@ namespace console
 		{
 			va_list args;
 			va_start(args, fmt);
-			PrintInternal(channel, PrintColor::Red, fmt, args);
+			print_internal(channel, PrintColor::Red, fmt, args);
 			va_end(args);
 		}
 

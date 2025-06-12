@@ -148,14 +148,14 @@ namespace game
 
 	float draw_corner_text(float y, const char* text)
 	{
-		float scale = 0.75f;
-		float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
+		const float scale = 0.75f;
+		const float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
 		
 		game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
 		game::dvar_s* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
 
 		// base the x off the screen placement and debug corner offset
-		float x = (float)(scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0])
+		const float x = (float)(scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0])
 			+ cg_debugInfoCornerOffset->current.value;
 
 		// draw the text
@@ -191,6 +191,8 @@ namespace game
 
 			return free_variables;
 		}
+
+		// uh
 		return -1;
 	}
 

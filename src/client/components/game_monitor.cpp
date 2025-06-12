@@ -174,6 +174,7 @@ namespace game_monitor
 			}
 		}
 
+		ImGui::NewLine();
 		ImGui::Separator();
 		ImGui::Spacing();
 	}

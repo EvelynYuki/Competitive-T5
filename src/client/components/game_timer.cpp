@@ -42,7 +42,7 @@ namespace game_timer
             // get if we should draw a shadow
             bool shadow = game::GetDvarInt("cg_gameTimerShadow") == 1;
             float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
-            float shadow_offset = 1.7f;
+            float shadow_offset = 2.0f;
 
             // attempt to get the font
             game::Font_s* font = game::get_optional_font("cg_gameTimerFont");

@@ -2,8 +2,7 @@
 
 A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
 
-# [Download (r1211)](https://gitlab.com/-/project/69669518/uploads/f687def5eb748d08768e535798f59894/steam_api.dll)
-
+# [Download (r1215)](https://gitlab.com/-/project/69669518/uploads/98264415076fdfbd35d7dd81e6cd59b9/steam_api.dll
 # Installing
 1. Download the `steam_api.dll` file from the download button above.
 2. Navigate to your Black Ops 1 installation folder.
@@ -19,11 +18,8 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Re-enabled the ingame console.
 - Fixed the aspect ratio on ultrawide monitors.
 - In-Game overlay, can be used to change settings of each feature within the mod.
-- You can now change your in-game name using the `name` dvar.
-- Game Identifier - displays a unique game ID, much like how [BOIII Community](https://gitlab.com/boiii-community/BOIII-Community) does:
-	- Map load Unix timestamp
-	- Random Unique ID, re-generated every map-load/restart
-	- Current Unix timestamp
+- You can now change your in-game name using the `name` command.
+- Game Identifier - displays a unique game ID to prevent splicing.
 - Fixed backspeed toggle.
 - Knife lunge toggle.
 - Always Dempsey toggle, on COTD/Five your character will be Sarah/JFK.
@@ -33,15 +29,15 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Removed the need to type a `/` to enter console commands.
 
 ### In-Game Trackers
-- Draw FPS - toggles the `cg_drawFPS` dvar.
+- Draw FPS - toggle for the `cg_drawFPS` command.
 - G_Spawn Tracker - displays the current amount of entities towards the G_Spawn error.
 - Claymores/Betties Tracker - displays the current amount of claymores/betties on the map.
 - Black Screen Tracker - displays the current frame time for the 25 day black screen.
-- Reset Tracker - displays the current snapshot entities and an estimated reset time.
-- Box Error Tracker - displays your used variables and box hits left.
-- Special Round Tracker - Tracks all special rounds throughout the game.
-- Drops Grabbed Tracker - Tracks all drops grabbed during the round, will also display the exact drops in order.
+- Reset Tracker - displays the estimated reset time.
+- Box Error Tracker - displays current variables and box hits left.
+- Drops Tracker - displays the amount of drops spawned and which drops you grabbed on the current round.
+- Special Round Tracker - tracks all special rounds throughout the game.
 
 ## Credits
-- [lveez](https://github.com/lveez) - Box error tracker
+- [lveez](https://github.com/lveez) - Box Error Tracker
 - [Nukem9](https://github.com/Nukem9/) - LinkerMod

@@ -10,29 +10,8 @@ namespace dvars
 {
 	namespace
 	{
-		void register_custom_dvars()
+		void register_timer_dvars()
 		{
-			game::RegisterDvarInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE,
-				"Reverse the labels of T5-Mod debug info.");
-
-			game::RegisterDvarInt("cg_drawIdentifier", 0, 0, 1, DVAR_ARCHIVE,
-				"Draws unique game identifier for splice prevention.");
-
-			game::RegisterDvarInt("cg_drawBoxError", 1, 0, 1, DVAR_ARCHIVE,
-				"Draws the box error tracker.");
-
-			game::RegisterDvarInt("cg_drawReset", 1, 0, 1, DVAR_ARCHIVE,
-				"Draws current game reset info.");
-
-			game::RegisterDvarInt("cg_drawGSpawn", 0, 0, 1, DVAR_ARCHIVE,
-				"Draws the current amount of entities towards the G_Spawn error.");
-
-			game::RegisterDvarInt("cg_drawClaymores", 0, 0, 1, DVAR_ARCHIVE,
-				"Draws the current amount of claymores/betties on the map.");
-
-			game::RegisterDvarInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE,
-				"Draws current frame time for the 25 day black screen.");
-
 			game::RegisterDvarInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws an automatic game timer.");
 
@@ -92,6 +71,33 @@ namespace dvars
 
 			game::RegisterDvarFloat("cg_roundTimerColorB", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Round timer blue.");
+		}
+
+		void register_custom_dvars()
+		{
+			game::RegisterDvarInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE,
+				"Reverse the labels of T5-Mod trackers.");
+
+			game::RegisterDvarInt("cg_drawIdentifier", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws unique game identifier for splice prevention.");
+
+			game::RegisterDvarInt("cg_drawBoxError", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws the box error tracker.");
+
+			game::RegisterDvarInt("cg_drawReset", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws the current reset estimate.");
+
+			game::RegisterDvarInt("cg_drawGSpawn", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws the current entities for the G_Spawn error.");
+
+			game::RegisterDvarInt("cg_drawClaymores", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws the current amount of claymores/betties on the map.");
+
+			game::RegisterDvarInt("cg_drawFrameTime", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws current frame time for the 25 day black screen.");
+
+			game::RegisterDvarInt("cg_drawDrops", 0, 0, 1, DVAR_ARCHIVE,
+				"Draws information about your drops on the current round.");
 
 			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,
 				"Changes the backspeed values to match console.");
@@ -99,11 +105,7 @@ namespace dvars
 			game::RegisterDvarInt("cg_alwaysDempsey", 0, 0, 1, DVAR_ARCHIVE,
 				"Toggles setting your character to the first one on every map.");
 
-			game::RegisterDvarInt("cg_trackSpecialRounds", 0, 0, 1, DVAR_ARCHIVE,
-				"Tracks all special rounds in your current game.");
-
-			game::RegisterDvarInt("cg_trackDropsGrabbed", 0, 0, 1, DVAR_ARCHIVE,
-				"Tracks all drops that you grab on the current round.");
+			register_timer_dvars();
 		}
 
 		void protect_dvar(const char* dvar_name)

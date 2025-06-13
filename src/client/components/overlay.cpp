@@ -599,16 +599,11 @@ namespace overlay
 				game_monitor::draw_special_rounds();
 			}
 
-			// drops grabbed tracker
-			bool show_drops_grabbed = game::GetDvarInt("cg_trackDropsGrabbed");
-			if (ImGui::Checkbox("Drops Grabbed Tracker", &show_drops_grabbed))
+			// drops tracker
+			bool draw_drops = game::GetDvarInt("cg_drawDrops");
+			if (ImGui::Checkbox("Drops Tracker", &draw_drops))
 			{
-				game::SetDvarInt("cg_trackDropsGrabbed", show_drops_grabbed ? 1 : 0);
-			}
-
-			if (show_drops_grabbed)
-			{
-				game_monitor::draw_drops_grabbed();
+				game::SetDvarInt("cg_drawDrops", draw_drops ? 1 : 0);
 			}
 		}
 

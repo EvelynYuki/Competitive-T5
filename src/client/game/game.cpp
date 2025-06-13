@@ -77,25 +77,25 @@ namespace game
 		return font->pixelHeight;
 	}
 
-	std::string label_text(std::string text, std::string label)
+	const char* label_text(const char* text, const char* label)
 	{
-		// vanilla t5 labels toggle dvar
+		static char buffer[128];
+
 		if (GetDvarInt("cg_drawFPSLabels") == 0)
 		{
 			return text;
 		}
 
-		// t5m reverse labels toggle dvar
 		if (GetDvarInt("cg_reverseLabels") == 1)
 		{
-			text = text + " " + label;
+			snprintf(buffer, sizeof(buffer), "%s %s", text, label);
 		}
 		else
 		{
-			text = label + ": " + text;
+			snprintf(buffer, sizeof(buffer), "%s: %s", label, text);
 		}
 
-		return text;
+		return buffer;
 	}
 
 	void draw_text(
@@ -241,30 +241,26 @@ namespace game
 		return ent_count;
 	}
 
-	std::string time_til_reset()
+	const char* get_reset_estimate()
 	{
+		static char time_str[128]; // just in case the game decides to go wonky
+
 		int snapshot_entities = *Num_SnapshotEntities;
 		int current_entities = *G_CurrentEntities;
 
-		// total time til reset estimate
 		if (current_entities != 0)
 		{
+#if T5M_DEBUG == 2
+			snprintf(time_str, sizeof(time_str), "999:99:99");
+#else
 			int total_seconds = ((0x7fffffff - snapshot_entities) / 0x14) / current_entities;
 			int hours = total_seconds / 3600;
 			int minutes = (total_seconds / 60) % 60;
 			int seconds = total_seconds % 60;
 
-			std::ostringstream oss;
-			oss << std::setw(2) << std::setfill('0') << hours << ":"
-				<< std::setw(2) << std::setfill('0') << minutes << ":"
-				<< std::setw(2) << std::setfill('0') << seconds;
-			std::string time_til_reset = oss.str();
-
-#if T5M_DEBUG == 2
-			time_til_reset = "999:99:99";
+			snprintf(time_str, sizeof(time_str), "%02d:%02d:%02d", hours, minutes, seconds);
 #endif
-
-			return time_til_reset;
+			return time_str;
 		}
 
 		return "";

@@ -51,7 +51,7 @@ namespace game
 	// drawing
 	int R_TextHeight(Font_s* font);
 
-	std::string label_text(std::string text, std::string label);
+	const char* label_text(const char* text, const char* label);
 
 	void draw_text(
 		const char* text,
@@ -72,7 +72,7 @@ namespace game
 	int get_num_ents();
 	int get_claymore_count();
 
-	std::string time_til_reset();
+	const char* get_reset_estimate();
 	std::string level_time_str();
 	std::string level_time_ms_str();
 

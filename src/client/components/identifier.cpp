@@ -103,8 +103,8 @@ namespace game_identifier
 				return;
 			}
 
-			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, font) - 3;
-			const float y = game::R_TextHeight(font) - 3;
+			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, font) - 5;
+			const float y = game::R_TextHeight(font) + 2;
 			float scale = 0.90f;
 			float color[4] = { 1.0f, 1.0f, 0.0f, 0.3f };
 			game::draw_text("*", font, x, y, scale, color, true);

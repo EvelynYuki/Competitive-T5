@@ -213,6 +213,10 @@ namespace game_monitor
 			index++;
 		}
 		ImGui::PopTextWrapPos();
+
+		ImGui::NewLine();
+		ImGui::Separator();
+		ImGui::Spacing();
 	}
 	
 	class component final : public client_component

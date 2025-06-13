@@ -207,6 +207,7 @@ namespace console
 			utils::memory::patch_call(0x659EDC,
 				reinterpret_cast<unsigned int>(null_call)); // "Live_UpdateUiPopup: %s\n"
 
+#if T5M_DEBUG == 1
 			// redirect printing to external console
 			// also fixes potential va_end leak
 			Detours::X86::DetourFunction(0x43BF30, (uintptr_t)hk_Com_Printf);
@@ -240,6 +241,7 @@ namespace console
 			// stop printing of "no such bone tag" for weapons
 			utils::memory::patch_call(0x5b0d3a,
 				reinterpret_cast<unsigned int>(null_call));
+#endif
 		}
 	};
 }

@@ -130,16 +130,16 @@ namespace ingame_trackers
 			snprintf(drops_spawned, sizeof(drops_spawned), "%d", m_DropsSpawned);
 			y += game::draw_corner_text(y, game::label_text(drops_spawned, "drops spawned"));
 
+#if T5M_DEBUG == 2
+			m_DropsGrabbed = { "max", "2x", "nuke", "insta", "carp" };
+#endif
+
 			// make sure the drops grabbed is not empty
 			if (m_DropsGrabbed.empty())
 			{
-				y += game::draw_corner_text(y, "drops: none");
+				y += game::draw_corner_text(y, game::label_text("none", "drops"));
 				return y;
 			}
-
-#if T5M_DEBUG == 2
-			m_DropsGrabbed = { "max", "2x", "carp", "insta", "nuke", "sale", "dm" };
-#endif
 			
 			// calculate the total length
 			size_t total_length = 0;
@@ -165,7 +165,7 @@ namespace ingame_trackers
 				}
 			}
 
-			y += game::draw_corner_text(y, game::label_text(grabbed_drops.c_str(), "drops: "));
+			y += game::draw_corner_text(y, game::label_text(grabbed_drops.c_str(), "drops"));
 			return y;
 		}
 

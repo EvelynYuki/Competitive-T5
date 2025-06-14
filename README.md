@@ -2,7 +2,7 @@
 
 A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
 
-# [Download (r1215)](https://gitlab.com/-/project/69669518/uploads/98264415076fdfbd35d7dd81e6cd59b9/steam_api.dll
+# [Download (r1219)](https://gitlab.com/-/project/69669518/uploads/2830a0270d7319f2a9c97275ecfee3cb/steam_api.dll)
 # Installing
 1. Download the `steam_api.dll` file from the download button above.
 2. Navigate to your Black Ops 1 installation folder.
@@ -35,7 +35,7 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Black Screen Tracker - displays the current frame time for the 25 day black screen.
 - Reset Tracker - displays the estimated reset time.
 - Box Error Tracker - displays current variables and box hits left.
-- Drops Tracker - displays the amount of drops spawned and which drops you grabbed on the current round.
+- Drops Tracker - displays the amount of drops spawned and grabbed on the current round.
 - Special Round Tracker - tracks all special rounds throughout the game.
 
 ## Credits

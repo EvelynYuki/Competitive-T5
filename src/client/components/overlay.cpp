@@ -540,30 +540,16 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_reverseLabels", reverse_labels ? 1 : 0);
 			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("This will invert the position of labels on each tracker.");
+			}
 
 			// vanilla fps counter
 			bool draw_fps = game::GetDvarInt("cg_drawFPS");
 			if (ImGui::Checkbox("FPS Counter", &draw_fps))
 			{
 				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
-			}
-
-			// g_spawn
-			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
-			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
-			{
-				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
-			}
-
-			// claymores counter
-			bool draw_claymores = game::GetDvarInt("cg_drawClaymores");
-			if (ImGui::Checkbox("Claymores/Betties Tracker", &draw_claymores))
-			{
-				game::SetDvarInt("cg_drawClaymores", draw_claymores ? 1 : 0);
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip("Because of how the game works, this will increase from other things such as grenades.");
 			}
 
 			// black screen
@@ -587,6 +573,37 @@ namespace overlay
 				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
 			}
 
+			// drops trackers
+			bool draw_drops_spawned = game::GetDvarInt("cg_drawDropsSpawned");
+			if (ImGui::Checkbox("Drops Spawn Count", &draw_drops_spawned))
+			{
+				game::SetDvarInt("cg_drawDropsSpawned", draw_drops_spawned ? 1 : 0);
+			}
+
+			bool draw_drops_grabbed = game::GetDvarInt("cg_drawDropsGrabbed");
+			if (ImGui::Checkbox("Drops Grabbed", &draw_drops_grabbed))
+			{
+				game::SetDvarInt("cg_drawDropsGrabbed", draw_drops_grabbed ? 1 : 0);
+			}
+
+			// g_spawn
+			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
+			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
+			{
+				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
+			}
+
+			// claymores counter
+			bool draw_claymores = game::GetDvarInt("cg_drawClaymores");
+			if (ImGui::Checkbox("Claymores/Betties Tracker", &draw_claymores))
+			{
+				game::SetDvarInt("cg_drawClaymores", draw_claymores ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Because of how the game works, this will increase from other things such as grenades.");
+			}
+
 			// special round tracker
 			bool show_special_rounds = game::GetDvarInt("cg_trackSpecialRounds");
 			if (ImGui::Checkbox("Special Round Tracker", &show_special_rounds))
@@ -597,13 +614,6 @@ namespace overlay
 			if (show_special_rounds)
 			{
 				game_monitor::draw_special_rounds();
-			}
-
-			// drops tracker
-			bool draw_drops = game::GetDvarInt("cg_drawDrops");
-			if (ImGui::Checkbox("Drops Tracker", &draw_drops))
-			{
-				game::SetDvarInt("cg_drawDrops", draw_drops ? 1 : 0);
 			}
 		}
 

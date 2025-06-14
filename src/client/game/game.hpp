@@ -72,7 +72,9 @@ namespace game
 	int get_num_ents();
 	int get_claymore_count();
 
+	const char* get_blackscreen_estimate();
 	const char* get_reset_estimate();
+
 	std::string level_time_str();
 	std::string level_time_ms_str();
 

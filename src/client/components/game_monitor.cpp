@@ -83,8 +83,6 @@ namespace game_monitor
 		if (special_rounds.empty())
 		{
 			ImGui::Text("There have not been any special rounds yet.");
-			ImGui::Separator();
-			ImGui::Spacing();
 			return;
 		}
 
@@ -122,8 +120,6 @@ namespace game_monitor
 		}
 
 		ImGui::NewLine();
-		ImGui::Separator();
-		ImGui::Spacing();
 	}
 	
 	class component final : public client_component

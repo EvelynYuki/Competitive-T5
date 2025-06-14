@@ -8,25 +8,16 @@ namespace ingame_trackers
 {
 	namespace
 	{
-		std::vector<const char*> m_DropsGrabbed;
 		int m_DropsSpawned = 0;
+		int m_DropsGrabbed = 0;
 
-		void listen_for_drops()
+		void add_drop_listeners()
 		{
-			// it got messy
-			auto track_drop = [](const char* name)
-			{
-				return [name]()
-				{
-					m_DropsGrabbed.push_back(name);
-				};
-			};
-
 			// on round starts, just clear the list automatically
 			sound_monitor::add_listener("mus_zombie_round_start", []()
 			{
-				m_DropsGrabbed.clear();
 				m_DropsSpawned = 0;
+				m_DropsGrabbed = 0;
 			});
 
 			// drops spawned
@@ -35,14 +26,11 @@ namespace ingame_trackers
 				m_DropsSpawned++;
 			});
 
-			// drops grabbed list
-			sound_monitor::add_listener("zmb_vox_ann_maxammo",			track_drop("max"));
-			sound_monitor::add_listener("zmb_vox_ann_doublepoints",		track_drop("2x"));
-			sound_monitor::add_listener("zmb_vox_ann_carpenter",		track_drop("carp"));
-			sound_monitor::add_listener("zmb_vox_ann_instakill",		track_drop("insta"));
-			sound_monitor::add_listener("zmb_vox_ann_nuke",				track_drop("nuke"));
-			sound_monitor::add_listener("zmb_vox_ann_firesale_short",	track_drop("sale"));
-			sound_monitor::add_listener("zmb_vox_ann_death_machine",	track_drop("dm"));
+			// drops picked up
+			sound_monitor::add_listener("zmb_powerup_grabbed", []()
+			{
+				m_DropsGrabbed++;
+			});
 		}
 
 		float draw_gspawn(float y)
@@ -77,18 +65,10 @@ namespace ingame_trackers
 			return y;
 		}
 
-		// todo: make this an estimate instead
 		float draw_frame_time(float y)
 		{
-			static char buffer[64];
-
-#if T5M_DEBUG == 2
-			snprintf(buffer, sizeof(buffer), "%d/2147483647", 2147483647);
-#else
-			snprintf(buffer, sizeof(buffer), "%d/2147483647", *game::Com_FrameTime);
-#endif
-
-			y += game::draw_corner_text(y, game::label_text(buffer, "frame time"));
+			const char* time_remaining = game::get_blackscreen_estimate();
+			y += game::draw_corner_text(y, game::label_text(time_remaining, "black screen"));
 			return y;
 		}
 
@@ -103,7 +83,7 @@ namespace ingame_trackers
 
 			// current variables
 			snprintf(vars_text, sizeof(vars_text), "%d/%d", used_vars, VAR_MAX);
-			y += game::draw_corner_text(y, game::label_text(vars_text, "client vars"));
+			y += game::draw_corner_text(y, game::label_text(vars_text, "taken vars"));
 
 			// hits left estimate
 			snprintf(hits_text, sizeof(hits_text), "%d", box_hits_left);
@@ -114,59 +94,22 @@ namespace ingame_trackers
 
 		float draw_reset(float y)
 		{
-			//static char entities[64];
-			//snprintf(entities, sizeof(entities), "%d/2147483647", *game::Num_SnapshotEntities);
-
-			//y += game::draw_corner_text(y, game::label_text(entities, "entities"));
-			y += game::draw_corner_text(y, game::label_text(game::get_reset_estimate(), "time til reset"));
-
-			return y;
+			return game::draw_corner_text(y,
+				game::label_text(game::get_reset_estimate(), "time til reset")) + y;
 		}
 
-		float draw_drops(float y)
+		float draw_drops_spawned(float y)
 		{
-			// display how many have spawned this round
-			static char drops_spawned[16];
+			static char drops_spawned[32];
 			snprintf(drops_spawned, sizeof(drops_spawned), "%d", m_DropsSpawned);
-			y += game::draw_corner_text(y, game::label_text(drops_spawned, "drops spawned"));
+			return game::draw_corner_text(y, game::label_text(drops_spawned, "drops spawned")) + y;
+		}
 
-#if T5M_DEBUG == 2
-			m_DropsGrabbed = { "max", "2x", "nuke", "insta", "carp" };
-#endif
-
-			// make sure the drops grabbed is not empty
-			if (m_DropsGrabbed.empty())
-			{
-				y += game::draw_corner_text(y, game::label_text("none", "drops"));
-				return y;
-			}
-			
-			// calculate the total length
-			size_t total_length = 0;
-			for (const auto& drop : m_DropsGrabbed)
-			{
-				total_length += std::strlen(drop);
-			}
-
-			// add a "space" between each one
-			total_length += 2 * (m_DropsGrabbed.size() - 1);
-
-			// reserve the space we need
-			std::string grabbed_drops;
-			grabbed_drops.reserve(total_length);
-
-			// display the drops grabbed in a list
-			for (size_t i = 0; i < m_DropsGrabbed.size(); i++)
-			{
-				grabbed_drops.append(m_DropsGrabbed[i]);
-				if (i != m_DropsGrabbed.size() - 1)
-				{
-					grabbed_drops.append(", ");
-				}
-			}
-
-			y += game::draw_corner_text(y, game::label_text(grabbed_drops.c_str(), "drops"));
-			return y;
+		float draw_drops_grabbed(float y)
+		{
+			static char drops_grabbed[32];
+			snprintf(drops_grabbed, sizeof(drops_grabbed), "%d", m_DropsGrabbed);
+			return game::draw_corner_text(y, game::label_text(drops_grabbed, "drops grabbed")) + y;
 		}
 
 		void hk_CG_DrawUpperRightDebugInfo(int localClientNum)
@@ -179,18 +122,6 @@ namespace ingame_trackers
 			if (cg_drawFPS->current.integer)
 			{
 				y = game::CG_DrawFPS(localClientNum, scrPlace, y, &meminfo);
-			}
-
-			// g_spawn
-			if (game::GetDvarInt("cg_drawGSpawn") == 1)
-			{
-				y = draw_gspawn(y);
-			}
-
-			// claymore/betties counter
-			if (game::GetDvarInt("cg_drawClaymores") == 1)
-			{
-				y = draw_claymores(y);
 			}
 
 			// frame time tracker
@@ -211,10 +142,28 @@ namespace ingame_trackers
 				y = draw_box_error(y);
 			}
 
-			// drops tracker
-			if (game::GetDvarInt("cg_drawDrops") == 1)
+			// drops spawned tracker
+			if (game::GetDvarInt("cg_drawDropsSpawned") == 1)
 			{
-				y = draw_drops(y);
+				y = draw_drops_spawned(y);
+			}
+
+			// drops grabbed tracker
+			if (game::GetDvarInt("cg_drawDropsGrabbed") == 1)
+			{
+				y = draw_drops_grabbed(y);
+			}
+
+			// g_spawn
+			if (game::GetDvarInt("cg_drawGSpawn") == 1)
+			{
+				y = draw_gspawn(y);
+			}
+
+			// claymore/betties counter
+			if (game::GetDvarInt("cg_drawClaymores") == 1)
+			{
+				y = draw_claymores(y);
 			}
 		}
 	}
@@ -224,7 +173,7 @@ namespace ingame_trackers
 	public:
 		void pre_load() override
 		{
-			listen_for_drops();
+			add_drop_listeners();
 
 			// hook top right drawing function
 			Detours::X86::DetourFunction(

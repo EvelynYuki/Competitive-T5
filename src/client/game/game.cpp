@@ -266,6 +266,23 @@ namespace game
 		return "";
 	}
 
+	const char* get_blackscreen_estimate()
+	{
+		// do calculations here
+		uintptr_t ms_left = 2147483648U - *game::Com_FrameTime;
+		int total_ms = static_cast<int>(ms_left);
+		int hours = total_ms / (1000 * 60 * 60);
+		int minutes = (total_ms / (1000 * 60)) % 60;
+		int seconds = (total_ms / 1000) % 60;
+		
+		// put it in the str
+		static char time_str[128];
+		snprintf(time_str, sizeof(time_str), "%02d:%02d:%02d", hours, minutes, seconds);
+
+		return time_str;
+	}
+
+
 	std::string level_time_str()
 	{
 		int level_time = *G_LevelTime;

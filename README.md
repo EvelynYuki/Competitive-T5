@@ -32,7 +32,7 @@ A mod for Call of Duty: Black Ops designed to make things easier on zombies play
 - Draw FPS - toggle for the `cg_drawFPS` command.
 - G_Spawn Tracker - displays the current amount of entities towards the G_Spawn error.
 - Claymores/Betties Tracker - displays the current amount of claymores/betties on the map.
-- Black Screen Tracker - displays the current frame time for the 25 day black screen.
+- Black Screen Tracker - displays the estimated black screen time.
 - Reset Tracker - displays the estimated reset time.
 - Box Error Tracker - displays current variables and box hits left.
 - Drops Tracker - displays the amount of drops spawned and grabbed on the current round.

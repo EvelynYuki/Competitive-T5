@@ -105,9 +105,6 @@ namespace dvars
 			game::RegisterDvarInt("cg_drawDropsGrabbed", 0, 0, 1, DVAR_ARCHIVE,
 				"Draws the exact drops have been picked up on the current round.");
 
-			game::RegisterDvarInt("cg_drawDropsSpawned", 0, 0, 1, DVAR_ARCHIVE,
-				"Draws the amount of drops that have spawned on the current round.");
-
 			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,
 				"Changes the backspeed values to match console.");
 

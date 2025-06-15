@@ -8,7 +8,6 @@ namespace ingame_trackers
 {
 	namespace
 	{
-		int m_DropsSpawned = 0;
 		int m_DropsGrabbed = 0;
 
 		void add_drop_listeners()
@@ -16,14 +15,7 @@ namespace ingame_trackers
 			// on round starts, just clear the list automatically
 			sound_monitor::add_listener("mus_zombie_round_start", []()
 			{
-				m_DropsSpawned = 0;
 				m_DropsGrabbed = 0;
-			});
-
-			// drops spawned
-			sound_monitor::add_listener("zmb_spawn_powerup", []()
-			{
-				m_DropsSpawned++;
 			});
 
 			// drops picked up
@@ -98,13 +90,6 @@ namespace ingame_trackers
 				game::label_text(game::get_reset_estimate(), "time til reset")) + y;
 		}
 
-		float draw_drops_spawned(float y)
-		{
-			static char drops_spawned[32];
-			snprintf(drops_spawned, sizeof(drops_spawned), "%d", m_DropsSpawned);
-			return game::draw_corner_text(y, game::label_text(drops_spawned, "drops spawned")) + y;
-		}
-
 		float draw_drops_grabbed(float y)
 		{
 			static char drops_grabbed[32];
@@ -140,12 +125,6 @@ namespace ingame_trackers
 			if (game::GetDvarInt("cg_drawBoxError") == 1)
 			{
 				y = draw_box_error(y);
-			}
-
-			// drops spawned tracker
-			if (game::GetDvarInt("cg_drawDropsSpawned") == 1)
-			{
-				y = draw_drops_spawned(y);
 			}
 
 			// drops grabbed tracker

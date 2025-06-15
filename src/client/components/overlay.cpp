@@ -587,15 +587,9 @@ namespace overlay
 				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
 			}
 
-			// drops trackers
-			bool draw_drops_spawned = game::GetDvarInt("cg_drawDropsSpawned");
-			if (ImGui::Checkbox("Drops Spawn Count", &draw_drops_spawned))
-			{
-				game::SetDvarInt("cg_drawDropsSpawned", draw_drops_spawned ? 1 : 0);
-			}
-
+			// drops tracker
 			bool draw_drops_grabbed = game::GetDvarInt("cg_drawDropsGrabbed");
-			if (ImGui::Checkbox("Drops Grabbed", &draw_drops_grabbed))
+			if (ImGui::Checkbox("Drops Grabbed Tracker", &draw_drops_grabbed))
 			{
 				game::SetDvarInt("cg_drawDropsGrabbed", draw_drops_grabbed ? 1 : 0);
 			}

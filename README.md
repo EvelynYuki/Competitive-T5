@@ -1,8 +1,9 @@
 # t5-mod
 
-A mod for Call of Duty: Black Ops designed to make things easier on zombies players.
+A quality of life mod for competitive zombies players.
 
-# [Download (r1219)](https://gitlab.com/-/project/69669518/uploads/2830a0270d7319f2a9c97275ecfee3cb/steam_api.dll)
+# [Download (r1221)](https://gitlab.com/-/project/69669518/uploads/6bcffb3eba73a5e3a4af5095ee4e50dc/steam_api.dll)
+
 # Installing
 1. Download the `steam_api.dll` file from the download button above.
 2. Navigate to your Black Ops 1 installation folder.

@@ -2,7 +2,7 @@
 
 A quality of life mod for competitive zombies players.
 
-# [Download (r1221)](https://gitlab.com/-/project/69669518/uploads/6bcffb3eba73a5e3a4af5095ee4e50dc/steam_api.dll)
+# [Download (r1221)](https://gitlab.com/-/project/69669518/uploads/ac206fccaacdad96276b94fe10e14990/steam_api.dll)
 
 # Installing
 1. Download the `steam_api.dll` file from the download button above.
@@ -15,19 +15,19 @@ A quality of life mod for competitive zombies players.
 ## Features
 
 ### General
-- "T5-Mod" watermark on the top left and on the bottom left of the scoreboard.
-- Re-enabled the ingame console.
+- Automatic game and round timers.
+- Toggles for fixed backspeed and knife lunging.
+- Re-enabled the in-game console.
 - Fixed the aspect ratio on ultrawide monitors.
-- In-Game overlay, can be used to change settings of each feature within the mod.
-- You can now change your in-game name using the `name` command.
-- Game Identifier - displays a unique game ID to prevent splicing.
-- Fixed backspeed toggle.
-- Knife lunge toggle.
-- Always Dempsey toggle, on COTD/Five your character will be Sarah/JFK.
-- Toggle for an automatic game timer.
-- Toggle for an automatic round timer.
-- FOV will no longer reset from doing certain things ingame, such as taking a zipline.
+- Game Identifier - displays a unique game ID to prevent splicing:
+	- Current Game's Unix timestamp, refreshes every map-load/restart
+	- Random Unique ID, re-generated every map-load/restart
+	- Current Unix timestamp
+- "Always Dempsey" toggle, on COTD/Five your character will be Sarah/JFK.
+- Your FOV and FOV Scale will no longer reset from doing certain things ingame, such as taking a zipline.
+	- Also loads from the config correctly, which fixes the need to set them every map load.
 - Removed the need to type a `/` to enter console commands.
+- You can now change your in-game by typing `name <your name here>` into the console.
 
 ### In-Game Trackers
 - Draw FPS - toggle for the `cg_drawFPS` command.
@@ -36,7 +36,7 @@ A quality of life mod for competitive zombies players.
 - Black Screen Tracker - displays the estimated black screen time.
 - Reset Tracker - displays the estimated reset time.
 - Box Error Tracker - displays current variables and box hits left.
-- Drops Tracker - displays the amount of drops spawned and grabbed on the current round.
+- Drops Tracker - displays the amount of drops grabbed on the current round.
 - Special Round Tracker - tracks all special rounds throughout the game.
 
 ## Credits

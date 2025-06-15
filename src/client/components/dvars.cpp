@@ -15,6 +15,9 @@ namespace dvars
 			game::RegisterDvarInt("cg_drawGameTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws an automatic game timer.");
 
+			game::RegisterDvarInt("cg_gameTimerMs", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws the milliseconds with the game timer.");
+
 			game::RegisterDvarInt("cg_gameTimerShadow", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws a text shadow behind the game timer.");
 
@@ -44,6 +47,9 @@ namespace dvars
 
 			game::RegisterDvarInt("cg_drawRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
 				"Draw an automatic round timer. Disabled on Moon.");
+
+			game::RegisterDvarInt("cg_roundTimerMs", 1, 0, 1, DVAR_ARCHIVE,
+				"Draws the milliseconds with the round timer.");
 
 			game::RegisterDvarInt("cg_roundTimerShadow", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws a text shadow behind the round timer.");

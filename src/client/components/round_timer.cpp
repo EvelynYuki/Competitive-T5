@@ -128,11 +128,11 @@ namespace round_timer
 
 		std::string get_round_time()
 		{
-			int64_t ms_val = get_elapsed_round_time().count();
+			int64_t milliseconds = get_elapsed_round_time().count();
 
-			int hours = static_cast<int>(ms_val / (1000 * 60 * 60));
-			int minutes = static_cast<int>((ms_val % (1000 * 60 * 60)) / (1000 * 60));
-			int seconds_val = static_cast<int>((ms_val % (1000 * 60)) / 1000);
+			int hours = static_cast<int>(milliseconds / (1000 * 60 * 60));
+			int minutes = static_cast<int>((milliseconds % (1000 * 60 * 60)) / (1000 * 60));
+			int seconds_val = static_cast<int>((milliseconds % (1000 * 60)) / 1000);
 
 			char buffer[16];
 			if (hours > 0)
@@ -153,9 +153,23 @@ namespace round_timer
 
 		std::string get_round_ms()
 		{
-			int milliseconds = static_cast<int>((get_elapsed_round_time().count() % 1000) / 10);
+			int milliseconds = static_cast<int>(get_elapsed_round_time().count() % 1000);
+
+			// snap it to 5 steps a second
+			int snapped = 0;
+			if (milliseconds >= 100)
+			{
+				snapped = ((milliseconds - 100) / 50) * 50 + 100;
+				if (snapped >= 1000)
+				{
+					snapped = 950;
+				}
+			}
+
+			int display_cs = snapped / 10;
 			char buffer[8];
-			sprintf_s(buffer, "%02d", milliseconds);
+			sprintf_s(buffer, "%02d", display_cs);
+
 			return std::string(buffer);
 		}
 
@@ -194,36 +208,48 @@ namespace round_timer
 				return;
 			}
 
+			// get the position
 			float scale = dvar_scale->current.value;
 			float x = dvar_x->current.integer;
 			float y = dvar_y->current.integer;
 			float ms_scale = 0.85f * scale;
 
+			// get the color
 			float r = game::GetDvarFloat("cg_roundTimerColorR");
 			float g = game::GetDvarFloat("cg_roundTimerColorG");
 			float b = game::GetDvarFloat("cg_roundTimerColorB");
 			float color[4] = { r, g, b, 1.0f };
 
+			// decide if we should draw a shadow
 			bool shadow = game::GetDvarInt("cg_roundTimerShadow") == 1;
 			float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
 			float shadow_offset = 2.0f;
 
+			// attempt to get the font
 			auto* font = game::get_optional_font("cg_roundTimerFont");
 			if (!font)
 			{
 				return;
 			}
 
+			// format the time
 			std::string round_time = get_round_time();
 			std::string round_ms = "." + get_round_ms();
 
+			// calculate the positions since we will render the milliseconds separately
 			int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(), INT_MAX, font) * scale);
 			int ms_width = static_cast<int>(game::R_TextWidth(round_ms.c_str(), INT_MAX, font) * ms_scale);
-			float total_width = time_width + ms_width;
 
+			if (game::GetDvarInt("cg_roundTimerMs") == 0)
+			{
+				ms_width = 0;
+			}
+
+			float total_width = time_width + ms_width;
 			const char* anchor = game::GetDvarString("cg_roundTimerAnchor");
 			float draw_x = x;
 
+			// factor in the anchor value
 			if (utils::string::compare(anchor, "Right"))
 			{
 				draw_x = x - total_width;
@@ -233,6 +259,7 @@ namespace round_timer
 				draw_x = x - (total_width / 2.0f);
 			}
 
+			// draw round time
 			if (shadow)
 			{
 				game::R_AddCmdDrawText(round_time.c_str(), INT_MAX, font,
@@ -243,6 +270,12 @@ namespace round_timer
 			game::R_AddCmdDrawText(round_time.c_str(), INT_MAX, font,
 				draw_x, y * scale,
 				scale, scale, 0.0, color, 0);
+
+			// draw ms
+			if (game::GetDvarInt("cg_roundTimerMs") == 0)
+			{
+				return;
+			}
 
 			if (shadow)
 			{

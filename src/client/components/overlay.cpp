@@ -434,14 +434,21 @@ namespace overlay
 
 			if (draw_game_timer)
 			{
-				// game timer shadow
+				// milliseconds
+				bool game_timer_ms = game::GetDvarInt("cg_gameTimerMs");
+				if (ImGui::Checkbox("Show Milliseconds##game_timer_ms", &game_timer_ms))
+				{
+					game::SetDvarInt("cg_gameTimerMs", game_timer_ms ? 1 : 0);
+				}
+
+				// shadow
 				bool game_timer_shadow = game::GetDvarInt("cg_gameTimerShadow");
 				if (ImGui::Checkbox("Text Shadow##game_timer_shadow", &game_timer_shadow))
 				{
 					game::SetDvarInt("cg_gameTimerShadow", game_timer_shadow ? 1 : 0);
 				}
 
-				// game timer font
+				// font
 				const char* fonts[] =
 				{ 
 					"Large Debug", "Small Debug",
@@ -449,20 +456,20 @@ namespace overlay
 				};
 				dvar_combo("Font", "cg_gameTimerFont", fonts, IM_ARRAYSIZE(fonts));
 
-				// game timer anchor
+				// anchor
 				const char* anchors[] = { "Left", "Right", "Center" };
 				dvar_combo("Anchor", "cg_gameTimerAnchor", anchors, IM_ARRAYSIZE(anchors));
 
 				// scale
 				dvar_float_slider("Scale", "cg_gameTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
 
-				// game timer x
+				// x
 				dvar_int_slider("X Position", "cg_gameTimerX", 0, window_width);
 
-				// game timer y
+				// y
 				dvar_int_slider("Y Position", "cg_gameTimerY", 0, window_height);
 
-				// game timer color
+				// color
 				ImGui::Spacing();
 				ImGui::Text("Color");
 
@@ -490,14 +497,21 @@ namespace overlay
 
 			if (draw_round_timer)
 			{
-				// round timer shadow
+				// milliseconds
+				bool round_timer_ms = game::GetDvarInt("cg_roundTimerMs");
+				if (ImGui::Checkbox("Show Milliseconds##round_timer_ms", &round_timer_ms))
+				{
+					game::SetDvarInt("cg_roundTimerMs", round_timer_ms ? 1 : 0);
+				}
+
+				// shadow
 				bool round_timer_shadow = game::GetDvarInt("cg_roundTimerShadow");
 				if (ImGui::Checkbox("Text Shadow##round_timer_shadow", &round_timer_shadow))
 				{
 					game::SetDvarInt("cg_roundTimerShadow", round_timer_shadow ? 1 : 0);
 				}
 
-				// round timer font
+				// font
 				const char* fonts[] =
 				{
 					"Large Debug", "Small Debug",
@@ -505,20 +519,20 @@ namespace overlay
 				};
 				dvar_combo("Font", "cg_roundTimerFont", fonts, IM_ARRAYSIZE(fonts));
 
-				// round timer anchor
+				// anchor
 				const char* anchors[] = { "Left", "Right", "Center" };
 				dvar_combo("Anchor", "cg_roundTimerAnchor", anchors, IM_ARRAYSIZE(anchors));
 
 				// scale
 				dvar_float_slider("Scale", "cg_roundTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
 
-				// x coords
+				// x
 				dvar_int_slider("X Position", "cg_roundTimerX", 0, window_width);
 
-				// y coords
+				// y
 				dvar_int_slider("Y Position", "cg_roundTimerY", 0, window_height);
 
-				// round timer color
+				// color
 				ImGui::Spacing();
 				ImGui::Text("Color");
 

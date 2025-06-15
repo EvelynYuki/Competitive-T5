@@ -19,7 +19,7 @@ A quality of life mod for competitive zombies players.
 - Toggles for fixed backspeed and knife lunging.
 - Re-enabled the in-game console.
 - Fixed the aspect ratio on ultrawide monitors.
-- Game Identifier - displays a unique game ID to prevent splicing:
+- Game Identifier: displays a unique game ID to prevent splicing:
 	- Current Game's Unix timestamp, refreshes every map-load/restart
 	- Random Unique ID, re-generated every map-load/restart
 	- Current Unix timestamp

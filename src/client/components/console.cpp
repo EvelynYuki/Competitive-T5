@@ -143,7 +143,7 @@ namespace console
 
 				// check if the start of the buffer meets the conditions
 				bool normal_slash = buffer[0] == '/';
-				bool double_slash = buffer[0] == '\\' && buffer[1] == '\\';
+				bool double_slash = buffer[0] == '\\';
 				bool is_blank = buffer[0] == '\0';
 
 				if (!normal_slash && !double_slash && !is_blank)
@@ -173,7 +173,7 @@ namespace console
 				Detours::X86::DetourFunction(0x511EE0, (uintptr_t)hk_Console_Key)
 			);
 
-			// fix crashes on moon
+			// fix various crashes with the console
 			Detours::X86::DetourFunction(0x7D9590, (uintptr_t)&nullsub);
 			Detours::X86::DetourFunction(0x674C20, (uintptr_t)&nullsub);
 
@@ -242,6 +242,11 @@ namespace console
 			utils::memory::patch_call(0x5b0d3a,
 				reinterpret_cast<unsigned int>(null_call));
 #endif
+		}
+
+		void post_load() override
+		{
+			game::Cmd_RemoveCommand("loadzone");
 		}
 	};
 }

@@ -19,10 +19,10 @@ A quality of life mod for competitive zombies players.
 - Toggles for fixed backspeed and knife lunging.
 - Re-enabled the in-game console.
 - Fixed the aspect ratio on ultrawide monitors.
-- Game Identifier: displays a unique game ID to prevent splicing:
-	- Current Game's Unix timestamp, refreshes every map-load/restart
-	- Random Unique ID, re-generated every map-load/restart
-	- Current Unix timestamp
+- Game Identifier: displays a unique game ID to prevent splicing.
+	- The Unix timestamp of when the current game started, refreshes every map-load/restart.
+	- Random Unique ID, re-generated every map-load/restart.
+	- Current Unix timestamp.
 - "Always Dempsey" toggle, on COTD/Five your character will be Sarah/JFK.
 - Your FOV and FOV Scale will no longer reset from doing certain things ingame, such as taking a zipline.
 	- Also loads from the config correctly, which fixes the need to set them every map load.

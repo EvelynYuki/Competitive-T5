@@ -30,10 +30,6 @@ namespace ingame_trackers
 			static char buffer[64];
 			int num_entities = game::get_num_ents();
 
-#if T5M_DEBUG == 2
-			num_entities = 1024;
-#endif
-
 			// max is 1024
 			snprintf(buffer, sizeof(buffer), "%d/1024", num_entities);
 			y += game::draw_corner_text(y, game::label_text(buffer, "gspawn"));
@@ -46,10 +42,6 @@ namespace ingame_trackers
 		{
 			static char buffer[32];
 			int clays = game::get_claymore_count();
-
-#if T5M_DEBUG == 2
-			clays = 1000;
-#endif
 
 			snprintf(buffer, sizeof(buffer), "%d", clays);
 			y += game::draw_corner_text(y, game::label_text(buffer, "claymores"));

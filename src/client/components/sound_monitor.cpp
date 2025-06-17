@@ -43,7 +43,7 @@ namespace sound_monitor
                 sound_monitor::process_sound(sound_alias);
             }
 
-#if T5M_DEBUG == 2
+#if T5M_DEBUG == 1
             const char* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
 
             if (sound_alias && sound_path)

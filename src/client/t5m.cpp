@@ -62,6 +62,7 @@ namespace t5m
 #if T5M_DEBUG == 1
 			external_console();
 #endif
+
 			bool is_mp = *reinterpret_cast<int*>(0x401337) == 0x281488C0; // hah 1337
 
 			if (is_mp)

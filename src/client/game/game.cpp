@@ -250,16 +250,12 @@ namespace game
 
 		if (current_entities != 0)
 		{
-#if T5M_DEBUG == 2
-			snprintf(time_str, sizeof(time_str), "999:99:99");
-#else
 			int total_seconds = ((0x7fffffff - snapshot_entities) / 0x14) / current_entities;
 			int hours = total_seconds / 3600;
 			int minutes = (total_seconds / 60) % 60;
 			int seconds = total_seconds % 60;
 
 			snprintf(time_str, sizeof(time_str), "%02d:%02d:%02d", hours, minutes, seconds);
-#endif
 			return time_str;
 		}
 

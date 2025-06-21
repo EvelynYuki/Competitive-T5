@@ -1,6 +1,6 @@
 # t5-mod
 
-A quality of life mod for competitive zombies players.
+A quality of life mod for zombies players.
 
 # [Download (r1221)](https://gitlab.com/-/project/69669518/uploads/ac206fccaacdad96276b94fe10e14990/steam_api.dll)
 

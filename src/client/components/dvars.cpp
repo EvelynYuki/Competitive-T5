@@ -1,8 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "components/scheduler.hpp"
-
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
 
@@ -111,6 +110,9 @@ namespace dvars
 			game::RegisterDvarInt("cg_alwaysDempsey", 0, 0, 1, DVAR_ARCHIVE,
 				"Toggles setting your character to the first one on every map.");
 
+			game::RegisterDvarInt("cg_enableMuleKick", 1, 0, 1, DVAR_ARCHIVE,
+				"Toggles mule kick.");
+
 			register_timer_dvars();
 		}
 
@@ -159,9 +161,9 @@ namespace dvars
 			game::dvar_s* strafeSpeedScale =
 				game::GetDvar("player_strafeSpeedScale");
 			
-			bool fixed_backspeed = game::GetDvarInt("cg_fixedBackspeed");
-			float back_speed_scale = fixed_backspeed ? 1 : 0.7f;
-			float strafe_speed_scale = fixed_backspeed ? 1 : 0.8f;
+			const bool fixed_backspeed = game::GetDvarInt("cg_fixedBackspeed");
+			const float back_speed_scale = fixed_backspeed ? 1 : 0.7f;
+			const float strafe_speed_scale = fixed_backspeed ? 1 : 0.8f;
 
 			if (backSpeedScale)
 			{
@@ -176,12 +178,31 @@ namespace dvars
 
 		void set_norandom_char()
 		{
-			int value = game::GetDvarInt("cg_alwaysDempsey");
-			int current = game::GetDvarBool("zombiefive_norandomchar");
+			const int value = game::GetDvarInt("cg_alwaysDempsey");
+			const int current = game::GetDvarBool("zombiefive_norandomchar");
 
 			if (current != value)
 			{
 				game::dvar_s* dvar = game::GetDvar("zombiefive_norandomchar");
+				game::SetDvarBool(dvar, value);
+			}
+		}
+
+		void set_mule_kick()
+		{
+			const bool value = game::GetDvarInt("cg_enableMuleKick") == 1 ? true : false;
+			game::dvar_s* dvar = game::GetDvar("scr_zm_extra_perk_all");
+
+			// it doesnt exist due to being set in gsc
+			if (!dvar)
+			{
+				game::RegisterDvarBool("scr_zm_extra_perk_all", value,
+					DVAR_ARCHIVE, "");
+				return;
+			}
+
+			if (dvar->current.enabled != value)
+			{
 				game::SetDvarBool(dvar, value);
 			}
 		}
@@ -216,6 +237,9 @@ namespace dvars
 			// set always dempsey
 			set_norandom_char();
 
+			// set mule kick
+			set_mule_kick();
+
 			// faster than vanilla tick rate
 			Sleep(10);
 		}
@@ -223,7 +247,7 @@ namespace dvars
 		void patch_devmap_cheats()
 		{
 			game::dvar_s* sv_cheats = game::GetDvar("sv_cheats");
-			game::remove_dvar_flags(sv_cheats, (0x10 | 0x40 | 0x18));
+			game::remove_dvar_flags(sv_cheats, 0x10 | 0x40 | 0x18);
 			game::SetDvarBool(sv_cheats, false);
 		}
 

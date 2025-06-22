@@ -1,8 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "components/scheduler.hpp"
-
 #include <utils/string.hpp>
 
 // splice prevention
@@ -17,8 +16,8 @@ namespace game_identifier
 	{
 		__int64 get_unix_timestamp()
 		{
-			auto now = std::chrono::system_clock::now();
-			auto time = std::chrono::time_point_cast<std::chrono::seconds>(now).time_since_epoch();
+			const auto now = std::chrono::system_clock::now();
+			const auto time = std::chrono::time_point_cast<std::chrono::seconds>(now).time_since_epoch();
 			return time.count();
 		}
 
@@ -74,18 +73,18 @@ namespace game_identifier
 				return;
 			}
 
-			std::string identifier = map_load_time
+			const std::string identifier = map_load_time
 				+ "-"
 				+ unique_id
 				+ "-"
 				+ std::to_string(get_unix_timestamp());
 
 			const char* text = identifier.c_str();
-			const float scale = 0.75f;
+			constexpr float scale = 0.75f;
 			const int text_width = game::R_TextWidth(text, std::numeric_limits<int>::max(), font);
-			const float x = (float)(*game::WindowWidth - (text_width * scale)) - 5;
+			const float x = *game::WindowWidth - text_width * scale - 5;
 			const float y = game::R_TextHeight(font) - 5;
-			const float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 
 			game::draw_text(text, font, x, y, scale, color, true);
 		}
@@ -105,8 +104,8 @@ namespace game_identifier
 
 			const float x = game::R_TextWidth(T5M_WATERMARK_SHORT, 7, font) - 5;
 			const float y = game::R_TextHeight(font) + 2;
-			float scale = 0.90f;
-			float color[4] = { 1.0f, 1.0f, 0.0f, 0.3f };
+			constexpr float scale = 0.90f;
+			constexpr float color[4] = { 1.0f, 1.0f, 0.0f, 0.3f };
 			game::draw_text("*", font, x, y, scale, color, true);
 		}
 	}
@@ -123,7 +122,7 @@ namespace game_identifier
 			scheduler::loop(draw_cheats_indicator, scheduler::renderer);
 		}
 
-		void level_restart()
+		void level_restart() override
 		{
 			refresh_identifier();
 		}

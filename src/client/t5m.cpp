@@ -1,11 +1,10 @@
 #include <std_include.hpp>
 
 #include "loader/component_loader.hpp"
-
+#include "steam/patch_ceg.hpp"
 #include <utils/finally.hpp>
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
-#include "steam/patch_ceg.hpp"
 
 namespace t5m
 {
@@ -63,7 +62,7 @@ namespace t5m
 			external_console();
 #endif
 
-			bool is_mp = *reinterpret_cast<int*>(0x401337) == 0x281488C0; // hah 1337
+			const bool is_mp = *reinterpret_cast<int*>(0x401337) == 0x281488C0; // hah 1337
 
 			if (is_mp)
 			{

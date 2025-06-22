@@ -1,9 +1,7 @@
 #include <std_include.hpp>
+
 #include "component_loader.hpp"
-
 #include <utils/nt.hpp>
-
-#include "game/game.hpp"
 
 namespace component_loader
 {
@@ -16,10 +14,10 @@ namespace component_loader
 				;
 
 			static component_vector_container components(new component_vector,
-			                                             [](const component_vector* component_vector)
+			                                             [](const component_vector* vec)
 			                                             {
 				                                             pre_destroy();
-				                                             delete component_vector;
+				                                             delete vec;
 			                                             });
 
 			return *components;

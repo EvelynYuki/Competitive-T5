@@ -1,8 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "components/scheduler.hpp"
-
 #include <utils/string.hpp>
 
 // game timer
@@ -17,9 +16,9 @@ namespace game_timer
                 return;
             }
 
-            game::dvar_s* dvar_x = game::GetDvar("cg_gameTimerX");
-            game::dvar_s* dvar_y = game::GetDvar("cg_gameTimerY");
-            game::dvar_s* dvar_scale = game::GetDvar("cg_gameTimerScale");
+            const game::dvar_s* dvar_x = game::GetDvar("cg_gameTimerX");
+            const game::dvar_s* dvar_y = game::GetDvar("cg_gameTimerY");
+            const game::dvar_s* dvar_scale = game::GetDvar("cg_gameTimerScale");
 
             if (!dvar_x || !dvar_y || !dvar_scale)
             {
@@ -27,22 +26,22 @@ namespace game_timer
             }
 
             // get the position
-            float scale_value = dvar_scale->current.value;
-            float x = dvar_x->current.integer;
-            float y = dvar_y->current.integer;
-            float scale = scale_value;
-            float ms_scale = 0.85f * scale_value;
+            const float scale_value = dvar_scale->current.value;
+            const float x = dvar_x->current.integer;
+            const float y = dvar_y->current.integer;
+            const float scale = scale_value;
+            const float ms_scale = 0.85f * scale_value;
 
             // get the color
-            float r = game::GetDvarFloat("cg_gameTimerColorR");
-            float g = game::GetDvarFloat("cg_gameTimerColorG");
-            float b = game::GetDvarFloat("cg_gameTimerColorB");
-            float color[4] = { r, g, b, 1.0f };
+            const float r = game::GetDvarFloat("cg_gameTimerColorR");
+            const float g = game::GetDvarFloat("cg_gameTimerColorG");
+            const float b = game::GetDvarFloat("cg_gameTimerColorB");
+            const float color[4] = { r, g, b, 1.0f };
 
             // decide if we should draw a shadow
-            bool shadow = game::GetDvarInt("cg_gameTimerShadow") == 1;
-            float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
-            float shadow_offset = 2.0f;
+            const bool shadow = game::GetDvarInt("cg_gameTimerShadow") == 1;
+            constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
+            constexpr float shadow_offset = 2.0f;
 
             // attempt to get the font
             game::Font_s* font = game::get_optional_font("cg_gameTimerFont");
@@ -52,11 +51,11 @@ namespace game_timer
             }
 
             // format the time
-            std::string game_time = game::level_time_str();
-            std::string game_time_ms = "." + game::level_time_ms_str();
+            const std::string game_time = game::level_time_str();
+            const std::string game_time_ms = "." + game::level_time_ms_str();
 
             // calculate the positions since we will render the milliseconds separately
-            int time_width = static_cast<int>(game::R_TextWidth(game_time.c_str(), INT_MAX, font) * scale);
+            const int time_width = static_cast<int>(game::R_TextWidth(game_time.c_str(), INT_MAX, font) * scale);
             int ms_width = static_cast<int>(game::R_TextWidth(game_time_ms.c_str(), INT_MAX, font) * ms_scale);
             
             if (game::GetDvarInt("cg_gameTimerMs") == 0)
@@ -64,7 +63,7 @@ namespace game_timer
                 ms_width = 0;
             }
 
-            float total_width = time_width + ms_width;
+            const float total_width = time_width + ms_width;
             const char* anchor = game::GetDvarString("cg_gameTimerAnchor");
             float draw_x = x;
 
@@ -75,14 +74,14 @@ namespace game_timer
             }
             else if (utils::string::compare(anchor, "Center"))
             {
-                draw_x = x - (total_width / 2.0f);
+                draw_x = x - total_width / 2.0f;
             }
 
             // draw game time
             if (shadow)
             {
                 game::R_AddCmdDrawText(game_time.c_str(), INT_MAX, font,
-                    draw_x + shadow_offset, (y * scale) + shadow_offset,
+                    draw_x + shadow_offset, y * scale + shadow_offset,
                     scale, scale, 0.0, shadow_color, 0);
             }
 
@@ -99,12 +98,12 @@ namespace game_timer
             if (shadow)
             {
                 game::R_AddCmdDrawText(game_time_ms.c_str(), INT_MAX, font,
-                    draw_x + time_width + shadow_offset, (y * scale) - 1 + shadow_offset,
+                    draw_x + time_width + shadow_offset, y * scale - 1 + shadow_offset,
                     ms_scale, ms_scale, 0.0, shadow_color, 0);
             }
 
             game::R_AddCmdDrawText(game_time_ms.c_str(), INT_MAX, font,
-                draw_x + time_width, (y * scale) - 1,
+                draw_x + time_width, y * scale - 1,
                 ms_scale, ms_scale, 0.0, color, 0);
         }
     }

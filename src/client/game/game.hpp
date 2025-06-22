@@ -49,7 +49,7 @@ namespace game
 	void init_fonts();
 
 	// drawing
-	int R_TextHeight(Font_s* font);
+	int R_TextHeight(const Font_s* font);
 
 	const char* label_text(const char* text, const char* label);
 

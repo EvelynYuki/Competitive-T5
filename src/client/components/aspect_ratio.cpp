@@ -1,13 +1,13 @@
 #include <std_include.hpp>
-#include "loader/component_loader.hpp"
 
+#include "loader/component_loader.hpp"
 #include <utils/memory.hpp>
 
 namespace aspect_ratio
 {
 	namespace
 	{
-		void __cdecl R_StoreWindowSettings(game::GfxWindowParms* wndParms)
+		void __cdecl R_StoreWindowSettings(const game::GfxWindowParms* wndParms)
 		{
 			// make sure the aspect ratio dvar is set
 			ASSERT(r_aspectRatio);
@@ -37,7 +37,7 @@ namespace aspect_ratio
 				}
 
 				// calculate window aspect ratio from monitor dimensions
-				vidConfig.aspectRatioWindow = (float)monitorWidth / (float)monitorHeight;
+				vidConfig.aspectRatioWindow = static_cast<float>(monitorWidth) / static_cast<float>(monitorHeight);
 				break;
 			}
 
@@ -66,18 +66,18 @@ namespace aspect_ratio
 			ASSERT(com_wideScreen);
 
 			// determine if the current aspect ratio is widescreen
-			bool isWidescreen = (vidConfig.aspectRatioWindow != ASPECT_RATIO(4, 3));
+			const bool isWidescreen = vidConfig.aspectRatioWindow != ASPECT_RATIO(4, 3);
 			game::SetDvarBool(com_wideScreen, isWidescreen);
 
 			// calculate scene pixel aspect ratio
-			vidConfig.aspectRatioScenePixel = (float)vidConfig.sceneHeight * vidConfig.aspectRatioWindow 
-				/ (float)vidConfig.sceneWidth;
+			vidConfig.aspectRatioScenePixel = static_cast<float>(vidConfig.sceneHeight) * vidConfig.aspectRatioWindow
+				/ static_cast<float>(vidConfig.sceneWidth);
 
 			// calculate display pixel aspect ratio depending on fullscreen state
 			if (vidConfig.isFullscreen)
 			{
-				vidConfig.aspectRatioDisplayPixel = ((float)dx.adapterFullscreenHeight * vidConfig.aspectRatioWindow) 
-					/ (float)dx.adapterFullscreenWidth;
+				vidConfig.aspectRatioDisplayPixel = static_cast<float>(dx.adapterFullscreenHeight) * vidConfig.aspectRatioWindow
+					/ static_cast<float>(dx.adapterFullscreenWidth);
 			}
 			else
 			{

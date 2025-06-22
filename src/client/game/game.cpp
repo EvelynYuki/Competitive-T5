@@ -68,7 +68,7 @@ namespace game
 	}
 
 	// because the original crashes if font is nullptr
-	int R_TextHeight(Font_s* font)
+	int R_TextHeight(const Font_s* font)
 	{
 		if (!font)
 		{
@@ -101,11 +101,11 @@ namespace game
 	void draw_text(
 		const char* text,
 		Font_s* font,
-		float x,
-		float y,
-		float scale,
+		const float x,
+		const float y,
+		const float scale,
 		const float color[4],
-		bool shadow
+		const bool shadow
 	)
 	{
 		if (!font)
@@ -116,8 +116,8 @@ namespace game
 		// draw text shadow
 		if (shadow)
 		{
-			float color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
-			game::R_AddCmdDrawText(
+			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
+			R_AddCmdDrawText(
 				text,
 				std::numeric_limits<int>::max(),
 				font,
@@ -126,13 +126,13 @@ namespace game
 				scale,
 				scale,
 				0.0,
-				color,
+				shadow_color,
 				0
 			);
 		}
 
 		// draw normal text
-		game::R_AddCmdDrawText(
+		R_AddCmdDrawText(
 			text,
 			std::numeric_limits<int>::max(),
 			font,
@@ -146,16 +146,16 @@ namespace game
 		);
 	}
 
-	float draw_corner_text(float y, const char* text)
+	float draw_corner_text(const float y, const char* text)
 	{
-		const float scale = 0.75f;
-		const float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
+		constexpr float scale = 0.75f;
+		constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
 		
-		game::ScreenPlacement* scrPlaceFull = (game::ScreenPlacement*)0xC78E18;
-		game::dvar_s* cg_debugInfoCornerOffset = game::GetDvar("cg_debugInfoCornerOffset");
+		auto* scrPlaceFull = reinterpret_cast<ScreenPlacement*>(0xC78E18);
+		const auto* cg_debugInfoCornerOffset = GetDvar("cg_debugInfoCornerOffset");
 
 		// base the x off the screen placement and debug corner offset
-		const float x = (float)(scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0])
+		const float x = scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0]
 			+ cg_debugInfoCornerOffset->current.value;
 
 		// draw the text
@@ -164,20 +164,20 @@ namespace game
 
 	int get_free_variables()
 	{
-		int offset = 0x60000;
-		DWORD base_address = *reinterpret_cast<DWORD*>(SCR_VAR_PUB_ADDY);
+		const DWORD base_address = *reinterpret_cast<DWORD*>(SCR_VAR_PUB_ADDY);
 
 		// is the base address valid?
 		if (base_address)
 		{
+			constexpr int offset = 0x60000;
 			DWORD entry_address = base_address + offset + 0x18;
 			int free_variables = 0;
 
 			// limit of vars is 65533
 			for (int i = 0; i < VAR_MAX; ++i)
 			{
-				unsigned int variable_value_w = *reinterpret_cast<unsigned int*>(entry_address);
-				unsigned char variable_value_w_lsb = variable_value_w & 0xff;
+				const unsigned int variable_value_w = *reinterpret_cast<unsigned int*>(entry_address);
+				const unsigned char variable_value_w_lsb = variable_value_w & 0xff;
 
 				// make sure its actually free
 				if ((variable_value_w_lsb & 0x60) == VAR_STAT_FREE)
@@ -245,17 +245,17 @@ namespace game
 	{
 		static char time_str[128]; // just in case the game decides to go wonky
 
-		int snapshot_entities = *Num_SnapshotEntities;
-		int current_entities = *G_CurrentEntities;
+		const int snapshot_entities = *Num_SnapshotEntities;
+		const int current_entities = *G_CurrentEntities;
 
 		if (current_entities != 0)
 		{
-			int total_seconds = ((0x7fffffff - snapshot_entities) / 0x14) / current_entities;
-			int hours = total_seconds / 3600;
-			int minutes = (total_seconds / 60) % 60;
-			int seconds = total_seconds % 60;
-
+			const int total_seconds = (0x7fffffff - snapshot_entities) / 0x14 / current_entities;
+			const int hours = total_seconds / 3600;
+			const int minutes = total_seconds / 60 % 60;
+			const int seconds = total_seconds % 60;
 			snprintf(time_str, sizeof(time_str), "%02d:%02d:%02d", hours, minutes, seconds);
+
 			return time_str;
 		}
 
@@ -265,11 +265,11 @@ namespace game
 	const char* get_blackscreen_estimate()
 	{
 		// do calculations here
-		uintptr_t ms_left = 2147483648U - *game::Com_FrameTime;
-		int total_ms = static_cast<int>(ms_left);
-		int hours = total_ms / (1000 * 60 * 60);
-		int minutes = (total_ms / (1000 * 60)) % 60;
-		int seconds = (total_ms / 1000) % 60;
+		const uintptr_t ms_left = 2147483648U - *Com_FrameTime;
+		const int total_ms = static_cast<int>(ms_left);
+		const int hours = total_ms / (1000 * 60 * 60);
+		const int minutes = total_ms / (1000 * 60) % 60;
+		const int seconds = total_ms / 1000 % 60;
 		
 		// put it in the str
 		static char time_str[128];
@@ -281,19 +281,18 @@ namespace game
 
 	std::string level_time_str()
 	{
-		int level_time = *G_LevelTime;
+		const int level_time = *G_LevelTime;
 
 		if (level_time == 0)
 		{
-			return "0";
+			return { "0" };
 		}
 
-		auto time = static_cast<int64_t>(level_time) * 500000LL;
-		auto total_ms = time / 10000;
-
-		int hours = static_cast<int>(total_ms / (1000 * 60 * 60));
-		int minutes = static_cast<int>((total_ms % (1000 * 60 * 60)) / (1000 * 60));
-		int seconds = static_cast<int>((total_ms % (1000 * 60)) / 1000);
+		const auto time = static_cast<int64_t>(level_time) * 500000LL;
+		const auto total_ms = time / 10000;
+		const int hours = static_cast<int>(total_ms / (1000 * 60 * 60));
+		const int minutes = static_cast<int>(total_ms % (1000 * 60 * 60) / (1000 * 60));
+		const int seconds = static_cast<int>(total_ms % (1000 * 60) / 1000);
 
 		char buffer[1025];
 		if (hours > 0)
@@ -309,28 +308,29 @@ namespace game
 			sprintf_s(buffer, "%d", seconds);
 		}
 
-		return std::string(buffer);
+		return { buffer };
 	}
 
 	std::string level_time_ms_str()
 	{
-		int level_time = *G_LevelTime;
+		const int level_time = *G_LevelTime;
 
 		if (level_time == 0)
 		{
-			return "00";
+			return { "00" };
 		}
 
-		auto time = static_cast<int64_t>(level_time) * 500000LL;
-		auto total_ms = time / 10000;
-		int milliseconds = static_cast<int>((total_ms % 1000) / 10); // Two digits
+		const auto time = static_cast<int64_t>(level_time) * 500000LL;
+		const auto total_ms = time / 10000;
+		const int milliseconds = static_cast<int>(total_ms % 1000 / 10); // 2 digits
 
 		char buffer[1025];
 		sprintf_s(buffer, "%02d", milliseconds);
-		return std::string(buffer);
+
+		return { buffer };
 	}
 
-	bool add_dvar_flags(dvar_s* dvar, int flags_to_add)
+	bool add_dvar_flags(dvar_s* dvar, const int flags_to_add)
 	{
 		if (!dvar)
 		{
@@ -351,7 +351,7 @@ namespace game
 		return true;
 	}
 
-	bool remove_dvar_flags(dvar_s* dvar, int flags_to_remove)
+	bool remove_dvar_flags(dvar_s* dvar, const int flags_to_remove)
 	{
 		if (!dvar)
 		{
@@ -374,16 +374,16 @@ namespace game
 
 	bool in_zombies_map()
 	{
-		int map = *game::G_LevelID;
+		const int map = *G_LevelID;
 		return map != 0 && map != -1 && map != 5;
 	}
 
-	void set_mouse_control(bool state)
+	void set_mouse_control(const bool state)
 	{
-		static int** in_mouse = (int**)0x0276C098;
-		static bool* b_in_mouse = (bool*)0x0276C0C1;
+		static auto in_mouse = reinterpret_cast<int**>(0x0276C098);
+		static auto b_in_mouse = reinterpret_cast<bool*>(0x0276C0C1);
 
-		*((*in_mouse) + 0x18) = state;
+		*(*in_mouse + 0x18) = state;
 		*b_in_mouse = state;
 	}
 }

@@ -1,6 +1,6 @@
 #include <std_include.hpp>
-#include "steam.hpp"
 
+#include "steam.hpp"
 #include "t5m.hpp"
 
 HMODULE h_steam_api = nullptr;
@@ -121,7 +121,7 @@ namespace steam
 
         // special handling for steam api init calls
         // this is what we want to do on the game
-        o_SteamAPI_Init = (SteamAPI_Init_t)GetProcAddress(h_steam_api, "SteamAPI_Init");
+        o_SteamAPI_Init = reinterpret_cast<SteamAPI_Init_t>(GetProcAddress(h_steam_api, "SteamAPI_Init"));
 
         if (!o_SteamAPI_Init)
         {

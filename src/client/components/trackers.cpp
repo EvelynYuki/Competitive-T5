@@ -1,7 +1,6 @@
 #include <std_include.hpp>
-#include "loader/component_loader.hpp"
 
-#include "components/scheduler.hpp"
+#include "loader/component_loader.hpp"
 #include "sound_monitor.hpp"
 
 namespace ingame_trackers
@@ -13,13 +12,13 @@ namespace ingame_trackers
 		void add_drop_listeners()
 		{
 			// on round starts, just clear the list automatically
-			sound_monitor::add_listener("mus_zombie_round_start", []()
+			sound_monitor::add_listener("mus_zombie_round_start", []
 			{
 				m_DropsGrabbed = 0;
 			});
 
 			// drops picked up
-			sound_monitor::add_listener("zmb_powerup_grabbed", []()
+			sound_monitor::add_listener("zmb_powerup_grabbed", []
 			{
 				m_DropsGrabbed++;
 			});
@@ -28,7 +27,7 @@ namespace ingame_trackers
 		float draw_gspawn(float y)
 		{
 			static char buffer[64];
-			int num_entities = game::get_num_ents();
+			const int num_entities = game::get_num_ents();
 
 			// max is 1024
 			snprintf(buffer, sizeof(buffer), "%d/1024", num_entities);
@@ -41,7 +40,7 @@ namespace ingame_trackers
 		float draw_claymores(float y)
 		{
 			static char buffer[32];
-			int clays = game::get_claymore_count();
+			const int clays = game::get_claymore_count();
 
 			snprintf(buffer, sizeof(buffer), "%d", clays);
 			y += game::draw_corner_text(y, game::label_text(buffer, "claymores"));
@@ -49,11 +48,10 @@ namespace ingame_trackers
 			return y;
 		}
 
-		float draw_frame_time(float y)
+		float draw_frame_time(const float y)
 		{
 			const char* time_remaining = game::get_blackscreen_estimate();
-			y += game::draw_corner_text(y, game::label_text(time_remaining, "black screen"));
-			return y;
+			return game::draw_corner_text(y, game::label_text(time_remaining, "black screen")) + y;
 		}
 
 		float draw_box_error(float y)
@@ -61,9 +59,9 @@ namespace ingame_trackers
 			static char vars_text[32];
 			static char hits_text[32];
 
-			int free_vars = game::get_free_variables();
-			int used_vars = VAR_MAX - free_vars;
-			int box_hits_left = static_cast<int>(free_vars / 9.25);
+			const int free_vars = game::get_free_variables();
+			const int used_vars = VAR_MAX - free_vars;
+			const int box_hits_left = static_cast<int>(free_vars / 9.25);
 
 			// current variables
 			snprintf(vars_text, sizeof(vars_text), "%d/%d", used_vars, VAR_MAX);
@@ -76,13 +74,13 @@ namespace ingame_trackers
 			return y;
 		}
 
-		float draw_reset(float y)
+		float draw_reset(const float y)
 		{
 			return game::draw_corner_text(y,
 				game::label_text(game::get_reset_estimate(), "time til reset")) + y;
 		}
 
-		float draw_drops_grabbed(float y)
+		float draw_drops_grabbed(const float y)
 		{
 			static char drops_grabbed[32];
 			snprintf(drops_grabbed, sizeof(drops_grabbed), "%d", m_DropsGrabbed);
@@ -91,7 +89,7 @@ namespace ingame_trackers
 
 		void hk_CG_DrawUpperRightDebugInfo(int localClientNum)
 		{
-			game::ScreenPlacement* scrPlace = (game::ScreenPlacement*)0xC78E18;
+			const game::ScreenPlacement* scrPlace = reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
 			game::meminfo_t meminfo;
 			float y = cg_debugInfoCornerOffset->current.vector[1];
 
@@ -149,7 +147,7 @@ namespace ingame_trackers
 			// hook top right drawing function
 			Detours::X86::DetourFunction(
 				0x5BF0F0,
-				(uintptr_t)hk_CG_DrawUpperRightDebugInfo
+				reinterpret_cast<uintptr_t>(hk_CG_DrawUpperRightDebugInfo)
 			);
 		}
 	};

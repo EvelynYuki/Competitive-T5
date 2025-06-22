@@ -1,8 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "components/scheduler.hpp"
-
 #include <utils/memory.hpp>
 #include <utils/hook.hpp>
 
@@ -13,12 +12,6 @@ namespace console
 {
 	namespace
 	{
-		bool Con_HasActiveAutoComplete()
-		{
-			// return conDrawInputGlob.matchIndex >= 0 && conDrawInputGlob.autoCompleteChoice[0];
-			return (*(int*)0xC48A48 >= 0 && ((BYTE*)0xC48A08)[0]);
-		}
-
 		void Con_ToggleConsole()
 		{
 			game::Field_Clear(game::g_consoleField);
@@ -28,8 +21,8 @@ namespace console
 			game::g_consoleField->charHeight = 16.0f;
 			game::g_consoleField->fixedSize = true;
 
-			*(bool*)0xC6924C = false;
-			*(DWORD*)0x2910160 ^= 1;
+			*reinterpret_cast<bool*>(0xC6924C) = false;
+			*reinterpret_cast<DWORD*>(0x2910160) ^= 1;
 		}
 
 		int nullsub(int arg)
@@ -60,7 +53,7 @@ namespace console
 			buffer[sizeof(buffer) - 1] = '\0';
 
 			// add color prefix for the ingame console
-			const char* color_code = "";
+			auto color_code = "";
 			switch (color)
 			{
 				case PrintColor::Yellow:
@@ -83,7 +76,7 @@ namespace console
 			//
 
 			// get the current console info
-			HANDLE console_handle = GetStdHandle(STD_OUTPUT_HANDLE);
+			const HANDLE console_handle = GetStdHandle(STD_OUTPUT_HANDLE);
 			CONSOLE_SCREEN_BUFFER_INFO buffer_info;
 
 			// save current color
@@ -142,13 +135,13 @@ namespace console
 				char* buffer = game::g_consoleField->buffer;
 
 				// check if the start of the buffer meets the conditions
-				bool normal_slash = buffer[0] == '/';
-				bool double_slash = buffer[0] == '\\';
-				bool is_blank = buffer[0] == '\0';
+				const bool normal_slash = buffer[0] == '/';
+				const bool double_slash = buffer[0] == '\\';
+				const bool is_blank = buffer[0] == '\0';
 
 				if (!normal_slash && !double_slash && !is_blank)
 				{
-					size_t buffer_length = strlen(buffer);
+					const size_t buffer_length = strlen(buffer);
 					if (buffer_length < 255)
 					{
 						memmove(buffer + 1, buffer, buffer_length + 1);
@@ -170,12 +163,12 @@ namespace console
 			// fix "/" requirement to run console commands
 			// does remove the chat messages from console though
 			o_Console_Key = reinterpret_cast<decltype(o_Console_Key)>(
-				Detours::X86::DetourFunction(0x511EE0, (uintptr_t)hk_Console_Key)
+				Detours::X86::DetourFunction(0x511EE0, reinterpret_cast<uintptr_t>(hk_Console_Key))
 			);
 
 			// fix various crashes with the console
-			Detours::X86::DetourFunction(0x7D9590, (uintptr_t)&nullsub);
-			Detours::X86::DetourFunction(0x674C20, (uintptr_t)&nullsub);
+			Detours::X86::DetourFunction(0x7D9590, reinterpret_cast<uintptr_t>(&nullsub));
+			Detours::X86::DetourFunction(0x674C20, reinterpret_cast<uintptr_t>(&nullsub));
 
 			// show suggestions
 			utils::memory::patch_nop(0x5f5D4E, 2);
@@ -210,9 +203,9 @@ namespace console
 #if T5M_DEBUG == 1
 			// redirect printing to external console
 			// also fixes potential va_end leak
-			Detours::X86::DetourFunction(0x43BF30, (uintptr_t)hk_Com_Printf);
-			Detours::X86::DetourFunction(0x51CE50, (uintptr_t)hk_Com_PrintWarning);
-			Detours::X86::DetourFunction(0x5DFC40, (uintptr_t)hk_Com_PrintError);
+			Detours::X86::DetourFunction(0x43BF30, reinterpret_cast<uintptr_t>(hk_Com_Printf));
+			Detours::X86::DetourFunction(0x51CE50, reinterpret_cast<uintptr_t>(hk_Com_PrintWarning));
+			Detours::X86::DetourFunction(0x5DFC40, reinterpret_cast<uintptr_t>(hk_Com_PrintError));
 
 			// get rid of the annoying "could not load ..." printing
 			utils::memory::patch_call(0x7a2e9b,

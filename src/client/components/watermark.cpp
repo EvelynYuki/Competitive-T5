@@ -32,10 +32,10 @@ namespace watermark
 				return;
 			}
 
-			const float scale = 0.75f;
-			const float x = 5;
+			constexpr float scale = 0.75f;
+			constexpr float x = 5;
 			const float y = game::R_TextHeight(font) - 5;
-			const float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
+			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 			game::draw_text(T5M_WATERMARK_SHORT, font, x, y, scale, color, true);
 		}
 	}

@@ -1,9 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "sound_monitor.hpp"
-#include "components/scheduler.hpp"
-
 #include <utils/string.hpp>
 
 namespace sound_monitor
@@ -22,7 +20,7 @@ namespace sound_monitor
             }
 
             std::lock_guard lock(listener_mutex);
-            auto it = sound_listeners.find(sound_name);
+            const auto it = sound_listeners.find(sound_name);
             if (it != sound_listeners.end())
             {
                 for (const auto& callback : it->second)
@@ -40,7 +38,7 @@ namespace sound_monitor
 
             if (sound_alias)
             {
-                sound_monitor::process_sound(sound_alias);
+                process_sound(sound_alias);
             }
 
 #if T5M_DEBUG == 1
@@ -56,7 +54,7 @@ namespace sound_monitor
         }
     }
 
-    void add_listener(std::string sound_name, std::function<void()> callback)
+    void add_listener(const std::string& sound_name, std::function<void()> callback)
     {
         std::lock_guard lock(listener_mutex);
         sound_listeners[sound_name].emplace_back(std::move(callback));
@@ -69,7 +67,7 @@ namespace sound_monitor
         {
             // hook function that plays sounds
             o_SD_StartAlias = reinterpret_cast<decltype(o_SD_StartAlias)>(
-                Detours::X86::DetourFunction(0x5642B0, (uintptr_t)hk_SD_StartAlias)
+                Detours::X86::DetourFunction(0x5642B0, reinterpret_cast<uintptr_t>(hk_SD_StartAlias))
             );
         }
     };

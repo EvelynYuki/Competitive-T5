@@ -1,10 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "scheduler.hpp"
-
-#include "game/game.hpp"
-
 #include <utils/hook.hpp>
 #include <utils/concurrency.hpp>
 #include <utils/thread.hpp>
@@ -88,21 +85,21 @@ namespace scheduler
 
 		volatile bool kill = false;
 		std::thread async_thread;
-		task_pipeline pipelines[pipeline::count];
+		task_pipeline pipelines[count];
 
 		utils::hook::detour r_end_frame_hook;
 		utils::hook::detour main_frame_hook;
 
 		void r_end_frame_stub()
 		{
-			execute(pipeline::renderer);
+			execute(renderer);
 			r_end_frame_hook.invoke<void>();
 		}
 
 		void main_frame_stub()
 		{
 			main_frame_hook.invoke<void>();
-			execute(pipeline::main);
+			execute(main);
 		}
 	}
 
@@ -126,7 +123,7 @@ namespace scheduler
 
 	void loop(const std::function<void()>& callback, const pipeline type, const std::chrono::milliseconds delay)
 	{
-		schedule([callback]()
+		schedule([callback]
 		{
 			callback();
 			return cond_continue;
@@ -136,7 +133,7 @@ namespace scheduler
 	void once(const std::function<void()>& callback, const pipeline type,
 		const std::chrono::milliseconds delay)
 	{
-		schedule([callback]()
+		schedule([callback]
 		{
 			callback();
 			return cond_end;
@@ -147,11 +144,11 @@ namespace scheduler
 	{
 		void post_load() override
 		{
-			async_thread = utils::thread::create_named_thread("Async Scheduler", []()
+			async_thread = utils::thread::create_named_thread("Async Scheduler", []
 			{
 				while (!kill)
 				{
-					execute(pipeline::async);
+					execute(async);
 					std::this_thread::sleep_for(std::chrono::milliseconds(10));
 				}
 			});

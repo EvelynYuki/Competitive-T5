@@ -1,10 +1,7 @@
 #include <std_include.hpp>
+
 #include "loader/component_loader.hpp"
-
 #include "components/scheduler.hpp"
-
-#include "game_monitor.hpp"
-
 #include <utils/string.hpp>
 
 #define COMPONENT_WIDTH 200.0f
@@ -15,10 +12,10 @@ namespace overlay
     namespace
     {
 		typedef HRESULT(APIENTRY* EndScene) (IDirect3DDevice9*);
-		EndScene oEndScene = NULL;
+		EndScene oEndScene = nullptr;
 
 		typedef HRESULT(APIENTRY* Reset)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
-		Reset oReset = NULL;
+		Reset oReset = nullptr;
 
 		HWND game_window{};
 		bool show_overlay = false;
@@ -28,9 +25,9 @@ namespace overlay
 		HWND dx_hWnd;
 		WNDPROC o_WndProc{};
 		bool imgui_initialized = FALSE;
-		static unsigned int* hook_table;
+		unsigned int* hook_table;
 
-		LRESULT APIENTRY WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+		LRESULT APIENTRY WndProc(const HWND hwnd, const UINT uMsg, const WPARAM wParam, const LPARAM lParam)
 		{
 			if (show_overlay)
 			{
@@ -39,7 +36,7 @@ namespace overlay
 					return TRUE;
 				}
 
-				ImGuiIO& io = ImGui::GetIO();
+				const ImGuiIO& io = ImGui::GetIO();
 
 				switch (uMsg)
 				{
@@ -67,7 +64,7 @@ namespace overlay
 			DestroyWindow(dx_hWnd);
 			UnregisterClass(dx_WndwClass.lpszClassName, dx_WndwClass.hInstance);
 
-			if (dx_hWnd != NULL)
+			if (dx_hWnd)
 			{
 				return FALSE;
 			}
@@ -82,13 +79,13 @@ namespace overlay
 			dx_WndwClass.lpfnWndProc = DefWindowProc;
 			dx_WndwClass.cbClsExtra = 0;
 			dx_WndwClass.cbWndExtra = 0;
-			dx_WndwClass.hInstance = GetModuleHandle(NULL);
-			dx_WndwClass.hIcon = NULL;
-			dx_WndwClass.hCursor = NULL;
-			dx_WndwClass.hbrBackground = NULL;
-			dx_WndwClass.lpszMenuName = NULL;
+			dx_WndwClass.hInstance = GetModuleHandle(nullptr);
+			dx_WndwClass.hIcon = nullptr;
+			dx_WndwClass.hCursor = nullptr;
+			dx_WndwClass.hbrBackground = nullptr;
+			dx_WndwClass.lpszMenuName = nullptr;
 			dx_WndwClass.lpszClassName = "MJ";
-			dx_WndwClass.hIconSm = NULL;
+			dx_WndwClass.hIconSm = nullptr;
 
 			RegisterClassEx(&dx_WndwClass);
 			dx_hWnd = CreateWindow(
@@ -97,7 +94,7 @@ namespace overlay
 				NULL, dx_WndwClass.hInstance, NULL
 			);
 
-			if (dx_hWnd == NULL)
+			if (!dx_hWnd)
 			{
 				return FALSE;
 			}
@@ -112,22 +109,22 @@ namespace overlay
 				return FALSE;
 			}
 
-			HMODULE d3d9_dll = GetModuleHandle("d3d9.dll");
-			if (d3d9_dll == NULL)
+			const HMODULE d3d9_dll = GetModuleHandle("d3d9.dll");
+			if (!d3d9_dll)
 			{
 				DestroyDXWindow();
 				return FALSE;
 			}
 
 			void* Direct3DCreate9 = GetProcAddress(d3d9_dll, "Direct3DCreate9");
-			if (Direct3DCreate9 == NULL)
+			if (!Direct3DCreate9)
 			{
 				DestroyDXWindow();
 				return FALSE;
 			}
 
-			LPDIRECT3D9 Direct3D9 = ((LPDIRECT3D9(__stdcall*)(uint32_t))(Direct3DCreate9))(D3D_SDK_VERSION);
-			if (Direct3D9 == NULL)
+			LPDIRECT3D9 Direct3D9 = static_cast<LPDIRECT3D9(__stdcall*)(uint32_t)>(Direct3DCreate9)(D3D_SDK_VERSION);
+			if (!Direct3D9)
 			{
 				DestroyDXWindow();
 				return FALSE;
@@ -166,33 +163,36 @@ namespace overlay
 				return FALSE;
 			}
 
-			hook_table = (unsigned int*)::calloc(119, sizeof(unsigned int));
-			if (hook_table == NULL)
+			hook_table = static_cast<unsigned int*>(calloc(119, sizeof(unsigned int)));
+			if (!hook_table)
 			{
 				return FALSE;
 			}
 
-			memcpy(hook_table, *(unsigned int**)Device, 119 * sizeof(unsigned int));
+			memcpy(hook_table, *reinterpret_cast<unsigned int**>(Device), 119 * sizeof(unsigned int));
 			MH_Initialize();
+
 			Direct3D9->Release();
-			Direct3D9 = NULL;
+			Direct3D9 = nullptr;
+
 			Device->Release();
-			Device = NULL;
+			Device = nullptr;
+
 			DestroyDXWindow();
 			return TRUE;
 		}
 
-		bool CreateWindowHook(uint16_t Index, void** Original, void* Function)
+		bool CreateWindowHook(const uint16_t index, void** original, void* function)
 		{
-			assert(Index >= 0 && Original != NULL && Function != NULL);
-			void* target = (void*)hook_table[Index];
+			assert(index >= 0 && original != NULL && function != NULL);
 
-			if (MH_CreateHook(target, Function, Original) != MH_OK || MH_EnableHook(target) != MH_OK)
+			if (const auto target = reinterpret_cast<void*>(hook_table[index]);
+				MH_CreateHook(target, function, original) != MH_OK || MH_EnableHook(target) != MH_OK)
 			{
-				return FALSE;
+				return false;
 			}
 
-			return TRUE;
+			return true;
 		}
 
 		bool InitImGui(IDirect3DDevice9* pDevice)
@@ -211,7 +211,7 @@ namespace overlay
 				ImGui_ImplDX9_Init(pDevice);
 				ImGui_ImplDX9_CreateDeviceObjects();
 
-				o_WndProc = (WNDPROC)SetWindowLongPtr(game_window, GWLP_WNDPROC, (__int3264)(LONG_PTR)WndProc);
+				o_WndProc = reinterpret_cast<WNDPROC>(SetWindowLongPtr(game_window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(WndProc)));
 				imgui_initialized = true;
 
 				return TRUE;
@@ -227,15 +227,15 @@ namespace overlay
 			ImVec4* colors = style.Colors;
 
 			// dark gray shades
-			float alpha = 0.80f;
-			ImVec4 bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
-			ImVec4 bg_medium = ImVec4(0.15f, 0.15f, 0.15f, alpha);
-			ImVec4 bg_light = ImVec4(0.25f, 0.25f, 0.25f, alpha);
-			ImVec4 accent = ImVec4(0.30f, 0.30f, 0.30f, alpha);
-			ImVec4 white = ImVec4(1.00f, 1.00f, 1.00f, alpha);
-			ImVec4 mid_white = ImVec4(0.55f, 0.55f, 0.55f, alpha);
-			ImVec4 semi_white = ImVec4(0.85f, 0.85f, 0.85f, alpha);
-			ImVec4 bg_darker = ImVec4(0.05f, 0.05f, 0.05f, alpha);
+			constexpr float alpha = 0.80f;
+			constexpr auto bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
+			constexpr auto bg_medium = ImVec4(0.15f, 0.15f, 0.15f, alpha);
+			constexpr auto bg_light = ImVec4(0.25f, 0.25f, 0.25f, alpha);
+			constexpr auto accent = ImVec4(0.30f, 0.30f, 0.30f, alpha);
+			constexpr auto white = ImVec4(1.00f, 1.00f, 1.00f, alpha);
+			constexpr auto mid_white = ImVec4(0.55f, 0.55f, 0.55f, alpha);
+			constexpr auto semi_white = ImVec4(0.85f, 0.85f, 0.85f, alpha);
+			constexpr auto bg_darker = ImVec4(0.05f, 0.05f, 0.05f, alpha);
 
 			// windows
 			colors[ImGuiCol_WindowBg] = bg_dark;
@@ -286,7 +286,7 @@ namespace overlay
 			colors[ImGuiCol_SliderGrabActive] = semi_white;
 
 			// round the window
-			float rounding = 3;
+			constexpr float rounding = 3;
 			style.WindowRounding = rounding;
 			style.FrameRounding = rounding;
 			style.GrabRounding = rounding;
@@ -294,14 +294,14 @@ namespace overlay
 			style.ScrollbarRounding = rounding;
 		}
 
-		void dvar_int_slider(const char* label, const char* dvar_name, int min, int max,
+		void dvar_int_slider(const char* label, const char* dvar_name, int min, const int max,
 			int step = 1, int step_fast = 25)
 		{
 			game::dvar_s* dvar = game::GetDvar(dvar_name);
 			dvar->limits.integer.max = max; // set the max
 			dvar->limits.integer.min = min; // set the min
 			int value = dvar->current.integer;
-			int original = value;
+			const int original = value;
 
 			// label
 			ImGui::Text("%s", label);
@@ -346,7 +346,7 @@ namespace overlay
 			dvar->limits.value.max = max; // set the max
 			dvar->limits.value.min = min; // set the min
 			float value = dvar->current.value;
-			float original = value;
+			const float original = value;
 
 			// label
 			ImGui::Text("%s", label);
@@ -384,7 +384,7 @@ namespace overlay
 			}
 		}
 
-		void dvar_combo(const char* label, const char* dvar_name, const char* options[], int count)
+		void dvar_combo(const char* label, const char* dvar_name, const char* options[], const int count)
 		{
 			// get current value
 			const char* current_value = game::GetDvarString(dvar_name);
@@ -401,7 +401,7 @@ namespace overlay
 			}
 
 			// remember the original value index
-			int original = index;
+			const int original = index;
 
 			// draw the label
 			ImGui::Text("%s", label);
@@ -419,7 +419,7 @@ namespace overlay
 			ImGui::PopItemWidth();
 		}
 
-		void draw_timer_settings(int window_width, int window_height)
+		void draw_timer_settings(const int window_width, const int window_height)
 		{
 			ImGui::Text("Game Timer Settings");
 			ImGui::Separator();
@@ -546,7 +546,7 @@ namespace overlay
 			}
 		}
 
-		void draw_tracker_settings(int window_width, int window_height)
+		void draw_tracker_settings()
 		{
 			// allow labels to be inverted
 			bool reverse_labels = game::GetDvarInt("cg_reverseLabels");
@@ -611,21 +611,9 @@ namespace overlay
 			{
 				ImGui::SetTooltip("Because of how the game works, this will increase from other things such as grenades.");
 			}
-
-			// special round tracker
-			bool show_special_rounds = game::GetDvarInt("cg_trackSpecialRounds");
-			if (ImGui::Checkbox("Special Round Tracker", &show_special_rounds))
-			{
-				game::SetDvarInt("cg_trackSpecialRounds", show_special_rounds ? 1 : 0);
-			}
-
-			if (show_special_rounds)
-			{
-				game_monitor::draw_special_rounds();
-			}
 		}
 
-		void draw_general_settings(int window_width, int window_height)
+		void draw_general_settings()
 		{
 			// game ids
 			bool draw_identifier = game::GetDvarInt("cg_drawIdentifier");
@@ -654,22 +642,29 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_alwaysDempsey", always_dempsey ? 1 : 0);
 			}
+
+			// mule kick toggle
+			bool mule_kick = game::GetDvarInt("cg_enableMuleKick");
+			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
+			{
+				game::SetDvarInt("cg_enableMuleKick", mule_kick ? 1 : 0);
+			}
 		}
 
 		void draw_overlay()
 		{
-			int window_width = *game::WindowWidth;
-			int window_height = *game::WindowHeight;
+			const int window_width = *game::WindowWidth;
+			const int window_height = *game::WindowHeight;
 
 			// calculate size relative to the window
-			float size = 0.75f;
-			float overlay_width = window_width * size;
-			float overlay_height = window_height * size;
+			constexpr float size = 0.75f;
+			const float overlay_width = window_width * size;
+			const float overlay_height = window_height * size;
 
-			ImVec2 overlay_size(overlay_width, overlay_height);
+			const ImVec2 overlay_size(overlay_width, overlay_height);
 
 			// center position
-			ImVec2 center_pos = ImVec2(
+			const auto center_pos = ImVec2(
 				(window_width - overlay_width) * 0.5f,
 				(window_height - overlay_height) * 0.5f
 			);
@@ -687,7 +682,7 @@ namespace overlay
 			set_style();
 
 			// title bar
-			ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
+			constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
 			ImGui::Begin("T5-Mod Overlay", &show_overlay, window_flags);
 
 			if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
@@ -696,7 +691,7 @@ namespace overlay
 				if (ImGui::BeginTabItem("General"))
 				{
 					ImGui::Spacing();
-					draw_general_settings(static_cast<float>(window_width), static_cast<float>(window_height));
+					draw_general_settings();
 					ImGui::EndTabItem();
 				}
 
@@ -712,7 +707,7 @@ namespace overlay
 				if (ImGui::BeginTabItem("Trackers"))
 				{
 					ImGui::Spacing();
-					draw_tracker_settings(static_cast<float>(window_width), static_cast<float>(window_height));
+					draw_tracker_settings();
 					ImGui::EndTabItem();
 				}
 
@@ -776,7 +771,7 @@ namespace overlay
 		HRESULT APIENTRY MJReset(IDirect3DDevice9* pDevice, D3DPRESENT_PARAMETERS* pPresentationParameters)
 		{
 			ImGui_ImplDX9_InvalidateDeviceObjects();
-			HRESULT hr = oReset(pDevice, pPresentationParameters);
+			const HRESULT hr = oReset(pDevice, pPresentationParameters);
 
 			if (SUCCEEDED(hr))
 			{
@@ -790,8 +785,8 @@ namespace overlay
 		{
 			if (InitializeDX())
 			{
-				CreateWindowHook(42, (void**)&oEndScene, MJEndScene);
-				CreateWindowHook(16, (void**)&oReset, MJReset);
+				CreateWindowHook(42, reinterpret_cast<void**>(&oEndScene), MJEndScene);
+				CreateWindowHook(16, reinterpret_cast<void**>(&oReset), MJReset);
 				return TRUE;
 			}
 
@@ -799,7 +794,7 @@ namespace overlay
 		}
 
 		bool window_selected = false;
-		BOOL CALLBACK EnumWindowsProc(HWND hwnd, LPARAM lParam)
+		BOOL CALLBACK EnumWindowsProc(const HWND hwnd, const LPARAM lParam)
 		{
 			DWORD window_pid = 0;
 			GetWindowThreadProcessId(hwnd, &window_pid);
@@ -859,8 +854,8 @@ namespace overlay
 
 			// auto pause the game to prevent any issues
 			// also avoid pausing in the main menu
-			bool frontend = utils::string::compare(game::GetDvarString("mapname"), "frontend");
-			if (show_overlay && game::GetDvarInt("cl_paused") == 0 && !frontend)
+			if (const bool frontend = utils::string::compare(game::GetDvarString("mapname"), "frontend");
+				show_overlay && game::GetDvarInt("cl_paused") == 0 && !frontend)
 			{
 				game::Cbuf_AddText(0, "pause");
 			}
@@ -870,7 +865,7 @@ namespace overlay
 		bool last_show_state = false;
         void check_toggle_key()
 		{
-			// prevnt toggling overlay too early
+			// prevent toggling overlay too early
 			if (!imgui_initialized)
 			{
 				return;

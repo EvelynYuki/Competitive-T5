@@ -71,16 +71,16 @@
 #define ASSERT_MSG_VA(cond, msg, ...)	if(!(cond)) shared_assert(__FILE__, __LINE__, "%s\n\n" msg, #cond, ##__VA_ARGS__);
 #define ASSERT_MSG(cond, msg)			ASSERT_MSG_VA(cond, msg);
 
-static void shared_assert(const char* File, int Line, const char* Format, ...)
+static void shared_assert(const char* file, const int line, const char* fmt, ...)
 {
 	char buffer[4096];
 	char message[4096];
 
 	va_list ap;
-	va_start(ap, Format);
+	va_start(ap, fmt);
 
-	_vsnprintf_s(buffer, _TRUNCATE, Format, ap);
-	sprintf_s(message, "%s(%d):\n\n%s", File, Line, buffer);
+	_vsnprintf_s(buffer, _TRUNCATE, fmt, ap);
+	sprintf_s(message, "%s(%d):\n\n%s", file, line, buffer);
 
 	MessageBoxA(nullptr, message, "ASSERTION", MB_ICONERROR);
 

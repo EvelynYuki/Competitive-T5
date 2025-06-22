@@ -3,5 +3,4 @@
 namespace game_monitor
 {
 	extern int round_number;
-	void draw_special_rounds();
 }

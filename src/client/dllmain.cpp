@@ -2,7 +2,7 @@
 
 #include "steam/steam.hpp"
 
-BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID reserved)
+BOOL APIENTRY DllMain(HMODULE module, const DWORD reason, LPVOID reserved)
 {
 	if (reason)
 	{

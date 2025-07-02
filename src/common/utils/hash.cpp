@@ -9,7 +9,7 @@
 
 namespace utils::hash
 {
-	std::string HashBuffer(void* data, uint32_t size)
+	std::string hash_buffer(void* data, uint32_t size)
 	{
 		blake3_hasher hasher;
 		blake3_hasher_init(&hasher);
@@ -19,15 +19,22 @@ namespace utils::hash
 		{
 			return "";
 		}
+
 		memcpy(&buff, data, size);
 		blake3_hasher_update(&hasher, &buff, size);
 		uint8_t output[BLAKE3_OUT_LEN];
 		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
 
-		return std::string((char*)output);
+		std::ostringstream hash;
+		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
+		{
+			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
+		}
+
+		return hash.str();
 	}
 
-	std::string HashString(std::string data)
+	std::string hash_string(std::string data)
 	{
 		blake3_hasher hasher;
 		blake3_hasher_init(&hasher);
@@ -36,7 +43,13 @@ namespace utils::hash
 		uint8_t output[BLAKE3_OUT_LEN];
 		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
 
-		return std::string((char*)output);
+		std::ostringstream hash;
+		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
+		{
+			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
+		}
+
+		return hash.str();
 	}
 
 	std::string hash_file(std::string file_path)
@@ -74,7 +87,7 @@ namespace utils::hash
 	}
 
 	template<typename T>
-	std::string HashAny(T t, uint32_t size)
+	std::string hash_any(T t, uint32_t size)
 	{
 		blake3_hasher hasher;
 		blake3_hasher_init(&hasher);
@@ -84,11 +97,18 @@ namespace utils::hash
 		{
 			return "";
 		}
+
 		memcpy(&buff, t, size);
 		blake3_hasher_update(&hasher, &buff, size);
 		uint8_t output[BLAKE3_OUT_LEN];
 		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
 
-		return std::string((char*)output);
+		std::ostringstream hash;
+		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
+		{
+			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
+		}
+
+		return hash.str();
 	}
 }

@@ -43,6 +43,6 @@ namespace utils::Integrity
 
             uint32_t size = get_size_t(func_);
 
-            return utils::hash::HashBuffer(func_, size);
+            return utils::hash::hash_buffer(func_, size);
         }
 }

@@ -2,6 +2,7 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
+#include "ff_checksum.hpp"
 #include <utils/string.hpp>
 
 // splice prevention
@@ -73,7 +74,9 @@ namespace game_identifier
 				return;
 			}
 
-			const std::string identifier = map_load_time
+			const std::string identifier = ff_checksum::loaded_checksum
+				+ "-"
+				+ map_load_time
 				+ "-"
 				+ unique_id
 				+ "-"

@@ -2,6 +2,7 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
+#include "ff_checksum.hpp"
 #include <utils/memory.hpp>
 #include <utils/hook.hpp>
 
@@ -69,8 +70,19 @@ namespace console
 			}
 
 			snprintf(final_buffer, sizeof(final_buffer), "%s%s", color_code, buffer);
+
+			// process fastfile loads
+			constexpr char prefix[] = "Loading fastfile '";
+			if (!strncmp(buffer, prefix, sizeof(prefix) - 1))
+			{
+				char* start = buffer + (sizeof(prefix) - 1);
+				if (char* end = strchr(start, '\'')) *end = '\0';
+				ff_checksum::process_fastfile(start);
+			}
+
 			game::PrintToConsole(channel, final_buffer, 0);
 
+#if T5M_DEBUG == 1
 			//
 			// external console printing
 			//
@@ -100,6 +112,7 @@ namespace console
 
 			// restore original color
 			SetConsoleTextAttribute(console_handle, buffer_info.wAttributes);
+#endif
 		}
 
 		void hk_Com_Printf(int channel, const char* fmt, ...)
@@ -200,7 +213,6 @@ namespace console
 			utils::memory::patch_call(0x659EDC,
 				reinterpret_cast<unsigned int>(null_call)); // "Live_UpdateUiPopup: %s\n"
 
-#if T5M_DEBUG == 1
 			// redirect printing to external console
 			// also fixes potential va_end leak
 			Detours::X86::DetourFunction(0x43BF30, reinterpret_cast<uintptr_t>(hk_Com_Printf));
@@ -234,7 +246,6 @@ namespace console
 			// stop printing of "no such bone tag" for weapons
 			utils::memory::patch_call(0x5b0d3a,
 				reinterpret_cast<unsigned int>(null_call));
-#endif
 		}
 
 		void post_load() override

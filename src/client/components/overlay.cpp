@@ -611,6 +611,13 @@ namespace overlay
 			{
 				ImGui::SetTooltip("Because of how the game works, this will increase from other things such as grenades.");
 			}
+
+			// velocity
+			bool draw_velocity = game::GetDvarInt("cg_drawVelocity");
+			if (ImGui::Checkbox("Velocity Tracker", &draw_velocity))
+			{
+				game::SetDvarInt("cg_drawVelocity", draw_velocity ? 1 : 0);
+			}
 		}
 
 		void draw_general_settings()

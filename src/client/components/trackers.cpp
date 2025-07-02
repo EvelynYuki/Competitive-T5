@@ -7,20 +7,21 @@ namespace ingame_trackers
 {
 	namespace
 	{
-		int m_DropsGrabbed = 0;
+		int drops_grabbed = 0;
+		int max_velocity_reached = 0;
 
 		void add_drop_listeners()
 		{
 			// on round starts, just clear the list automatically
 			sound_monitor::add_listener("mus_zombie_round_start", []
 			{
-				m_DropsGrabbed = 0;
+				drops_grabbed = 0;
 			});
 
 			// drops picked up
 			sound_monitor::add_listener("zmb_powerup_grabbed", []
 			{
-				m_DropsGrabbed++;
+				drops_grabbed++;
 			});
 		}
 
@@ -82,9 +83,24 @@ namespace ingame_trackers
 
 		float draw_drops_grabbed(const float y)
 		{
-			static char drops_grabbed[32];
-			snprintf(drops_grabbed, sizeof(drops_grabbed), "%d", m_DropsGrabbed);
-			return game::draw_corner_text(y, game::label_text(drops_grabbed, "drops grabbed")) + y;
+			static char drops[32];
+			snprintf(drops, sizeof(drops), "%d", drops_grabbed);
+			return game::draw_corner_text(y, game::label_text(drops, "drops grabbed")) + y;
+		}
+
+		float draw_velocity(const float y)
+		{
+			const float velo_raw = *reinterpret_cast<float*>(0x1A53900);
+			const int velo_whole = static_cast<int>(velo_raw);
+
+			if (velo_whole > max_velocity_reached)
+			{
+				max_velocity_reached = velo_whole;
+			}
+
+			static char velocity[512];
+			snprintf(velocity, sizeof(velocity), "%d/%d", velo_whole, max_velocity_reached);
+			return game::draw_corner_text(y, game::label_text(velocity, "velocity")) + y;
 		}
 
 		void hk_CG_DrawUpperRightDebugInfo(int localClientNum)
@@ -134,6 +150,12 @@ namespace ingame_trackers
 			{
 				y = draw_claymores(y);
 			}
+
+			// velocity value
+			if (game::GetDvarInt("cg_drawVelocity") == 1)
+			{
+				y = draw_velocity(y);
+			}
 		}
 	}
 
@@ -149,6 +171,11 @@ namespace ingame_trackers
 				0x5BF0F0,
 				reinterpret_cast<uintptr_t>(hk_CG_DrawUpperRightDebugInfo)
 			);
+		}
+
+		void level_restart() override
+		{
+			max_velocity_reached = 0;
 		}
 	};
 }

@@ -91,7 +91,7 @@ namespace round_timer
 
 		void round_start_normal(const int this_round)
 		{
-			round_start(this_round, 3100);
+			round_start(this_round, 2950);
 		}
 
 		void round_start_dog_or_doc(const int this_round)

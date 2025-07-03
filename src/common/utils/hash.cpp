@@ -1,114 +1,70 @@
-#include "hash.hpp"
-#include <memory>
-#include "blake3.h"
-#include <string>
 #include <fstream>
-#include <vector>
 #include <sstream>
-#include <iomanip>
+#include <vector>
+
+#include "hash.hpp"
 
 namespace utils::hash
 {
-	std::string hash_buffer(void* data, uint32_t size)
+	namespace
 	{
-		blake3_hasher hasher;
-		blake3_hasher_init(&hasher);
-
-		unsigned char buff[8192];
-		if (!(size <= 8192))
-		{
-			return "";
+		static std::string to_hex(uint32_t data) {
+			char buffer[9];
+			snprintf(buffer, sizeof(buffer), "%08X", data);
+			return std::string(buffer);
 		}
-
-		memcpy(&buff, data, size);
-		blake3_hasher_update(&hasher, &buff, size);
-		uint8_t output[BLAKE3_OUT_LEN];
-		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
-
-		std::ostringstream hash;
-		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
-		{
-			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
-		}
-
-		return hash.str();
 	}
 
-	std::string hash_string(std::string data)
+	std::string hash_buffer(const uint8_t* data, size_t length)
 	{
-		blake3_hasher hasher;
-		blake3_hasher_init(&hasher);
+		static uint32_t lookup_table[256] = {};
 
-		blake3_hasher_update(&hasher, data.c_str(), data.length());
-		uint8_t output[BLAKE3_OUT_LEN];
-		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
-
-		std::ostringstream hash;
-		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
+		// generate the look up table
+		if (!lookup_table[1])
 		{
-			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
+			for (uint32_t byte = 0; byte < 256; ++byte)
+			{
+				uint32_t crc = byte;
+				for (int j = 0; j < 8; ++j)
+				{
+					crc = (crc & 1) ? 0xEDB88320U ^ (crc >> 1) : crc >> 1;
+				}
+
+				lookup_table[byte] = crc;
+			}
 		}
 
-		return hash.str();
+		// calculate the checksum
+		uint32_t crc = 0xFFFFFFFF;
+		while (length--)
+		{
+			crc = lookup_table[(crc ^ *data++) & 0xFF] ^ (crc >> 8);
+		}
+
+		// returned hexed version
+		return "0x" + to_hex(~crc);
+	}
+
+	// direct string for convenience purposes
+	std::string hash_string(std::string data)
+	{
+		const uint8_t* bytes = reinterpret_cast<const uint8_t*>(data.data());
+		return hash_buffer(bytes, data.size());
 	}
 
 	std::string hash_file(std::string file_path)
 	{
-		std::ifstream file_stream(file_path, std::ios::binary);
-		if (!file_stream.is_open())
+		// attempt to open the file
+		std::ifstream file(file_path, std::ios::binary);
+
+		// looks like we failed to open the file
+		if (!file.is_open())
 		{
-			return "";
+			return "0x00000000";
 		}
 
-		blake3_hasher hasher;
-		blake3_hasher_init(&hasher);
-
-		std::vector<char> buffer(8192);
-		while (file_stream.good())
-		{
-			file_stream.read(buffer.data(), buffer.size());
-			std::streamsize bytes_read = file_stream.gcount();
-			if (bytes_read > 0)
-			{
-				blake3_hasher_update(&hasher, buffer.data(), static_cast<size_t>(bytes_read));
-			}
-		}
-
-		uint8_t output[BLAKE3_OUT_LEN];
-		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
-
-		std::ostringstream hash;
-		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
-		{
-			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
-		}
-
-		return hash.str();
-	}
-
-	template<typename T>
-	std::string hash_any(T t, uint32_t size)
-	{
-		blake3_hasher hasher;
-		blake3_hasher_init(&hasher);
-
-		unsigned char buff[8192];
-		if (!(size <= 8192))
-		{
-			return "";
-		}
-
-		memcpy(&buff, t, size);
-		blake3_hasher_update(&hasher, &buff, size);
-		uint8_t output[BLAKE3_OUT_LEN];
-		blake3_hasher_finalize(&hasher, output, BLAKE3_OUT_LEN);
-
-		std::ostringstream hash;
-		for (size_t i = 0; i < BLAKE3_OUT_LEN; ++i)
-		{
-			hash << std::hex << std::setw(2) << std::setfill('0') << (int)output[i];
-		}
-
-		return hash.str();
+		// return the has based on the file data
+		std::vector<uint8_t> buffer(std::istreambuf_iterator<char>(file), {});
+		return hash_buffer(buffer.data(), buffer.size());
 	}
 }

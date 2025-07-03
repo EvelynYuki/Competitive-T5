@@ -250,7 +250,7 @@ namespace console
 
 		void post_load() override
 		{
-			game::Cmd_RemoveCommand("loadzone");
+			//game::Cmd_RemoveCommand("loadzone");
 		}
 	};
 }

@@ -3,6 +3,7 @@
 #include "ff_checksum.hpp"
 #include "loader/component_loader.hpp"
 #include <utils/string.hpp>
+#include <utils/hash.hpp>
 
 // patch prevention
 namespace ff_checksum
@@ -12,37 +13,6 @@ namespace ff_checksum
 
 	namespace
 	{
-		static std::string to_hex8(uint32_t v) {
-			char b[9];
-			snprintf(b, sizeof(b), "%08X", v);
-			return std::string(b);
-		}
-
-		uint32_t crc32(const uint8_t* d, size_t n)
-		{
-			static uint32_t T[256] = {};
-
-			if (!T[1])
-			{
-				for (uint32_t i = 0; i < 256; ++i)
-				{
-					uint32_t c = i;
-					for (int j = 0; j < 8; ++j)
-						c = (c & 1) ? 0xEDB88320U ^ (c >> 1) : c >> 1;
-					
-					T[i] = c;
-				}
-			}
-
-			uint32_t c = ~0U;
-			while (n--)
-			{
-				c = T[(c ^ *d++) & 0xFF] ^ (c >> 8);
-			}
-
-			return ~c;
-		}
-
 		void(__cdecl* o_SV_SpawnServer)(const char* server, int mapIsPreloaded, int savegame);
 		void hk_SV_SpawnServer(const char* server, int mapIsPreloaded, int savegame)
 		{
@@ -56,14 +26,8 @@ namespace ff_checksum
 		// add the file
 		loaded_ff_list += fastfile;
 
-		// hash the list
-		uint32_t h2 = crc32(
-			(const uint8_t*)loaded_ff_list.c_str(),
-			loaded_ff_list.size()
-		);
-
-		// set the checksum
-		loaded_checksum = "0x" + to_hex8(h2);
+		// hash the current ff list
+		loaded_checksum = utils::hash::hash_string(loaded_ff_list);
 	}
 
 	class component final : public client_component

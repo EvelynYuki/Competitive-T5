@@ -28,15 +28,18 @@ namespace game_identifier
 			std::random_device rd;
 			std::mt19937 gen(rd());
 			std::uniform_int_distribution<uint32_t> dist32(0, 0xFFFFFFFF); // 32 bits for 8 hex digits
+			// std::uniform_int_distribution<uint32_t> dist20(0, 0xFFFFF); // 20 bits for 5 hex digits
 
 			// generate the parts
 			uint32_t part1 = dist32(gen); // 8
+			// uint32_t part2 = dist20(gen); // 5 hex digits
 			uint32_t part3 = dist32(gen); // 8
 
 			// write it to a stream and set it
 			std::ostringstream oss;
 			oss << std::hex << std::setfill('0')
 				<< std::setw(8) << part1 << "-"
+				// << std::setw(5) << part2 << "-"
 				<< std::setw(8) << part3;
 
 			return utils::string::to_upper(oss.str());

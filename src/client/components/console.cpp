@@ -70,19 +70,8 @@ namespace console
 			}
 
 			snprintf(final_buffer, sizeof(final_buffer), "%s%s", color_code, buffer);
-
-			// process fastfile loads
-			constexpr char prefix[] = "Loading fastfile '";
-			if (!strncmp(buffer, prefix, sizeof(prefix) - 1))
-			{
-				char* start = buffer + (sizeof(prefix) - 1);
-				if (char* end = strchr(start, '\'')) *end = '\0';
-				ff_checksum::process_fastfile(start);
-			}
-
 			game::PrintToConsole(channel, final_buffer, 0);
 
-#if T5M_DEBUG == 1
 			//
 			// external console printing
 			//
@@ -112,7 +101,6 @@ namespace console
 
 			// restore original color
 			SetConsoleTextAttribute(console_handle, buffer_info.wAttributes);
-#endif
 		}
 
 		void hk_Com_Printf(int channel, const char* fmt, ...)
@@ -159,6 +147,7 @@ namespace console
 					{
 						memmove(buffer + 1, buffer, buffer_length + 1);
 						buffer[0] = '/'; // add the slash
+						game::g_consoleField->cursor++;
 					}
 				}
 			}
@@ -180,8 +169,10 @@ namespace console
 			);
 
 			// fix various crashes with the console
-			Detours::X86::DetourFunction(0x7D9590, reinterpret_cast<uintptr_t>(&nullsub));
-			Detours::X86::DetourFunction(0x674C20, reinterpret_cast<uintptr_t>(&nullsub));
+			Detours::X86::DetourFunction(0x7D9590,
+				reinterpret_cast<uintptr_t>(&nullsub));
+			Detours::X86::DetourFunction(0x674C20,
+				reinterpret_cast<uintptr_t>(&nullsub));
 
 			// show suggestions
 			utils::memory::patch_nop(0x5f5D4E, 2);
@@ -213,11 +204,16 @@ namespace console
 			utils::memory::patch_call(0x659EDC,
 				reinterpret_cast<unsigned int>(null_call)); // "Live_UpdateUiPopup: %s\n"
 
+#if T5M_DEBUG == 1
+
 			// redirect printing to external console
 			// also fixes potential va_end leak
-			Detours::X86::DetourFunction(0x43BF30, reinterpret_cast<uintptr_t>(hk_Com_Printf));
-			Detours::X86::DetourFunction(0x51CE50, reinterpret_cast<uintptr_t>(hk_Com_PrintWarning));
-			Detours::X86::DetourFunction(0x5DFC40, reinterpret_cast<uintptr_t>(hk_Com_PrintError));
+			Detours::X86::DetourFunction(0x43BF30,
+				reinterpret_cast<uintptr_t>(hk_Com_Printf));
+			Detours::X86::DetourFunction(0x51CE50,
+				reinterpret_cast<uintptr_t>(hk_Com_PrintWarning));
+			Detours::X86::DetourFunction(0x5DFC40,
+				reinterpret_cast<uintptr_t>(hk_Com_PrintError));
 
 			// get rid of the annoying "could not load ..." printing
 			utils::memory::patch_call(0x7a2e9b,
@@ -246,6 +242,7 @@ namespace console
 			// stop printing of "no such bone tag" for weapons
 			utils::memory::patch_call(0x5b0d3a,
 				reinterpret_cast<unsigned int>(null_call));
+#endif
 		}
 
 		void post_load() override

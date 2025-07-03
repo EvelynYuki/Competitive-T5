@@ -74,7 +74,7 @@ namespace game_identifier
 				return;
 			}
 
-			const std::string identifier = ff_checksum::loaded_checksum
+			const std::string identifier = ff_checksum::list_checksum
 				+ "-"
 				+ map_load_time
 				+ "-"

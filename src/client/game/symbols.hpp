@@ -108,6 +108,7 @@ namespace game
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
 	WEAK symbol<byte> RoundChange{ 0x1a5695d };
+	WEAK symbol<const char*> g_fileName{ 0xC7934C };
 
 	// Font registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };

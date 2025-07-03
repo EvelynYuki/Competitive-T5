@@ -20,6 +20,8 @@ namespace game
 
 	// CL
 	WEAK symbol<int(bool)> CL_PauseGame{ 0x62C2A0 };
+
+	// UI
 	WEAK symbol<void __cdecl(int localClientNum, int state)> UI_Pause{ 0x4C2860 };
 
 	// Sounds

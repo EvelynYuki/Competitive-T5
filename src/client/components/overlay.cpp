@@ -503,6 +503,13 @@ namespace overlay
 				{
 					game::SetDvarInt("cg_roundTimerMs", round_timer_ms ? 1 : 0);
 				}
+				
+				// pausing
+				bool pause_round_timer = game::GetDvarInt("cg_pauseRoundTimer");
+				if (ImGui::Checkbox("Pause on Round End##round_timer_ms", &pause_round_timer))
+				{
+					game::SetDvarInt("cg_pauseRoundTimer", pause_round_timer ? 1 : 0);
+				}
 
 				// shadow
 				bool round_timer_shadow = game::GetDvarInt("cg_roundTimerShadow");

@@ -50,6 +50,9 @@ namespace dvars
 			game::RegisterDvarInt("cg_roundTimerMs", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws the milliseconds with the round timer.");
 
+			game::RegisterDvarInt("cg_pauseRoundTimer", 1, 0, 1, DVAR_ARCHIVE,
+				"Pauses the round timer when the round ends for more relevant times.");
+
 			game::RegisterDvarInt("cg_roundTimerShadow", 1, 0, 1, DVAR_ARCHIVE,
 				"Draws a text shadow behind the round timer.");
 

@@ -20,6 +20,7 @@ namespace round_timer
 		std::chrono::steady_clock::time_point last_pause_time;
 		std::chrono::milliseconds total_paused_duration{ 0 };
 		std::atomic paused = true;
+		std::atomic force_paused = false;
 
 		void reset_round_timer()
 		{
@@ -27,11 +28,17 @@ namespace round_timer
 			last_pause_time = {};
 			total_paused_duration = std::chrono::milliseconds(0);
 			paused = true;
+			force_paused = false;
 		}
 
 		void round_end()
 		{
-			paused = true;
+			if (game::GetDvarInt("cg_pauseRoundTimer") == 0)
+			{
+				return;
+			}
+
+			force_paused = true;
 			last_pause_time = std::chrono::steady_clock::now();
 		}
 
@@ -87,6 +94,7 @@ namespace round_timer
 			last_pause_time = {};
 			total_paused_duration = std::chrono::milliseconds(0);
 			paused = false;
+			force_paused = false;
 		}
 
 		void round_start_normal(const int this_round)
@@ -173,25 +181,6 @@ namespace round_timer
 
 		void draw_round_timer()
 		{
-			// handle pause state
-			const bool game_paused = *game::GamePaused == 4;
-
-			if (game_paused && !paused)
-			{
-				paused = true;
-				last_pause_time = std::chrono::steady_clock::now();
-			}
-			else if (!game_paused && paused)
-			{
-				paused = false;
-				if (last_pause_time.time_since_epoch().count() != 0)
-				{
-					total_paused_duration += std::chrono::duration_cast<std::chrono::milliseconds>(
-						std::chrono::steady_clock::now() - last_pause_time);
-					last_pause_time = {};
-				}
-			}
-
 			if (game::GetDvarInt("cg_drawRoundTimer") == 0)
 			{
 				return;
@@ -286,6 +275,29 @@ namespace round_timer
 				draw_x + time_width, y * scale - 1,
 				ms_scale, ms_scale, 0.0, color, 0);
 		}
+
+		void update_round_timer()
+		{
+			const bool game_paused = *game::GamePaused == 4;
+			const bool round_pause = force_paused;
+			const bool should_pause = game_paused || round_pause;
+
+			if (should_pause && !paused)
+			{
+				paused = true;
+				last_pause_time = std::chrono::steady_clock::now();
+			}
+			else if (!should_pause && paused)
+			{
+				paused = false;
+				if (last_pause_time.time_since_epoch().count() != 0)
+				{
+					total_paused_duration += std::chrono::duration_cast<std::chrono::milliseconds>(
+						std::chrono::steady_clock::now() - last_pause_time);
+					last_pause_time = {};
+				}
+			}
+		}
 	}
 
 	class component final : public client_component
@@ -295,6 +307,8 @@ namespace round_timer
 		{
 			// draw the timer
 			scheduler::loop(draw_round_timer, scheduler::renderer);
+
+			scheduler::loop(update_round_timer, scheduler::main);
 
 			// round starts
 			sound_monitor::add_listener("mus_zombie_round_start", [] {

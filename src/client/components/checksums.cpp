@@ -19,7 +19,7 @@ namespace checksums
 			overall_checksum = "0x00000000";
 		}
 
-		void update_checksum()
+		void update_checksums()
 		{
 			const std::string fastfile = std::string(*game::g_fileName) + ".ff";
 			const std::filesystem::path zone_dir = "zone";
@@ -63,7 +63,7 @@ namespace checksums
 		void(__cdecl* o_Load_XAssetListCustom)();
 		void hk_Load_XAssetListCustom()
 		{
-			update_checksum();
+			update_checksums();
 			o_Load_XAssetListCustom();
 		}
 	}

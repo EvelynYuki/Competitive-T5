@@ -1,9 +1,15 @@
 #pragma once
 
-#define T5M_DEBUG 1
-#define T5M_VERSION "r1221"
+// various version types
+#define T5M_RELEASE 0x1
+#define T5M_DEBUG 0x2
+#define T5M_SOUND_DEBUG 0x3
 
-// watermark stuff
+// version information
+#define T5M_VERSION "r1221"
+#define T5M_VERSION_TYPE T5M_DEBUG
+
+// watermark strings
 #define T5M_WATERMARK_SHORT "T5-Mod"
 #define T5M_WATERMARK_FULL T5M_WATERMARK_SHORT " " T5M_VERSION
 

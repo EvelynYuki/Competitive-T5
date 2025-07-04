@@ -2,7 +2,6 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
-#include "ff_checksum.hpp"
 #include <utils/memory.hpp>
 #include <utils/hook.hpp>
 
@@ -97,6 +96,7 @@ namespace console
 					break;
 			}
 
+			// print it out
 			printf("%s", buffer);
 
 			// restore original color

@@ -1,30 +1,57 @@
 #include <std_include.hpp>
 
-#include "ff_checksum.hpp"
+#include "checksums.hpp"
 #include "loader/component_loader.hpp"
 #include <utils/string.hpp>
 #include <utils/hash.hpp>
 
 // patch prevention
-namespace ff_checksum
+namespace checksums
 {
-	std::string fastfiles_loaded = "";
-	std::string list_checksum = "";
+	std::string checksums_list = "";
+	std::string overall_checksum = "";
 
 	namespace
 	{
 		void reset_checksum()
 		{
-			fastfiles_loaded = "";
-			list_checksum = "0x00000000";
+			checksums_list = "";
+			overall_checksum = "0x00000000";
 		}
 
 		void update_checksum()
 		{
-			const char* fastfile = *game::g_fileName;
-			fastfiles_loaded += fastfile;
-			list_checksum = utils::hash::hash_string(fastfiles_loaded);
+			const std::string fastfile = *game::g_fileName;
+			const std::filesystem::path zone_dir = "zone";
+
+			// attempt to find the file they're loading, it can only be in the zone folder
+			try
+			{
+				for (const auto& entry : std::filesystem::recursive_directory_iterator(zone_dir))
+				{
+					// if its not a file then ignore it
+					if (!entry.is_regular_file())
+					{
+						continue;
+					}
+
+					// find a matching file name
+					if (entry.path().filename().string() == fastfile)
+					{
+						const std::string path = entry.path().string();
+						game::Com_Printf(1, "Found match: %s\n", path.c_str());
+						checksums_list += utils::hash::hash_file(path);
+					}
+				}
+			}
+			catch (const std::exception& e)
+			{
+				game::Com_PrintError(1, "Failed to search for fastfile: %s\n", e.what());
+			}
+
+			overall_checksum = utils::hash::hash_string(checksums_list);
 		}
+
 
 		void(__cdecl* o_SV_SpawnServer)(const char* server, int mapIsPreloaded, int savegame);
 		void hk_SV_SpawnServer(const char* server, int mapIsPreloaded, int savegame)
@@ -59,4 +86,4 @@ namespace ff_checksum
 	};
 }
 
-REGISTER_COMPONENT(ff_checksum::component)
+REGISTER_COMPONENT(checksums::component)

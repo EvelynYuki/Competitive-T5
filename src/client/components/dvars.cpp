@@ -125,6 +125,9 @@ namespace dvars
 			game::RegisterDvarInt("cg_muteZombieScreams", 0, 0, 1, DVAR_ARCHIVE,
 				"Mute zombie screams.");
 
+			game::RegisterDvarInt("cg_muteExcavatorAlarms", 0, 0, 1, DVAR_ARCHIVE,
+				"Mute the excavator alarms on Moon.");
+
 			register_timer_dvars();
 		}
 

@@ -663,6 +663,27 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_enableMuleKick", mule_kick ? 1 : 0);
 			}
+
+			// mute character voices
+			bool mute_character_voices = game::GetDvarInt("cg_muteCharacterVoices");
+			if (ImGui::Checkbox("Mute Character Voices", &mute_character_voices))
+			{
+				game::SetDvarInt("cg_muteCharacterVoices", mute_character_voices ? 1 : 0);
+			}
+
+			// mute zombie screams
+			bool mute_zombie_screams = game::GetDvarInt("cg_muteZombieScreams");
+			if (ImGui::Checkbox("Mute Zombie Screams", &mute_zombie_screams))
+			{
+				game::SetDvarInt("cg_muteZombieScreams", mute_zombie_screams ? 1 : 0);
+			}
+
+			// mute excavator alarms
+			bool mute_excavator_alarms = game::GetDvarInt("cg_muteExcavatorAlarms");
+			if (ImGui::Checkbox("Mute Excavator Alarms", &mute_excavator_alarms))
+			{
+				game::SetDvarInt("cg_muteExcavatorAlarms", mute_excavator_alarms ? 1 : 0);
+			}
 		}
 
 		void draw_overlay()

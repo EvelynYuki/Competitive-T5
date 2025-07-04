@@ -1,25 +1,39 @@
 #include <std_include.hpp>
 
+#include <utils/string.hpp>
+
 namespace vox_muting
 {
-	static std::vector<const char*> char_vox_aliases = {
-		"vox_plr_"
-	};
-
 	static std::vector<const char*> zombie_vox_aliases = {
 		"zmb_vocals_",
-		"vox_romero_",
-		"vox_director_"
+		"zmb_zombie_astronaut_loop"
+	};
+
+	static std::vector<const char*> excavator_alarm_aliases = {
+		"evt_zone_alarm",
+		"evt_digger_rattles_random"
 	};
 
 	bool should_sound_play(const char* sound_alias)
 	{
 		bool mute_char_vox = game::GetDvarInt("cg_muteCharacterVoices") == 1;
 		bool mute_zombie_vox = game::GetDvarInt("cg_muteZombieScreams") == 1;
+		bool mute_excavator_alarms = game::GetDvarInt("cg_muteExcavatorAlarms") == 1;
 
+		// character voicelines
 		if (mute_char_vox)
 		{
-			for (const auto& alias : char_vox_aliases)
+			const char* alias = "vox_plr_";
+			if (_strnicmp(sound_alias, alias, strlen(alias)) == 0)
+			{
+				return false;
+			}
+		}
+
+		// zombie screams, including the astronaut, does not mute george though
+		if (mute_zombie_vox)
+		{
+			for (const auto& alias : zombie_vox_aliases)
 			{
 				if (_strnicmp(sound_alias, alias, strlen(alias)) == 0)
 				{
@@ -28,11 +42,13 @@ namespace vox_muting
 			}
 		}
 
-		if (mute_zombie_vox)
+		// excavator alarms
+		if (mute_excavator_alarms &&
+			utils::string::compare(game::GetDvarString("mapname"), "zombie_moon"))
 		{
-			for (const auto& alias : zombie_vox_aliases)
+			for (const auto& alias : excavator_alarm_aliases)
 			{
-				if (_strnicmp(sound_alias, alias, strlen(alias)) == 0)
+				if (utils::string::compare(sound_alias, alias))
 				{
 					return false;
 				}

@@ -21,7 +21,7 @@ namespace checksums
 
 		void update_checksum()
 		{
-			const std::string fastfile = *game::g_fileName;
+			const std::string fastfile = std::string(*game::g_fileName) + ".ff";
 			const std::filesystem::path zone_dir = "zone";
 
 			// attempt to find the file they're loading, it can only be in the zone folder
@@ -30,17 +30,18 @@ namespace checksums
 				for (const auto& entry : std::filesystem::recursive_directory_iterator(zone_dir))
 				{
 					// if its not a file then ignore it
-					/*if (!entry.is_regular_file())
+					if (!entry.is_regular_file())
 					{
 						continue;
-					}*/
+					}
 
-					// find a matching file name
-					if (entry.path().filename().string() == fastfile)
+					// get the checksum of the file and add it to the list
+					const std::string filename = entry.path().filename().string();
+					if (utils::string::to_lower(filename) == utils::string::to_lower(fastfile))
 					{
 						const std::string path = entry.path().string();
-						game::Com_Printf(1, "Found match: %s\n", path.c_str());
 						checksums_list += utils::hash::hash_file(path);
+						break;
 					}
 				}
 			}
@@ -51,7 +52,6 @@ namespace checksums
 
 			overall_checksum = utils::hash::hash_string(checksums_list);
 		}
-
 
 		void(__cdecl* o_SV_SpawnServer)(const char* server, int mapIsPreloaded, int savegame);
 		void hk_SV_SpawnServer(const char* server, int mapIsPreloaded, int savegame)

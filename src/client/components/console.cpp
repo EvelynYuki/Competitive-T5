@@ -204,7 +204,7 @@ namespace console
 			utils::memory::patch_call(0x659EDC,
 				reinterpret_cast<unsigned int>(null_call)); // "Live_UpdateUiPopup: %s\n"
 
-#if T5M_VERSION_TYPE == T5M_DEBUG
+#if T5M_DEBUGGING == 1
 
 			// redirect printing to external console
 			// also fixes potential va_end leak

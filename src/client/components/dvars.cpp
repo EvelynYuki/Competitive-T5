@@ -119,6 +119,12 @@ namespace dvars
 			game::RegisterDvarInt("cg_enableMuleKick", 1, 0, 1, DVAR_ARCHIVE,
 				"Toggles mule kick.");
 
+			game::RegisterDvarInt("cg_muteCharacterVoices", 0, 0, 1, DVAR_ARCHIVE,
+				"Mute character voicelines.");
+
+			game::RegisterDvarInt("cg_muteZombieScreams", 0, 0, 1, DVAR_ARCHIVE,
+				"Mute zombie screams.");
+
 			register_timer_dvars();
 		}
 

@@ -21,7 +21,6 @@ namespace checksums
 
 		void update_checksums()
 		{
-			const std::string checksum_before_update = overall_checksum;
 			const std::string fastfile = std::string(*game::g_fileName) + ".ff";
 			const std::filesystem::path zone_dir = "zone";
 
@@ -52,13 +51,6 @@ namespace checksums
 			}
 
 			overall_checksum = utils::hash::hash_string(checksums_list);
-
-#if T5M_VERSION_TYPE == T5M_DEBUG
-			if (checksum_before_update != overall_checksum)
-			{
-				game::Com_Printf(1, "Updated overall checksum.\n");
-			}
-#endif
 		}
 
 		void(__cdecl* o_SV_SpawnServer)(const char* server, int mapIsPreloaded, int savegame);

@@ -2,6 +2,7 @@
 
 #include "loader/component_loader.hpp"
 #include "sound_monitor.hpp"
+#include "vox_muting.hpp"
 #include <utils/string.hpp>
 
 namespace sound_monitor
@@ -39,9 +40,15 @@ namespace sound_monitor
             if (sound_alias)
             {
                 process_sound(sound_alias);
+
+                // for muting certain vox sounds from playing
+                if (!vox_muting::should_sound_play(sound_alias))
+                {
+                    return -1;
+                }
             }
 
-#if T5M_VERSION_TYPE == T5M_SOUND_DEBUG
+#if T5M_DEBUGGING == 1
             const char* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
 
             if (sound_alias && sound_path)

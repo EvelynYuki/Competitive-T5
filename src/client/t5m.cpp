@@ -91,9 +91,6 @@ namespace t5m
 			// wait til intro cutscene complete
 			waittil_frontend_load();
 
-			// load game fonts
-			game::init_fonts();
-
 			// load any components that need to wait
 			// until after the game is fully loaded
 			if (!component_loader::post_load())

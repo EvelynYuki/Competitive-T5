@@ -1,6 +1,6 @@
 #pragma once
 
-#define T5M_DEBUG 1 // release = 0 | develop = 1 | testing = 2
+#define T5M_DEBUG 1
 #define T5M_VERSION "r1221"
 
 // watermark stuff
@@ -85,7 +85,9 @@ static void shared_assert(const char* file, const int line, const char* fmt, ...
 	MessageBoxA(nullptr, message, "ASSERTION", MB_ICONERROR);
 
 	if (IsDebuggerPresent())
+	{
 		__debugbreak();
+	}
 
 	ExitProcess(1);
 }

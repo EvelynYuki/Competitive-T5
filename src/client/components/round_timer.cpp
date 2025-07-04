@@ -213,7 +213,7 @@ namespace round_timer
 			constexpr float shadow_offset = 2.0f;
 
 			// attempt to get the font
-			auto* font = game::get_optional_font("cg_roundTimerFont");
+			game::Font_s* font = game::get_optional_font("cg_roundTimerFont");
 			if (!font)
 			{
 				return;

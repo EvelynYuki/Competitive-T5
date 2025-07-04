@@ -884,6 +884,7 @@ namespace game
 
 // linkermod macros
 #define VANILLA_DVAR(NAME, ADDRESS) static game::dvar_s*& NAME = *(game::dvar_s **)ADDRESS;
+#define VANILLA_FONT(NAME, ADDRESS) static game::Font_s*& NAME = *(game::Font_s **)ADDRESS;
 #define VANILLA_VALUE(NAME, TYPE, ADDRESS) static TYPE& NAME = *(TYPE*)ADDRESS;
 
 VANILLA_VALUE(vidConfig, game::vidConfig_t, 0x3966148);
@@ -902,3 +903,12 @@ VANILLA_DVAR(cg_drawFPSLabels, 0x2ff6840);
 VANILLA_DVAR(player_backSpeedScale, 0xbcd0dc);
 VANILLA_DVAR(player_strafeSpeedScale, 0xbcd1bc);
 VANILLA_DVAR(cg_debugInfoCornerOffset, 0x2ff6850);
+
+VANILLA_FONT(smallDevFont, 0x2FF55F8);
+VANILLA_FONT(bigDevFont, 0x2FF55FC);
+VANILLA_FONT(consoleFont, 0x257613C);
+VANILLA_FONT(bigFont, 0x2576134);
+VANILLA_FONT(smallFont, 0x2576138);
+VANILLA_FONT(boldFont, 0x2576140);
+VANILLA_FONT(normalFont, 0x2576144);
+VANILLA_FONT(extraBigFont, 0x2576148);

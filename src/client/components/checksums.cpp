@@ -30,10 +30,10 @@ namespace checksums
 				for (const auto& entry : std::filesystem::recursive_directory_iterator(zone_dir))
 				{
 					// if its not a file then ignore it
-					if (!entry.is_regular_file())
+					/*if (!entry.is_regular_file())
 					{
 						continue;
-					}
+					}*/
 
 					// find a matching file name
 					if (entry.path().filename().string() == fastfile)

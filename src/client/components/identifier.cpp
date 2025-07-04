@@ -68,7 +68,7 @@ namespace game_identifier
 				return;
 			}
 
-			game::Font_s* font = game::fonts::smallFont;
+			game::Font_s* font = smallFont;
 			if (!font)
 			{
 				return;
@@ -99,7 +99,7 @@ namespace game_identifier
 				return;
 			}
 
-			game::Font_s* font = game::fonts::smallFont;
+			game::Font_s* font = smallFont;
 			if (!font)
 			{
 				return;

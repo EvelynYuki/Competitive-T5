@@ -8,63 +8,41 @@
 
 namespace game
 {
-	namespace fonts
-	{
-		Font_s* bigDevFont = nullptr;
-		Font_s* smallDevFont = nullptr;
-		Font_s* extraBigFont = nullptr;
-		Font_s* bigFont = nullptr;
-		Font_s* boldFont = nullptr;
-		Font_s* normalFont = nullptr;
-		Font_s* smallFont = nullptr;
-	}
-
-	void init_fonts()
-	{
-		fonts::bigDevFont = R_RegisterFont("fonts/bigDevFont", 1);
-		fonts::smallDevFont = R_RegisterFont("fonts/smallDevFont", 1);
-		fonts::extraBigFont = R_RegisterFont("fonts/extrabigfont", 1);
-		fonts::bigFont = R_RegisterFont("fonts/bigfont", 1);
-		fonts::boldFont = R_RegisterFont("fonts/boldfont", 1);
-		fonts::smallFont = R_RegisterFont("fonts/smallfont", 1);
-		fonts::normalFont = R_RegisterFont("fonts/normalfont", 1);
-	}
-
 	Font_s* get_optional_font(const char* dvar_name)
 	{
 		const char* font = GetDvarString(dvar_name);
 
 		if (utils::string::compare(font, "Large Debug"))
 		{
-			return fonts::bigDevFont;
+			return bigDevFont;
 		}
 		else if (utils::string::compare(font, "Small Debug"))
 		{
-			return fonts::smallDevFont;
+			return smallDevFont;
 		}
 		else if (utils::string::compare(font, "Extra Large"))
 		{
-			return fonts::extraBigFont;
+			return extraBigFont;
 		}
 		else if (utils::string::compare(font, "Large"))
 		{
-			return fonts::bigFont;
+			return bigFont;
 		}
 		else if (utils::string::compare(font, "Bold"))
 		{
-			return fonts::boldFont;
+			return boldFont;
 		}
 		else if (utils::string::compare(font, "Normal"))
 		{
-			return fonts::normalFont;
+			return normalFont;
 		}
 		else if (utils::string::compare(font, "Small"))
 		{
-			return fonts::smallFont;
+			return smallFont;
 		}
 
 		// in case they set it to some random garbage
-        return fonts::normalFont;
+        return normalFont;
 	}
 
 	// because the original crashes if font is nullptr
@@ -151,15 +129,14 @@ namespace game
 		constexpr float scale = 0.75f;
 		constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
 		
-		auto* scrPlaceFull = reinterpret_cast<ScreenPlacement*>(0xC78E18);
-		const auto* cg_debugInfoCornerOffset = GetDvar("cg_debugInfoCornerOffset");
+		ScreenPlacement* scrPlaceFull = reinterpret_cast<ScreenPlacement*>(0xC78E18);
 
 		// base the x off the screen placement and debug corner offset
 		const float x = scrPlaceFull->virtualViewableMax[0] - scrPlaceFull->virtualViewableMin[0]
 			+ cg_debugInfoCornerOffset->current.value;
 
 		// draw the text
-		return CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, fonts::smallDevFont) * scale;
+		return CG_DrawDevString(scrPlaceFull, x, y, scale, scale, text, color, 6, smallDevFont) * scale;
 	}
 
 	int get_free_variables()

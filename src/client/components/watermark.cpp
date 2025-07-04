@@ -25,7 +25,7 @@ namespace watermark
 
 		void draw_watermark()
 		{
-			game::Font_s* font = game::fonts::smallFont;
+			game::Font_s* font = smallFont;
 
 			if (!font)
 			{

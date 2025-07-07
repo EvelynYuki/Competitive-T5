@@ -20,12 +20,12 @@ A quality of life mod for zombies players.
 - Toggles for fixed backspeed and knife lunging.
 - Re-enabled the in-game console.
 - Fixed the aspect ratio on ultrawide monitors.
-- Game Identifier: displays a unique game ID to prevent splicing.
+- Game Identifier - displays a unique game ID to prevent patching and splicing.
 	- Fastfile checksum, determines what patches the game has loaded.
 	- The Unix timestamp of when the current game started, refreshes every map-load/restart.
 	- Random Unique ID, re-generated every map-load/restart.
 	- Current Unix timestamp.
-- Always First Character: sets your character to Dempsey/JFK/Sarah after a map restart.
+- Always First Character - sets your character to Dempsey/JFK/Sarah after a map restart.
 - Your FOV and FOV Scale will no longer reset from doing certain things ingame, such as taking a zipline.
 	- Also loads from the config correctly, which fixes the need to set them every map load.
 - Removed the need to type a `/` to enter console commands.

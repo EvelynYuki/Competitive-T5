@@ -1,7 +1,7 @@
 #pragma once
 
 // version information
-#define T5M_VERSION "r1221"
+#define T5M_VERSION "r1253"
 #define T5M_DEBUGGING 0
 
 // watermark strings

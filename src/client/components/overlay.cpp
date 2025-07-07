@@ -651,7 +651,7 @@ namespace overlay
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays the current and max velocity.");
+				ImGui::SetTooltip("Displays the current and max reached velocity.");
 			}
 		}
 

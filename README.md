@@ -16,18 +16,23 @@ A quality of life mod for zombies players.
 
 ### General
 - Automatic game and round timers.
+	- Toggleable round timer pausing when the round ends.
 - Toggles for fixed backspeed and knife lunging.
 - Re-enabled the in-game console.
 - Fixed the aspect ratio on ultrawide monitors.
 - Game Identifier: displays a unique game ID to prevent splicing.
+	- Fastfile checksum, determines what patches the game has loaded.
 	- The Unix timestamp of when the current game started, refreshes every map-load/restart.
 	- Random Unique ID, re-generated every map-load/restart.
 	- Current Unix timestamp.
-- "Always Dempsey" toggle, on COTD/Five your character will be Sarah/JFK.
+- Always First Character: sets your character to Dempsey/JFK/Sarah after a map restart.
 - Your FOV and FOV Scale will no longer reset from doing certain things ingame, such as taking a zipline.
 	- Also loads from the config correctly, which fixes the need to set them every map load.
 - Removed the need to type a `/` to enter console commands.
 - You can now change your in-game by typing `name <your name here>` into the console.
+- Toggle for character voicelines.
+- Toggle for zombie screams.
+- Toggle for excavator alarms.
 
 ### In-Game Trackers
 - Draw FPS - toggle for the `cg_drawFPS` command.
@@ -38,6 +43,7 @@ A quality of life mod for zombies players.
 - Box Error Tracker - displays current variables and box hits left.
 - Drops Tracker - displays the amount of drops grabbed on the current round.
 - Special Round Tracker - tracks all special rounds throughout the game.
+- Velocity Tracker - displays the current and max velocity.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

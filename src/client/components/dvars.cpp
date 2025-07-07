@@ -113,7 +113,7 @@ namespace dvars
 			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE,
 				"Changes the backspeed values to match console.");
 
-			game::RegisterDvarInt("cg_alwaysDempsey", 0, 0, 1, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_alwaysFirstCharacter", 0, 0, 1, DVAR_ARCHIVE,
 				"Toggles setting your character to the first one on every map.");
 
 			game::RegisterDvarInt("cg_enableMuleKick", 1, 0, 1, DVAR_ARCHIVE,
@@ -193,7 +193,7 @@ namespace dvars
 
 		void set_norandom_char()
 		{
-			const int value = game::GetDvarInt("cg_alwaysDempsey");
+			const int value = game::GetDvarInt("cg_alwaysFirstCharacter");
 			const int current = game::GetDvarBool("zombiefive_norandomchar");
 
 			if (current != value)

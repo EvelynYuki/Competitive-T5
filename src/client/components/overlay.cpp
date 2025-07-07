@@ -572,12 +572,20 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
 			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Toggles the vanilla FPS counter.");
+			}
 
 			// black screen
 			bool draw_frame_time = game::GetDvarInt("cg_drawFrameTime");
 			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))
 			{
 				game::SetDvarInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays the exact time remaining til the 25d black screen.");
 			}
 
 			// reset
@@ -586,12 +594,20 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
 			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays an estimated time remaining til the reset.");
+			}
 
 			// box error
 			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
 			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
 			{
 				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays box hits remaining til the box error.");
 			}
 
 			// drops tracker
@@ -600,12 +616,20 @@ namespace overlay
 			{
 				game::SetDvarInt("cg_drawDropsGrabbed", draw_drops_grabbed ? 1 : 0);
 			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays the amount of drops you have grabbed this round.");
+			}
 
 			// g_spawn
 			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
 			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
 			{
 				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays the entity counter towards the G_Spawn error.");
 			}
 
 			// claymores counter
@@ -616,7 +640,7 @@ namespace overlay
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Because of how the game works, this will increase from other things such as grenades.");
+				ImGui::SetTooltip("Displays the current amount of claymores on the map.");
 			}
 
 			// velocity
@@ -624,6 +648,10 @@ namespace overlay
 			if (ImGui::Checkbox("Velocity Tracker", &draw_velocity))
 			{
 				game::SetDvarInt("cg_drawVelocity", draw_velocity ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays the current and max velocity.");
 			}
 		}
 
@@ -634,6 +662,10 @@ namespace overlay
 			if (ImGui::Checkbox("Game Identifier", &draw_identifier))
 			{
 				game::SetDvarInt("cg_drawIdentifier", draw_identifier ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Displays information to prevent patching and splicing.");
 			}
 
 			// fixed backspeed toggle
@@ -651,10 +683,14 @@ namespace overlay
 			}
 
 			// always dempsey toggle
-			bool always_dempsey = game::GetDvarInt("cg_alwaysDempsey");
-			if (ImGui::Checkbox("Always Dempsey", &always_dempsey))
+			bool always_first_char = game::GetDvarInt("cg_alwaysFirstCharacter");
+			if (ImGui::Checkbox("Always First Character", &always_first_char))
 			{
-				game::SetDvarInt("cg_alwaysDempsey", always_dempsey ? 1 : 0);
+				game::SetDvarInt("cg_alwaysFirstCharacter", always_first_char ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Sets your character to Dempsey/JFK/Sarah after a map restart.");
 			}
 
 			// mule kick toggle
@@ -662,6 +698,10 @@ namespace overlay
 			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
 			{
 				game::SetDvarInt("cg_enableMuleKick", mule_kick ? 1 : 0);
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Takes effect after a map restart.");
 			}
 
 			// mute character voices

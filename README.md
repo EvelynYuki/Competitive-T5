@@ -43,7 +43,7 @@ A quality of life mod for zombies players.
 - Box Error Tracker - displays current variables and box hits left.
 - Drops Tracker - displays the amount of drops grabbed on the current round.
 - Special Round Tracker - tracks all special rounds throughout the game.
-- Velocity Tracker - displays the current and max velocity.
+- Velocity Tracker - displays the current and max reached velocity.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

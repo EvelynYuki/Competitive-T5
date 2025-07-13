@@ -241,7 +241,7 @@ namespace dvars
 		void dvar_update_thread()
 		{
 			// watermark the scoreboard
-			game::SetDvarString("sv_hostname", T5M_CONSOLE_TITLE);
+			game::SetDvarString("sv_hostname", T5M_WATERMARK_FULL);
 
 			// remove sv_cheats read only flag
 			fix_sv_cheats();

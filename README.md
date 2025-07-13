@@ -2,7 +2,7 @@
 
 A quality of life mod for zombies players.
 
-# [Download (r1255)](https://gitlab.com/-/project/69669518/uploads/026514df1952b112f49ded382d6a3752/steam_api.dll)
+# [Download (r1255)](https://gitlab.com/-/project/69669518/uploads/06e19c7933e2567302d2552ed07df69d/steam_api.dll)
 
 # Installing
 1. Download the `steam_api.dll` file from the download button above.

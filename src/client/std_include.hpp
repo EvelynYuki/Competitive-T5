@@ -2,7 +2,7 @@
 
 // version information
 #define T5M_VERSION "r1255"
-#define T5M_DEBUGGING 0
+#define T5M_DEBUG 1
 
 // watermark strings
 #define T5M_WATERMARK_SHORT "T5-Mod"

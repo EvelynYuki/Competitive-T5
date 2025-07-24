@@ -18,6 +18,20 @@ namespace game
 	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };
 	WEAK symbol<void __cdecl()> Sys_ShowConsole{ 0x586100 };
 
+	// VM
+	WEAK symbol<void(
+		game::scriptInstance_t inst,
+		unsigned int notifyListOwnerId,
+		unsigned int stringValue,
+		game::VariableValue value
+	)> VM_Notify{ 0x8A87C0 };
+
+	// SL
+	WEAK symbol<const char*(
+		int stringValue,
+		int scriptInstance
+	)> SL_ConvertToString{ 0x687530 };
+
 	// CL
 	WEAK symbol<int(bool)> CL_PauseGame{ 0x62C2A0 };
 
@@ -25,7 +39,11 @@ namespace game
 	WEAK symbol<void __cdecl(int localClientNum, int state)> UI_Pause{ 0x4C2860 };
 
 	// Sounds
-	WEAK symbol<void __cdecl(const snd_alias_t* alias, const char* filename, int size)> SND_AliasGetFileName{ 0x5050A0 };
+	WEAK symbol<void __cdecl(
+		const snd_alias_t* alias,
+		const char* filename,
+		int size
+	)> SND_AliasGetFileName{ 0x5050A0 };
 
 	// Console
 	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
@@ -109,7 +127,7 @@ namespace game
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
-	WEAK symbol<byte> RoundChange{ 0x1a5695d };
+	WEAK symbol<byte> RoundChange{ 0x1A5695D };
 	WEAK symbol<const char*> g_fileName{ 0xC7934C };
 
 	// Font registering

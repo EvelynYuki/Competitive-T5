@@ -71,6 +71,7 @@ namespace console
 			snprintf(final_buffer, sizeof(final_buffer), "%s%s", color_code, buffer);
 			game::PrintToConsole(channel, final_buffer, 0);
 
+#if T5M_DEBUG >= 1
 			//
 			// external console printing
 			//
@@ -84,16 +85,16 @@ namespace console
 
 			switch (color)
 			{
-				case PrintColor::Yellow:
-					SetConsoleTextAttribute(console_handle, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
-					break;
-				
-				case PrintColor::Red:
-					SetConsoleTextAttribute(console_handle, FOREGROUND_RED | FOREGROUND_INTENSITY);
-					break;
-				
-				default:
-					break;
+			case PrintColor::Yellow:
+				SetConsoleTextAttribute(console_handle, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+				break;
+
+			case PrintColor::Red:
+				SetConsoleTextAttribute(console_handle, FOREGROUND_RED | FOREGROUND_INTENSITY);
+				break;
+
+			default:
+				break;
 			}
 
 			// print it out
@@ -101,6 +102,7 @@ namespace console
 
 			// restore original color
 			SetConsoleTextAttribute(console_handle, buffer_info.wAttributes);
+#endif
 		}
 
 		void hk_Com_Printf(int channel, const char* fmt, ...)
@@ -147,7 +149,7 @@ namespace console
 					{
 						memmove(buffer + 1, buffer, buffer_length + 1);
 						buffer[0] = '/'; // add the slash
-						game::g_consoleField->cursor++;
+						game::g_consoleField->cursor++; // move the cursor position up
 					}
 				}
 			}
@@ -155,12 +157,8 @@ namespace console
 			// call the original
 			o_Console_Key(localClientNum, key);
 		}
-	}
 
-	class component final : public client_component
-	{
-	public:
-		void pre_load() override
+		void patch_console()
 		{
 			// fix "/" requirement to run console commands
 			// does remove the chat messages from console though
@@ -193,6 +191,18 @@ namespace console
 			utils::memory::patch_nop(0x570130, 10); // CL_MapLoading
 			utils::memory::patch_nop(0x51B0BD, 5);  // CL_InitCGame
 			utils::memory::patch_nop(0x445AA1, 5);  // CL_ParseGamestate
+		}
+
+		void patch_printing()
+		{
+			// redirect printing to external console
+			// also fixes potential va_end leak
+			Detours::X86::DetourFunction(0x43BF30,
+				reinterpret_cast<uintptr_t>(hk_Com_Printf));
+			Detours::X86::DetourFunction(0x51CE50,
+				reinterpret_cast<uintptr_t>(hk_Com_PrintWarning));
+			Detours::X86::DetourFunction(0x5DFC40,
+				reinterpret_cast<uintptr_t>(hk_Com_PrintError));
 
 			// remove spam due to disconnecting from activision
 			utils::memory::patch_call(0x887575,
@@ -204,17 +214,7 @@ namespace console
 			utils::memory::patch_call(0x659EDC,
 				reinterpret_cast<unsigned int>(null_call)); // "Live_UpdateUiPopup: %s\n"
 
-#if T5M_DEBUGGING == 1
-
-			// redirect printing to external console
-			// also fixes potential va_end leak
-			Detours::X86::DetourFunction(0x43BF30,
-				reinterpret_cast<uintptr_t>(hk_Com_Printf));
-			Detours::X86::DetourFunction(0x51CE50,
-				reinterpret_cast<uintptr_t>(hk_Com_PrintWarning));
-			Detours::X86::DetourFunction(0x5DFC40,
-				reinterpret_cast<uintptr_t>(hk_Com_PrintError));
-
+#if T5M_DEBUG >= 1
 			// get rid of the annoying "could not load ..." printing
 			utils::memory::patch_call(0x7a2e9b,
 				reinterpret_cast<unsigned int>(null_call));
@@ -226,6 +226,7 @@ namespace console
 				reinterpret_cast<unsigned int>(null_call));
 			utils::memory::patch_call(0x7a499b,
 				reinterpret_cast<unsigned int>(null_call));
+#endif
 
 			// stop printing of script paths when loading a zone
 			utils::memory::patch_call(0x4775e7,
@@ -235,6 +236,7 @@ namespace console
 			utils::memory::patch_call(0x5efd7d,
 				reinterpret_cast<unsigned int>(null_call));
 
+#if T5M_DEBUG >= 1
 			// stop printing of ai path finding failures
 			utils::memory::patch_call(0x7bb4d0,
 				reinterpret_cast<unsigned int>(null_call));
@@ -244,10 +246,22 @@ namespace console
 				reinterpret_cast<unsigned int>(null_call));
 #endif
 		}
+	}
+
+	class component final : public client_component
+	{
+	public:
+		void pre_load() override
+		{
+			patch_console();
+			patch_printing();
+		}
 
 		void post_load() override
 		{
-			//game::Cmd_RemoveCommand("loadzone");
+#if T5M_DEBUG == 0
+			game::Cmd_RemoveCommand("loadzone");
+#endif
 		}
 	};
 }

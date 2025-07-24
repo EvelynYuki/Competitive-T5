@@ -22,7 +22,11 @@ namespace event_monitor
             // now do our own logic
             if (stringValue)
             {
-                const char* event_name = game::SL_ConvertToString(stringValue, 0);
+                // convert the string
+                const char* event_name = game::SL_ConvertToString(
+                    stringValue,
+                    game::scriptInstance_t::SCRIPTINSTANCE_SERVER
+                );
                 game::Com_Printf(1, "Event processed: \"%s\"\n", event_name);
             }
         }

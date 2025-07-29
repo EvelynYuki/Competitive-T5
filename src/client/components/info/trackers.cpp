@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include "loader/component_loader.hpp"
-#include "sound_monitor.hpp"
+#include "components/monitors/sound_monitor.hpp"
 
 namespace ingame_trackers
 {

@@ -2,8 +2,9 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
-#include "sound_monitor.hpp"
-#include "game_monitor.hpp"
+#include "components/monitors/sound_monitor.hpp"
+#include "components/monitors/game_monitor.hpp"
+
 #include <utils/string.hpp>
 #include <atomic>
 #include <thread>

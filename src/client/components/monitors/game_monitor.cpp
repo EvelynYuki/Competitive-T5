@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include "loader/component_loader.hpp"
-#include "scheduler.hpp"
+#include "components/scheduler.hpp"
 #include "game_monitor.hpp"
 #include "sound_monitor.hpp"
 
@@ -53,6 +53,17 @@ namespace game_monitor
 				round_number++;
 			});
 		}
+
+		void(__cdecl* o_SV_SpawnServer)(
+			const char* server, int mapIsPreloaded, int savegame
+		);
+		void hk_SV_SpawnServer(
+			const char* server, int mapIsPreloaded, int savegame
+		)
+		{
+			component_loader::on_map_load();
+			o_SV_SpawnServer(server, mapIsPreloaded, savegame);
+		}
 	}
 
 	class component final : public client_component
@@ -60,6 +71,11 @@ namespace game_monitor
 	public:
 		void pre_load() override
 		{
+			// hook for when a map is loaded
+			o_SV_SpawnServer = reinterpret_cast<decltype(o_SV_SpawnServer)>(
+				Detours::X86::DetourFunction(0x50F030, (uintptr_t)&hk_SV_SpawnServer)
+			);
+
 			scheduler::loop(check_for_restarts, scheduler::async);
 			add_round_listeners();
 		}

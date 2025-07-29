@@ -2,6 +2,7 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
+
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
 
@@ -276,7 +277,7 @@ namespace dvars
 			// when mapname is updated notify all components
 			if (utils::string::compare(dvar_name, "mapname"))
 			{
-				component_loader::level_load(value.string);
+				component_loader::on_map_load(value.string);
 			}
 
 			// prevent fov resetting via gsc

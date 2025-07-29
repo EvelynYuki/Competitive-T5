@@ -3,9 +3,9 @@
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
 #include "checksums.hpp"
+
 #include <utils/string.hpp>
 
-// splice prevention
 namespace game_identifier
 {
 	std::string unique_id = "";

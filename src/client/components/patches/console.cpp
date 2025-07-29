@@ -2,6 +2,7 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
+
 #include <utils/memory.hpp>
 #include <utils/hook.hpp>
 

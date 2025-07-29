@@ -27,7 +27,10 @@ namespace event_monitor
                     stringValue,
                     game::scriptInstance_t::SCRIPTINSTANCE_SERVER
                 );
-                game::Com_Printf(1, "Event processed: \"%s\"\n", event_name);
+                if (event_name)
+                {
+                    game::Com_Printf(1, "Event processed: \"%s\"\n", event_name);
+                }
             }
         }
     }
@@ -38,12 +41,14 @@ namespace event_monitor
         void pre_load() override
         {
             // Scr_NotifyNum_Internal
+#if T5M_DEBUG == 3
             utils::memory::patch_call(0x41D2E4,
                 reinterpret_cast<unsigned int>(hk_VM_Notify));
 
             // VM_Execute
             utils::memory::patch_call(0x8AB797,
                 reinterpret_cast<unsigned int>(hk_VM_Notify));
+#endif
         }
     };
 }

@@ -12,7 +12,8 @@ namespace component_loader
 	bool pre_load();
 	void pre_destroy();
 	void level_restart();
-	void level_load(const char* map_name);
+	void on_map_load();
+	void on_map_load(const char* map_name);
 
 	[[noreturn]] void trigger_premature_shutdown();
 

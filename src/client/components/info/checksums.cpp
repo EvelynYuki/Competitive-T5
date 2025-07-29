@@ -2,10 +2,10 @@
 
 #include "checksums.hpp"
 #include "loader/component_loader.hpp"
+
 #include <utils/string.hpp>
 #include <utils/hash.hpp>
 
-// patch prevention
 namespace checksums
 {
 	std::string checksums_list = "";
@@ -53,13 +53,6 @@ namespace checksums
 			overall_checksum = utils::hash::hash_string(checksums_list);
 		}
 
-		void(__cdecl* o_SV_SpawnServer)(const char* server, int mapIsPreloaded, int savegame);
-		void hk_SV_SpawnServer(const char* server, int mapIsPreloaded, int savegame)
-		{
-			reset_checksum();
-			o_SV_SpawnServer(server, mapIsPreloaded, savegame);
-		}
-
 		void(__cdecl* o_Load_XAssetListCustom)();
 		void hk_Load_XAssetListCustom()
 		{
@@ -77,11 +70,11 @@ namespace checksums
 			o_Load_XAssetListCustom = reinterpret_cast<decltype(o_Load_XAssetListCustom)>(
 				Detours::X86::DetourFunction(0x7A25C0, (uintptr_t)&hk_Load_XAssetListCustom)
 			);
+		}
 
-			// hook for when a map is loaded
-			o_SV_SpawnServer = reinterpret_cast<decltype(o_SV_SpawnServer)>(
-				Detours::X86::DetourFunction(0x50F030, (uintptr_t)&hk_SV_SpawnServer)
-			);
+		void on_map_load() override
+		{
+			reset_checksum();
 		}
 	};
 }

@@ -2,6 +2,7 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
+
 #include <utils/string.hpp>
 
 #define COMPONENT_WIDTH 200.0f

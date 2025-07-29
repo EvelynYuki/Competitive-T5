@@ -903,6 +903,8 @@ VANILLA_DVAR(cg_drawFPSLabels, 0x2ff6840);
 VANILLA_DVAR(player_backSpeedScale, 0xbcd0dc);
 VANILLA_DVAR(player_strafeSpeedScale, 0xbcd1bc);
 VANILLA_DVAR(cg_debugInfoCornerOffset, 0x2ff6850);
+VANILLA_DVAR(zombietron, 0x0247FDE8);
+VANILLA_DVAR(zombiemode, 0x0243FDD4);
 
 VANILLA_FONT(smallDevFont, 0x2FF55F8);
 VANILLA_FONT(bigDevFont, 0x2FF55FC);

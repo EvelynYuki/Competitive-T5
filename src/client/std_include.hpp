@@ -2,7 +2,7 @@
 
 // version information
 #define T5M_VERSION "r1255"
-#define T5M_DEBUG 1
+#define T5M_DEBUG 0
 
 // watermark strings
 #define T5M_WATERMARK_SHORT "T5-Mod"
@@ -47,6 +47,7 @@
 #include <intrin.h>
 #include <cstddef>
 #include <functional>
+#include <chrono>
 #include <mutex>
 #include <fstream>
 #include <type_traits>
@@ -55,6 +56,8 @@
 #include <random>
 #include <array>
 #include <unordered_set>
+
+using namespace std::chrono_literals;
 
 // t5m
 #include "game/structs.hpp"

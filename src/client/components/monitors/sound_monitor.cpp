@@ -2,7 +2,8 @@
 
 #include "loader/component_loader.hpp"
 #include "sound_monitor.hpp"
-#include "vox_muting.hpp"
+#include "components/patches/vox_muting.hpp"
+
 #include <utils/string.hpp>
 
 namespace sound_monitor

@@ -41,7 +41,11 @@ struct generic_component
 	{
 	}
 
-	virtual void level_load(const char* map_name)
+	virtual void on_map_load()
+	{
+	}
+
+	virtual void on_map_load(const char* map_name)
 	{
 	}
 

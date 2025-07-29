@@ -2,9 +2,9 @@
 
 #include "loader/component_loader.hpp"
 #include "components/scheduler.hpp"
+
 #include <utils/string.hpp>
 
-// game timer
 namespace game_timer
 {
     namespace

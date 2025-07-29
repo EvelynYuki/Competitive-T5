@@ -170,13 +170,28 @@ namespace component_loader
 		}
 	}
 
-	void level_load(const char* map_name)
+	void on_map_load()
 	{
 		try
 		{
 			for (const auto& component : get_components())
 			{
-				component->level_load(map_name);
+				component->on_map_load();
+			}
+		}
+		catch (const std::exception& e)
+		{
+			SHOW_ERROR(e.what());
+		}
+	}
+
+	void on_map_load(const char* map_name)
+	{
+		try
+		{
+			for (const auto& component : get_components())
+			{
+				component->on_map_load(map_name);
 			}
 		}
 		catch (const std::exception& e)

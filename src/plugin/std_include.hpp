@@ -1,16 +1,12 @@
 #pragma once
 
 // version information
-#define T5M_VERSION "r1255"
+#define T5M_VERSION "1.0"
 #define T5M_DEBUG 0
 
 // watermark strings
 #define T5M_WATERMARK_SHORT "T5-Mod"
 #define T5M_WATERMARK_FULL T5M_WATERMARK_SHORT " " T5M_VERSION
-
-#define T5M_CONSOLE_TITLE T5M_WATERMARK_SHORT " Console"
-#define T5M_WINDOW_TITLE "Call of Duty: Black Ops (T5-Mod)"
-#define T5M_CONSOLE_PREFIX "^2" T5M_VERSION "^3"
 
 #define WIN32_LEAN_AND_MEAN
 

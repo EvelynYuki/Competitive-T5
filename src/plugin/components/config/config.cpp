@@ -4,6 +4,7 @@
 #include <components/scheduler.hpp>
 #include <components/config/dvars.hpp>
 #include <plugin.hpp>
+#include <components/config/config_window.hpp>
 
 #include <utils/string.hpp>
 
@@ -20,13 +21,15 @@ namespace config
 				return;
 			}
 
-			t5m::pluto()->logging()->info("Opening config window.");
+			t5m::pluto()->logging()->info("Showing config window.");
+			config_window::show();
 		}
     }
 
 	void init_config()
 	{
 		t5m::pluto()->logging()->info("Initializing config.");
+		std::thread{ config_window::init }.detach();
 
 		// set the values of each based on the dvars
 

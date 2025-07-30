@@ -36,6 +36,7 @@
 #include <random>
 #include <array>
 #include <unordered_set>
+#include <condition_variable>
 
 // t5m
 #include <plutonium_sdk.hpp>

@@ -87,7 +87,7 @@ namespace ingame_trackers
 
 		void draw_info()
 		{
-			float x = 115;
+			//float x = 115;
 			float y = 35;
 
 			// box error tracker

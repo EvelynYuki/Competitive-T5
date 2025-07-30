@@ -72,12 +72,11 @@ namespace utils
 
 		static allocator* get_allocator();
 
-		static bool patch_nop(DWORD address, size_t num_bytes);
-		static bool patch_call(DWORD address, DWORD fn_to_call);
-		static bool patch_jump(DWORD address, DWORD destination);
-		static bool patch_bytes(DWORD address, const char* const bytes, size_t bytes_len);
+		static bool patch_nop(uintptr_t address, size_t num_bytes);
+		static bool patch_call(uintptr_t address, uintptr_t fn_to_call);
+		static bool patch_jump(uintptr_t address, uintptr_t destination);
+		static bool patch_bytes(uintptr_t address, const void* bytes, size_t bytes_len);
 		static bool patch_string(DWORD address, const char* str);
-		static bool patch_push(ULONG_PTR instr, PBYTE dest);
 
 	private:
 		static allocator mem_allocator_;

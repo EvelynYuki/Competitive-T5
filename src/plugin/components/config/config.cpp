@@ -2,70 +2,47 @@
 
 #include <loader/component_loader.hpp>
 #include <components/scheduler.hpp>
-
+#include <components/config/dvars.hpp>
 #include <plugin.hpp>
+
 #include <utils/string.hpp>
 
 namespace config
 {
+	bool config_initialized = false;
+
 	namespace
 	{
-		bool showing_config = false;
-		bool config_initialized = false;
-
-		void toggle_overlay()
+		void show_config_window(int client_num)
 		{
-			t5m::pluto()->logging()->info("Toggling config window.\n");
-
-			// auto pause the game to prevent any issues
-			// also avoid pausing in the main menu
-			if (const bool frontend = utils::string::compare(game::GetDvarString("mapname"), "frontend");
-				game::GetDvarInt("cl_paused") == 0 && !frontend)
-			{
-				game::Cbuf_AddText(0, "pause");
-			}
-		}
-
-		bool key_pressed = false;
-		bool last_show_state = false;
-        void check_toggle_key()
-		{
-			// prevent showing config too early
 			if (!config_initialized)
 			{
 				return;
 			}
 
-			// write the config if closing
-			if (last_show_state != showing_config)
-			{
-				last_show_state = showing_config;
-
-				if (!showing_config)
-				{
-					game::Cbuf_AddText(0, "writeconfig config.cfg");
-				}
-			}
-
-			if (!key_pressed && GetAsyncKeyState(VK_F9) & 1)
-			{
-				toggle_overlay();
-				key_pressed = true;
-			}
-			else if (!(GetAsyncKeyState(VK_F9) & 1))
-			{
-				key_pressed = false;
-			}
-        }
+			t5m::pluto()->logging()->info("Opening config window.");
+		}
     }
+
+	void init_config()
+	{
+		t5m::pluto()->logging()->info("Initializing config.");
+
+		// set the values of each based on the dvars
+
+		config_initialized = true;
+	}
 
     class component final : public client_component
     {
     public:
         void on_startup() override
         {
-			// opening menu via F9 key
-			t5m::scheduler::loop(check_toggle_key, t5m::scheduler::async);
+			// type "t5m" in the console
+			t5m::pluto()->client_command()->register_client_command(
+				"t5m",
+				show_config_window
+			);
         }
     };
 }

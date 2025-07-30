@@ -2,6 +2,7 @@
 
 #include <loader/component_loader.hpp>
 #include <components/scheduler.hpp>
+#include <components/config/config.hpp>
 #include <plugin.hpp>
 
 #include <utils/memory.hpp>
@@ -85,8 +86,6 @@ namespace dvars
 	{
 		void register_timer_dvars()
 		{
-			t5m::pluto()->logging()->info("Registering timer dvars.\n");
-
 			game_timer.register_all("cg_gameTimer", "game timer", 55);
 			round_timer.register_all("cg_roundTimer", "round timer", 80);
 
@@ -99,7 +98,7 @@ namespace dvars
 
 		void register_feature_dvars()
 		{
-			t5m::pluto()->logging()->info("Registering feature dvars.\n");
+			t5m::pluto()->logging()->info("Registering feature dvars.");
 
 			game::RegisterDvarInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE, "Reverse the labels of T5-Mod trackers.");
 			game::RegisterDvarInt("cg_drawBoxError", 1, 0, 1, DVAR_ARCHIVE, "Draw the box error tracker.");
@@ -186,6 +185,7 @@ namespace dvars
 				{
 					register_feature_dvars();
 					register_timer_dvars();
+					config::init_config(); // init config after this then
 				});
 
 			// stuff that needs to be constantly updated

@@ -167,11 +167,28 @@ namespace dvars
 			}
 		}
 
+		void set_plutonium_dvars()
+		{
+			game::dvar_s* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
+			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+
+			if (flashScriptHashes)
+			{
+				flashScriptHashes->current.integer = 1;
+			}
+
+			if (drawIdentifier)
+			{
+				drawIdentifier->current.enabled = true;
+			}
+		}
+
 		void dvar_update_thread()
 		{
 			set_fixed_backspeed();
 			set_norandom_char();
 			set_mule_kick();
+			set_plutonium_dvars(); // anticheat
 		}
 	}
 

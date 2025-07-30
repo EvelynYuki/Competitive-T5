@@ -1,26 +1,23 @@
 #include <std_include.hpp>
 
-#include <plutonium_sdk.hpp>
+#include <plugin.hpp>
 #include <loader/component_loader.hpp>
 #include <utils/finally.hpp>
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
 
-using namespace plutonium::sdk::interfaces;
-using namespace plutonium::sdk::types;
-
 plutonium::sdk::iinterface* plutonium_ = nullptr;
+
+namespace t5m
+{
+	plutonium::sdk::iinterface* pluto()
+	{
+		return plutonium_;
+	}
+}
 
 namespace
 {
-    void waittil_frontend_load()
-    {
-        while (game::GetDvarInt("introscreen") == 0)
-        {
-            Sleep(10);
-        }
-    }
-
 	void init()
 	{
 		try
@@ -30,31 +27,36 @@ namespace
 			// do not load on multiplayer
 			if (is_mp)
 			{
+				plutonium_->logging()->info("This plugin is not supported on Multiplayer!");
 				return;
 			}
 
 			// activate components
 			if (!component_loader::activate())
 			{
-				throw std::runtime_error("T5-Mod: Failed to activate.");
+				plutonium_->logging()->info("Components activation failed.");
+				return;
 			}
 
-			// load any components that can do stuff
-			// before the game is fully loaded
-			if (!component_loader::pre_load())
+			if (!component_loader::on_startup())
 			{
-				throw std::runtime_error("T5-Mod: Pre load failed.");
+				plutonium_->logging()->info("Components startup failed.");
 			}
 
-			// wait til intro cutscene complete
-			waittil_frontend_load();
+			// setup game callbacks
+			plutonium_->callbacks()->on_game_init(
+				[]([[maybe_unused]] int level_time, [[maybe_unused]] int restart)
+				{
+					component_loader::on_map_init();
+				}
+			);
 
-			// load any components that need to wait
-			// until after the game is fully loaded
-			if (!component_loader::post_load())
-			{
-				throw std::runtime_error("T5-Mod: Post load failed.");
-			}
+			plutonium_->callbacks()->on_game_shutdown(
+				[]([[maybe_unused]] int freeing_scripts)
+				{
+					component_loader::on_map_shutdown();
+				}
+			);
 		}
 		catch (std::exception& e)
 		{
@@ -69,43 +71,44 @@ std::unique_ptr<plutonium::sdk::plugin> plugin_;
 class plugin_impl final : public plutonium::sdk::plugin
 {
 public:
-    const char* plugin_name() override
-    {
-        return "T5-Mod";
-    }
+	const char* plugin_name() override
+	{
+		return T5M_NAME;
+	}
 
-    bool is_game_supported(const plutonium::sdk::game game) override
-    {
-        return game == plutonium::sdk::game::t5;
-    }
+	bool is_game_supported(const plutonium::sdk::game game) override
+	{
+		return game == plutonium::sdk::game::t5;
+	}
 
-    void on_startup(
-        plutonium::sdk::iinterface* interface_ptr,
-        [[maybe_unused]] plutonium::sdk::game game
-    ) override
-    {
-        plutonium_ = interface_ptr;
+	void on_startup(
+		plutonium::sdk::iinterface* interface_ptr,
+		[[maybe_unused]] plutonium::sdk::game game
+	) override
+	{
+		plutonium_ = interface_ptr;
 
-        // startup
-        plutonium_->logging()->info(
-            "***************************\n"
-            T5M_WATERMARK_FULL"\n"
-            "Build Date: " __DATE__"\n"
-            "***************************\n"
-        );
-    }
+		// startup
+		plutonium_->logging()->info(
+			"Version " T5M_VERSION ", Build Date: " __DATE__"\n"
+		);
 
-    void on_shutdown() override
-    {
-    }
+		// init t5m
+		std::thread{ init }.detach();
+	}
+
+	void on_shutdown() override
+	{
+		component_loader::on_shutdown();
+	}
 };
 
 PLUTONIUM_API plutonium::sdk::plugin* on_initialize()
 {
-    return (plugin_ = std::make_unique<plugin_impl>()).get();
+	return (plugin_ = std::make_unique<plugin_impl>()).get();
 }
 
 BOOL APIENTRY DllMain(HMODULE, DWORD, LPVOID)
 {
-    return TRUE;
+	return TRUE;
 }

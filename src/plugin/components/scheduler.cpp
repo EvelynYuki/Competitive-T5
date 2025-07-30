@@ -1,12 +1,12 @@
 #include <std_include.hpp>
 
-#include "loader/component_loader.hpp"
-#include "scheduler.hpp"
+#include <loader/component_loader.hpp>
+#include <components/scheduler.hpp>
 #include <utils/hook.hpp>
 #include <utils/concurrency.hpp>
 #include <utils/thread.hpp>
 
-namespace scheduler
+namespace temp_scheduler
 {
 	namespace
 	{
@@ -142,7 +142,7 @@ namespace scheduler
 
 	struct component final : generic_component
 	{
-		void post_load() override
+		void on_startup() override
 		{
 			async_thread = utils::thread::create_named_thread("Async Scheduler", []
 			{
@@ -152,10 +152,7 @@ namespace scheduler
 					std::this_thread::sleep_for(std::chrono::milliseconds(10));
 				}
 			});
-		}
 
-		void pre_load() override
-		{
 			// SND_EndFrame
 			r_end_frame_hook.create(0x55C2E0, r_end_frame_stub);
 
@@ -163,7 +160,7 @@ namespace scheduler
 			main_frame_hook.create(0x82C850, main_frame_stub);
 		}
 
-		void pre_destroy() override
+		void on_shutdown() override
 		{
 			kill = true;
 			if (async_thread.joinable())
@@ -174,4 +171,4 @@ namespace scheduler
 	};
 }
 
-REGISTER_COMPONENT(scheduler::component)
+REGISTER_COMPONENT(temp_scheduler::component)

@@ -1,6 +1,6 @@
 #include <std_include.hpp>
 
-#include "game.hpp"
+#include <game/game.hpp>
 
 #include <utils/string.hpp>
 #include <utils/flags.hpp>

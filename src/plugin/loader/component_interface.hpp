@@ -25,27 +25,19 @@ struct generic_component
 
 	virtual ~generic_component() = default;
 
-	virtual void post_load()
+	virtual void on_startup()
 	{
 	}
 
-	virtual void pre_load()
+	virtual void on_shutdown()
 	{
 	}
 
-	virtual void pre_destroy()
+	virtual void on_map_init()
 	{
 	}
 
-	virtual void level_restart()
-	{
-	}
-
-	virtual void on_map_load()
-	{
-	}
-
-	virtual void on_map_load(const char* map_name)
+	virtual void on_map_shutdown()
 	{
 	}
 

@@ -127,7 +127,6 @@ namespace game
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
-	WEAK symbol<byte> RoundChange{ 0x1A5695D };
 	WEAK symbol<const char*> g_fileName{ 0xC7934C };
 
 	// Font registering
@@ -189,5 +188,6 @@ namespace game
 
 	WEAK symbol<float> G_AspectRatio{ 0x2EE752C };
 	WEAK symbol<int> RendererStarted{ 0x2B10C98 };
+	WEAK symbol<const char*> G_WindowTitle{ 0x9D839C };
 
 } // game

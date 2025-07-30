@@ -1,6 +1,6 @@
 #include <std_include.hpp>
 
-#include "component_loader.hpp"
+#include <loader/component_loader.hpp>
 #include <utils/nt.hpp>
 
 namespace component_loader
@@ -16,7 +16,7 @@ namespace component_loader
 			static component_vector_container components(new component_vector,
 			                                             [](const component_vector* vec)
 			                                             {
-				                                             pre_destroy();
+				                                             on_shutdown();
 				                                             delete vec;
 			                                             });
 
@@ -79,7 +79,7 @@ namespace component_loader
 		return res;
 	}
 
-	bool post_load()
+	bool on_startup()
 	{
 		static auto res = []
 		{
@@ -87,7 +87,7 @@ namespace component_loader
 			{
 				for (const auto& component : get_components())
 				{
-					component->post_load();
+					component->on_startup();
 				}
 			}
 			catch (premature_shutdown_trigger&)
@@ -106,30 +106,7 @@ namespace component_loader
 		return res;
 	}
 
-	bool pre_load()
-	{
-		static auto res = []
-		{
-			try
-			{
-				for (const auto& component : get_components())
-				{
-					component->pre_load();
-				}
-			}
-			catch (const std::exception& e)
-			{
-				SHOW_ERROR(e.what());
-				return false;
-			}
-
-			return true;
-		}();
-
-		return res;
-	}
-
-	void pre_destroy()
+	void on_shutdown()
 	{
 		static auto res = []
 			{
@@ -137,7 +114,7 @@ namespace component_loader
 				{
 					for (const auto& component : get_components())
 					{
-						component->pre_destroy();
+						component->on_shutdown();
 					}
 				}
 				catch (const std::exception& e)
@@ -155,13 +132,13 @@ namespace component_loader
 		}
 	}
 
-	void level_restart()
+	void on_map_init()
 	{
 		try
 		{
 			for (const auto& component : get_components())
 			{
-				component->level_restart();
+				component->on_map_init();
 			}
 		}
 		catch (const std::exception& e)
@@ -170,28 +147,13 @@ namespace component_loader
 		}
 	}
 
-	void on_map_load()
+	void on_map_shutdown()
 	{
 		try
 		{
 			for (const auto& component : get_components())
 			{
-				component->on_map_load();
-			}
-		}
-		catch (const std::exception& e)
-		{
-			SHOW_ERROR(e.what());
-		}
-	}
-
-	void on_map_load(const char* map_name)
-	{
-		try
-		{
-			for (const auto& component : get_components())
-			{
-				component->on_map_load(map_name);
+				component->on_map_shutdown();
 			}
 		}
 		catch (const std::exception& e)

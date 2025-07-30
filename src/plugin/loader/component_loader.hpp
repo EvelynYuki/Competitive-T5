@@ -1,5 +1,6 @@
 #pragma once
-#include "component_interface.hpp"
+
+#include <loader/component_interface.hpp>
 
 namespace component_loader
 {
@@ -8,12 +9,10 @@ namespace component_loader
 	void register_component(registration_functor functor, component_type type);
 
 	bool activate();
-	bool post_load();
-	bool pre_load();
-	void pre_destroy();
-	void level_restart();
-	void on_map_load();
-	void on_map_load(const char* map_name);
+	bool on_startup();
+	void on_shutdown();
+	void on_map_init();
+	void on_map_shutdown();
 
 	[[noreturn]] void trigger_premature_shutdown();
 

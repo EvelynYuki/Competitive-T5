@@ -1,0 +1,153 @@
+#include <std_include.hpp>
+
+#include <loader/component_loader.hpp>
+#include <components/monitors/sound_monitor.hpp>
+
+namespace ingame_trackers
+{
+	namespace
+	{
+		int drops_grabbed = 0;
+		int max_velocity_reached = 0;
+
+		void add_drop_listeners()
+		{
+			// on round starts, just clear the list automatically
+			sound_monitor::add_listener("mus_zombie_round_start", []
+			{
+				drops_grabbed = 0;
+			});
+
+			// drops picked up
+			sound_monitor::add_listener("zmb_powerup_grabbed", []
+			{
+				drops_grabbed++;
+			});
+		}
+
+		float draw_gspawn(float y)
+		{
+			static char buffer[64];
+			const int num_entities = game::get_num_ents();
+
+			// max is 1024
+			snprintf(buffer, sizeof(buffer), "%d/1024", num_entities);
+			y += game::draw_corner_text(y, game::label_text(buffer, "gspawn"));
+
+			return y;
+		}
+
+		// todo: fix incrementing with non claymores
+		float draw_claymores(float y)
+		{
+			static char buffer[32];
+			const int clays = game::get_claymore_count();
+
+			snprintf(buffer, sizeof(buffer), "%d", clays);
+			y += game::draw_corner_text(y, game::label_text(buffer, "claymores"));
+
+			return y;
+		}
+
+		float draw_frame_time(const float y)
+		{
+			const char* time_remaining = game::get_blackscreen_estimate();
+			return game::draw_corner_text(y, game::label_text(time_remaining, "black screen")) + y;
+		}
+
+		float draw_box_error(float y)
+		{
+			static char vars_text[32];
+			static char hits_text[32];
+
+			const int free_vars = game::get_free_variables();
+			const int used_vars = VAR_MAX - free_vars;
+			const int box_hits_left = static_cast<int>(free_vars / 9.25);
+
+			// current variables
+			snprintf(vars_text, sizeof(vars_text), "%d/%d", used_vars, VAR_MAX);
+			y += game::draw_corner_text(y, game::label_text(vars_text, "taken vars"));
+
+			// hits left estimate
+			snprintf(hits_text, sizeof(hits_text), "%d", box_hits_left);
+			y += game::draw_corner_text(y, game::label_text(hits_text, "box hits left"));
+
+			return y;
+		}
+
+		float draw_reset(const float y)
+		{
+			return game::draw_corner_text(y,
+				game::label_text(game::get_reset_estimate(), "time til reset")) + y;
+		}
+
+		float draw_drops_grabbed(const float y)
+		{
+			static char drops[32];
+			snprintf(drops, sizeof(drops), "%d", drops_grabbed);
+			return game::draw_corner_text(y, game::label_text(drops, "drops grabbed")) + y;
+		}
+
+		float draw_velocity(const float y)
+		{
+			const float velo_raw = *reinterpret_cast<float*>(0x1A53900);
+			const int velo_whole = static_cast<int>(velo_raw);
+
+			if (velo_whole > max_velocity_reached)
+			{
+				max_velocity_reached = velo_whole;
+			}
+
+			static char velocity[512];
+			snprintf(velocity, sizeof(velocity), "%d/%d", velo_whole, max_velocity_reached);
+			return game::draw_corner_text(y, game::label_text(velocity, "velocity")) + y;
+		}
+
+		void hk_CG_DrawUpperRightDebugInfo()
+		{
+			const game::ScreenPlacement* scrPlace = reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
+			game::meminfo_t meminfo;
+			float y = cg_debugInfoCornerOffset->current.vector[1];
+
+			// box error tracker
+			if (game::GetDvarInt("cg_drawBoxError") == 1)
+			{
+				y = draw_box_error(y);
+			}
+
+			// drops grabbed tracker
+			if (game::GetDvarInt("cg_drawDropsGrabbed") == 1)
+			{
+				y = draw_drops_grabbed(y);
+			}
+
+			// claymore/betties counter
+			if (game::GetDvarInt("cg_drawClaymores") == 1)
+			{
+				y = draw_claymores(y);
+			}
+
+			// velocity value
+			if (game::GetDvarInt("cg_drawVelocity") == 1)
+			{
+				y = draw_velocity(y);
+			}
+		}
+	}
+
+	class component final : public client_component
+	{
+	public:
+		void on_startup() override
+		{
+			add_drop_listeners();
+		}
+
+		void on_map_init() override
+		{
+			max_velocity_reached = 0;
+		}
+	};
+}
+
+REGISTER_COMPONENT(ingame_trackers::component)

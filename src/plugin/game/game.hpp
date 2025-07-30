@@ -72,4 +72,4 @@ namespace game
 	void set_mouse_control(bool state);
 }
 
-#include "symbols.hpp"
+#include <game/symbols.hpp>

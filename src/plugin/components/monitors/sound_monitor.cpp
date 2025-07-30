@@ -1,10 +1,11 @@
 #include <std_include.hpp>
 
-#include "loader/component_loader.hpp"
-#include "sound_monitor.hpp"
-#include "components/patches/vox_muting.hpp"
+#include <loader/component_loader.hpp>
+#include <components/monitors/sound_monitor.hpp>
+#include <components/misc/vox_muting.hpp>
 
 #include <utils/string.hpp>
+#include <utils/hook.hpp>
 
 namespace sound_monitor
 {
@@ -12,6 +13,7 @@ namespace sound_monitor
     {
         std::unordered_map<std::string, std::vector<std::function<void()>>> sound_listeners;
         std::mutex listener_mutex;
+        utils::hook::detour sd_start_alias_hook;
 
         // get all functions assigned to the value of sound_name and call them
         void process_sound(const char* sound_name)
@@ -32,8 +34,7 @@ namespace sound_monitor
             }
         }
 
-        int(__cdecl* o_SD_StartAlias)(game::SndStartAliasInfo* startAliasInfo, LONG voice);
-        int hk_SD_StartAlias(game::SndStartAliasInfo* startAliasInfo, LONG voice)
+        int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, LONG voice)
         {
             // get the sound alias and run it through our listeners
             const char* sound_alias = startAliasInfo->alias->name;
@@ -58,7 +59,7 @@ namespace sound_monitor
             }
 #endif
 
-            return o_SD_StartAlias(startAliasInfo, voice);
+            return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);
         }
     }
 
@@ -71,12 +72,9 @@ namespace sound_monitor
     class component final : public client_component
     {
     public:
-        void pre_load() override
+        void on_startup() override
         {
-            // hook function that plays sounds
-            o_SD_StartAlias = reinterpret_cast<decltype(o_SD_StartAlias)>(
-                Detours::X86::DetourFunction(0x5642B0, reinterpret_cast<uintptr_t>(hk_SD_StartAlias))
-            );
+            sd_start_alias_hook.create(0x5642B0, sd_start_alias_stub);
         }
     };
 }

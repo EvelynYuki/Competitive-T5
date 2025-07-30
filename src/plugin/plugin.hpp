@@ -1,3 +1,5 @@
 #pragma once
 
-extern plutonium::sdk::iinterface* plutonium;
+namespace t5m {
+	plutonium::sdk::iinterface* pluto();
+}

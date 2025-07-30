@@ -74,6 +74,10 @@ project "plugin"
 
     dependencies.imports()
 
+    postbuildcommands {
+        'move /Y "$(ProjectDir)\\bin\\Release\\t5-mod.dll" "%LocalAppData%\\Plutonium\\plugins"'
+    }
+
 project "common"
     kind "StaticLib"
     language "C++"

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace scheduler
+namespace temp_scheduler
 {
 	enum pipeline
 	{

@@ -30,7 +30,7 @@ namespace watermark
 		void on_startup() override
 		{
 #if T5M_DEBUG >= 1
-			temp_scheduler::loop(draw_watermark, temp_scheduler::renderer);
+			t5m::scheduler::loop(draw_watermark, t5m::scheduler::renderer);
 #endif
 		}
 	};

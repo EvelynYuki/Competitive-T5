@@ -6,7 +6,7 @@
 #include <utils/concurrency.hpp>
 #include <utils/thread.hpp>
 
-namespace temp_scheduler
+namespace t5m::scheduler
 {
 	namespace
 	{
@@ -171,4 +171,4 @@ namespace temp_scheduler
 	};
 }
 
-REGISTER_COMPONENT(temp_scheduler::component)
+REGISTER_COMPONENT(t5m::scheduler::component)

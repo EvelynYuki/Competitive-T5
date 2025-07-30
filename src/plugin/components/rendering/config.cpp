@@ -65,7 +65,7 @@ namespace config
         void on_startup() override
         {
 			// opening menu via F9 key
-			temp_scheduler::loop(check_toggle_key, temp_scheduler::async);
+			t5m::scheduler::loop(check_toggle_key, t5m::scheduler::async);
         }
     };
 }

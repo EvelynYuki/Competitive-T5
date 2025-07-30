@@ -306,10 +306,9 @@ namespace round_timer
 	public:
 		void on_startup() override
 		{
-			// draw the timer
-			temp_scheduler::loop(draw_round_timer, temp_scheduler::renderer);
-
-			temp_scheduler::loop(update_round_timer, temp_scheduler::main);
+			// start timer loops
+			t5m::scheduler::loop(draw_round_timer, t5m::scheduler::renderer);
+			t5m::scheduler::loop(update_round_timer, t5m::scheduler::main);
 
 			// round starts
 			sound_monitor::add_listener("mus_zombie_round_start", [] {

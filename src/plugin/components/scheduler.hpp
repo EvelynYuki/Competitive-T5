@@ -1,6 +1,6 @@
 #pragma once
 
-namespace temp_scheduler
+namespace t5m::scheduler
 {
 	enum pipeline
 	{

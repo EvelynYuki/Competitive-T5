@@ -204,7 +204,7 @@ namespace dvars
 			t5m::pluto()->callbacks()->on_after_dvar_init(register_custom_dvars);
 
 			// stuff that needs to be constantly updated
-			temp_scheduler::loop(dvar_update_thread, temp_scheduler::async);
+			t5m::scheduler::loop(dvar_update_thread, t5m::scheduler::async);
 		}
 	};
 }

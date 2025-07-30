@@ -113,7 +113,7 @@ namespace game_timer
 	public:
 		void on_startup() override
 		{
-			temp_scheduler::loop(draw_game_timer, temp_scheduler::renderer);
+            t5m::scheduler::loop(draw_game_timer, t5m::scheduler::renderer);
 		}
 	};
 }

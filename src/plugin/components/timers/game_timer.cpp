@@ -26,16 +26,18 @@ namespace game_timer
             }
 
             // get the position
+            const float x = static_cast<float>(dvar_x->current.integer);
+            const float y = static_cast<float>(dvar_y->current.integer);
+            
+            // get the scale
             const float scale_value = dvar_scale->current.value;
-            const float x = dvar_x->current.integer;
-            const float y = dvar_y->current.integer;
             const float scale = scale_value;
             const float ms_scale = 0.85f * scale_value;
 
             // get the color
-            const float r = game::GetDvarFloat("cg_gameTimerColorR");
-            const float g = game::GetDvarFloat("cg_gameTimerColorG");
-            const float b = game::GetDvarFloat("cg_gameTimerColorB");
+            const float r = static_cast<float>(game::GetDvarFloat("cg_gameTimerColorR"));
+            const float g = static_cast<float>(game::GetDvarFloat("cg_gameTimerColorG"));
+            const float b = static_cast<float>(game::GetDvarFloat("cg_gameTimerColorB"));
             const float color[4] = { r, g, b, 1.0f };
 
             // decide if we should draw a shadow
@@ -55,15 +57,19 @@ namespace game_timer
             const std::string game_time_ms = "." + game::level_time_ms_str();
 
             // calculate the positions since we will render the milliseconds separately
-            const int time_width = static_cast<int>(game::R_TextWidth(game_time.c_str(), INT_MAX, font) * scale);
-            int ms_width = static_cast<int>(game::R_TextWidth(game_time_ms.c_str(), INT_MAX, font) * ms_scale);
+            const int time_width = static_cast<int>(
+                game::R_TextWidth(game_time.c_str(), INT_MAX, font) * scale
+            );
+            int ms_width = static_cast<int>(
+                game::R_TextWidth(game_time_ms.c_str(), INT_MAX, font) * ms_scale
+            );
             
             if (game::GetDvarInt("cg_gameTimerMs") == 0)
             {
                 ms_width = 0;
             }
 
-            const float total_width = time_width + ms_width;
+            const int total_width = time_width + ms_width;
             const char* anchor = game::GetDvarString("cg_gameTimerAnchor");
             float draw_x = x;
 
@@ -80,14 +86,32 @@ namespace game_timer
             // draw game time
             if (shadow)
             {
-                game::R_AddCmdDrawText(game_time.c_str(), INT_MAX, font,
-                    draw_x + shadow_offset, y * scale + shadow_offset,
-                    scale, scale, 0.0, shadow_color, 0);
+                game::R_AddCmdDrawText(
+                    game_time.c_str(),
+                    INT_MAX,
+                    font,
+                    draw_x + shadow_offset,
+                    y * scale + shadow_offset,
+                    scale,
+                    scale,
+                    0.0,
+                    shadow_color,
+                    0
+                );
             }
 
-            game::R_AddCmdDrawText(game_time.c_str(), INT_MAX, font,
-                draw_x, y * scale,
-                scale, scale, 0.0, color, 0);
+            game::R_AddCmdDrawText(
+                game_time.c_str(),
+                INT_MAX,
+                font,
+                draw_x,
+                y * scale,
+                scale,
+                scale,
+                0.0,
+                color,
+                0
+            );
 
             // draw ms
             if (game::GetDvarInt("cg_gameTimerMs") == 0)
@@ -97,14 +121,32 @@ namespace game_timer
 
             if (shadow)
             {
-                game::R_AddCmdDrawText(game_time_ms.c_str(), INT_MAX, font,
-                    draw_x + time_width + shadow_offset, y * scale - 1 + shadow_offset,
-                    ms_scale, ms_scale, 0.0, shadow_color, 0);
+                game::R_AddCmdDrawText(
+                    game_time_ms.c_str(),
+                    INT_MAX,
+                    font,
+                    draw_x + time_width + shadow_offset,
+                    y * scale - 1 + shadow_offset,
+                    ms_scale,
+                    ms_scale,
+                    0.0,
+                    shadow_color,
+                    0
+                );
             }
 
-            game::R_AddCmdDrawText(game_time_ms.c_str(), INT_MAX, font,
-                draw_x + time_width, y * scale - 1,
-                ms_scale, ms_scale, 0.0, color, 0);
+            game::R_AddCmdDrawText(
+                game_time_ms.c_str(),
+                INT_MAX,
+                font,
+                draw_x + time_width,
+                y * scale - 1,
+                ms_scale,
+                ms_scale,
+                0.0,
+                color,
+                0
+            );
         }
     }
 

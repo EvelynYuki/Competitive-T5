@@ -197,15 +197,15 @@ namespace round_timer
 			}
 
 			// get the position
+			const float x = static_cast<float>(dvar_x->current.integer);
+			const float y = static_cast<float>(dvar_y->current.integer);
 			const float scale = dvar_scale->current.value;
-			const float x = dvar_x->current.integer;
-			const float y = dvar_y->current.integer;
 			const float ms_scale = 0.85f * scale;
 
 			// get the color
-			const float r = game::GetDvarFloat("cg_roundTimerColorR");
-			const float g = game::GetDvarFloat("cg_roundTimerColorG");
-			const float b = game::GetDvarFloat("cg_roundTimerColorB");
+			const float r = static_cast<float>(game::GetDvarFloat("cg_roundTimerColorR"));
+			const float g = static_cast<float>(game::GetDvarFloat("cg_roundTimerColorG"));
+			const float b = static_cast<float>(game::GetDvarFloat("cg_roundTimerColorB"));
 			const float color[4] = { r, g, b, 1.0f };
 
 			// decide if we should draw a shadow
@@ -233,7 +233,7 @@ namespace round_timer
 				ms_width = 0;
 			}
 
-			const float total_width = time_width + ms_width;
+			const int total_width = time_width + ms_width;
 			const char* anchor = game::GetDvarString("cg_roundTimerAnchor");
 			float draw_x = x;
 

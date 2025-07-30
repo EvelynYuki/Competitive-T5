@@ -25,18 +25,6 @@ namespace ingame_trackers
 			});
 		}
 
-		float draw_gspawn(float y)
-		{
-			static char buffer[64];
-			const int num_entities = game::get_num_ents();
-
-			// max is 1024
-			snprintf(buffer, sizeof(buffer), "%d/1024", num_entities);
-			y += game::draw_corner_text(y, game::label_text(buffer, "gspawn"));
-
-			return y;
-		}
-
 		// todo: fix incrementing with non claymores
 		float draw_claymores(float y)
 		{
@@ -75,12 +63,6 @@ namespace ingame_trackers
 			return y;
 		}
 
-		float draw_reset(const float y)
-		{
-			return game::draw_corner_text(y,
-				game::label_text(game::get_reset_estimate(), "time til reset")) + y;
-		}
-
 		float draw_drops_grabbed(const float y)
 		{
 			static char drops[32];
@@ -103,11 +85,10 @@ namespace ingame_trackers
 			return game::draw_corner_text(y, game::label_text(velocity, "velocity")) + y;
 		}
 
-		void hk_CG_DrawUpperRightDebugInfo()
+		void draw_info()
 		{
-			const game::ScreenPlacement* scrPlace = reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
-			game::meminfo_t meminfo;
-			float y = cg_debugInfoCornerOffset->current.vector[1];
+			float x = 115;
+			float y = 35;
 
 			// box error tracker
 			if (game::GetDvarInt("cg_drawBoxError") == 1)

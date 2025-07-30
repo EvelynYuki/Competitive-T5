@@ -16,9 +16,9 @@ namespace debug_indicator
 				return;
 			}
 
-			constexpr float scale = 0.75f;
-			constexpr float x = 12;
-			const float y = game::R_TextHeight(font) + 3;
+			constexpr auto scale = 0.75f;
+			constexpr auto x = 12.0f;
+			const auto y = game::R_TextHeight(font) + 3.0f;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 			game::draw_text("T5M DEBUG ENABLED", font, x, y, scale, color, true);
 		}

@@ -3,11 +3,11 @@
 #include <loader/component_loader.hpp>
 #include <components/scheduler.hpp>
 
-namespace watermark
+namespace debug_indicator
 {
 	namespace
 	{
-		void draw_watermark()
+		void draw_debug_indicator()
 		{
 			game::Font_s* font = smallFont;
 
@@ -17,10 +17,10 @@ namespace watermark
 			}
 
 			constexpr float scale = 0.75f;
-			constexpr float x = 5;
-			const float y = game::R_TextHeight(font) - 5;
+			constexpr float x = 12;
+			const float y = game::R_TextHeight(font) + 3;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_text(T5M_NAME, font, x, y, scale, color, true);
+			game::draw_text("T5M DEBUG ENABLED", font, x, y, scale, color, true);
 		}
 	}
 
@@ -29,11 +29,11 @@ namespace watermark
 	public:
 		void on_startup() override
 		{
-#if T5M_DEBUG >= 1
-			t5m::scheduler::loop(draw_watermark, t5m::scheduler::renderer);
+#if MOD_DEBUG >= 1
+			t5m::scheduler::loop(draw_debug_indicator, t5m::scheduler::renderer);
 #endif
 		}
 	};
 }
 
-REGISTER_COMPONENT(watermark::component)
+REGISTER_COMPONENT(debug_indicator::component)

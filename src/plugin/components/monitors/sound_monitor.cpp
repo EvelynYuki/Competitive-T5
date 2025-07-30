@@ -50,7 +50,7 @@ namespace sound_monitor
                 }
             }
 
-#if T5M_DEBUG == 2
+#if MOD_DEBUG == 2
             const char* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
 
             if (sound_alias && sound_path)

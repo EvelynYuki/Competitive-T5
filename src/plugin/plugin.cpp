@@ -73,7 +73,7 @@ class plugin_impl final : public plutonium::sdk::plugin
 public:
 	const char* plugin_name() override
 	{
-		return T5M_NAME;
+		return MOD_NAME;
 	}
 
 	bool is_game_supported(const plutonium::sdk::game game) override
@@ -90,7 +90,7 @@ public:
 
 		// startup
 		plutonium_->logging()->info(
-			"Version " T5M_VERSION ", Build Date: " __DATE__"\n"
+			"Version " MOD_VERSION ", Build Date: " __DATE__"\n"
 		);
 
 		// init t5m

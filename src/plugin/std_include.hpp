@@ -1,12 +1,9 @@
 #pragma once
 
 // version information
-#define T5M_VERSION "1.0"
-#define T5M_DEBUG 1
-
-// watermark strings
-#define T5M_NAME "T5-Mod"
-#define T5M_WATERMARK_FULL T5M_NAME " " T5M_VERSION
+#define MOD_NAME "T5-Mod"
+#define MOD_VERSION "1.0"
+#define MOD_DEBUG 1
 
 #define WIN32_LEAN_AND_MEAN
 
@@ -51,6 +48,6 @@ using namespace std::chrono_literals;
 
 // useful macros
 #define UNUSED(x) (void)(x)
-#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, T5M_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
-#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, T5M_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
-#define SHOW_MSG(msg) MessageBoxA(nullptr, msg, T5M_NAME, MB_OK | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_MSG(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_OK | MB_SETFOREGROUND | MB_TOPMOST);

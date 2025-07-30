@@ -63,7 +63,7 @@ namespace utils::hash
 			return "0x00000000";
 		}
 
-		// return the has based on the file data
+		// return the hash based on the file data
 		std::vector<uint8_t> buffer(std::istreambuf_iterator<char>(file), {});
 		return hash_buffer(buffer.data(), buffer.size());
 	}

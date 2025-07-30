@@ -7,10 +7,18 @@ namespace utils::hardware_breakpoint
 	{
 		void set_bits(DWORD& value, const uint32_t bit_index, const uint32_t bits, const uint64_t new_value)
 		{
+			if (bits == 0 || bits > 32 || bit_index + bits > 32)
+			{
+				return;
+			}
+
 			const uint64_t range_mask = (1ull << bits) - 1ull;
 			const uint64_t full_mask = ~(range_mask << bit_index);
-			value = (value & full_mask) | (new_value << bit_index);
+			const uint64_t masked_value = (new_value & range_mask) << bit_index;
+
+			value = static_cast<DWORD>((static_cast<uint64_t>(value) & full_mask) | masked_value);
 		}
+
 
 		void validate_index(const uint32_t index)
 		{
@@ -105,7 +113,7 @@ namespace utils::hardware_breakpoint
 		const auto index = find_free_index(context);
 		length = translate_length(length);
 
-		(&context.Dr0)[index] = address;
+		(&context.Dr0)[index] = static_cast<DWORD>(address);
 
 		set_bits(context.Dr7, 16 + (index << 2ull), 2, cond);
 		set_bits(context.Dr7, 18 + (index << 2ull), 2, length);

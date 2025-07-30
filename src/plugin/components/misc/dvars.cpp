@@ -31,10 +31,10 @@ namespace dvars
 			game::RegisterDvarFloat("cg_gameTimerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the game timer.");
 
-			game::RegisterDvarInt("cg_gameTimerX", 5, 0, 1280, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_gameTimerX", 12, 0, 1280, DVAR_ARCHIVE,
 				"The X position of the game timer.");
 
-			game::RegisterDvarInt("cg_gameTimerY", 5, 0, 720, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_gameTimerY", 55, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the game timer.");
 
 			game::RegisterDvarFloat("cg_gameTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
@@ -67,10 +67,10 @@ namespace dvars
 			game::RegisterDvarFloat("cg_roundTimerScale", 1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the round timer.");
 
-			game::RegisterDvarInt("cg_roundTimerX", 5, 0, 1280, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_roundTimerX", 12, 0, 1280, DVAR_ARCHIVE,
 				"The X position of the round timer.");
 
-			game::RegisterDvarInt("cg_roundTimerY", 30, 0, 720, DVAR_ARCHIVE,
+			game::RegisterDvarInt("cg_roundTimerY", 80, 0, 720, DVAR_ARCHIVE,
 				"The Y position of the round timer.");
 
 			game::RegisterDvarFloat("cg_roundTimerColorR", 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
@@ -181,16 +181,9 @@ namespace dvars
 
 		void dvar_update_thread()
 		{
-			// set fixed backspeed
 			set_fixed_backspeed();
-
-			// set always dempsey
 			set_norandom_char();
-
-			// set mule kick
 			set_mule_kick();
-
-			// faster than vanilla tick rate
 			Sleep(10);
 		}
 	}

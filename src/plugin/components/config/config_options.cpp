@@ -85,78 +85,33 @@ namespace config::options
 			style.ScrollbarRounding = rounding;
 		}
 
-		void dvar_int_slider(
-			const char* label, game::dvar_s* dvar,
-			int min, const int max,
-			int step = 1, int step_fast = 25
-		)
-		{
-			const char* dvar_name = dvar->name;
-			dvar->limits.integer.max = max; // set the max
-			dvar->limits.integer.min = min; // set the min
-			int value = dvar->current.integer;
-			const int original = value;
-
-			// label
-			ImGui::Text("%s", label);
-
-			// slider
-			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			bool changed = ImGui::SliderInt((std::string("##Slider_") + dvar_name).c_str(), &value, min, max);
-			ImGui::PopItemWidth();
-			ImGui::SameLine();
-
-			// input directly below
-			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			changed |= ImGui::InputInt((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast);
-			ImGui::PopItemWidth();
-
-			if (changed && value != original)
-			{
-				// make sure they dont go too far
-				if (value > max)
-				{
-					value = max;
-				}
-
-				if (value < min)
-				{
-					value = min;
-				}
-
-				dvar->current.integer = value;
-				dvar->saved.integer = value;
-				dvar->latched.integer = value;
-
-				// not sure if its needed
-				dvar->modified = true;
-			}
-		}
-
 		void dvar_float_slider(
-			const char* label, const char* dvar_name,
+			const char* label, game::dvar_s* dvar,
 			float min, float max,
 			float step = 0.5f, float step_fast = 1.0f
 		)
 		{
-			game::dvar_s* dvar = game::GetDvar(dvar_name);
+			const char* dvar_name = dvar->name;
 			dvar->limits.value.max = max; // set the max
 			dvar->limits.value.min = min; // set the min
 			float value = dvar->current.value;
 			const float original = value;
 
+			// generate the id
+			std::string id = "##" + std::string(label) + dvar_name;
+
 			// label
 			ImGui::Text("%s", label);
 
 			// slider
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			bool changed = ImGui::SliderFloat((std::string("##Slider_") + dvar_name).c_str(), &value, min, max, "%.2f");
+			bool changed = ImGui::SliderFloat((id + "_slider").c_str(), &value, min, max, "%.2f");
 			ImGui::PopItemWidth();
 
 			// input directly below
 			ImGui::SameLine();
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			changed |= ImGui::InputFloat((std::string("##Input_") + dvar_name).c_str(), &value, step, step_fast, "%.2f");
+			changed |= ImGui::InputFloat((id + "_input").c_str(), &value, step, step_fast, "%.2f");
 			ImGui::PopItemWidth();
 
 			if (changed && value != original)
@@ -182,12 +137,13 @@ namespace config::options
 		}
 
 		void dvar_combo(
-			const char* label, const char* dvar_name,
+			const char* label, game::dvar_s* dvar,
 			const char* options[], const int count
 		)
 		{
 			// get current value
-			const char* current_value = game::GetDvarString(dvar_name);
+			const char* dvar_name = dvar->name;
+			const char* current_value = dvar->current.string;
 			int index = 0;
 
 			// get the index of the current value
@@ -203,154 +159,106 @@ namespace config::options
 			// remember the original value index
 			const int original = index;
 
+			// generate the id
+			std::string id = "##" + std::string(label) + dvar_name;
+
 			// draw the label
 			ImGui::Text("%s", label);
 
 			// draw the option
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			if (ImGui::Combo((std::string("##Combo_") + dvar_name).c_str(), &index, options, count))
+
+			if (ImGui::Combo(
+				(id + "_combo").c_str(),
+				&index,
+				options,
+				count
+			))
 			{
 				// only update if actually changed
 				if (index != original)
 				{
-					game::SetDvarString(dvar_name, options[index]);
+					dvar->current.string = options[index];
 				}
 			}
+
 			ImGui::PopItemWidth();
 		}
 
-		void draw_timer_settings(const int window_width, const int window_height)
+		void draw_timer_settings(
+			const dvars::timer_dvars dvar_group,
+			const int window_width,
+			const int window_height,
+			const std::function<void()>& extra_settings = {}
+		)
 		{
-			ImGui::Text("Game Timer Settings");
-			ImGui::Separator();
 			ImGui::Spacing();
 
-			// game timer toggle
-			game::dvar_s* game_timer_draw = dvars::game_timer.draw;
-			bool draw_game_timer = game_timer_draw->current.enabled;
-			if (ImGui::Checkbox("Enabled##draw_game_timer", &draw_game_timer))
+			// timer toggle
+			bool draw_timer = dvar_group.draw->current.enabled;
+			if (ImGui::Checkbox(("Enabled##" + dvar_group.name).c_str(), &draw_timer))
 			{
-				game_timer_draw->current.enabled = draw_game_timer;
+				dvar_group.draw->current.enabled = draw_timer;
 			}
 
-			if (draw_game_timer)
+			if (!draw_timer)
 			{
-				// milliseconds
-				bool game_timer_ms = game::GetDvarInt("cg_gameTimerMs");
-				if (ImGui::Checkbox("Show Milliseconds##game_timer_ms", &game_timer_ms))
-				{
-					game::SetDvarInt("cg_gameTimerMs", game_timer_ms ? 1 : 0);
-				}
+				return;
+			}
 
-				// shadow
-				bool game_timer_shadow = game::GetDvarInt("cg_gameTimerShadow");
-				if (ImGui::Checkbox("Text Shadow##game_timer_shadow", &game_timer_shadow))
-				{
-					game::SetDvarInt("cg_gameTimerShadow", game_timer_shadow ? 1 : 0);
-				}
+			// milliseconds
+			bool draw_ms = dvar_group.draw_ms->current.enabled;
+			if (ImGui::Checkbox(("Show Milliseconds##" + dvar_group.name).c_str(), &draw_ms))
+			{
+				dvar_group.draw_ms->current.enabled = draw_ms;
+			}
 
-				// font
-				const char* fonts[] =
-				{
-					"Large Debug", "Small Debug",
-					"Extra Large", "Large", "Bold", "Normal", "Small"
-				};
-				dvar_combo("Font", "cg_gameTimerFont", fonts, IM_ARRAYSIZE(fonts));
+			// shadow
+			bool draw_shadow = dvar_group.shadow->current.enabled;
+			if (ImGui::Checkbox(("Text Shadow##" + dvar_group.name).c_str(), &draw_shadow))
+			{
+				dvar_group.shadow->current.enabled = draw_shadow;
+			}
 
-				// anchor
-				const char* anchors[] = { "Left", "Right", "Center" };
-				dvar_combo("Anchor", "cg_gameTimerAnchor", anchors, IM_ARRAYSIZE(anchors));
+			// font
+			const char* fonts[] =
+			{
+				"Large Debug", "Small Debug",
+				"Extra Large", "Large", "Bold", "Normal", "Small"
+			};
+			dvar_combo("Font", dvar_group.font, fonts, IM_ARRAYSIZE(fonts));
 
-				// scale
-				dvar_float_slider("Scale", "cg_gameTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
+			// anchor
+			const char* anchors[] = { "Left", "Right", "Center" };
+			dvar_combo("Anchor", dvar_group.anchor, anchors, IM_ARRAYSIZE(anchors));
 
-				// x
-				dvar_int_slider("X Position", dvars::game_timer.y, 0, window_width);
+			// scale
+			dvar_float_slider("Scale", dvar_group.scale, 0.5f, 2.0f, 0.1f, 0.5f);
 
-				// y
-				dvar_int_slider("Y Position", dvars::game_timer.x, 0, window_height);
+			// x
+			dvar_float_slider("X Position", dvar_group.x, 0, window_width);
 
-				// color
+			// y
+			dvar_float_slider("Y Position", dvar_group.y, 0, window_height);
+
+			// color
+			ImGui::Spacing();
+			ImGui::Text("Color");
+
+			static float color[3] = { 1.0f, 1.0f, 1.0f };
+			if (ImGui::ColorEdit3(("##" + dvar_group.name + "_color").c_str(), color))
+			{
+				dvar_group.color_r->current.value = color[0];
+				dvar_group.color_g->current.value = color[1];
+				dvar_group.color_b->current.value = color[2];
+			}
+
+			if (extra_settings)
+			{
 				ImGui::Spacing();
-				ImGui::Text("Color");
-
-				static float color[3] = { 1.0f, 1.0f, 1.0f };
-				if (ImGui::ColorEdit3("##game_timer_color", color))
-				{
-					game::SetDvarFloatByName("cg_gameTimerColorR", color[0]);
-					game::SetDvarFloatByName("cg_gameTimerColorG", color[1]);
-					game::SetDvarFloatByName("cg_gameTimerColorB", color[2]);
-				}
-			}
-
-			ImGui::Spacing();
-			ImGui::Separator();
-			ImGui::Text("Round Timer Settings");
-			ImGui::Separator();
-			ImGui::Spacing();
-
-			// round timer toggle
-			bool draw_round_timer = game::GetDvarInt("cg_drawRoundTimer");
-			if (ImGui::Checkbox("Enabled##draw_round_timer", &draw_round_timer))
-			{
-				game::SetDvarInt("cg_drawRoundTimer", draw_round_timer ? 1 : 0);
-			}
-
-			if (draw_round_timer)
-			{
-				// milliseconds
-				bool round_timer_ms = game::GetDvarInt("cg_roundTimerMs");
-				if (ImGui::Checkbox("Show Milliseconds##round_timer_ms", &round_timer_ms))
-				{
-					game::SetDvarInt("cg_roundTimerMs", round_timer_ms ? 1 : 0);
-				}
-
-				// pausing
-				bool pause_round_timer = game::GetDvarInt("cg_pauseRoundTimer");
-				if (ImGui::Checkbox("Pause on Round End##round_timer_ms", &pause_round_timer))
-				{
-					game::SetDvarInt("cg_pauseRoundTimer", pause_round_timer ? 1 : 0);
-				}
-
-				// shadow
-				bool round_timer_shadow = game::GetDvarInt("cg_roundTimerShadow");
-				if (ImGui::Checkbox("Text Shadow##round_timer_shadow", &round_timer_shadow))
-				{
-					game::SetDvarInt("cg_roundTimerShadow", round_timer_shadow ? 1 : 0);
-				}
-
-				// font
-				const char* fonts[] =
-				{
-					"Large Debug", "Small Debug",
-					"Extra Large", "Large", "Bold", "Normal", "Small"
-				};
-				dvar_combo("Font", "cg_roundTimerFont", fonts, IM_ARRAYSIZE(fonts));
-
-				// anchor
-				const char* anchors[] = { "Left", "Right", "Center" };
-				dvar_combo("Anchor", "cg_roundTimerAnchor", anchors, IM_ARRAYSIZE(anchors));
-
-				// scale
-				dvar_float_slider("Scale", "cg_roundTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
-
-				// x
-				dvar_int_slider("X Position", dvars::round_timer.y, 0, window_width);
-
-				// y
-				dvar_int_slider("Y Position", dvars::round_timer.x, 0, window_height);
-
-				// color
+				ImGui::Separator();
 				ImGui::Spacing();
-				ImGui::Text("Color");
-
-				static float color[3] = { 1.0f, 1.0f, 1.0f };
-				if (ImGui::ColorEdit3("##round_timer_color", color))
-				{
-					game::SetDvarFloatByName("cg_roundTimerColorR", color[0]);
-					game::SetDvarFloatByName("cg_roundTimerColorG", color[1]);
-					game::SetDvarFloatByName("cg_roundTimerColorB", color[2]);
-				}
+				extra_settings();
 			}
 		}
 
@@ -554,10 +462,33 @@ namespace config::options
 				ImGui::EndTabItem();
 			}
 
-			if (ImGui::BeginTabItem("Timers"))
+			if (ImGui::BeginTabItem("Game Timer"))
 			{
 				ImGui::Spacing();
-				draw_timer_settings((float)window_width, (float)window_height);
+				draw_timer_settings(
+					dvars::game_timer,
+					window_width,
+					window_height
+				);
+				ImGui::EndTabItem();
+			}
+
+			if (ImGui::BeginTabItem("Round Timer"))
+			{
+				ImGui::Spacing();
+				draw_timer_settings(
+					dvars::round_timer,
+					window_width,
+					window_height,
+					[]()
+					{
+						bool pause = game::GetDvarInt("cg_pauseRoundTimer");
+						if (ImGui::Checkbox("Pause on Round End", &pause))
+						{
+							game::SetDvarInt("cg_pauseRoundTimer", pause ? 1 : 0);
+						}
+					}
+				);
 				ImGui::EndTabItem();
 			}
 

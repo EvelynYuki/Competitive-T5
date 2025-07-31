@@ -14,9 +14,12 @@ namespace dvars
 {
 	timer_dvars game_timer;
 	timer_dvars round_timer;
+	game::dvar_s* pauseRoundTimer;
 
 	void timer_dvars::register_all(const char* prefix, const char* desc_suffix, const float default_y)
 	{
+		name = prefix;
+
 		draw = game::RegisterDvarBool(
 			(std::string(prefix) + "Draw").c_str(),
 			true, DVAR_ARCHIVE,
@@ -53,13 +56,13 @@ namespace dvars
 			("The scale of the " + std::string(desc_suffix)).c_str()
 		);
 
-		y = game::RegisterDvarFloat(
+		x = game::RegisterDvarFloat(
 			(std::string(prefix) + "X").c_str(),
 			12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
 			("The X position of the " + std::string(desc_suffix)).c_str()
 		);
 
-		x = game::RegisterDvarInt(
+		y = game::RegisterDvarFloat(
 			(std::string(prefix) + "Y").c_str(),
 			default_y, 0.0f, 720.0f, DVAR_ARCHIVE,
 			("The Y position of the " + std::string(desc_suffix)).c_str()
@@ -89,9 +92,9 @@ namespace dvars
 			game_timer.register_all("cg_gameTimer", "game timer", 55.0f);
 			round_timer.register_all("cg_roundTimer", "round timer", 80.0f);
 
-			game::RegisterDvarInt(
+			pauseRoundTimer = game::RegisterDvarBool(
 				"cg_pauseRoundTimer",
-				1, 0, 1, DVAR_ARCHIVE,
+				true, DVAR_ARCHIVE,
 				"Pauses the round timer when the round ends for more relevant times."
 			);
 		}
@@ -172,23 +175,26 @@ namespace dvars
 			game::dvar_s* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
 			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
 
-			if (flashScriptHashes)
+			// patch prevention
+			if (flashScriptHashes && flashScriptHashes->current.integer != 1)
 			{
 				flashScriptHashes->current.integer = 1;
 			}
 
-			if (drawIdentifier)
+			// splice prevention
+			if (drawIdentifier && drawIdentifier->current.integer != 1)
 			{
-				drawIdentifier->current.enabled = true;
+				drawIdentifier->current.integer = 1;
 			}
 		}
 
-		void dvar_update_thread()
+		scheduler::evaluation update_dvars()
 		{
-			set_fixed_backspeed();
+			/*set_fixed_backspeed();
 			set_norandom_char();
-			set_mule_kick();
-			//set_plutonium_dvars(); // anticheat
+			set_mule_kick();*/
+			set_plutonium_dvars();
+			return scheduler::reschedule;
 		}
 	}
 
@@ -199,14 +205,17 @@ namespace dvars
 		{
 			// custom t5m dvars
 			t5m::pluto()->callbacks()->on_after_dvar_init([]()
-				{
-					register_feature_dvars();
-					register_timer_dvars();
-					config::init_config(); // init config after this then
-				});
+			{
+				register_feature_dvars();
+				register_timer_dvars();
+				config::init_config(); // init config after this then
+			});
 
-			// stuff that needs to be constantly updated
-			t5m::scheduler::loop(dvar_update_thread, t5m::scheduler::async, 10ms);
+			t5m::pluto()->scheduler()->every(
+				update_dvars,
+				1000, // every 1s
+				scheduler::thread::game
+			);
 		}
 	};
 }

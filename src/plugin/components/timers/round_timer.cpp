@@ -35,7 +35,7 @@ namespace round_timer
 
 		void round_end()
 		{
-			if (game::GetDvarInt("cg_pauseRoundTimer") == 0)
+			if (!dvars::pauseRoundTimer->current.enabled)
 			{
 				return;
 			}
@@ -183,14 +183,15 @@ namespace round_timer
 
 		void draw_round_timer()
 		{
-			if (game::GetDvarInt("cg_drawRoundTimer") == 0)
+			const game::dvar_s* draw = dvars::round_timer.draw;
+			if (draw && !draw->current.enabled)
 			{
 				return;
 			}
 
-			const auto* dvar_x = game::GetDvar("cg_roundTimerX");
-			const auto* dvar_y = game::GetDvar("cg_roundTimerY");
-			const auto* dvar_scale = game::GetDvar("cg_roundTimerScale");
+			const auto* dvar_x = dvars::round_timer.x;
+			const auto* dvar_y = dvars::round_timer.y;
+			const auto* dvar_scale = dvars::round_timer.scale;
 
 			if (!dvar_x || !dvar_y || !dvar_scale)
 			{
@@ -198,45 +199,57 @@ namespace round_timer
 			}
 
 			// get the position
-			const float x = static_cast<float>(dvar_x->current.integer);
-			const float y = static_cast<float>(dvar_y->current.integer);
-			const float scale = dvar_scale->current.value;
-			const float ms_scale = 0.85f * scale;
+			const auto x = dvar_x->current.value;
+			const auto y = dvar_y->current.value;
+
+			// get the scale
+			const auto scale_value = dvar_scale->current.value;
+			const auto scale = scale_value;
+			const auto ms_scale = 0.85f * scale_value;
 
 			// get the color
-			const float r = static_cast<float>(game::GetDvarFloat("cg_roundTimerColorR"));
-			const float g = static_cast<float>(game::GetDvarFloat("cg_roundTimerColorG"));
-			const float b = static_cast<float>(game::GetDvarFloat("cg_roundTimerColorB"));
+			const auto r = dvars::round_timer.color_r->current.value;
+			const auto g = dvars::round_timer.color_g->current.value;
+			const auto b = dvars::round_timer.color_b->current.value;
 			const float color[4] = { r, g, b, 1.0f };
 
 			// decide if we should draw a shadow
-			const bool shadow = game::GetDvarInt("cg_roundTimerShadow") == 1;
+			const auto shadow = dvars::round_timer.shadow->current.enabled;
 			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
 			constexpr float shadow_offset = 2.0f;
 
 			// attempt to get the font
-			game::Font_s* font = game::get_optional_font(dvars::round_timer.font);
+			auto* font = game::get_optional_font(dvars::round_timer.font);
 			if (!font)
 			{
 				return;
 			}
 
 			// format the time
-			const std::string round_time = get_round_time();
-			const std::string round_ms = "." + get_round_ms();
+			const auto round_time = get_round_time();
+			const auto round_ms = "." + get_round_ms();
 
-			// calculate the positions since we will render the milliseconds separately
-			const int time_width = static_cast<int>(game::R_TextWidth(round_time.c_str(), INT_MAX, font) * scale);
-			int ms_width = static_cast<int>(game::R_TextWidth(round_ms.c_str(), INT_MAX, font) * ms_scale);
+			// calculate positions separately
+			const auto time_width = static_cast<int>(
+				game::R_TextWidth(
+					round_time.c_str(), INT_MAX, font
+				) * scale
+			);
 
-			if (game::GetDvarInt("cg_roundTimerMs") == 0)
+			auto ms_width = static_cast<int>(
+				game::R_TextWidth(
+					round_ms.c_str(), INT_MAX, font
+				) * ms_scale
+			);
+
+			if (!dvars::round_timer.draw_ms->current.enabled)
 			{
 				ms_width = 0;
 			}
 
-			const int total_width = time_width + ms_width;
-			const char* anchor = game::GetDvarString("cg_roundTimerAnchor");
-			float draw_x = x;
+			const auto total_width = time_width + ms_width;
+			const char* anchor = dvars::round_timer.anchor->current.string;
+			auto draw_x = x;
 
 			// factor in the anchor value
 			if (utils::string::compare(anchor, "Right"))
@@ -251,31 +264,67 @@ namespace round_timer
 			// draw round time
 			if (shadow)
 			{
-				game::R_AddCmdDrawText(round_time.c_str(), INT_MAX, font,
-					draw_x + shadow_offset, y * scale + shadow_offset,
-					scale, scale, 0.0, shadow_color, 0);
+				game::R_AddCmdDrawText(
+					round_time.c_str(),
+					INT_MAX,
+					font,
+					draw_x + shadow_offset,
+					y * scale + shadow_offset,
+					scale,
+					scale,
+					0.0,
+					shadow_color,
+					0
+				);
 			}
 
-			game::R_AddCmdDrawText(round_time.c_str(), INT_MAX, font,
-				draw_x, y * scale,
-				scale, scale, 0.0, color, 0);
+			game::R_AddCmdDrawText(
+				round_time.c_str(),
+				INT_MAX,
+				font,
+				draw_x,
+				y * scale,
+				scale,
+				scale,
+				0.0,
+				color,
+				0
+			);
 
 			// draw ms
-			if (game::GetDvarInt("cg_roundTimerMs") == 0)
+			if (!dvars::round_timer.draw_ms->current.enabled)
 			{
 				return;
 			}
 
 			if (shadow)
 			{
-				game::R_AddCmdDrawText(round_ms.c_str(), INT_MAX, font,
-					draw_x + time_width + shadow_offset, y * scale - 1 + shadow_offset,
-					ms_scale, ms_scale, 0.0, shadow_color, 0);
+				game::R_AddCmdDrawText(
+					round_ms.c_str(),
+					INT_MAX,
+					font,
+					draw_x + time_width + shadow_offset,
+					y * scale - 1 + shadow_offset,
+					ms_scale,
+					ms_scale,
+					0.0,
+					shadow_color,
+					0
+				);
 			}
 
-			game::R_AddCmdDrawText(round_ms.c_str(), INT_MAX, font,
-				draw_x + time_width, y * scale - 1,
-				ms_scale, ms_scale, 0.0, color, 0);
+			game::R_AddCmdDrawText(
+				round_ms.c_str(),
+				INT_MAX,
+				font,
+				draw_x + time_width,
+				y * scale - 1,
+				ms_scale,
+				ms_scale,
+				0.0,
+				color,
+				0
+			);
 		}
 
 		void update_round_timer()

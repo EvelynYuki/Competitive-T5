@@ -12,15 +12,15 @@ namespace game_timer
     {
         void draw_game_timer()
         {
-            const game::dvar_s* draw = dvars::game_timer.draw;
+            const auto* draw = dvars::game_timer.draw;
             if (draw && !draw->current.enabled)
             {
                 return;
             }
 
-            const game::dvar_s* dvar_x = dvars::game_timer.y;
-            const game::dvar_s* dvar_y = dvars::game_timer.x;
-            const game::dvar_s* dvar_scale = dvars::game_timer.scale;
+            const auto* dvar_x = dvars::game_timer.x;
+            const auto* dvar_y = dvars::game_timer.y;
+            const auto* dvar_scale = dvars::game_timer.scale;
 
             if (!dvar_x || !dvar_y || !dvar_scale)
             {
@@ -28,41 +28,41 @@ namespace game_timer
             }
 
             // get the position
-            const float x = dvar_x->current.value;
-            const float y = dvar_y->current.value;
+            const auto x = dvar_x->current.value;
+            const auto y = dvar_y->current.value;
             
             // get the scale
-            const float scale_value = dvar_scale->current.value;
-            const float scale = scale_value;
-            const float ms_scale = 0.85f * scale_value;
+            const auto scale_value = dvar_scale->current.value;
+            const auto scale = scale_value;
+            const auto ms_scale = 0.85f * scale_value;
 
             // get the color
-            const float r = dvars::game_timer.color_r->current.value;
-            const float g = dvars::game_timer.color_g->current.value;
-            const float b = dvars::game_timer.color_b->current.value;
+            const auto r = dvars::game_timer.color_r->current.value;
+            const auto g = dvars::game_timer.color_g->current.value;
+            const auto b = dvars::game_timer.color_b->current.value;
             const float color[4] = { r, g, b, 1.0f };
 
             // decide if we should draw a shadow
             const bool shadow = dvars::game_timer.shadow->current.enabled;
             constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
-            constexpr float shadow_offset = 2.0f;
+            constexpr auto shadow_offset = 2.0f;
 
             // attempt to get the font
-            game::Font_s* font = game::get_optional_font(dvars::game_timer.font);
+            auto* font = game::get_optional_font(dvars::game_timer.font);
             if (!font)
             {
                 return;
             }
 
             // format the time
-            const std::string game_time = game::level_time_str();
-            const std::string game_time_ms = "." + game::level_time_ms_str();
+            const auto game_time = game::level_time_str();
+            const auto game_time_ms = "." + game::level_time_ms_str();
 
             // calculate the positions since we will render the milliseconds separately
-            const int time_width = static_cast<int>(
+            const auto time_width = static_cast<int>(
                 game::R_TextWidth(game_time.c_str(), INT_MAX, font) * scale
             );
-            int ms_width = static_cast<int>(
+            auto ms_width = static_cast<int>(
                 game::R_TextWidth(game_time_ms.c_str(), INT_MAX, font) * ms_scale
             );
             
@@ -71,9 +71,9 @@ namespace game_timer
                 ms_width = 0;
             }
 
-            const int total_width = time_width + ms_width;
+            const auto total_width = time_width + ms_width;
             const char* anchor = dvars::game_timer.anchor->current.string;
-            float draw_x = x;
+            auto draw_x = x;
 
             // factor in the anchor value
             if (utils::string::compare(anchor, "Right"))

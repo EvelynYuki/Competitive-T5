@@ -65,7 +65,7 @@ namespace config::window
 		const int screen_width = GetSystemMetrics(SM_CXSCREEN);
 		const int screen_height = GetSystemMetrics(SM_CYSCREEN);
 		constexpr int window_width = 700;
-		constexpr int window_height = 500;
+		constexpr int window_height = 350;
 		const int x = (screen_width - window_width) / 2;
 		const int y = (screen_height - window_height) / 2;
 		const DWORD style = WS_OVERLAPPEDWINDOW & ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
@@ -137,7 +137,7 @@ namespace config::window
 			ImGui::EndFrame();
 
 			device->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
-				D3DCOLOR_XRGB(55, 55, 55), 1.0f, 0);
+				D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
 
 			if (device->BeginScene() >= 0)
 			{

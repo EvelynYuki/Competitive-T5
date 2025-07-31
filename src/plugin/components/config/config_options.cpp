@@ -17,7 +17,7 @@ namespace config::options
 			ImVec4* colors = style.Colors;
 
 			// dark gray shades
-			constexpr float alpha = 0.80f;
+			constexpr float alpha = 1.00f;
 			constexpr auto bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
 			constexpr auto bg_medium = ImVec4(0.15f, 0.15f, 0.15f, alpha);
 			constexpr auto bg_light = ImVec4(0.25f, 0.25f, 0.25f, alpha);
@@ -31,7 +31,7 @@ namespace config::options
 			colors[ImGuiCol_WindowBg] = bg_dark;
 			colors[ImGuiCol_ChildBg] = bg_dark;
 			colors[ImGuiCol_PopupBg] = bg_medium;
-			colors[ImGuiCol_Border] = bg_light;
+			colors[ImGuiCol_Border] = ImVec4(0, 0, 0, 0);
 
 			// title bars
 			colors[ImGuiCol_TitleBg] = bg_dark;
@@ -77,7 +77,7 @@ namespace config::options
 
 			// round the window
 			constexpr float rounding = 3;
-			style.WindowRounding = rounding;
+			//style.WindowRounding = rounding;
 			style.FrameRounding = rounding;
 			style.GrabRounding = rounding;
 			style.TabRounding = rounding;
@@ -364,7 +364,7 @@ namespace config::options
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Toggles the vanilla FPS counter.");
+				ImGui::SetTooltip("Toggles the in-game FPS counter.");
 			}
 
 			// black screen
@@ -515,38 +515,26 @@ namespace config::options
 				game::SetDvarInt("cg_muteExcavatorAlarms", mute_excavator_alarms ? 1 : 0);
 			}
 		}
-
 	}
 
 	void render(const int window_width, const int window_height)
 	{
-		constexpr float size = 0.95f;
-		const float overlay_width = window_width * size;
-		const float overlay_height = window_height * size;
+		ImGui::SetNextWindowPos(ImGui::GetMainViewport()->Pos);
+		ImGui::SetNextWindowSize(ImGui::GetMainViewport()->Size);
 
-		const ImVec2 overlay_size(overlay_width, overlay_height);
-
-		// center position
-		const auto center_pos = ImVec2(
-			(window_width - overlay_width) * 0.5f,
-			(window_height - overlay_height) * 0.5f
-		);
-
-		ImGui::SetNextWindowSize(overlay_size, ImGuiCond_Always);
-
-		// set position and size only once
-		ImGui::SetNextWindowPos(center_pos, ImGuiCond_Always);
-
-		// set custom colors
+		// Set custom colors
 		set_style();
 
-		// title bar
-		constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
-		ImGui::Begin("T5-Mod Overlay", nullptr, window_flags);
+		constexpr ImGuiWindowFlags window_flags =
+			ImGuiWindowFlags_NoTitleBar
+			| ImGuiWindowFlags_NoMove
+			| ImGuiWindowFlags_NoResize
+			| ImGuiWindowFlags_NoCollapse;
+
+		ImGui::Begin("##t5m_overlay", nullptr, window_flags);
 
 		if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
 		{
-			// general settings tab
 			if (ImGui::BeginTabItem("General"))
 			{
 				ImGui::Spacing();
@@ -554,15 +542,13 @@ namespace config::options
 				ImGui::EndTabItem();
 			}
 
-			// game and round timer settings
 			if (ImGui::BeginTabItem("Timers"))
 			{
 				ImGui::Spacing();
-				draw_timer_settings(static_cast<float>(window_width), static_cast<float>(window_height));
+				draw_timer_settings((float)window_width, (float)window_height);
 				ImGui::EndTabItem();
 			}
 
-			// ingame trackers
 			if (ImGui::BeginTabItem("Trackers"))
 			{
 				ImGui::Spacing();
@@ -570,7 +556,6 @@ namespace config::options
 				ImGui::EndTabItem();
 			}
 
-			// about tab
 			if (ImGui::BeginTabItem("About"))
 			{
 				ImGui::Spacing();

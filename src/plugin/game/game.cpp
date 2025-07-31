@@ -8,9 +8,9 @@
 
 namespace game
 {
-	Font_s* get_optional_font(const char* dvar_name)
+	Font_s* get_optional_font(const dvar_s* dvar)
 	{
-		const char* font = GetDvarString(dvar_name);
+		const char* font = dvar->current.string;
 
 		if (utils::string::compare(font, "Large Debug"))
 		{

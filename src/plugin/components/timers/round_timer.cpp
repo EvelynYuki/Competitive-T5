@@ -4,6 +4,7 @@
 #include <components/scheduler.hpp>
 #include <components/monitors/sound_monitor.hpp>
 #include <components/monitors/round_monitor.hpp>
+#include <components/config/dvars.hpp>
 
 #include <utils/string.hpp>
 #include <atomic>
@@ -214,7 +215,7 @@ namespace round_timer
 			constexpr float shadow_offset = 2.0f;
 
 			// attempt to get the font
-			game::Font_s* font = game::get_optional_font("cg_roundTimerFont");
+			game::Font_s* font = game::get_optional_font(dvars::round_timer.font);
 			if (!font)
 			{
 				return;

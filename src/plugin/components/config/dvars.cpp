@@ -15,23 +15,23 @@ namespace dvars
 	timer_dvars game_timer;
 	timer_dvars round_timer;
 
-	void timer_dvars::register_all(const char* prefix, const char* desc_suffix, const int default_y)
+	void timer_dvars::register_all(const char* prefix, const char* desc_suffix, const float default_y)
 	{
-		draw = game::RegisterDvarInt(
+		draw = game::RegisterDvarBool(
 			(std::string(prefix) + "Draw").c_str(),
-			1, 0, 1, DVAR_ARCHIVE,
+			true, DVAR_ARCHIVE,
 			("Draw " + std::string(desc_suffix)).c_str()
 		);
 
-		draw_ms = game::RegisterDvarInt(
+		draw_ms = game::RegisterDvarBool(
 			(std::string(prefix) + "MS").c_str(),
-			1, 0, 1, DVAR_ARCHIVE,
+			true, DVAR_ARCHIVE,
 			("Draw milliseconds with the " + std::string(desc_suffix)).c_str()
 		);
 
-		shadow = game::RegisterDvarInt(
+		shadow = game::RegisterDvarBool(
 			(std::string(prefix) + "Shadow").c_str(),
-			1, 0, 1, DVAR_ARCHIVE,
+			true, DVAR_ARCHIVE,
 			("Draw a text shadow behind the " + std::string(desc_suffix)).c_str()
 		);
 
@@ -53,15 +53,15 @@ namespace dvars
 			("The scale of the " + std::string(desc_suffix)).c_str()
 		);
 
-		pos_x = game::RegisterDvarInt(
+		y = game::RegisterDvarFloat(
 			(std::string(prefix) + "X").c_str(),
-			12, 0, 1280, DVAR_ARCHIVE,
+			12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
 			("The X position of the " + std::string(desc_suffix)).c_str()
 		);
 
-		pos_y = game::RegisterDvarInt(
+		x = game::RegisterDvarInt(
 			(std::string(prefix) + "Y").c_str(),
-			default_y, 0, 720, DVAR_ARCHIVE,
+			default_y, 0.0f, 720.0f, DVAR_ARCHIVE,
 			("The Y position of the " + std::string(desc_suffix)).c_str()
 		);
 
@@ -86,8 +86,8 @@ namespace dvars
 	{
 		void register_timer_dvars()
 		{
-			game_timer.register_all("cg_gameTimer", "game timer", 55);
-			round_timer.register_all("cg_roundTimer", "round timer", 80);
+			game_timer.register_all("cg_gameTimer", "game timer", 55.0f);
+			round_timer.register_all("cg_roundTimer", "round timer", 80.0f);
 
 			game::RegisterDvarInt(
 				"cg_pauseRoundTimer",

@@ -2,6 +2,7 @@
 
 #include "config_options.hpp"
 #include <plugin.hpp>
+#include <components/config/dvars.hpp>
 
 #include <utils/string.hpp>
 
@@ -84,10 +85,13 @@ namespace config::options
 			style.ScrollbarRounding = rounding;
 		}
 
-		void dvar_int_slider(const char* label, const char* dvar_name, int min, const int max,
-			int step = 1, int step_fast = 25)
+		void dvar_int_slider(
+			const char* label, game::dvar_s* dvar,
+			int min, const int max,
+			int step = 1, int step_fast = 25
+		)
 		{
-			game::dvar_s* dvar = game::GetDvar(dvar_name);
+			const char* dvar_name = dvar->name;
 			dvar->limits.integer.max = max; // set the max
 			dvar->limits.integer.min = min; // set the min
 			int value = dvar->current.integer;
@@ -129,8 +133,11 @@ namespace config::options
 			}
 		}
 
-		void dvar_float_slider(const char* label, const char* dvar_name, float min, float max,
-			float step = 0.5f, float step_fast = 1.0f)
+		void dvar_float_slider(
+			const char* label, const char* dvar_name,
+			float min, float max,
+			float step = 0.5f, float step_fast = 1.0f
+		)
 		{
 			game::dvar_s* dvar = game::GetDvar(dvar_name);
 			dvar->limits.value.max = max; // set the max
@@ -174,7 +181,10 @@ namespace config::options
 			}
 		}
 
-		void dvar_combo(const char* label, const char* dvar_name, const char* options[], const int count)
+		void dvar_combo(
+			const char* label, const char* dvar_name,
+			const char* options[], const int count
+		)
 		{
 			// get current value
 			const char* current_value = game::GetDvarString(dvar_name);
@@ -216,10 +226,11 @@ namespace config::options
 			ImGui::Spacing();
 
 			// game timer toggle
-			bool draw_game_timer = game::GetDvarInt("cg_drawGameTimer");
+			game::dvar_s* game_timer_draw = dvars::game_timer.draw;
+			bool draw_game_timer = game_timer_draw->current.enabled;
 			if (ImGui::Checkbox("Enabled##draw_game_timer", &draw_game_timer))
 			{
-				game::SetDvarInt("cg_drawGameTimer", draw_game_timer ? 1 : 0);
+				game_timer_draw->current.enabled = draw_game_timer;
 			}
 
 			if (draw_game_timer)
@@ -254,10 +265,10 @@ namespace config::options
 				dvar_float_slider("Scale", "cg_gameTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
 
 				// x
-				dvar_int_slider("X Position", "cg_gameTimerX", 0, window_width);
+				dvar_int_slider("X Position", dvars::game_timer.y, 0, window_width);
 
 				// y
-				dvar_int_slider("Y Position", "cg_gameTimerY", 0, window_height);
+				dvar_int_slider("Y Position", dvars::game_timer.x, 0, window_height);
 
 				// color
 				ImGui::Spacing();
@@ -324,10 +335,10 @@ namespace config::options
 				dvar_float_slider("Scale", "cg_roundTimerScale", 0.5f, 2.0f, 0.1f, 0.5f);
 
 				// x
-				dvar_int_slider("X Position", "cg_roundTimerX", 0, window_width);
+				dvar_int_slider("X Position", dvars::round_timer.y, 0, window_width);
 
 				// y
-				dvar_int_slider("Y Position", "cg_roundTimerY", 0, window_height);
+				dvar_int_slider("Y Position", dvars::round_timer.x, 0, window_height);
 
 				// color
 				ImGui::Spacing();
@@ -448,7 +459,7 @@ namespace config::options
 		void draw_general_settings()
 		{
 			// game ids
-			bool draw_identifier = game::GetDvarInt("cg_drawIdentifier");
+			bool draw_identifier = game::GetDvar("cg_drawIdentifier");
 			if (ImGui::Checkbox("Game Identifier", &draw_identifier))
 			{
 				game::SetDvarInt("cg_drawIdentifier", draw_identifier ? 1 : 0);
@@ -521,15 +532,16 @@ namespace config::options
 	{
 		ImGui::SetNextWindowPos(ImGui::GetMainViewport()->Pos);
 		ImGui::SetNextWindowSize(ImGui::GetMainViewport()->Size);
+		ImGui::SetCursorPosX((ImGui::GetContentRegionAvail().x - COMPONENT_WIDTH) * 0.5f);
 
 		// Set custom colors
 		set_style();
 
 		constexpr ImGuiWindowFlags window_flags =
-			ImGuiWindowFlags_NoTitleBar
-			| ImGuiWindowFlags_NoMove
-			| ImGuiWindowFlags_NoResize
-			| ImGuiWindowFlags_NoCollapse;
+			ImGuiWindowFlags_NoTitleBar |
+			ImGuiWindowFlags_NoMove |
+			ImGuiWindowFlags_NoResize |
+			ImGuiWindowFlags_NoCollapse;
 
 		ImGui::Begin("##t5m_overlay", nullptr, window_flags);
 

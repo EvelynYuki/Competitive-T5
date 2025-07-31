@@ -90,7 +90,7 @@ public:
 
 		// startup
 		plutonium_->logging()->info(
-			"Version " MOD_VERSION " - Build Date: " __DATE__ "\n"
+			"Version " MOD_VERSION " - Build Date: " __DATE__
 		);
 
 		// init t5m

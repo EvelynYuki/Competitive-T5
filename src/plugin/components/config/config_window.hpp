@@ -1,6 +1,6 @@
 #pragma once
 
-namespace config_window
+namespace config::window
 {
 	void init();
 	void show();

@@ -1,12 +1,13 @@
 #include <std_include.hpp>
 
 #include "config_window.hpp"
+#include "config_options.hpp"
 
 #include <plugin.hpp>
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-namespace config_window
+namespace config::window
 {
 	HWND handle = nullptr;
 	std::mutex mtx;
@@ -63,18 +64,18 @@ namespace config_window
 
 		const int screen_width = GetSystemMetrics(SM_CXSCREEN);
 		const int screen_height = GetSystemMetrics(SM_CYSCREEN);
-		constexpr int width = 700;
-		constexpr int height = 500;
-		const int x = (screen_width - width) / 2;
-		const int y = (screen_height - height) / 2;
-		const DWORD style = WS_OVERLAPPEDWINDOW ^ WS_THICKFRAME;
+		constexpr int window_width = 700;
+		constexpr int window_height = 500;
+		const int x = (screen_width - window_width) / 2;
+		const int y = (screen_height - window_height) / 2;
+		const DWORD style = WS_OVERLAPPEDWINDOW & ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
 
 		HWND window = CreateWindowEx(
 			0,
 			MOD_NAME "ConfigWindow",
 			MOD_NAME " Config",
 			style,
-			x, y, width, height,
+			x, y, window_width, window_height,
 			nullptr, nullptr, GetModuleHandle(nullptr), nullptr
 		);
 
@@ -130,10 +131,9 @@ namespace config_window
 
 			ImGui_ImplDX9_NewFrame();
 			ImGui_ImplWin32_NewFrame();
+
 			ImGui::NewFrame();
-
-			// call rendering from somewhere else
-
+			config::options::render(window_width, window_height);
 			ImGui::EndFrame();
 
 			device->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,

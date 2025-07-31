@@ -22,14 +22,14 @@ namespace config
 			}
 
 			t5m::pluto()->logging()->info("Showing config window.");
-			config_window::show();
+			config::window::show();
 		}
     }
 
 	void init_config()
 	{
 		t5m::pluto()->logging()->info("Initializing config.");
-		std::thread{ config_window::init }.detach();
+		std::thread{ config::window::init }.detach();
 
 		// set the values of each based on the dvars
 

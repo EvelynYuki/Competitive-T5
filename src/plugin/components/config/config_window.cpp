@@ -1,7 +1,10 @@
 #include <std_include.hpp>
 
-#include <plugin.hpp>
 #include "config_window.hpp"
+
+#include <plugin.hpp>
+
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace config_window
 {
@@ -10,17 +13,26 @@ namespace config_window
 	std::condition_variable cv;
 	bool ready = false;
 
+	IDirect3D9* d3d = nullptr;
+	IDirect3DDevice9* device = nullptr;
+	D3DPRESENT_PARAMETERS d3dpp = {};
+
 	namespace
 	{
 		LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		{
+			if (ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam))
+			{
+				return TRUE;
+			}
+
 			switch (uMsg)
 			{
 			case WM_DESTROY:
 				PostQuitMessage(0);
 				return 0;
 			case WM_CLOSE:
-				DestroyWindow(hwnd);
+				ShowWindow(hwnd, SW_HIDE);
 				return 0;
 			}
 
@@ -51,19 +63,47 @@ namespace config_window
 
 		const int screen_width = GetSystemMetrics(SM_CXSCREEN);
 		const int screen_height = GetSystemMetrics(SM_CYSCREEN);
-		constexpr int width = 500;
-		constexpr int height = 300;
+		constexpr int width = 700;
+		constexpr int height = 500;
 		const int x = (screen_width - width) / 2;
 		const int y = (screen_height - height) / 2;
+		const DWORD style = WS_OVERLAPPEDWINDOW ^ WS_THICKFRAME;
 
 		HWND window = CreateWindowEx(
 			0,
 			MOD_NAME "ConfigWindow",
 			MOD_NAME " Config",
-			WS_OVERLAPPEDWINDOW,
+			style,
 			x, y, width, height,
 			nullptr, nullptr, GetModuleHandle(nullptr), nullptr
 		);
+
+		d3d = Direct3DCreate9(D3D_SDK_VERSION);
+		if (!d3d)
+		{
+			t5m::pluto()->logging()->error("Failed to create D3D.");
+			return;
+		}
+
+		ZeroMemory(&d3dpp, sizeof(d3dpp));
+		d3dpp.Windowed = TRUE;
+		d3dpp.SwapEffect = D3DSWAPEFFECT_DISCARD;
+		d3dpp.BackBufferFormat = D3DFMT_UNKNOWN;
+		d3dpp.EnableAutoDepthStencil = TRUE;
+		d3dpp.AutoDepthStencilFormat = D3DFMT_D16;
+
+		if (FAILED(d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, window,
+			D3DCREATE_HARDWARE_VERTEXPROCESSING, &d3dpp, &device)))
+		{
+			t5m::pluto()->logging()->error("Failed to create D3D device.");
+			return;
+		}
+
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGui::StyleColorsDark();
+		ImGui_ImplWin32_Init(window);
+		ImGui_ImplDX9_Init(device);
 
 		{
 			std::lock_guard<std::mutex> lock(mtx);
@@ -80,17 +120,33 @@ namespace config_window
 		}
 
 		MSG msg;
-		while (GetMessage(&msg, nullptr, 0, 0))
+		while (true)
 		{
-			TranslateMessage(&msg);
-			DispatchMessage(&msg);
-		}
+			while (PeekMessage(&msg, nullptr, 0U, 0U, PM_REMOVE))
+			{
+				TranslateMessage(&msg);
+				DispatchMessage(&msg);
+			}
 
-		// the window closed
-		{
-			std::lock_guard<std::mutex> lock(mtx);
-			handle = nullptr;
-			ready = false;
+			ImGui_ImplDX9_NewFrame();
+			ImGui_ImplWin32_NewFrame();
+			ImGui::NewFrame();
+
+			// call rendering from somewhere else
+
+			ImGui::EndFrame();
+
+			device->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
+				D3DCOLOR_XRGB(55, 55, 55), 1.0f, 0);
+
+			if (device->BeginScene() >= 0)
+			{
+				ImGui::Render();
+				ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
+				device->EndScene();
+			}
+
+			device->Present(nullptr, nullptr, nullptr, nullptr);
 		}
 	}
 
@@ -113,7 +169,7 @@ namespace config_window
 		}
 		else
 		{
-			t5m::pluto()->logging()->error("Could not re-create config window.");
+			t5m::pluto()->logging()->error("Could not show config window.");
 		}
 	}
 }

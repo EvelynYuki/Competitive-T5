@@ -21,19 +21,26 @@ function imgui.project()
         cppdialect "C++17"
         staticruntime "Off"
 
-        imgui.includes()
+        includedirs {
+            path.join(imgui.source),
+            path.join(imgui.source, "backends")
+        }
 
         files {
             path.join(imgui.source, "*.cpp"),
             path.join(imgui.source, "*.h"),
+        }
+
+        files {
+            path.join(imgui.source, "backends/imgui_impl_win32.cpp"),
+            path.join(imgui.source, "backends/imgui_impl_win32.h"),
             path.join(imgui.source, "backends/imgui_impl_dx9.cpp"),
             path.join(imgui.source, "backends/imgui_impl_dx9.h"),
-            path.join(imgui.source, "backends/imgui_impl_win32.cpp"),
-            path.join(imgui.source, "backends/imgui_impl_win32.h")
         }
 
         filter "system:windows"
             defines { "IMGUI_IMPL_WIN32_DISABLE_GAMEPAD" }
+            links { "d3d9" }
         filter {}
 end
 

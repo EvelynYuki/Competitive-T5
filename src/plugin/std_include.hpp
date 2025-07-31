@@ -7,6 +7,15 @@
 
 #define WIN32_LEAN_AND_MEAN
 
+// imgui
+#include <imgui.h>
+#include <backends/imgui_impl_win32.h>
+#include <backends/imgui_impl_dx9.h>
+
+// direct3d
+#include <d3d9.h>
+#pragma comment(lib, "d3d9.lib")
+
 // minhook
 #include <MinHook.h>
 #pragma comment(lib, "minhook.lib")

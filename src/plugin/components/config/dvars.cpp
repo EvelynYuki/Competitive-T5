@@ -188,7 +188,7 @@ namespace dvars
 			set_fixed_backspeed();
 			set_norandom_char();
 			set_mule_kick();
-			set_plutonium_dvars(); // anticheat
+			//set_plutonium_dvars(); // anticheat
 		}
 	}
 

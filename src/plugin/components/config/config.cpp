@@ -30,9 +30,6 @@ namespace config
 	{
 		t5m::pluto()->logging()->info("Initializing config.");
 		std::thread{ config::window::init }.detach();
-
-		// set the values of each based on the dvars
-
 		config_initialized = true;
 	}
 

@@ -133,7 +133,7 @@ namespace config::window
 			ImGui_ImplWin32_NewFrame();
 
 			ImGui::NewFrame();
-			config::options::render(window_width, window_height);
+			config::options::render();
 			ImGui::EndFrame();
 
 			device->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,

@@ -86,63 +86,53 @@ namespace config::options
 		}
 
 		void dvar_float_slider(
-			const char* label, game::dvar_s* dvar,
-			float min, float max,
-			float step = 0.5f, float step_fast = 1.0f
+			const char* label,
+			std::string id,
+			game::dvar_s* dvar,
+			float min,
+			float max,
+			float step = 0.5f,
+			float step_fast = 1.0f
 		)
 		{
-			const char* dvar_name = dvar->name;
-			dvar->limits.value.max = max; // set the max
-			dvar->limits.value.min = min; // set the min
+			// update the bounds
+			dvar->limits.value.max = max;
+			dvar->limits.value.min = min;
+
 			float value = dvar->current.value;
 			const float original = value;
-
-			// generate the id
-			std::string id = "##" + std::string(label) + dvar_name;
 
 			// label
 			ImGui::Text("%s", label);
 
 			// slider
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			bool changed = ImGui::SliderFloat((id + "_slider").c_str(), &value, min, max, "%.2f");
+			std::string slider_id = id + "_slider";
+			bool changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.2f");
 			ImGui::PopItemWidth();
 
-			// input directly below
+			// manual input
 			ImGui::SameLine();
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			changed |= ImGui::InputFloat((id + "_input").c_str(), &value, step, step_fast, "%.2f");
+			std::string input_id = id + "_input";
+			changed |= ImGui::InputFloat(input_id.c_str(), &value, step, step_fast, "%.2f");
 			ImGui::PopItemWidth();
 
 			if (changed && value != original)
 			{
-				// make sure they dont go too far
-				if (value > max)
-				{
-					value = max;
-				}
-
-				if (value < min)
-				{
-					value = min;
-				}
-
+				value = std::clamp(value, min, max);
 				dvar->current.value = value;
-				dvar->saved.value = value;
-				dvar->latched.value = value;
-
-				// not sure if its needed
-				dvar->modified = true;
 			}
 		}
 
 		void dvar_combo(
-			const char* label, game::dvar_s* dvar,
-			const char* options[], const int count
+			const char* label,
+			std::string id,
+			game::dvar_s* dvar,
+			const char* options[],
+			const int count
 		)
 		{
-			// get current value
-			const char* dvar_name = dvar->name;
 			const char* current_value = dvar->current.string;
 			int index = 0;
 
@@ -156,30 +146,16 @@ namespace config::options
 				}
 			}
 
-			// remember the original value index
 			const int original = index;
 
-			// generate the id
-			std::string id = "##" + std::string(label) + dvar_name;
-
-			// draw the label
 			ImGui::Text("%s", label);
 
-			// draw the option
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
 
-			if (ImGui::Combo(
-				(id + "_combo").c_str(),
-				&index,
-				options,
-				count
-			))
+			std::string combo_id = id + "_combo";
+			if (ImGui::Combo(combo_id.c_str(), &index, options, count) && index != original)
 			{
-				// only update if actually changed
-				if (index != original)
-				{
-					dvar->current.string = options[index];
-				}
+				dvar->current.string = options[index];
 			}
 
 			ImGui::PopItemWidth();
@@ -187,8 +163,6 @@ namespace config::options
 
 		void draw_timer_settings(
 			const dvars::timer_dvars dvar_group,
-			const int window_width,
-			const int window_height,
 			const std::function<void()>& extra_settings = {}
 		)
 		{
@@ -196,7 +170,9 @@ namespace config::options
 
 			// timer toggle
 			bool draw_timer = dvar_group.draw->current.enabled;
-			if (ImGui::Checkbox(("Enabled##" + dvar_group.name).c_str(), &draw_timer))
+			if (ImGui::Checkbox(
+				("Enabled##_enabled" + dvar_group.name).c_str(), &draw_timer
+			))
 			{
 				dvar_group.draw->current.enabled = draw_timer;
 			}
@@ -208,14 +184,18 @@ namespace config::options
 
 			// milliseconds
 			bool draw_ms = dvar_group.draw_ms->current.enabled;
-			if (ImGui::Checkbox(("Show Milliseconds##" + dvar_group.name).c_str(), &draw_ms))
+			if (ImGui::Checkbox(
+				("Show Milliseconds##draw_ms_" + dvar_group.name).c_str(), &draw_ms
+			))
 			{
 				dvar_group.draw_ms->current.enabled = draw_ms;
 			}
 
 			// shadow
 			bool draw_shadow = dvar_group.shadow->current.enabled;
-			if (ImGui::Checkbox(("Text Shadow##" + dvar_group.name).c_str(), &draw_shadow))
+			if (ImGui::Checkbox(
+				("Text Shadow##text_shadow_" + dvar_group.name).c_str(), &draw_shadow
+			))
 			{
 				dvar_group.shadow->current.enabled = draw_shadow;
 			}
@@ -226,20 +206,25 @@ namespace config::options
 				"Large Debug", "Small Debug",
 				"Extra Large", "Large", "Bold", "Normal", "Small"
 			};
-			dvar_combo("Font", dvar_group.font, fonts, IM_ARRAYSIZE(fonts));
+			dvar_combo("Font", ("##Font_" + dvar_group.name),
+				dvar_group.font, fonts, IM_ARRAYSIZE(fonts));
 
 			// anchor
 			const char* anchors[] = { "Left", "Right", "Center" };
-			dvar_combo("Anchor", dvar_group.anchor, anchors, IM_ARRAYSIZE(anchors));
+			dvar_combo("Anchor", ("##Anchor_" + dvar_group.name),
+				dvar_group.anchor, anchors, IM_ARRAYSIZE(anchors));
 
 			// scale
-			dvar_float_slider("Scale", dvar_group.scale, 0.5f, 2.0f, 0.1f, 0.5f);
+			dvar_float_slider("Scale", ("##Scale_" + dvar_group.name),
+				dvar_group.scale, 0.5f, 2.0f, 0.1f, 0.5f);
 
 			// x
-			dvar_float_slider("X Position", dvar_group.x, 0, window_width);
+			dvar_float_slider("X Position", ("##X_Position_" + dvar_group.name),
+				dvar_group.x, 0.0f, static_cast<float>(*game::WindowWidth));
 
 			// y
-			dvar_float_slider("Y Position", dvar_group.y, 0, window_height);
+			dvar_float_slider("Y Position", ("##Y_Position_" + dvar_group.name),
+				dvar_group.y, 0.0f, static_cast<float>(*game::WindowHeight));
 
 			// color
 			ImGui::Spacing();
@@ -436,7 +421,7 @@ namespace config::options
 		}
 	}
 
-	void render(const int window_width, const int window_height)
+	void render()
 	{
 		ImGui::SetNextWindowPos(ImGui::GetMainViewport()->Pos);
 		ImGui::SetNextWindowSize(ImGui::GetMainViewport()->Size);
@@ -457,29 +442,20 @@ namespace config::options
 		{
 			if (ImGui::BeginTabItem("General"))
 			{
-				ImGui::Spacing();
 				draw_general_settings();
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("Game Timer"))
 			{
-				ImGui::Spacing();
-				draw_timer_settings(
-					dvars::game_timer,
-					window_width,
-					window_height
-				);
+				draw_timer_settings(dvars::game_timer);
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("Round Timer"))
 			{
-				ImGui::Spacing();
 				draw_timer_settings(
 					dvars::round_timer,
-					window_width,
-					window_height,
 					[]()
 					{
 						bool pause = game::GetDvarInt("cg_pauseRoundTimer");
@@ -494,14 +470,12 @@ namespace config::options
 
 			if (ImGui::BeginTabItem("Trackers"))
 			{
-				ImGui::Spacing();
 				draw_tracker_settings();
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("About"))
 			{
-				ImGui::Spacing();
 				ImGui::Text(MOD_NAME " Plutonium Plugin " MOD_VERSION);
 				ImGui::Text("Build date: " __DATE__);
 				ImGui::Text("https://gitlab.com/EvelynYuki/t5-mod");

@@ -172,93 +172,122 @@ namespace utils
 		return &memory::mem_allocator_;
 	}
 
-	bool memory::patch_nop(DWORD address, size_t num_bytes)
+	bool memory::patch_nop(uintptr_t address, size_t num_bytes)
 	{
-		DWORD old_protect = 0;
-
-		if (VirtualProtect(reinterpret_cast<void*>(address), num_bytes, PAGE_EXECUTE_READWRITE, &old_protect) == FALSE)
+		// unprotect it
+		DWORD old_protect;
+		if (!VirtualProtect(reinterpret_cast<void*>(address), num_bytes, PAGE_EXECUTE_READWRITE, &old_protect))
 		{
 			return false;
 		}
 
-		for (size_t i = 0; i < num_bytes; i++)
-		{
-			*reinterpret_cast<BYTE*>(address + i) = '\x90';
-		}
+		// set it
+		memset(reinterpret_cast<void*>(address), 0x90, num_bytes);
 
-		return VirtualProtect(reinterpret_cast<void*>(address), num_bytes, old_protect, nullptr);
+		// reprotect
+		DWORD temp;
+		VirtualProtect(reinterpret_cast<void*>(address), num_bytes, old_protect, &temp);
+		return true;
 	}
 
-	bool memory::patch_call(DWORD address, DWORD fn_to_call)
+	bool memory::patch_call(uintptr_t address, uintptr_t fn_to_call)
 	{
-		DWORD old_protect = 0;
-		DWORD data = fn_to_call - address - 5;
+		constexpr size_t instruction_size = 5; // 1 byte opcode + 4 byte offset
 
-		if (VirtualProtect(reinterpret_cast<void*>(address), 5, PAGE_EXECUTE_READWRITE, &old_protect) == FALSE)
+		const int64_t full_offset = static_cast<int64_t>(fn_to_call) - static_cast<int64_t>(address) - instruction_size;
+
+		// make sure offset fits in a 32-bit signed integer
+		if (full_offset < INT32_MIN || full_offset > INT32_MAX)
 		{
 			return false;
 		}
 
-		*reinterpret_cast<BYTE*>(address) = '\xe8';
+		const int32_t rel_offset = static_cast<int32_t>(full_offset);
+		const BYTE opcode = 0xE8;
 
-		*reinterpret_cast<DWORD*>(address + 1) = data;
+		// unprotect it
+		DWORD old_protect;
+		if (!VirtualProtect(reinterpret_cast<void*>(address), instruction_size, PAGE_EXECUTE_READWRITE, &old_protect))
+		{
+			return false;
+		}
 
-		return VirtualProtect(reinterpret_cast<void*>(address), 5, old_protect, nullptr);
+		// copy it
+		std::memcpy(reinterpret_cast<void*>(address), &opcode, 1);
+		std::memcpy(reinterpret_cast<void*>(address + 1), &rel_offset, sizeof(rel_offset));
+
+		// reprotect
+		DWORD temp;
+		VirtualProtect(reinterpret_cast<void*>(address), instruction_size, old_protect, &temp);
+		return true;
 	}
 
-	bool memory::patch_jump(DWORD address, DWORD destination)
+	bool memory::patch_jump(uintptr_t address, uintptr_t destination)
 	{
-		DWORD old_protect = 0;
-		DWORD jump = destination - address - 5;
+		constexpr size_t instruction_size = 5; // 1 byte opcode + 4 byte relative offset
 
-		if (VirtualProtect(reinterpret_cast<void*>(address), 5, PAGE_EXECUTE_READWRITE, &old_protect) == FALSE)
+		const int64_t full_offset = static_cast<int64_t>(destination) - static_cast<int64_t>(address) - instruction_size;
+
+		// make sure offset fits in a signed 32-bit integer
+		if (full_offset < INT32_MIN || full_offset > INT32_MAX)
 		{
 			return false;
 		}
 
-		*reinterpret_cast<BYTE*>(address) = '\xe9';
+		const int32_t rel_offset = static_cast<int32_t>(full_offset);
+		const BYTE opcode = 0xE9;
 
-		*reinterpret_cast<DWORD*>(address + 1) = jump;
+		// unprotect it
+		DWORD old_protect;
+		if (!VirtualProtect(reinterpret_cast<void*>(address), instruction_size, PAGE_EXECUTE_READWRITE, &old_protect))
+		{
+			return false;
+		}
 
-		return VirtualProtect(reinterpret_cast<void*>(address), 5, old_protect, nullptr);
+		// copy it
+		std::memcpy(reinterpret_cast<void*>(address), &opcode, 1);
+		std::memcpy(reinterpret_cast<void*>(address + 1), &rel_offset, sizeof(rel_offset));
+
+		// reprotect
+		DWORD temp;
+		VirtualProtect(reinterpret_cast<void*>(address), instruction_size, old_protect, &temp);
+		return true;
 	}
 
-	bool memory::patch_bytes(DWORD address, const char* const bytes, size_t bytes_len)
+	bool memory::patch_bytes(uintptr_t address, const void* bytes, size_t bytes_len)
 	{
-		DWORD old_protect = 0;
-
-		if (VirtualProtect(reinterpret_cast<void*>(address), bytes_len, PAGE_EXECUTE_READWRITE, &old_protect) == FALSE)
+		// unprotect it
+		DWORD old_protect;
+		if (!VirtualProtect(reinterpret_cast<void*>(address), bytes_len, PAGE_EXECUTE_READWRITE, &old_protect))
 		{
 			return false;
 		}
 
-		for (size_t i = 0; i < bytes_len; i++)
-		{
-			*reinterpret_cast<BYTE*>(address + i) = *(bytes + i);
-		}
+		// copy it
+		std::memcpy(reinterpret_cast<void*>(address), bytes, bytes_len);
 
-		return VirtualProtect(reinterpret_cast<void*>(address), bytes_len, old_protect, nullptr);
+		// reprotect
+		DWORD temp;
+		VirtualProtect(reinterpret_cast<void*>(address), bytes_len, old_protect, &temp);
+		return true;
 	}
 
 	bool memory::patch_string(DWORD address, const char* str)
 	{
 		DWORD old_protect;
-		size_t len = strlen(str) + 1; // Include null terminator
+		size_t len = strlen(str) + 1; // include null terminator
 
+		// unprotect it
 		if (!VirtualProtect((LPVOID)address, len, PAGE_EXECUTE_READWRITE, &old_protect))
 		{
 			return false;
 		}
 
-		// copy the string to the address
-		strcpy((char*)address, str);
+		// copy it
+		strcpy_s(reinterpret_cast<char*>(address), len, str);
 
+		// reprotect
 		VirtualProtect((LPVOID)address, len, old_protect, &old_protect);
 		return true;
-	}
-
-	bool memory::patch_push(ULONG_PTR instr, PBYTE dest)
-	{
-		return patch_bytes(instr + 1, reinterpret_cast<const char*>(dest), sizeof(dest));
 	}
 }

@@ -75,6 +75,8 @@ namespace utils::string
 		entry string_pool_[Buffers]{};
 	};
 
+	std::wstring to_wide(const std::string& str);
+
 	const char* va(const char* fmt, ...);
 
 	std::vector<std::string> split(const std::string& s, char delim);

@@ -32,8 +32,7 @@ end
 dependencies.load()
 
 workspace "t5-mod"
-    startproject "client"
-    -- startproject "launcher"
+    startproject "plugin"
     location "./build"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
@@ -56,18 +55,18 @@ workspace "t5-mod"
         runtime "Release"
     filter {}
 
-project "client"
+project "plugin"
     kind "SharedLib"
     language "C++"
 
-    targetname "steam_api"
+    targetname "t5-mod"
 
     pchheader "std_include.hpp"
-    pchsource "src/client/std_include.cpp"
+    pchsource "src/plugin/std_include.cpp"
 
-    files { "./src/client/**.rc", "./src/client/**.hpp", "./src/client/**.cpp", "./src/client/resources/**.*" }
+    files { "./src/plugin/**.rc", "./src/plugin/**.hpp", "./src/plugin/**.cpp", "./src/plugin/resources/**.*" }
 
-    includedirs { "./src/client", "./src/common", "%{prj.location}/src" }
+    includedirs { "./src/plugin", "./src/common", "%{prj.location}/src" }
 
     resincludedirs { "$(ProjectDir)src" }
 
@@ -76,31 +75,8 @@ project "client"
     dependencies.imports()
 
     postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\steam_api.dll" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops"'
+        'move /Y "$(ProjectDir)\\bin\\Release\\t5-mod.dll" "%LocalAppData%\\Plutonium\\plugins"'
     }
-
--- project "launcher"
---     kind "WindowedApp"
---     language "C++"
-
---     targetname "launcher"
-
---     pchheader "std_include.hpp"
---     pchsource "src/launcher/std_include.cpp"
-
---     files { "./src/launcher/**.rc", "./src/launcher/**.hpp", "./src/launcher/**.cpp", "./src/launcher/resources/**.*" }
-
---     includedirs { "./src/launcher", "./src/common", "%{prj.location}/src" }
-
---     resincludedirs { "$(ProjectDir)src" }
-
---     links { "common" }
-
---     dependencies.imports()
-
---     postbuildcommands {
---         'move /Y "$(ProjectDir)\\bin\\Release\\launcher.exe" "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Call of Duty Black Ops\\t5-mod.exe"'
---     }
 
 project "common"
     kind "StaticLib"

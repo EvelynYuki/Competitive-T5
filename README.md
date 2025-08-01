@@ -1,49 +1,40 @@
 # t5-mod
 
-A quality of life mod for zombies players.
+A quality of life mod for Plutonium T5.
 
-# [Download (r1255)](https://gitlab.com/-/project/69669518/uploads/06e19c7933e2567302d2552ed07df69d/steam_api.dll)
+# [1.0 Download]()
 
 # Installing
-1. Download the `steam_api.dll` file from the download button above.
-2. Navigate to your Black Ops 1 installation folder.
-	- This is typically located at `C:\Program Files (x86)\Steam\steamapps\common\Call of Duty Black Ops` if you're on Steam.
-3. Rename your original `steam_api.dll` file to `o_steam_api.dll`, then place the T5-Mod `steam_api.dll` file into the root of your game folder.
-4. Start the game.
-5. Press F9 to configure the mod's features. The overlay will automatically pause your game.
+1. Download the `t5-mod.dll` file from the download button above.
+2. Navigate to the `%LocalAppData%/Plutonium/` folder, create a folder called `plugins`
+3. Put `t5-mod.dll` in the newly created plugins folder.
+4. Start Plutonium T5 Zombies in LAN Mode, it will not load without LAN Mode.
+5. Type `t5m` in the in-game console and press Enter to configure the mod's features.
 
 ## Features
 
 ### General
-- Automatic game and round timers.
-	- Toggleable round timer pausing when the round ends.
-- Toggles for fixed backspeed and knife lunging.
-- Re-enabled the in-game console.
-- Fixed the aspect ratio on ultrawide monitors.
-- Game Identifier - displays a unique game ID to prevent patching and splicing.
-	- Fastfile checksum, determines what patches the game has loaded.
-	- The Unix timestamp of when the current game started, refreshes every map-load/restart.
-	- Random Unique ID, re-generated every map-load/restart.
-	- Current Unix timestamp.
+- Automatically sets `cg_flashScriptHashes` to 1, this prevents patching.
+- Toggle for the Plutonim game identifier.
+- Toggle for an automatic game timer.
+- Toggle for an automatic round timer, with an option to pause at the end of rounds.
+- Toggle for fixed backspeed.
+- Toggle for knife lunge.
+- Toggle for Mule Kick, will be forced to "enabled" in co-op by Plutonium.
 - Always First Character - sets your character to Dempsey/JFK/Sarah after a map restart.
-- Your FOV and FOV Scale will no longer reset from doing certain things ingame, such as taking a zipline.
-	- Also loads from the config correctly, which fixes the need to set them every map load.
-- Removed the need to type a `/` to enter console commands.
-- You can now change your in-game by typing `name <your name here>` into the console.
 - Toggle for character voicelines.
 - Toggle for zombie screams.
-- Toggle for excavator alarms.
+- Toggle for excavator alarms on Moon.
 
 ### In-Game Trackers
-- Draw FPS - toggle for the `cg_drawFPS` command.
-- G_Spawn Tracker - displays the current amount of entities towards the G_Spawn error.
-- Claymores/Betties Tracker - displays the current amount of claymores/betties on the map.
-- Black Screen Tracker - displays the estimated black screen time.
-- Reset Tracker - displays the estimated reset time.
-- Box Error Tracker - displays current variables and box hits left.
-- Drops Tracker - displays the amount of drops grabbed on the current round.
-- Special Round Tracker - tracks all special rounds throughout the game.
-- Velocity Tracker - displays the current and max reached velocity.
+- In-Game FPS Counter - Toggle for the `cg_drawFPS` command.
+- Black Screen Tracker - Draw remaining time til the 25d black screen.
+- Reset Tracker - Draw the current reset time estimate.
+- Box Error Tracker - Draw the box error tracker.
+- Claymores/Betties Tracker - Draw the current amount of claymores.
+- G_Spawn Tracker - Draw the entity count for the G_Spawn error.
+- Drops Tracker - Draw amount of drops picked up on the current round.
+- Velocity Tracker - Draw the current and max velocity values.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

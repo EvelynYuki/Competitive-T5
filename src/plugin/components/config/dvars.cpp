@@ -271,10 +271,23 @@ namespace dvars
 
 		scheduler::evaluation update_dvars()
 		{
-			set_fixed_backspeed();
-			set_norandom_char();
-			set_mule_kick();
-			set_plutonium_dvars();
+			try
+			{
+				set_fixed_backspeed();
+				set_norandom_char();
+				set_mule_kick();
+				set_plutonium_dvars();
+			}
+			catch (const std::exception& e)
+			{
+				std::string msg = "Exception in update_dvars: " + std::string(e.what());
+				t5m::pluto()->logging()->error(msg);
+			}
+			catch (...)
+			{
+				t5m::pluto()->logging()->error("Unknown exception in update_dvars.");
+			}
+
 			return scheduler::reschedule;
 		}
 	}
@@ -289,7 +302,7 @@ namespace dvars
 			{
 				register_feature_dvars();
 				register_timer_dvars();
-				config::init_config(); // init config after this then
+				config::init_config();
 			});
 
 			t5m::pluto()->scheduler()->every(

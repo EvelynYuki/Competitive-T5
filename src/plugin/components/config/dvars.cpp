@@ -2,13 +2,13 @@
 
 #include <loader/component_loader.hpp>
 #include <components/scheduler.hpp>
-#include <components/config/config.hpp>
+
+#include "dvars.hpp"
+#include "config.hpp"
 #include <plugin.hpp>
 
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
-
-#include "dvars.hpp"
 
 namespace dvars
 {

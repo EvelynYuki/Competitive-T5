@@ -2,9 +2,10 @@
 
 #include <loader/component_loader.hpp>
 #include <components/scheduler.hpp>
-#include <components/config/dvars.hpp>
+
+#include "dvars.hpp"
+#include "window.hpp"
 #include <plugin.hpp>
-#include <components/config/config_window.hpp>
 
 #include <utils/string.hpp>
 

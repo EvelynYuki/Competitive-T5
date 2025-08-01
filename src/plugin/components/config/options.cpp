@@ -1,8 +1,8 @@
 #include <std_include.hpp>
 
-#include "config_options.hpp"
+#include "options.hpp"
+#include "dvars.hpp"
 #include <plugin.hpp>
-#include <components/config/dvars.hpp>
 
 #include <utils/string.hpp>
 

@@ -1,8 +1,7 @@
 #include <std_include.hpp>
 
-#include "config_window.hpp"
-#include "config_options.hpp"
-
+#include "window.hpp"
+#include "options.hpp"
 #include <plugin.hpp>
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);

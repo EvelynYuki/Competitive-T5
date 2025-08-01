@@ -206,8 +206,8 @@ namespace dvars
 
 		void set_fixed_backspeed()
 		{
-			game::dvar_s* backSpeedScale = player_backSpeedScale;
-			game::dvar_s* strafeSpeedScale = player_strafeSpeedScale;
+			auto* backSpeedScale = player_backSpeedScale;
+			auto* strafeSpeedScale = player_strafeSpeedScale;
 			const auto fixed_backspeed = cg_fixedBackspeed->current.enabled;
 
 			if (backSpeedScale)
@@ -223,38 +223,42 @@ namespace dvars
 
 		void set_norandom_char()
 		{
-			const auto value = cg_alwaysFirstCharacter->current.enabled;
-			const auto current = game::GetDvarBool("zombiefive_norandomchar");
+			auto* no_random_char = game::GetDvar("zombiefive_norandomchar");
 
-			if (current != value)
+			if (!no_random_char)
 			{
-				game::dvar_s* dvar = game::GetDvar("zombiefive_norandomchar");
-				game::SetDvarBool(dvar, value);
+				return;
+			}
+
+			const auto value = cg_alwaysFirstCharacter->current.enabled;
+			if (no_random_char->current.enabled != value)
+			{
+				no_random_char->current.enabled = value;
 			}
 		}
 
 		void set_mule_kick()
 		{
 			const bool value = cg_enableMuleKick->current.enabled;
-			game::dvar_s* dvar = game::GetDvar("scr_zm_extra_perk_all");
+			auto* extra_perk_all = game::GetDvar("scr_zm_extra_perk_all");
 
 			// it doesnt exist due to being set in gsc
-			if (!dvar)
+			if (!extra_perk_all)
 			{
 				game::RegisterDvarBool("scr_zm_extra_perk_all", value, DVAR_ARCHIVE, "");
 				return;
 			}
 
-			if (dvar->current.enabled != value)
+			if (extra_perk_all->current.enabled != value)
 			{
-				game::SetDvarBool(dvar, value);
+				game::SetDvarBool(extra_perk_all, value);
 			}
 		}
 
 		void set_plutonium_dvars()
 		{
-			game::dvar_s* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
-			//game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+			auto* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
+			//auto* drawIdentifier = game::GetDvar("cg_drawIdentifier");
 
 			// patch prevention
 			if (flashScriptHashes && flashScriptHashes->current.integer != 1)

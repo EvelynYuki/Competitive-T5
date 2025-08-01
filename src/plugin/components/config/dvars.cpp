@@ -149,16 +149,16 @@ namespace dvars
 				"Draw the current amount of claymores."
 			);
 			
-			cg_drawDropsGrabbed = game::RegisterDvarBool(
-				"cg_drawDropsGrabbed",
-				false, DVAR_ARCHIVE,
-				"Draw amount of drops picked up in the current round."
-			);
-
 			cg_drawGSpawn = game::RegisterDvarBool(
 				"cg_drawGSpawn",
 				false, DVAR_ARCHIVE,
 				"Draw the entity count for the G_Spawn error."
+			);
+
+			cg_drawDropsGrabbed = game::RegisterDvarBool(
+				"cg_drawDropsGrabbed",
+				false, DVAR_ARCHIVE,
+				"Draw amount of drops picked up on the current round."
 			);
 
 			cg_drawVelocity = game::RegisterDvarBool(

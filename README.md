@@ -1,34 +1,40 @@
 # t5-mod
 
-A quality of life mod for Plutonium T5 Zombies.
+A quality of life mod for Plutonium T5.
 
 # [1.0 Download]()
 
 # Installing
 1. Download the `t5-mod.dll` file from the download button above.
-2. Navigate to the `%LocalAppData%/Plutonium/plugins` folder, if the plugins folder does not exist, create it.
-3. Place `t5-mod.dll` in the plugins folder.
-4. Start the game with Plutonium, this mod will only load in LAN Mode.
-5. Press F9 to configure the mod's features. The overlay will automatically pause your game.
+2. Navigate to the `%LocalAppData%/Plutonium/` folder, create a folder called `plugins`
+3. Put `t5-mod.dll` in the newly created plugins folder.
+4. Start Plutonium T5 Zombies in LAN Mode, it will not load without LAN Mode.
+5. Type `t5m` in the in-game console and press Enter to configure the mod's features.
 
 ## Features
 
 ### General
-- Automatic game timer.
-- Automatic round timer.
-	- Toggle for pausing it when the round ends.
-- Toggles for fixed backspeed and knife lunging.
+- Automatically sets `cg_flashScriptHashes` to 1, this prevents patching.
+- Toggle for the Plutonim game identifier.
+- Toggle for an automatic game timer.
+- Toggle for an automatic round timer, with an option to pause at the end of rounds.
+- Toggle for fixed backspeed.
+- Toggle for knife lunge.
+- Toggle for Mule Kick, will be forced to "enabled" in co-op by Plutonium.
 - Always First Character - sets your character to Dempsey/JFK/Sarah after a map restart.
 - Toggle for character voicelines.
 - Toggle for zombie screams.
-- Toggle for excavator alarms.
+- Toggle for excavator alarms on Moon.
 
 ### In-Game Trackers
-- Draw FPS - toggle for the `cg_drawFPS` command.
-- Claymores/Betties Tracker - displays the current amount of claymores/betties on the map.
-- Box Error Tracker - displays current variables and box hits left.
-- Drops Tracker - displays the amount of drops grabbed on the current round.
-- Velocity Tracker - displays the current and max reached velocity.
+- In-Game FPS Counter - Toggle for the `cg_drawFPS` command.
+- Black Screen Tracker - Draw remaining time til the 25d black screen.
+- Reset Tracker - Draw the current reset time estimate.
+- Box Error Tracker - Draw the box error tracker.
+- Claymores/Betties Tracker - Draw the current amount of claymores.
+- G_Spawn Tracker - Draw the entity count for the G_Spawn error.
+- Drops Tracker - Draw amount of drops picked up on the current round.
+- Velocity Tracker - Draw the current and max velocity values.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

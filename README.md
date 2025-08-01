@@ -2,7 +2,7 @@
 
 A quality of life mod for Plutonium T5.
 
-# [1.0 Download]()
+# [1.0 Download](https://gitlab.com/-/project/69669518/uploads/516f14053b28fa8a5094a961ee38deac/t5-mod.dll)
 
 # Installing
 1. Download the `t5-mod.dll` file from the download button above.

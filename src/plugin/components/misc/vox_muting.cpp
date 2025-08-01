@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#include <components/config/dvars.hpp>
+
 #include <utils/string.hpp>
 
 namespace vox_muting
@@ -16,9 +18,9 @@ namespace vox_muting
 
 	bool should_sound_play(const char* sound_alias)
 	{
-		bool mute_char_vox = game::GetDvarInt("cg_muteCharacterVoices") == 1;
-		bool mute_zombie_vox = game::GetDvarInt("cg_muteZombieScreams") == 1;
-		bool mute_excavator_alarms = game::GetDvarInt("cg_muteExcavatorAlarms") == 1;
+		bool mute_char_vox = dvars::cg_muteCharacters->current.enabled;
+		bool mute_zombie_vox = dvars::cg_muteZombies->current.enabled;
+		bool mute_excavator_alarms = dvars::cg_muteExcavatorAlarms->current.enabled;
 
 		// character voicelines
 		if (mute_char_vox)
@@ -43,8 +45,7 @@ namespace vox_muting
 		}
 
 		// excavator alarms
-		if (mute_excavator_alarms &&
-			utils::string::compare(game::GetDvarString("mapname"), "zombie_moon"))
+		if (mute_excavator_alarms)
 		{
 			for (const auto& alias : excavator_alarm_aliases)
 			{

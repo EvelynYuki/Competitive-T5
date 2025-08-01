@@ -163,7 +163,7 @@ namespace config::options
 
 		void draw_timer_settings(
 			const dvars::timer_dvars dvar_group,
-			const std::function<void()>& extra_settings = {}
+			const std::function<void()>& extra_checkboxes = {}
 		)
 		{
 			ImGui::Spacing();
@@ -189,6 +189,15 @@ namespace config::options
 			))
 			{
 				dvar_group.draw_ms->current.enabled = draw_ms;
+			}
+
+			// extra checkboxes
+			if (extra_checkboxes)
+			{
+				ImGui::Spacing();
+				ImGui::Separator();
+				ImGui::Spacing();
+				extra_checkboxes();
 			}
 
 			// shadow
@@ -237,186 +246,194 @@ namespace config::options
 				dvar_group.color_g->current.value = color[1];
 				dvar_group.color_b->current.value = color[2];
 			}
-
-			if (extra_settings)
-			{
-				ImGui::Spacing();
-				ImGui::Separator();
-				ImGui::Spacing();
-				extra_settings();
-			}
 		}
 
 		void draw_tracker_settings()
 		{
 			// allow labels to be inverted
-			bool reverse_labels = game::GetDvarInt("cg_reverseLabels");
+			bool reverse_labels = dvars::cg_reverseLabels->current.enabled;
 			if (ImGui::Checkbox("Reverse Labels", &reverse_labels))
 			{
-				game::SetDvarInt("cg_reverseLabels", reverse_labels ? 1 : 0);
+				dvars::cg_reverseLabels->current.enabled = reverse_labels;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("This will invert the position of labels on each tracker.");
+				ImGui::SetTooltip(dvars::cg_reverseLabels->description);
 			}
 
 			// vanilla fps counter
-			bool draw_fps = game::GetDvarInt("cg_drawFPS");
-			if (ImGui::Checkbox("FPS Counter", &draw_fps))
+			bool draw_fps = cg_drawFPS->current.integer == 1;
+			if (ImGui::Checkbox("In-Game FPS Counter", &draw_fps))
 			{
-				game::SetDvarInt("cg_drawFPS", draw_fps ? 1 : 0);
+				cg_drawFPS->current.integer = draw_fps ? 1 : 0;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Toggles the in-game FPS counter.");
+				ImGui::SetTooltip(cg_drawFPS->description);
 			}
 
 			// black screen
-			bool draw_frame_time = game::GetDvarInt("cg_drawFrameTime");
-			if (ImGui::Checkbox("Black Screen Tracker", &draw_frame_time))
+			bool draw_black_screen = dvars::cg_drawBlackScreen->current.enabled;
+			if (ImGui::Checkbox("Black Screen Tracker", &draw_black_screen))
 			{
-				game::SetDvarInt("cg_drawFrameTime", draw_frame_time ? 1 : 0);
+				dvars::cg_drawBlackScreen->current.enabled = draw_black_screen;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays the exact time remaining til the 25d black screen.");
+				ImGui::SetTooltip(dvars::cg_drawBlackScreen->description);
 			}
 
 			// reset
-			bool draw_reset = game::GetDvarInt("cg_drawReset");
+			bool draw_reset = dvars::cg_drawReset->current.enabled;
 			if (ImGui::Checkbox("Reset Tracker", &draw_reset))
 			{
-				game::SetDvarInt("cg_drawReset", draw_reset ? 1 : 0);
+				dvars::cg_drawReset->current.enabled = draw_reset;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays an estimated time remaining til the reset.");
+				ImGui::SetTooltip(dvars::cg_drawReset->description);
 			}
 
 			// box error
-			bool draw_box_error = game::GetDvarInt("cg_drawBoxError");
+			bool draw_box_error = dvars::cg_drawBoxError->current.enabled;
 			if (ImGui::Checkbox("Box Error Tracker", &draw_box_error))
 			{
-				game::SetDvarInt("cg_drawBoxError", draw_box_error ? 1 : 0);
+				dvars::cg_drawBoxError->current.enabled = draw_box_error;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays box hits remaining til the box error.");
+				ImGui::SetTooltip(dvars::cg_drawBoxError->description);
 			}
 
 			// drops tracker
-			bool draw_drops_grabbed = game::GetDvarInt("cg_drawDropsGrabbed");
+			bool draw_drops_grabbed = dvars::cg_drawDropsGrabbed->current.enabled;
 			if (ImGui::Checkbox("Drops Grabbed Tracker", &draw_drops_grabbed))
 			{
-				game::SetDvarInt("cg_drawDropsGrabbed", draw_drops_grabbed ? 1 : 0);
+				dvars::cg_drawDropsGrabbed->current.enabled = draw_drops_grabbed;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays the amount of drops you have grabbed this round.");
+				ImGui::SetTooltip(dvars::cg_drawDropsGrabbed->description);
 			}
 
 			// g_spawn
-			bool draw_gspawn = game::GetDvarInt("cg_drawGSpawn");
+			bool draw_gspawn = dvars::cg_drawGSpawn->current.enabled;
 			if (ImGui::Checkbox("G_Spawn Tracker", &draw_gspawn))
 			{
-				game::SetDvarInt("cg_drawGSpawn", draw_gspawn ? 1 : 0);
+				dvars::cg_drawGSpawn->current.enabled = draw_gspawn;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays the entity counter towards the G_Spawn error.");
+				ImGui::SetTooltip(dvars::cg_drawGSpawn->description);
 			}
 
 			// claymores counter
-			bool draw_claymores = game::GetDvarInt("cg_drawClaymores");
-			if (ImGui::Checkbox("Claymores/Betties Tracker", &draw_claymores))
+			bool draw_claymores = dvars::cg_drawClaymores->current.enabled;
+			if (ImGui::Checkbox("Claymores Tracker", &draw_claymores))
 			{
-				game::SetDvarInt("cg_drawClaymores", draw_claymores ? 1 : 0);
+				dvars::cg_drawClaymores->current.enabled = draw_claymores;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays the current amount of claymores on the map.");
+				ImGui::SetTooltip(dvars::cg_drawClaymores->description);
 			}
 
 			// velocity
-			bool draw_velocity = game::GetDvarInt("cg_drawVelocity");
+			bool draw_velocity = dvars::cg_drawVelocity->current.enabled;
 			if (ImGui::Checkbox("Velocity Tracker", &draw_velocity))
 			{
-				game::SetDvarInt("cg_drawVelocity", draw_velocity ? 1 : 0);
+				dvars::cg_drawVelocity->current.enabled = draw_velocity;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Displays the current and max reached velocity.");
+				ImGui::SetTooltip(dvars::cg_drawVelocity->description);
 			}
 		}
 
 		void draw_general_settings()
 		{
-			// game ids
-			bool draw_identifier = game::GetDvar("cg_drawIdentifier");
-			if (ImGui::Checkbox("Game Identifier", &draw_identifier))
+			// pluto game identifier
+			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+
+			if (drawIdentifier)
 			{
-				game::SetDvarInt("cg_drawIdentifier", draw_identifier ? 1 : 0);
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip("Displays information to prevent patching and splicing.");
+				bool draw_identifier = drawIdentifier->current.integer;
+				if (ImGui::Checkbox("Draw Identifier (Plutonium)", &draw_identifier))
+				{
+					drawIdentifier->current.integer = draw_identifier ? 1 : 0;
+				}
+				if (ImGui::IsItemHovered())
+				{
+					ImGui::SetTooltip(drawIdentifier->description);
+				}
 			}
 
 			// fixed backspeed toggle
-			bool fixed_backspeed = game::GetDvarInt("cg_fixedBackspeed");
+			bool fixed_backspeed = dvars::cg_fixedBackspeed->current.enabled;
 			if (ImGui::Checkbox("Fixed Backspeed", &fixed_backspeed))
 			{
-				game::SetDvarInt("cg_fixedBackspeed", fixed_backspeed ? 1 : 0);
+				dvars::cg_fixedBackspeed->current.enabled = fixed_backspeed;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_fixedBackspeed->description);
 			}
 
 			// knife lunge toggle
-			bool knife_lunge = game::GetDvarBool("aim_automelee_enabled");
-			if (ImGui::Checkbox("Knife Lunge", &knife_lunge))
+			if (aim_automelee_enabled)
 			{
-				game::SetDvarBool(game::GetDvar("aim_automelee_enabled"), knife_lunge ? 1 : 0);
+				bool knife_lunge = aim_automelee_enabled->current.enabled;
+				if (ImGui::Checkbox("Enable Knife Lunge", &knife_lunge))
+				{
+					aim_automelee_enabled->current.enabled = knife_lunge;
+				}
+				if (ImGui::IsItemHovered())
+				{
+					ImGui::SetTooltip("Toggle if you should lunge when knifing.");
+				}
 			}
 
 			// always dempsey toggle
-			bool always_first_char = game::GetDvarInt("cg_alwaysFirstCharacter");
+			bool always_first_char = dvars::cg_alwaysFirstCharacter->current.enabled;
 			if (ImGui::Checkbox("Always First Character", &always_first_char))
 			{
-				game::SetDvarInt("cg_alwaysFirstCharacter", always_first_char ? 1 : 0);
+				dvars::cg_alwaysFirstCharacter->current.enabled = always_first_char;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Sets your character to Dempsey/JFK/Sarah after a map restart.");
+				ImGui::SetTooltip(dvars::cg_alwaysFirstCharacter->description);
 			}
 
 			// mule kick toggle
-			bool mule_kick = game::GetDvarInt("cg_enableMuleKick");
+			bool mule_kick = dvars::cg_enableMuleKick->current.enabled;
 			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
 			{
-				game::SetDvarInt("cg_enableMuleKick", mule_kick ? 1 : 0);
+				dvars::cg_enableMuleKick->current.enabled = mule_kick;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip("Takes effect after a map restart.");
+				ImGui::SetTooltip(dvars::cg_enableMuleKick->description);
 			}
 
 			// mute character voices
-			bool mute_character_voices = game::GetDvarInt("cg_muteCharacterVoices");
-			if (ImGui::Checkbox("Mute Character Voices", &mute_character_voices))
+			bool mute_characters = dvars::cg_muteCharacters->current.enabled;
+			if (ImGui::Checkbox("Mute Characters", &mute_characters))
 			{
-				game::SetDvarInt("cg_muteCharacterVoices", mute_character_voices ? 1 : 0);
+				dvars::cg_muteCharacters->current.enabled = mute_characters;
 			}
 
 			// mute zombie screams
-			bool mute_zombie_screams = game::GetDvarInt("cg_muteZombieScreams");
-			if (ImGui::Checkbox("Mute Zombie Screams", &mute_zombie_screams))
+			bool mute_zombies = dvars::cg_muteZombies->current.enabled;
+			if (ImGui::Checkbox("Mute Zombies", &mute_zombies))
 			{
-				game::SetDvarInt("cg_muteZombieScreams", mute_zombie_screams ? 1 : 0);
+				dvars::cg_muteZombies->current.enabled = mute_zombies;
 			}
 
 			// mute excavator alarms
-			bool mute_excavator_alarms = game::GetDvarInt("cg_muteExcavatorAlarms");
+			bool mute_excavator_alarms = dvars::cg_muteExcavatorAlarms->current.enabled;
 			if (ImGui::Checkbox("Mute Excavator Alarms", &mute_excavator_alarms))
 			{
-				game::SetDvarInt("cg_muteExcavatorAlarms", mute_excavator_alarms ? 1 : 0);
+				dvars::cg_muteExcavatorAlarms->current.enabled = mute_excavator_alarms;
 			}
 		}
 	}
@@ -442,26 +459,29 @@ namespace config::options
 		{
 			if (ImGui::BeginTabItem("General"))
 			{
+				ImGui::Spacing();
 				draw_general_settings();
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("Game Timer"))
 			{
+				ImGui::Spacing();
 				draw_timer_settings(dvars::game_timer);
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("Round Timer"))
 			{
+				ImGui::Spacing();
 				draw_timer_settings(
 					dvars::round_timer,
 					[]()
 					{
-						bool pause = game::GetDvarInt("cg_pauseRoundTimer");
+						bool pause = dvars::cg_pauseRoundTimer->current.enabled;
 						if (ImGui::Checkbox("Pause on Round End", &pause))
 						{
-							game::SetDvarInt("cg_pauseRoundTimer", pause ? 1 : 0);
+							dvars::cg_pauseRoundTimer->current.enabled = pause;
 						}
 					}
 				);
@@ -470,14 +490,16 @@ namespace config::options
 
 			if (ImGui::BeginTabItem("Trackers"))
 			{
+				ImGui::Spacing();
 				draw_tracker_settings();
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("About"))
 			{
-				ImGui::Text(MOD_NAME " Plutonium Plugin " MOD_VERSION);
-				ImGui::Text("Build date: " __DATE__);
+				ImGui::Spacing();
+				ImGui::Text(MOD_NAME " " MOD_VERSION);
+				ImGui::Text("Build Date: " __DATE__);
 				ImGui::Text("https://gitlab.com/EvelynYuki/t5-mod");
 				ImGui::Separator();
 				ImGui::EndTabItem();

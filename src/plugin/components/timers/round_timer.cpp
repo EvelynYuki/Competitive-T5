@@ -35,7 +35,7 @@ namespace round_timer
 
 		void round_end()
 		{
-			if (!dvars::pauseRoundTimer->current.enabled)
+			if (!dvars::cg_pauseRoundTimer->current.enabled)
 			{
 				return;
 			}

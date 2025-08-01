@@ -23,5 +23,22 @@ namespace dvars
 
 	extern timer_dvars game_timer;
 	extern timer_dvars round_timer;
-	extern game::dvar_s* pauseRoundTimer;
+	extern game::dvar_s* cg_pauseRoundTimer;
+	
+	// misc features
+	extern game::dvar_s* cg_reverseLabels;
+	extern game::dvar_s* cg_drawBlackScreen;
+	extern game::dvar_s* cg_drawReset;
+	extern game::dvar_s* cg_drawBoxError;
+	extern game::dvar_s* cg_drawDropsGrabbed;
+	extern game::dvar_s* cg_drawGSpawn;
+	extern game::dvar_s* cg_drawClaymores;
+	extern game::dvar_s* cg_drawVelocity;
+
+	extern game::dvar_s* cg_fixedBackspeed;
+	extern game::dvar_s* cg_alwaysFirstCharacter;
+	extern game::dvar_s* cg_enableMuleKick;
+	extern game::dvar_s* cg_muteCharacters;
+	extern game::dvar_s* cg_muteZombies;
+	extern game::dvar_s* cg_muteExcavatorAlarms;
 }

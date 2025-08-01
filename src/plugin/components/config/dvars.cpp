@@ -14,7 +14,23 @@ namespace dvars
 {
 	timer_dvars game_timer;
 	timer_dvars round_timer;
-	game::dvar_s* pauseRoundTimer;
+	game::dvar_s* cg_pauseRoundTimer;
+
+	game::dvar_s* cg_reverseLabels;
+	game::dvar_s* cg_drawBlackScreen;
+	game::dvar_s* cg_drawReset;
+	game::dvar_s* cg_drawBoxError;
+	game::dvar_s* cg_drawDropsGrabbed;
+	game::dvar_s* cg_drawGSpawn;
+	game::dvar_s* cg_drawClaymores;
+	game::dvar_s* cg_drawVelocity;
+
+	game::dvar_s* cg_fixedBackspeed;
+	game::dvar_s* cg_alwaysFirstCharacter;
+	game::dvar_s* cg_enableMuleKick;
+	game::dvar_s* cg_muteCharacters;
+	game::dvar_s* cg_muteZombies;
+	game::dvar_s* cg_muteExcavatorAlarms;
 
 	void timer_dvars::register_all(const char* prefix, const char* desc_suffix, const float default_y)
 	{
@@ -92,7 +108,7 @@ namespace dvars
 			game_timer.register_all("cg_gameTimer", "game timer", 55.0f);
 			round_timer.register_all("cg_roundTimer", "round timer", 80.0f);
 
-			pauseRoundTimer = game::RegisterDvarBool(
+			cg_pauseRoundTimer = game::RegisterDvarBool(
 				"cg_pauseRoundTimer",
 				true, DVAR_ARCHIVE,
 				"Pauses the round timer when the round ends for more relevant times."
@@ -103,31 +119,96 @@ namespace dvars
 		{
 			t5m::pluto()->logging()->info("Registering feature dvars.");
 
-			game::RegisterDvarInt("cg_reverseLabels", 0, 0, 1, DVAR_ARCHIVE, "Reverse the labels of T5-Mod trackers.");
-			game::RegisterDvarInt("cg_drawBoxError", 1, 0, 1, DVAR_ARCHIVE, "Draw the box error tracker.");
-			game::RegisterDvarInt("cg_drawClaymores", 0, 0, 1, DVAR_ARCHIVE, "Draw the current amount of claymores.");
-			game::RegisterDvarInt("cg_drawBlackScreen", 0, 0, 1, DVAR_ARCHIVE, "Draw time remaining til the 25d black screen.");
-			game::RegisterDvarInt(
-				"cg_drawDropsGrabbed", 0, 0, 1, DVAR_ARCHIVE,
+			cg_reverseLabels = game::RegisterDvarBool(
+				"cg_reverseLabels",
+				false, DVAR_ARCHIVE,
+				"Reverse the labels of T5-Mod trackers."
+			);
+			
+			cg_drawBlackScreen = game::RegisterDvarBool(
+				"cg_drawBlackScreen",
+				false, DVAR_ARCHIVE,
+				"Draw remaining time til the 25d black screen."
+			);
+
+			cg_drawReset = game::RegisterDvarBool(
+				"cg_drawReset",
+				true, DVAR_ARCHIVE,
+				"Draw the current reset time estimate."
+			);
+
+			cg_drawBoxError = game::RegisterDvarBool(
+				"cg_drawBoxError",
+				true, DVAR_ARCHIVE,
+				"Draw the box error tracker. (Credit: lveez)"
+			);
+			
+			cg_drawClaymores = game::RegisterDvarBool(
+				"cg_drawClaymores",
+				false, DVAR_ARCHIVE,
+				"Draw the current amount of claymores."
+			);
+			
+			cg_drawDropsGrabbed = game::RegisterDvarBool(
+				"cg_drawDropsGrabbed",
+				false, DVAR_ARCHIVE,
 				"Draw amount of drops picked up in the current round."
 			);
-			game::RegisterDvarInt("cg_drawVelocity", 0, 0, 1, DVAR_ARCHIVE, "Draw the current and max velocity values.");
-			game::RegisterDvarInt("cg_fixedBackspeed", 1, 0, 1, DVAR_ARCHIVE, "Fix backspeed to match console.");
-			game::RegisterDvarInt(
-				"cg_alwaysFirstCharacter", 0, 0, 1, DVAR_ARCHIVE,
-				"Toggles setting your character to the first one on every map."
+
+			cg_drawGSpawn = game::RegisterDvarBool(
+				"cg_drawGSpawn",
+				false, DVAR_ARCHIVE,
+				"Draw the entity count for the G_Spawn error."
 			);
-			game::RegisterDvarInt("cg_enableMuleKick", 1, 0, 1, DVAR_ARCHIVE, "Toggle mule kick.");
-			game::RegisterDvarInt("cg_muteCharacters", 0, 0, 1, DVAR_ARCHIVE, "Mute character voicelines.");
-			game::RegisterDvarInt("cg_muteZombies", 0, 0, 1, DVAR_ARCHIVE, "Mute zombie screams.");
-			game::RegisterDvarInt("cg_muteExcavatorAlarms", 0, 0, 1, DVAR_ARCHIVE, "Mute the excavator alarms on Moon.");
+
+			cg_drawVelocity = game::RegisterDvarBool(
+				"cg_drawVelocity",
+				false, DVAR_ARCHIVE,
+				"Draw the current and max velocity values."
+			);
+
+			cg_fixedBackspeed = game::RegisterDvarBool(
+				"cg_fixedBackspeed",
+				true, DVAR_ARCHIVE,
+				"Fix backspeed to match console."
+			);
+
+			cg_alwaysFirstCharacter = game::RegisterDvarBool(
+				"cg_alwaysFirstCharacter",
+				false, DVAR_ARCHIVE,
+				"Set your character to the first one on every map. (Vanilla feature)"
+			);
+
+			cg_enableMuleKick = game::RegisterDvarBool(
+				"cg_enableMuleKick",
+				true, DVAR_ARCHIVE,
+				"Toggle if mule kick should spawn on the next map restart."
+			);
+
+			cg_muteCharacters = game::RegisterDvarBool(
+				"cg_muteCharacters",
+				false, DVAR_ARCHIVE,
+				"Mute character voicelines."
+			);
+
+			cg_muteZombies = game::RegisterDvarBool(
+				"cg_muteZombies",
+				false, DVAR_ARCHIVE,
+				"Mute zombie screams."
+			);
+
+			cg_muteExcavatorAlarms = game::RegisterDvarBool(
+				"cg_muteExcavatorAlarms",
+				false, DVAR_ARCHIVE,
+				"Mute the excavator alarms on Moon."
+			);
 		}
 
 		void set_fixed_backspeed()
 		{
 			game::dvar_s* backSpeedScale = player_backSpeedScale;
 			game::dvar_s* strafeSpeedScale = player_strafeSpeedScale;
-			const auto fixed_backspeed = game::GetDvarInt("cg_fixedBackspeed");
+			const auto fixed_backspeed = cg_fixedBackspeed->current.enabled;
 
 			if (backSpeedScale)
 			{
@@ -142,8 +223,8 @@ namespace dvars
 
 		void set_norandom_char()
 		{
-			const int value = game::GetDvarInt("cg_alwaysFirstCharacter");
-			const int current = game::GetDvarBool("zombiefive_norandomchar");
+			const auto value = cg_alwaysFirstCharacter->current.enabled;
+			const auto current = game::GetDvarBool("zombiefive_norandomchar");
 
 			if (current != value)
 			{
@@ -154,7 +235,7 @@ namespace dvars
 
 		void set_mule_kick()
 		{
-			const bool value = game::GetDvarInt("cg_enableMuleKick") == 1 ? true : false;
+			const bool value = cg_enableMuleKick->current.enabled;
 			game::dvar_s* dvar = game::GetDvar("scr_zm_extra_perk_all");
 
 			// it doesnt exist due to being set in gsc
@@ -173,7 +254,7 @@ namespace dvars
 		void set_plutonium_dvars()
 		{
 			game::dvar_s* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
-			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+			//game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
 
 			// patch prevention
 			if (flashScriptHashes && flashScriptHashes->current.integer != 1)
@@ -182,17 +263,17 @@ namespace dvars
 			}
 
 			// splice prevention
-			if (drawIdentifier && drawIdentifier->current.integer != 1)
+			/*if (drawIdentifier && drawIdentifier->current.integer != 1)
 			{
 				drawIdentifier->current.integer = 1;
-			}
+			}*/
 		}
 
 		scheduler::evaluation update_dvars()
 		{
-			/*set_fixed_backspeed();
+			set_fixed_backspeed();
 			set_norandom_char();
-			set_mule_kick();*/
+			set_mule_kick();
 			set_plutonium_dvars();
 			return scheduler::reschedule;
 		}

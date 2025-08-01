@@ -18,6 +18,9 @@ namespace config::window
 	IDirect3DDevice9* device = nullptr;
 	D3DPRESENT_PARAMETERS d3dpp = {};
 
+	constexpr const char* WINDOW_CLASS_NAME = MOD_NAME "Class";
+	constexpr const char* WINDOW_TITLE = MOD_NAME " Config";
+
 	namespace
 	{
 		LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
@@ -51,7 +54,7 @@ namespace config::window
 			WNDCLASS wc = { };
 			wc.lpfnWndProc = WindowProc;
 			wc.hInstance = GetModuleHandle(nullptr);
-			wc.lpszClassName = MOD_NAME "ConfigWindow";
+			wc.lpszClassName = WINDOW_CLASS_NAME;
 
 			RegisterClass(&wc);
 			registered = true;
@@ -60,6 +63,11 @@ namespace config::window
 
 	void init()
 	{
+		if (ready)
+		{
+			return;
+		}
+
 		register_window_class();
 
 		const int screen_width = GetSystemMetrics(SM_CXSCREEN);
@@ -72,12 +80,18 @@ namespace config::window
 
 		HWND window = CreateWindowEx(
 			0,
-			MOD_NAME "ConfigWindow",
-			MOD_NAME " Config",
+			WINDOW_CLASS_NAME,
+			WINDOW_TITLE,
 			style,
 			x, y, window_width, window_height,
 			nullptr, nullptr, GetModuleHandle(nullptr), nullptr
 		);
+
+		if (!window)
+		{
+			t5m::pluto()->logging()->error("CreateWindowEx failed.");
+			return;
+		}
 
 		d3d = Direct3DCreate9(D3D_SDK_VERSION);
 		if (!d3d)
@@ -101,10 +115,18 @@ namespace config::window
 		}
 
 		IMGUI_CHECKVERSION();
-		ImGui::CreateContext();
+		ImGuiContext* t5m_context = ImGui::CreateContext();
+		ImGui::SetCurrentContext(t5m_context);
+
 		ImGui::StyleColorsDark();
 		ImGui_ImplWin32_Init(window);
 		ImGui_ImplDX9_Init(device);
+
+		UINT dpi = GetDpiForWindow(window);
+		float dpi_scale = dpi / 96.0f;
+
+		ImGuiIO& io = ImGui::GetIO();
+		io.FontGlobalScale = dpi_scale;
 
 		{
 			std::lock_guard<std::mutex> lock(mtx);
@@ -120,34 +142,95 @@ namespace config::window
 			return;
 		}
 
-		MSG msg;
-		while (true)
+		try
 		{
-			while (PeekMessage(&msg, nullptr, 0U, 0U, PM_REMOVE))
+			bool running = true;
+			MSG msg;
+
+			while (running)
 			{
-				TranslateMessage(&msg);
-				DispatchMessage(&msg);
-			}
+				// Windows messages
+				while (PeekMessage(&msg, nullptr, 0U, 0U, PM_REMOVE))
+				{
+					if (msg.message == WM_QUIT)
+					{
+						running = false;
+						break;
+					}
 
-			ImGui_ImplDX9_NewFrame();
-			ImGui_ImplWin32_NewFrame();
+					TranslateMessage(&msg);
+					DispatchMessage(&msg);
+				}
 
-			ImGui::NewFrame();
-			config::options::render();
-			ImGui::EndFrame();
+				if (!running)
+					break;
 
-			device->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
-				D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
+				// Handle device loss (optional extra)
+				HRESULT result = device->TestCooperativeLevel();
+				if (result == D3DERR_DEVICELOST)
+				{
+					Sleep(100);
+					continue;
+				}
+				else if (result == D3DERR_DEVICENOTRESET)
+				{
+					ImGui_ImplDX9_InvalidateDeviceObjects();
+					if (FAILED(device->Reset(&d3dpp)))
+					{
+						t5m::pluto()->logging()->warn("D3D device reset failed.");
+						continue;
+					}
+					ImGui_ImplDX9_CreateDeviceObjects();
+				}
 
-			if (device->BeginScene() >= 0)
-			{
+				ImGui_ImplDX9_NewFrame();
+				ImGui_ImplWin32_NewFrame();
+
+				ImGui::NewFrame();
+				config::options::render();
 				ImGui::Render();
-				ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
-				device->EndScene();
-			}
 
-			device->Present(nullptr, nullptr, nullptr, nullptr);
+				device->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
+					D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
+
+				if (device->BeginScene() >= 0)
+				{
+					ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
+					device->EndScene();
+				}
+
+				device->Present(nullptr, nullptr, nullptr, nullptr);
+			}
 		}
+		catch (const std::exception& e)
+		{
+			std::string msg = "Exception in config window: " + std::string(e.what());
+			t5m::pluto()->logging()->error(msg);
+		}
+		catch (...)
+		{
+			t5m::pluto()->logging()->error("Unknown exception in config window.");
+		}
+
+		ImGui_ImplDX9_Shutdown();
+		ImGui_ImplWin32_Shutdown();
+		ImGui::DestroyContext(t5m_context);
+
+		if (device)
+		{ 
+			device->Release();
+			device = nullptr; 
+		}
+
+		if (d3d)
+		{
+			d3d->Release();
+			d3d = nullptr;
+		}
+
+		DestroyWindow(handle);
+		handle = nullptr;
+		ready = false;
 	}
 
 	void show()

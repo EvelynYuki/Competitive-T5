@@ -1,4 +1,4 @@
-# t5-mod
+# T5-Mod
 
 A plugin for Plutonium T5 that adds competitive zombies features.
 

@@ -1,6 +1,6 @@
 # t5-mod
 
-A quality of life mod for Plutonium T5.
+A plugin for Plutonium T5 that adds competitive zombies features.
 
 # [1.0 Download](https://gitlab.com/-/project/69669518/uploads/516f14053b28fa8a5094a961ee38deac/t5-mod.dll)
 

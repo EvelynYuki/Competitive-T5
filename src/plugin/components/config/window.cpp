@@ -211,9 +211,6 @@ namespace config::window
 			t5m::pluto()->logging()->error("Unknown exception in config window.");
 		}
 
-		// save the config
-		game::Cbuf_AddText(0, "writeconfig config.cfg");
-
 		ImGui_ImplDX9_Shutdown();
 		ImGui_ImplWin32_Shutdown();
 		ImGui::DestroyContext(t5m_context);

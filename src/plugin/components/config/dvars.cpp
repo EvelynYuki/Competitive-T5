@@ -12,9 +12,30 @@
 
 namespace dvars
 {
-	timer_dvars game_timer;
-	timer_dvars round_timer;
+	game::dvar_s* cg_drawGameTimer;
+	game::dvar_s* cg_drawGameTimerMS;
+	game::dvar_s* cg_gameTimerShadow;
+	game::dvar_s* cg_gameTimerFont;
+	game::dvar_s* cg_gameTimerAnchor;
+	game::dvar_s* cg_gameTimerScale;
+	game::dvar_s* cg_gameTimerX;
+	game::dvar_s* cg_gameTimerY;
+	game::dvar_s* cg_gameTimerColorR;
+	game::dvar_s* cg_gameTimerColorG;
+	game::dvar_s* cg_gameTimerColorB;
+
+	game::dvar_s* cg_drawRoundTimer;
+	game::dvar_s* cg_drawRoundTimerMS;
+	game::dvar_s* cg_roundTimerShadow;
 	game::dvar_s* cg_pauseRoundTimer;
+	game::dvar_s* cg_roundTimerFont;
+	game::dvar_s* cg_roundTimerAnchor;
+	game::dvar_s* cg_roundTimerScale;
+	game::dvar_s* cg_roundTimerX;
+	game::dvar_s* cg_roundTimerY;
+	game::dvar_s* cg_roundTimerColorR;
+	game::dvar_s* cg_roundTimerColorG;
+	game::dvar_s* cg_roundTimerColorB;
 
 	game::dvar_s* cg_reverseLabels;
 	game::dvar_s* cg_drawBlackScreen;
@@ -32,86 +53,150 @@ namespace dvars
 	game::dvar_s* cg_muteZombies;
 	game::dvar_s* cg_muteExcavatorAlarms;
 
-	void timer_dvars::register_all(const char* prefix, const char* desc_suffix, const float default_y)
-	{
-		name = prefix;
-
-		draw = game::RegisterDvarBool(
-			(std::string(prefix) + "Draw").c_str(),
-			true, DVAR_ARCHIVE,
-			("Draw " + std::string(desc_suffix)).c_str()
-		);
-
-		draw_ms = game::RegisterDvarBool(
-			(std::string(prefix) + "MS").c_str(),
-			true, DVAR_ARCHIVE,
-			("Draw milliseconds with the " + std::string(desc_suffix)).c_str()
-		);
-
-		shadow = game::RegisterDvarBool(
-			(std::string(prefix) + "Shadow").c_str(),
-			true, DVAR_ARCHIVE,
-			("Draw a text shadow behind the " + std::string(desc_suffix)).c_str()
-		);
-
-		font = game::RegisterDvarString(
-			(std::string(prefix) + "Font").c_str(),
-			"Large Debug", DVAR_ARCHIVE,
-			("The font used for the " + std::string(desc_suffix)).c_str()
-		);
-
-		anchor = game::RegisterDvarString(
-			(std::string(prefix) + "Anchor").c_str(),
-			"Left", DVAR_ARCHIVE,
-			("The direction the " + std::string(desc_suffix) + " starts drawing from.").c_str()
-		);
-
-		scale = game::RegisterDvarFloat(
-			(std::string(prefix) + "Scale").c_str(),
-			1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
-			("The scale of the " + std::string(desc_suffix)).c_str()
-		);
-
-		x = game::RegisterDvarFloat(
-			(std::string(prefix) + "X").c_str(),
-			12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
-			("The X position of the " + std::string(desc_suffix)).c_str()
-		);
-
-		y = game::RegisterDvarFloat(
-			(std::string(prefix) + "Y").c_str(),
-			default_y, 0.0f, 720.0f, DVAR_ARCHIVE,
-			("The Y position of the " + std::string(desc_suffix)).c_str()
-		);
-
-		color_r = game::RegisterDvarFloat(
-			(std::string(prefix) + "ColorR").c_str(), 1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
-			(std::string(desc_suffix) + " red.").c_str());
-
-		color_g = game::RegisterDvarFloat(
-			(std::string(prefix) + "ColorG").c_str(),
-			1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
-			(std::string(desc_suffix) + " green.").c_str()
-		);
-
-		color_b = game::RegisterDvarFloat(
-			(std::string(prefix) + "ColorB").c_str(),
-			1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
-			(std::string(desc_suffix) + " blue.").c_str()
-		);
-	}
-
 	namespace
 	{
 		void register_timer_dvars()
 		{
-			game_timer.register_all("cg_gameTimer", "game timer", 55.0f);
-			round_timer.register_all("cg_roundTimer", "round timer", 80.0f);
+			t5m::pluto()->logging()->info("Registering game timer dvars.");
+
+			cg_drawGameTimer = game::RegisterDvarBool(
+				"cg_drawGameTimer",
+				true, DVAR_ARCHIVE,
+				"Draw an automatic game timer. (Solo Only)"
+			);
+
+			cg_drawGameTimerMS = game::RegisterDvarBool(
+				"cg_gameTimerDrawMS",
+				true, DVAR_ARCHIVE,
+				"Draw the game timer milliseconds."
+			);
+
+			cg_gameTimerShadow = game::RegisterDvarBool(
+				"cg_gameTimerShadow",
+				true, DVAR_ARCHIVE,
+				"Draw a text shadow behind the game timer."
+			);
+
+			cg_gameTimerFont = game::RegisterDvarString(
+				"cg_gameTimerFont",
+				"Large", DVAR_ARCHIVE,
+				"Font used for the game timer."
+			);
+
+			cg_gameTimerAnchor = game::RegisterDvarString(
+				"cg_gameTimerAnchor",
+				"Left", DVAR_ARCHIVE,
+				"The direction that the game timer draws from."
+			);
+
+			cg_gameTimerScale = game::RegisterDvarFloat(
+				"cg_gameTimerScale",
+				1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
+				"The scale of the game timer."
+			);
+
+			cg_gameTimerX = game::RegisterDvarFloat(
+				"cg_gameTimerX",
+				12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
+				"The X position of the game timer."
+			);
+
+			cg_gameTimerY = game::RegisterDvarFloat(
+				"cg_gameTimerY",
+				60.0f, 0.0f, 720.0f, DVAR_ARCHIVE,
+				"The Y position of the game timer."
+			);
+
+			cg_gameTimerColorR = game::RegisterDvarFloat(
+				"cg_gameTimerColorR",
+				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Game timer red."
+			);
+
+			cg_gameTimerColorG = game::RegisterDvarFloat(
+				"cg_gameTimerColorG",
+				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Game timer green."
+			);
+
+			cg_gameTimerColorB = game::RegisterDvarFloat(
+				"cg_gameTimerColorB",
+				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Game timer blue."
+			);
+
+			t5m::pluto()->logging()->info("Registering round timer dvars.");
+
+			cg_drawRoundTimer = game::RegisterDvarBool(
+				"cg_drawRoundTimer",
+				true, DVAR_ARCHIVE,
+				"Draw an automatic round timer. Disabled on Moon."
+			);
+
+			cg_drawRoundTimerMS = game::RegisterDvarBool(
+				"cg_drawRoundTimerMS",
+				true, DVAR_ARCHIVE,
+				"Draw the round timer milliseconds."
+			);
 
 			cg_pauseRoundTimer = game::RegisterDvarBool(
 				"cg_pauseRoundTimer",
 				true, DVAR_ARCHIVE,
-				"Pauses the round timer when the round ends for more relevant times."
+				"Pause the round timer when the round ends for more relevant times."
+			);
+
+			cg_roundTimerShadow = game::RegisterDvarBool(
+				"cg_roundTimerShadow",
+				true, DVAR_ARCHIVE,
+				"Draw a text shadow behind the round timer."
+			);
+
+			cg_roundTimerFont = game::RegisterDvarString(
+				"cg_roundTimerFont",
+				"Large", DVAR_ARCHIVE,
+				"Font used for the round timer."
+			);
+
+			cg_roundTimerAnchor = game::RegisterDvarString(
+				"cg_roundTimerAnchor",
+				"Left", DVAR_ARCHIVE,
+				"Where the round timer starts drawing from."
+			);
+
+			cg_roundTimerScale = game::RegisterDvarFloat(
+				"cg_roundTimerScale",
+				1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
+				"The scale of the round timer."
+			);
+
+			cg_roundTimerX = game::RegisterDvarFloat(
+				"cg_roundTimerX",
+				12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
+				"The X position of the round timer."
+			);
+
+			cg_roundTimerY = game::RegisterDvarFloat(
+				"cg_roundTimerY",
+				105.0f, 0.0f, 720.0f, DVAR_ARCHIVE,
+				"The Y position of the round timer."
+			);
+
+			cg_roundTimerColorR = game::RegisterDvarFloat(
+				"cg_roundTimerColorR",
+				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Round timer red."
+			);
+
+			cg_roundTimerColorG = game::RegisterDvarFloat(
+				"cg_roundTimerColorG",
+				0.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Round timer green."
+			);
+
+			cg_roundTimerColorB = game::RegisterDvarFloat(
+				"cg_roundTimerColorB",
+				0.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
+				"Round timer blue."
 			);
 		}
 
@@ -202,6 +287,9 @@ namespace dvars
 				false, DVAR_ARCHIVE,
 				"Mute the excavator alarms on Moon."
 			);
+
+			// make aim_automelee_enabled save
+			utils::memory::patch_bytes(0x7559ED, "\x01", 4);
 		}
 
 		void set_fixed_backspeed()

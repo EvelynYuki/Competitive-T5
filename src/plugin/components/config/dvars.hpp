@@ -2,28 +2,32 @@
 
 namespace dvars
 {
-	struct timer_dvars
-	{
-		std::string name = "";
+	// game timer
+	extern game::dvar_s* cg_drawGameTimer;
+	extern game::dvar_s* cg_drawGameTimerMS;
+	extern game::dvar_s* cg_gameTimerShadow;
+	extern game::dvar_s* cg_gameTimerFont;
+	extern game::dvar_s* cg_gameTimerAnchor;
+	extern game::dvar_s* cg_gameTimerScale;
+	extern game::dvar_s* cg_gameTimerX;
+	extern game::dvar_s* cg_gameTimerY;
+	extern game::dvar_s* cg_gameTimerColorR;
+	extern game::dvar_s* cg_gameTimerColorG;
+	extern game::dvar_s* cg_gameTimerColorB;
 
-		game::dvar_s* draw = nullptr;
-		game::dvar_s* draw_ms = nullptr;
-		game::dvar_s* shadow = nullptr;
-		game::dvar_s* font = nullptr;
-		game::dvar_s* anchor = nullptr;
-		game::dvar_s* scale = nullptr;
-		game::dvar_s* x = nullptr;
-		game::dvar_s* y = nullptr;
-		game::dvar_s* color_r = nullptr;
-		game::dvar_s* color_g = nullptr;
-		game::dvar_s* color_b = nullptr;
-
-		void register_all(const char* prefix, const char* desc_suffix, const float default_y);
-	};
-
-	extern timer_dvars game_timer;
-	extern timer_dvars round_timer;
+	// round timer
+	extern game::dvar_s* cg_drawRoundTimer;
+	extern game::dvar_s* cg_drawRoundTimerMS;
+	extern game::dvar_s* cg_roundTimerShadow;
 	extern game::dvar_s* cg_pauseRoundTimer;
+	extern game::dvar_s* cg_roundTimerFont;
+	extern game::dvar_s* cg_roundTimerAnchor;
+	extern game::dvar_s* cg_roundTimerScale;
+	extern game::dvar_s* cg_roundTimerX;
+	extern game::dvar_s* cg_roundTimerY;
+	extern game::dvar_s* cg_roundTimerColorR;
+	extern game::dvar_s* cg_roundTimerColorG;
+	extern game::dvar_s* cg_roundTimerColorB;
 	
 	// misc features
 	extern game::dvar_s* cg_reverseLabels;

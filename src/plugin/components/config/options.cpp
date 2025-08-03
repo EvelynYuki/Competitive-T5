@@ -107,14 +107,14 @@ namespace config::options
 
 			// slider
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			std::string slider_id = id + "_slider";
+			std::string slider_id = "##" + id + "_slider";
 			bool changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.2f");
 			ImGui::PopItemWidth();
 
 			// manual input
 			ImGui::SameLine();
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
-			std::string input_id = id + "_input";
+			std::string input_id = "##" + id + "_input";
 			changed |= ImGui::InputFloat(input_id.c_str(), &value, step, step_fast, "%.2f");
 			ImGui::PopItemWidth();
 
@@ -152,7 +152,7 @@ namespace config::options
 
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
 
-			std::string combo_id = id + "_combo";
+			std::string combo_id = "##" + id + "_combo";
 			if (ImGui::Combo(combo_id.c_str(), &index, options, count) && index != original)
 			{
 				dvar->current.string = options[index];
@@ -161,20 +161,18 @@ namespace config::options
 			ImGui::PopItemWidth();
 		}
 
-		void draw_timer_settings(
-			const dvars::timer_dvars dvar_group,
-			const std::function<void()>& extra_checkboxes = {}
-		)
+		void draw_game_timer_settings()
 		{
 			ImGui::Spacing();
 
 			// timer toggle
-			bool draw_timer = dvar_group.draw->current.enabled;
+			bool draw_timer = dvars::cg_drawGameTimer->current.enabled;
 			if (ImGui::Checkbox(
-				("Enabled##_enabled" + dvar_group.name).c_str(), &draw_timer
+				"Enabled##game_timer_enabled",
+				&draw_timer
 			))
 			{
-				dvar_group.draw->current.enabled = draw_timer;
+				dvars::cg_drawGameTimer->current.enabled = draw_timer;
 			}
 
 			if (!draw_timer)
@@ -183,30 +181,23 @@ namespace config::options
 			}
 
 			// milliseconds
-			bool draw_ms = dvar_group.draw_ms->current.enabled;
+			bool draw_ms = dvars::cg_drawGameTimerMS->current.enabled;
 			if (ImGui::Checkbox(
-				("Show Milliseconds##draw_ms_" + dvar_group.name).c_str(), &draw_ms
+				"Show Milliseconds##game_timer_ms",
+				&draw_ms
 			))
 			{
-				dvar_group.draw_ms->current.enabled = draw_ms;
-			}
-
-			// extra checkboxes
-			if (extra_checkboxes)
-			{
-				ImGui::Spacing();
-				ImGui::Separator();
-				ImGui::Spacing();
-				extra_checkboxes();
+				dvars::cg_drawGameTimerMS->current.enabled = draw_ms;
 			}
 
 			// shadow
-			bool draw_shadow = dvar_group.shadow->current.enabled;
+			bool draw_shadow = dvars::cg_gameTimerShadow->current.enabled;
 			if (ImGui::Checkbox(
-				("Text Shadow##text_shadow_" + dvar_group.name).c_str(), &draw_shadow
+				"Text Shadow##game_timer_shadow",
+				&draw_shadow
 			))
 			{
-				dvar_group.shadow->current.enabled = draw_shadow;
+				dvars::cg_gameTimerShadow->current.enabled = draw_shadow;
 			}
 
 			// font
@@ -215,36 +206,178 @@ namespace config::options
 				"Large Debug", "Small Debug",
 				"Extra Large", "Large", "Bold", "Normal", "Small"
 			};
-			dvar_combo("Font", ("##Font_" + dvar_group.name),
-				dvar_group.font, fonts, IM_ARRAYSIZE(fonts));
+			dvar_combo(
+				"Font",
+				"game_timer_font",
+				dvars::cg_gameTimerFont,
+				fonts,
+				IM_ARRAYSIZE(fonts)
+			);
 
 			// anchor
 			const char* anchors[] = { "Left", "Right", "Center" };
-			dvar_combo("Anchor", ("##Anchor_" + dvar_group.name),
-				dvar_group.anchor, anchors, IM_ARRAYSIZE(anchors));
+			dvar_combo(
+				"Anchor",
+				"game_timer_anchor",
+				dvars::cg_gameTimerAnchor,
+				anchors,
+				IM_ARRAYSIZE(anchors)
+			);
 
 			// scale
-			dvar_float_slider("Scale", ("##Scale_" + dvar_group.name),
-				dvar_group.scale, 0.5f, 2.0f, 0.1f, 0.5f);
+			dvar_float_slider(
+				"Scale",
+				"game_timer_scale",
+				dvars::cg_gameTimerScale, 
+				0.5f,
+				2.0f,
+				0.1f,
+				0.5f
+			);
 
 			// x
-			dvar_float_slider("X Position", ("##X_Position_" + dvar_group.name),
-				dvar_group.x, 0.0f, static_cast<float>(*game::WindowWidth));
+			dvar_float_slider(
+				"X Position",
+				"game_timer_x",
+				dvars::cg_gameTimerX,
+				0.0f,
+				static_cast<float>(*game::WindowWidth)
+			);
 
 			// y
-			dvar_float_slider("Y Position", ("##Y_Position_" + dvar_group.name),
-				dvar_group.y, 0.0f, static_cast<float>(*game::WindowHeight));
+			dvar_float_slider(
+				"Y Position",
+				"game_timer_y",
+				dvars::cg_gameTimerY,
+				0.0f,
+				static_cast<float>(*game::WindowHeight)
+			);
 
 			// color
 			ImGui::Spacing();
 			ImGui::Text("Color");
 
 			static float color[3] = { 1.0f, 1.0f, 1.0f };
-			if (ImGui::ColorEdit3(("##" + dvar_group.name + "_color").c_str(), color))
+			if (ImGui::ColorEdit3("##game_timer_color", color))
 			{
-				dvar_group.color_r->current.value = color[0];
-				dvar_group.color_g->current.value = color[1];
-				dvar_group.color_b->current.value = color[2];
+				dvars::cg_gameTimerColorR->current.value = color[0];
+				dvars::cg_gameTimerColorG->current.value = color[1];
+				dvars::cg_gameTimerColorB->current.value = color[2];
+			}
+		}
+
+		void draw_round_timer_settings()
+		{
+			ImGui::Spacing();
+
+			// timer toggle
+			bool draw_timer = dvars::cg_drawRoundTimer->current.enabled;
+			if (ImGui::Checkbox(
+				"Enabled##round_timer_enabled",
+				&draw_timer
+			))
+			{
+				dvars::cg_drawRoundTimer->current.enabled = draw_timer;
+			}
+
+			if (!draw_timer)
+			{
+				return;
+			}
+
+			// milliseconds
+			bool draw_ms = dvars::cg_drawGameTimerMS->current.enabled;
+			if (ImGui::Checkbox(
+				"Show Milliseconds##draw_round_timer_ms",
+				&draw_ms
+			))
+			{
+				dvars::cg_drawRoundTimerMS->current.enabled = draw_ms;
+			}
+
+			// shadow
+			bool draw_shadow = dvars::cg_roundTimerShadow->current.enabled;
+			if (ImGui::Checkbox(
+				"Text Shadow##round_timer_shadow",
+				&draw_shadow
+			))
+			{
+				dvars::cg_roundTimerShadow->current.enabled = draw_shadow;
+			}
+
+			// pause at end of rounds
+			bool pause = dvars::cg_pauseRoundTimer->current.enabled;
+			if (ImGui::Checkbox(
+				"Pause on Round End##round_timer_pause",
+				&pause
+			))
+			{
+				dvars::cg_pauseRoundTimer->current.enabled = pause;
+			}
+
+			// font
+			const char* fonts[] =
+			{
+				"Large Debug", "Small Debug",
+				"Extra Large", "Large", "Bold", "Normal", "Small"
+			};
+			dvar_combo(
+				"Font",
+				"round_timer_font",
+				dvars::cg_roundTimerFont,
+				fonts,
+				IM_ARRAYSIZE(fonts)
+			);
+
+			// anchor
+			const char* anchors[] = { "Left", "Right", "Center" };
+			dvar_combo(
+				"Anchor",
+				"round_timer_anchor",
+				dvars::cg_roundTimerAnchor,
+				anchors,
+				IM_ARRAYSIZE(anchors)
+			);
+
+			// scale
+			dvar_float_slider(
+				"Scale",
+				"round_timer_scale",
+				dvars::cg_roundTimerScale,
+				0.5f,
+				2.0f,
+				0.1f,
+				0.5f
+			);
+
+			// x
+			dvar_float_slider(
+				"X Position",
+				"round_timer_x",
+				dvars::cg_roundTimerX,
+				0.0f,
+				static_cast<float>(*game::WindowWidth)
+			);
+
+			// y
+			dvar_float_slider(
+				"Y Position",
+				"round_timer_y",
+				dvars::cg_roundTimerY,
+				0.0f,
+				static_cast<float>(*game::WindowHeight)
+			);
+
+			// color
+			ImGui::Spacing();
+			ImGui::Text("Color");
+
+			static float color[3] = { 1.0f, 1.0f, 1.0f };
+			if (ImGui::ColorEdit3("##round_timer_color", color))
+			{
+				dvars::cg_roundTimerColorR->current.value = color[0];
+				dvars::cg_roundTimerColorG->current.value = color[1];
+				dvars::cg_roundTimerColorB->current.value = color[2];
 			}
 		}
 
@@ -467,24 +600,14 @@ namespace config::options
 			if (ImGui::BeginTabItem("Game Timer"))
 			{
 				ImGui::Spacing();
-				draw_timer_settings(dvars::game_timer);
+				draw_game_timer_settings();
 				ImGui::EndTabItem();
 			}
 
 			if (ImGui::BeginTabItem("Round Timer"))
 			{
 				ImGui::Spacing();
-				draw_timer_settings(
-					dvars::round_timer,
-					[]()
-					{
-						bool pause = dvars::cg_pauseRoundTimer->current.enabled;
-						if (ImGui::Checkbox("Pause on Round End", &pause))
-						{
-							dvars::cg_pauseRoundTimer->current.enabled = pause;
-						}
-					}
-				);
+				draw_round_timer_settings();
 				ImGui::EndTabItem();
 			}
 

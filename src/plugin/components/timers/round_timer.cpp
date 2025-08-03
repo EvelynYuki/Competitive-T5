@@ -183,15 +183,15 @@ namespace round_timer
 
 		void draw_round_timer()
 		{
-			const game::dvar_s* draw = dvars::round_timer.draw;
+			const game::dvar_s* draw = dvars::cg_drawRoundTimer;
 			if (draw && !draw->current.enabled)
 			{
 				return;
 			}
 
-			const auto* dvar_x = dvars::round_timer.x;
-			const auto* dvar_y = dvars::round_timer.y;
-			const auto* dvar_scale = dvars::round_timer.scale;
+			const auto* dvar_x = dvars::cg_roundTimerX;
+			const auto* dvar_y = dvars::cg_roundTimerY;
+			const auto* dvar_scale = dvars::cg_roundTimerScale;
 
 			if (!dvar_x || !dvar_y || !dvar_scale)
 			{
@@ -208,18 +208,18 @@ namespace round_timer
 			const auto ms_scale = 0.85f * scale_value;
 
 			// get the color
-			const auto r = dvars::round_timer.color_r->current.value;
-			const auto g = dvars::round_timer.color_g->current.value;
-			const auto b = dvars::round_timer.color_b->current.value;
+			const auto r = dvars::cg_roundTimerColorR->current.value;
+			const auto g = dvars::cg_roundTimerColorG->current.value;
+			const auto b = dvars::cg_roundTimerColorB->current.value;
 			const float color[4] = { r, g, b, 1.0f };
 
 			// decide if we should draw a shadow
-			const auto shadow = dvars::round_timer.shadow->current.enabled;
+			const auto shadow = dvars::cg_roundTimerShadow->current.enabled;
 			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
 			constexpr float shadow_offset = 2.0f;
 
 			// attempt to get the font
-			auto* font = game::get_optional_font(dvars::round_timer.font);
+			auto* font = game::get_optional_font(dvars::cg_roundTimerFont);
 			if (!font)
 			{
 				return;
@@ -242,13 +242,13 @@ namespace round_timer
 				) * ms_scale
 			);
 
-			if (!dvars::round_timer.draw_ms->current.enabled)
+			if (!dvars::cg_drawRoundTimerMS->current.enabled)
 			{
 				ms_width = 0;
 			}
 
 			const auto total_width = time_width + ms_width;
-			const char* anchor = dvars::round_timer.anchor->current.string;
+			const char* anchor = dvars::cg_roundTimerAnchor->current.string;
 			auto draw_x = x;
 
 			// factor in the anchor value
@@ -292,7 +292,7 @@ namespace round_timer
 			);
 
 			// draw ms
-			if (!dvars::round_timer.draw_ms->current.enabled)
+			if (!dvars::cg_drawRoundTimerMS->current.enabled)
 			{
 				return;
 			}

@@ -12,15 +12,15 @@ namespace game_timer
     {
         void draw_game_timer()
         {
-            const auto* draw = dvars::game_timer.draw;
+            const auto* draw = dvars::cg_drawGameTimer;
             if (draw && !draw->current.enabled)
             {
                 return;
             }
 
-            const auto* dvar_x = dvars::game_timer.x;
-            const auto* dvar_y = dvars::game_timer.y;
-            const auto* dvar_scale = dvars::game_timer.scale;
+            const auto* dvar_x = dvars::cg_gameTimerX;
+            const auto* dvar_y = dvars::cg_gameTimerY;
+            const auto* dvar_scale = dvars::cg_gameTimerScale;
 
             if (!dvar_x || !dvar_y || !dvar_scale)
             {
@@ -37,18 +37,18 @@ namespace game_timer
             const auto ms_scale = 0.85f * scale_value;
 
             // get the color
-            const auto r = dvars::game_timer.color_r->current.value;
-            const auto g = dvars::game_timer.color_g->current.value;
-            const auto b = dvars::game_timer.color_b->current.value;
+            const auto r = dvars::cg_gameTimerColorR->current.value;
+            const auto g = dvars::cg_gameTimerColorG->current.value;
+            const auto b = dvars::cg_gameTimerColorB->current.value;
             const float color[4] = { r, g, b, 1.0f };
 
             // decide if we should draw a shadow
-            const bool shadow = dvars::game_timer.shadow->current.enabled;
+            const bool shadow = dvars::cg_gameTimerShadow->current.enabled;
             constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.5f };
             constexpr auto shadow_offset = 2.0f;
 
             // attempt to get the font
-            auto* font = game::get_optional_font(dvars::game_timer.font);
+            auto* font = game::get_optional_font(dvars::cg_gameTimerFont);
             if (!font)
             {
                 return;
@@ -66,13 +66,13 @@ namespace game_timer
                 game::R_TextWidth(game_time_ms.c_str(), INT_MAX, font) * ms_scale
             );
             
-            if (!dvars::game_timer.draw_ms->current.enabled)
+            if (!dvars::cg_drawGameTimerMS->current.enabled)
             {
                 ms_width = 0;
             }
 
             const auto total_width = time_width + ms_width;
-            const char* anchor = dvars::game_timer.anchor->current.string;
+            const char* anchor = dvars::cg_gameTimerAnchor->current.string;
             auto draw_x = x;
 
             // factor in the anchor value
@@ -116,7 +116,7 @@ namespace game_timer
             );
 
             // draw ms
-            if (!dvars::game_timer.draw_ms->current.enabled)
+            if (!dvars::cg_drawGameTimerMS->current.enabled)
             {
                 return;
             }

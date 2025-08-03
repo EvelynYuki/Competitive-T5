@@ -1,5 +1,7 @@
 #pragma once
 
 namespace config {
-	void init_config();
+	void init();
+	void save();
+	void load();
 }

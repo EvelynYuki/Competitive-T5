@@ -2,6 +2,8 @@
 
 namespace dvars
 {
+	extern std::vector<game::dvar_s*> config_dvars;
+
 	// game timer
 	extern game::dvar_s* cg_drawGameTimer;
 	extern game::dvar_s* cg_drawGameTimerMS;

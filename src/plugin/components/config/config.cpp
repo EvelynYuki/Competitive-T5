@@ -27,9 +27,21 @@ namespace config
 		}
     }
 
-	void init_config()
+	void save()
 	{
-		t5m::pluto()->logging()->info("Initializing config.");
+
+	}
+
+	void load()
+	{
+
+	}
+
+	void init()
+	{
+		t5m::pluto()->logging()->info("Initializing/loading config.");
+		load();
+
 		std::thread{ config::window::init }.detach();
 		config_initialized = true;
 	}
@@ -45,6 +57,11 @@ namespace config
 				show_config_window
 			);
         }
+
+		void on_shutdown() override
+		{
+			save();
+		}
     };
 }
 

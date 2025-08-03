@@ -12,6 +12,8 @@
 
 namespace dvars
 {
+	std::vector<game::dvar_s*> config_dvars;
+
 	game::dvar_s* cg_drawGameTimer;
 	game::dvar_s* cg_drawGameTimerMS;
 	game::dvar_s* cg_gameTimerShadow;
@@ -55,71 +57,92 @@ namespace dvars
 
 	namespace
 	{
+		game::dvar_s* register_bool(const char* name, bool default_value, int flags, const char* description)
+		{
+			auto* dvar = game::RegisterDvarBool(name, default_value, flags, description);
+			config_dvars.push_back(dvar);
+			return dvar;
+		}
+
+		game::dvar_s* register_float(const char* name, float value, float min, float max, int flags, const char* description)
+		{
+			auto* dvar = game::RegisterDvarFloat(name, value, min, max, flags, description);
+			config_dvars.push_back(dvar);
+			return dvar;
+		}
+
+		game::dvar_s* register_string(const char* name, const char* value, int flags, const char* description)
+		{
+			auto* dvar = game::RegisterDvarString(name, value, flags, description);
+			config_dvars.push_back(dvar);
+			return dvar;
+		}
+
 		void register_timer_dvars()
 		{
 			t5m::pluto()->logging()->info("Registering game timer dvars.");
 
-			cg_drawGameTimer = game::RegisterDvarBool(
+			cg_drawGameTimer = register_bool(
 				"cg_drawGameTimer",
 				true, DVAR_ARCHIVE,
 				"Draw an automatic game timer. (Solo Only)"
 			);
 
-			cg_drawGameTimerMS = game::RegisterDvarBool(
+			cg_drawGameTimerMS = register_bool(
 				"cg_gameTimerDrawMS",
 				true, DVAR_ARCHIVE,
 				"Draw the game timer milliseconds."
 			);
 
-			cg_gameTimerShadow = game::RegisterDvarBool(
+			cg_gameTimerShadow = register_bool(
 				"cg_gameTimerShadow",
 				true, DVAR_ARCHIVE,
 				"Draw a text shadow behind the game timer."
 			);
 
-			cg_gameTimerFont = game::RegisterDvarString(
+			cg_gameTimerFont = register_string(
 				"cg_gameTimerFont",
 				"Large", DVAR_ARCHIVE,
 				"Font used for the game timer."
 			);
 
-			cg_gameTimerAnchor = game::RegisterDvarString(
+			cg_gameTimerAnchor = register_string(
 				"cg_gameTimerAnchor",
 				"Left", DVAR_ARCHIVE,
 				"The direction that the game timer draws from."
 			);
 
-			cg_gameTimerScale = game::RegisterDvarFloat(
+			cg_gameTimerScale = register_float(
 				"cg_gameTimerScale",
 				1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the game timer."
 			);
 
-			cg_gameTimerX = game::RegisterDvarFloat(
+			cg_gameTimerX = register_float(
 				"cg_gameTimerX",
 				12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
 				"The X position of the game timer."
 			);
 
-			cg_gameTimerY = game::RegisterDvarFloat(
+			cg_gameTimerY = register_float(
 				"cg_gameTimerY",
 				60.0f, 0.0f, 720.0f, DVAR_ARCHIVE,
 				"The Y position of the game timer."
 			);
 
-			cg_gameTimerColorR = game::RegisterDvarFloat(
+			cg_gameTimerColorR = register_float(
 				"cg_gameTimerColorR",
 				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Game timer red."
 			);
 
-			cg_gameTimerColorG = game::RegisterDvarFloat(
+			cg_gameTimerColorG = register_float(
 				"cg_gameTimerColorG",
 				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Game timer green."
 			);
 
-			cg_gameTimerColorB = game::RegisterDvarFloat(
+			cg_gameTimerColorB = register_float(
 				"cg_gameTimerColorB",
 				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Game timer blue."
@@ -127,73 +150,73 @@ namespace dvars
 
 			t5m::pluto()->logging()->info("Registering round timer dvars.");
 
-			cg_drawRoundTimer = game::RegisterDvarBool(
+			cg_drawRoundTimer = register_bool(
 				"cg_drawRoundTimer",
 				true, DVAR_ARCHIVE,
 				"Draw an automatic round timer. Disabled on Moon."
 			);
 
-			cg_drawRoundTimerMS = game::RegisterDvarBool(
+			cg_drawRoundTimerMS = register_bool(
 				"cg_drawRoundTimerMS",
 				true, DVAR_ARCHIVE,
 				"Draw the round timer milliseconds."
 			);
 
-			cg_pauseRoundTimer = game::RegisterDvarBool(
+			cg_pauseRoundTimer = register_bool(
 				"cg_pauseRoundTimer",
 				true, DVAR_ARCHIVE,
 				"Pause the round timer when the round ends for more relevant times."
 			);
 
-			cg_roundTimerShadow = game::RegisterDvarBool(
+			cg_roundTimerShadow = register_bool(
 				"cg_roundTimerShadow",
 				true, DVAR_ARCHIVE,
 				"Draw a text shadow behind the round timer."
 			);
 
-			cg_roundTimerFont = game::RegisterDvarString(
+			cg_roundTimerFont = register_string(
 				"cg_roundTimerFont",
 				"Large", DVAR_ARCHIVE,
 				"Font used for the round timer."
 			);
 
-			cg_roundTimerAnchor = game::RegisterDvarString(
+			cg_roundTimerAnchor = register_string(
 				"cg_roundTimerAnchor",
 				"Left", DVAR_ARCHIVE,
 				"Where the round timer starts drawing from."
 			);
 
-			cg_roundTimerScale = game::RegisterDvarFloat(
+			cg_roundTimerScale = register_float(
 				"cg_roundTimerScale",
 				1.0f, 0.5f, 2.0f, DVAR_ARCHIVE,
 				"The scale of the round timer."
 			);
 
-			cg_roundTimerX = game::RegisterDvarFloat(
+			cg_roundTimerX = register_float(
 				"cg_roundTimerX",
 				12.0f, 0.0f, 1280.0f, DVAR_ARCHIVE,
 				"The X position of the round timer."
 			);
 
-			cg_roundTimerY = game::RegisterDvarFloat(
+			cg_roundTimerY = register_float(
 				"cg_roundTimerY",
 				105.0f, 0.0f, 720.0f, DVAR_ARCHIVE,
 				"The Y position of the round timer."
 			);
 
-			cg_roundTimerColorR = game::RegisterDvarFloat(
+			cg_roundTimerColorR = register_float(
 				"cg_roundTimerColorR",
 				1.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Round timer red."
 			);
 
-			cg_roundTimerColorG = game::RegisterDvarFloat(
+			cg_roundTimerColorG = register_float(
 				"cg_roundTimerColorG",
 				0.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Round timer green."
 			);
 
-			cg_roundTimerColorB = game::RegisterDvarFloat(
+			cg_roundTimerColorB = register_float(
 				"cg_roundTimerColorB",
 				0.0f, 0.0f, 1.0f, DVAR_ARCHIVE,
 				"Round timer blue."
@@ -204,85 +227,85 @@ namespace dvars
 		{
 			t5m::pluto()->logging()->info("Registering feature dvars.");
 
-			cg_reverseLabels = game::RegisterDvarBool(
+			cg_reverseLabels = register_bool(
 				"cg_reverseLabels",
 				false, DVAR_ARCHIVE,
 				"Reverse the labels of T5-Mod trackers."
 			);
 			
-			cg_drawBlackScreen = game::RegisterDvarBool(
+			cg_drawBlackScreen = register_bool(
 				"cg_drawBlackScreen",
 				false, DVAR_ARCHIVE,
 				"Draw remaining time til the 25d black screen."
 			);
 
-			cg_drawReset = game::RegisterDvarBool(
+			cg_drawReset = register_bool(
 				"cg_drawReset",
 				true, DVAR_ARCHIVE,
 				"Draw the current reset time estimate."
 			);
 
-			cg_drawBoxError = game::RegisterDvarBool(
+			cg_drawBoxError = register_bool(
 				"cg_drawBoxError",
 				true, DVAR_ARCHIVE,
 				"Draw the box error tracker. (Credit: lveez)"
 			);
 			
-			cg_drawClaymores = game::RegisterDvarBool(
+			cg_drawClaymores = register_bool(
 				"cg_drawClaymores",
 				false, DVAR_ARCHIVE,
 				"Draw the current amount of claymores."
 			);
 			
-			cg_drawGSpawn = game::RegisterDvarBool(
+			cg_drawGSpawn = register_bool(
 				"cg_drawGSpawn",
 				false, DVAR_ARCHIVE,
 				"Draw the entity count for the G_Spawn error."
 			);
 
-			cg_drawDropsGrabbed = game::RegisterDvarBool(
+			cg_drawDropsGrabbed = register_bool(
 				"cg_drawDropsGrabbed",
 				false, DVAR_ARCHIVE,
 				"Draw amount of drops picked up on the current round."
 			);
 
-			cg_drawVelocity = game::RegisterDvarBool(
+			cg_drawVelocity = register_bool(
 				"cg_drawVelocity",
 				false, DVAR_ARCHIVE,
 				"Draw the current and max velocity values."
 			);
 
-			cg_fixedBackspeed = game::RegisterDvarBool(
+			cg_fixedBackspeed = register_bool(
 				"cg_fixedBackspeed",
 				true, DVAR_ARCHIVE,
 				"Fix backspeed to match console."
 			);
 
-			cg_alwaysFirstCharacter = game::RegisterDvarBool(
+			cg_alwaysFirstCharacter = register_bool(
 				"cg_alwaysFirstCharacter",
 				false, DVAR_ARCHIVE,
 				"Set your character to the first one on every map. (Vanilla feature)"
 			);
 
-			cg_enableMuleKick = game::RegisterDvarBool(
+			cg_enableMuleKick = register_bool(
 				"cg_enableMuleKick",
 				true, DVAR_ARCHIVE,
 				"Toggle if mule kick should spawn on the next map restart."
 			);
 
-			cg_muteCharacters = game::RegisterDvarBool(
+			cg_muteCharacters = register_bool(
 				"cg_muteCharacters",
 				false, DVAR_ARCHIVE,
 				"Mute character voicelines."
 			);
 
-			cg_muteZombies = game::RegisterDvarBool(
+			cg_muteZombies = register_bool(
 				"cg_muteZombies",
 				false, DVAR_ARCHIVE,
 				"Mute zombie screams."
 			);
 
-			cg_muteExcavatorAlarms = game::RegisterDvarBool(
+			cg_muteExcavatorAlarms = register_bool(
 				"cg_muteExcavatorAlarms",
 				false, DVAR_ARCHIVE,
 				"Mute the excavator alarms on Moon."
@@ -333,7 +356,7 @@ namespace dvars
 			// it doesnt exist due to being set in gsc
 			if (!extra_perk_all)
 			{
-				game::RegisterDvarBool("scr_zm_extra_perk_all", value, DVAR_ARCHIVE, "");
+				register_bool("scr_zm_extra_perk_all", value, DVAR_ARCHIVE, "");
 				return;
 			}
 
@@ -346,7 +369,7 @@ namespace dvars
 		void set_plutonium_dvars()
 		{
 			auto* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
-			//auto* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+			auto* drawIdentifier = game::GetDvar("cg_drawIdentifier");
 
 			// patch prevention
 			if (flashScriptHashes && flashScriptHashes->current.integer != 1)
@@ -355,10 +378,10 @@ namespace dvars
 			}
 
 			// splice prevention
-			/*if (drawIdentifier && drawIdentifier->current.integer != 1)
+			if (drawIdentifier && drawIdentifier->current.integer != 1)
 			{
 				drawIdentifier->current.integer = 1;
-			}*/
+			}
 		}
 
 		scheduler::evaluation update_dvars()
@@ -394,7 +417,7 @@ namespace dvars
 			{
 				register_feature_dvars();
 				register_timer_dvars();
-				config::init_config();
+				config::init();
 			});
 
 			t5m::pluto()->scheduler()->every(

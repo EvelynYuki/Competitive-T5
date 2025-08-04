@@ -21,10 +21,12 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 - Toggle for fixed backspeed.
 - Toggle for knife lunge.
 - Toggle for Mule Kick, will be forced to "enabled" in co-op by Plutonium.
-- Always First Character - sets your character to Dempsey/JFK/Sarah after a map restart.
+- Toggle for forcing your character to Dempsey/JFK/Sarah every time.
 - Toggle for character voicelines.
 - Toggle for zombie screams.
 - Toggle for excavator alarms on Moon.
+- Options to adjust the HUD safe area.
+	- You can make it look like console with this.
 
 ### In-Game Trackers
 - In-Game FPS Counter - Toggle for the `cg_drawFPS` command.

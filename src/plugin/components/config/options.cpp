@@ -95,6 +95,11 @@ namespace config::options
 			float step_fast = 1.0f
 		)
 		{
+			if (!dvar)
+			{
+				return;
+			}
+
 			// update the bounds
 			dvar->limits.value.max = max;
 			dvar->limits.value.min = min;
@@ -159,10 +164,130 @@ namespace config::options
 			ImGui::PopItemWidth();
 		}
 
-		void draw_game_timer_settings()
+		void draw_general_settings()
 		{
+			// pluto game identifier
+			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+
+			if (drawIdentifier)
+			{
+				bool draw_identifier = drawIdentifier->current.integer;
+				if (ImGui::Checkbox("Draw Identifier (Plutonium)", &draw_identifier))
+				{
+					drawIdentifier->current.integer = draw_identifier ? 1 : 0;
+				}
+				if (ImGui::IsItemHovered())
+				{
+					ImGui::SetTooltip(drawIdentifier->description);
+				}
+			}
+
+			// fixed backspeed toggle
+			bool fixed_backspeed = dvars::cg_fixedBackspeed->current.enabled;
+			if (ImGui::Checkbox("Fixed Backspeed", &fixed_backspeed))
+			{
+				dvars::cg_fixedBackspeed->current.enabled = fixed_backspeed;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_fixedBackspeed->description);
+			}
+
+			// knife lunge toggle
+			bool knife_lunge = dvars::cg_enableKnifeLunge->current.enabled;
+			if (ImGui::Checkbox("Enable Knife Lunge", &knife_lunge))
+			{
+				dvars::cg_enableKnifeLunge->current.enabled = knife_lunge;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Toggle if you should lunge when knifing.");
+			}
+
+			// always dempsey toggle
+			bool always_first_char = dvars::cg_alwaysFirstCharacter->current.enabled;
+			if (ImGui::Checkbox("Always First Character", &always_first_char))
+			{
+				dvars::cg_alwaysFirstCharacter->current.enabled = always_first_char;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_alwaysFirstCharacter->description);
+			}
+
+			// mule kick toggle
+			bool mule_kick = dvars::cg_enableMuleKick->current.enabled;
+			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
+			{
+				dvars::cg_enableMuleKick->current.enabled = mule_kick;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_enableMuleKick->description);
+			}
+
+			// mute character voices
+			bool mute_characters = dvars::cg_muteCharacters->current.enabled;
+			if (ImGui::Checkbox("Mute Characters", &mute_characters))
+			{
+				dvars::cg_muteCharacters->current.enabled = mute_characters;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_muteCharacters->description);
+			}
+
+			// mute zombie screams
+			bool mute_zombies = dvars::cg_muteZombies->current.enabled;
+			if (ImGui::Checkbox("Mute Zombies", &mute_zombies))
+			{
+				dvars::cg_muteZombies->current.enabled = mute_zombies;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_muteZombies->description);
+			}
+
+			// mute excavator alarms
+			bool mute_excavator_alarms = dvars::cg_muteExcavatorAlarms->current.enabled;
+			if (ImGui::Checkbox("Mute Excavator Alarms", &mute_excavator_alarms))
+			{
+				dvars::cg_muteExcavatorAlarms->current.enabled = mute_excavator_alarms;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_muteExcavatorAlarms->description);
+			}
+
+			// safe area stuff from pluto
+			ImGui::Spacing();
+			ImGui::SeparatorText("Safe Area Settings");
+
+			dvar_float_slider(
+				"Horizontal Offset",
+				"safe_area_h",
+				game::GetDvar("safearea_adjusted_horizontal"),
+				0.0f,
+				1.0f,
+				0.05f,
+				0.10f
+			);
+
 			ImGui::Spacing();
 
+			dvar_float_slider(
+				"Vertical Offset",
+				"safe_area_v",
+				game::GetDvar("safearea_adjusted_vertical"),
+				0.0f,
+				1.0f,
+				0.05f,
+				0.10f
+			);
+		}
+
+		void draw_game_timer_settings()
+		{
 			// timer toggle
 			bool draw_timer = dvars::cg_drawGameTimer->current.enabled;
 			if (ImGui::Checkbox(
@@ -275,8 +400,6 @@ namespace config::options
 
 		void draw_round_timer_settings()
 		{
-			ImGui::Spacing();
-
 			// timer toggle
 			bool draw_timer = dvars::cg_drawRoundTimer->current.enabled;
 			if (ImGui::Checkbox(
@@ -498,90 +621,6 @@ namespace config::options
 				ImGui::SetTooltip(dvars::cg_drawVelocity->description);
 			}
 		}
-
-		void draw_general_settings()
-		{
-			// pluto game identifier
-			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
-
-			if (drawIdentifier)
-			{
-				bool draw_identifier = drawIdentifier->current.integer;
-				if (ImGui::Checkbox("Draw Identifier (Plutonium)", &draw_identifier))
-				{
-					drawIdentifier->current.integer = draw_identifier ? 1 : 0;
-				}
-				if (ImGui::IsItemHovered())
-				{
-					ImGui::SetTooltip(drawIdentifier->description);
-				}
-			}
-
-			// fixed backspeed toggle
-			bool fixed_backspeed = dvars::cg_fixedBackspeed->current.enabled;
-			if (ImGui::Checkbox("Fixed Backspeed", &fixed_backspeed))
-			{
-				dvars::cg_fixedBackspeed->current.enabled = fixed_backspeed;
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip(dvars::cg_fixedBackspeed->description);
-			}
-
-			// knife lunge toggle
-			bool knife_lunge = dvars::cg_enableKnifeLunge->current.enabled;
-			if (ImGui::Checkbox("Enable Knife Lunge", &knife_lunge))
-			{
-				dvars::cg_enableKnifeLunge->current.enabled = knife_lunge;
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip("Toggle if you should lunge when knifing.");
-			}
-
-			// always dempsey toggle
-			bool always_first_char = dvars::cg_alwaysFirstCharacter->current.enabled;
-			if (ImGui::Checkbox("Always First Character", &always_first_char))
-			{
-				dvars::cg_alwaysFirstCharacter->current.enabled = always_first_char;
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip(dvars::cg_alwaysFirstCharacter->description);
-			}
-
-			// mule kick toggle
-			bool mule_kick = dvars::cg_enableMuleKick->current.enabled;
-			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
-			{
-				dvars::cg_enableMuleKick->current.enabled = mule_kick;
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip(dvars::cg_enableMuleKick->description);
-			}
-
-			// mute character voices
-			bool mute_characters = dvars::cg_muteCharacters->current.enabled;
-			if (ImGui::Checkbox("Mute Characters", &mute_characters))
-			{
-				dvars::cg_muteCharacters->current.enabled = mute_characters;
-			}
-
-			// mute zombie screams
-			bool mute_zombies = dvars::cg_muteZombies->current.enabled;
-			if (ImGui::Checkbox("Mute Zombies", &mute_zombies))
-			{
-				dvars::cg_muteZombies->current.enabled = mute_zombies;
-			}
-
-			// mute excavator alarms
-			bool mute_excavator_alarms = dvars::cg_muteExcavatorAlarms->current.enabled;
-			if (ImGui::Checkbox("Mute Excavator Alarms", &mute_excavator_alarms))
-			{
-				dvars::cg_muteExcavatorAlarms->current.enabled = mute_excavator_alarms;
-			}
-		}
 	}
 
 	void render()
@@ -636,7 +675,10 @@ namespace config::options
 				ImGui::Spacing();
 				ImGui::Text(MOD_NAME " " MOD_VERSION);
 				ImGui::Text("Build Date: " __DATE__);
-				ImGui::Text("https://gitlab.com/EvelynYuki/T5-Mod");
+				ImGui::TextLinkOpenURL(
+					"https://gitlab.com/EvelynYuki/T5-Mod",
+					"https://gitlab.com/EvelynYuki/T5-Mod"
+				);
 				ImGui::Separator();
 				ImGui::EndTabItem();
 			}

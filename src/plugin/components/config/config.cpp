@@ -45,14 +45,13 @@ namespace config
 			}
 		}
 
-		void show_config_window(int client_num)
+		void show_config_window(/*int client_num*/)
 		{
 			if (!config_initialized)
 			{
 				return;
 			}
 
-			t5m::pluto()->logging()->info("Showing config window.");
 			config::window::show();
 		}
 
@@ -312,10 +311,13 @@ namespace config
         void on_startup() override
         {
 			// type "t5m" in the console
-			t5m::pluto()->client_command()->register_client_command(
+			/*t5m::pluto()->client_command()->register_client_command(
 				"t5m",
 				show_config_window
-			);
+			);*/
+
+			game::cmd_function_s* funcs = new game::cmd_function_s[1];
+			game::Cmd_AddCommand("t5m", show_config_window, &funcs[0]);
 
 			// save every 1s
 			t5m::pluto()->scheduler()->every(

@@ -59,8 +59,6 @@ using namespace plutonium::sdk::interfaces;
 using namespace plutonium::sdk::types;
 using namespace std::chrono_literals;
 
-// useful macros
 #define UNUSED(x) (void)(x)
-#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
 #define SHOW_INFO(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
-#define SHOW_MSG(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_OK | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);

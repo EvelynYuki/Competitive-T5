@@ -72,8 +72,8 @@ namespace config::window
 
 		const int screen_width = GetSystemMetrics(SM_CXSCREEN);
 		const int screen_height = GetSystemMetrics(SM_CYSCREEN);
-		constexpr int window_width = 700;
-		constexpr int window_height = 350;
+		constexpr int window_width = 900;
+		constexpr int window_height = 500;
 		const int x = (screen_width - window_width) / 2;
 		const int y = (screen_height - window_height) / 2;
 		const DWORD style = WS_OVERLAPPEDWINDOW & ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
@@ -149,7 +149,7 @@ namespace config::window
 
 			while (running)
 			{
-				// Windows messages
+				// handle windows messages
 				while (PeekMessage(&msg, nullptr, 0U, 0U, PM_REMOVE))
 				{
 					if (msg.message == WM_QUIT)
@@ -165,7 +165,7 @@ namespace config::window
 				if (!running)
 					break;
 
-				// Handle device loss (optional extra)
+				// device got lost
 				HRESULT result = device->TestCooperativeLevel();
 				if (result == D3DERR_DEVICELOST)
 				{

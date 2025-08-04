@@ -292,6 +292,13 @@ namespace config
 
 	void init()
 	{
+		HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+		if (FAILED(hr))
+		{
+			t5m::pluto()->logging()->error("COM initialization failed.");
+			return;
+		}
+
 		t5m::pluto()->logging()->info("Initializing config.");
 		load();
 
@@ -321,6 +328,7 @@ namespace config
 		void on_shutdown() override
 		{
 			save();
+			CoUninitialize();
 		}
     };
 }

@@ -31,9 +31,6 @@ namespace
 				return;
 			}
 
-			// did some research, should do this because of the std::finally usage
-			CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-
 			// activate components
 			if (!component_loader::activate())
 			{

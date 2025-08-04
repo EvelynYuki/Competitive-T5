@@ -2,7 +2,7 @@
 
 A plugin for Plutonium T5 that adds competitive zombies features.
 
-# [1.0 Download](https://gitlab.com/-/project/69669518/uploads/516f14053b28fa8a5094a961ee38deac/t5-mod.dll)
+# [Download 1.1](https://gitlab.com/-/project/69669518/uploads/bd51c46bb1a3e6d1084ec043e34e0edf/t5-mod.dll)
 
 # Installing
 1. Download the `t5-mod.dll` file from the download button above.
@@ -25,8 +25,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 - Toggle for character voicelines.
 - Toggle for zombie screams.
 - Toggle for excavator alarms on Moon.
-- Options to adjust the HUD safe area.
-	- You can make it look like console with this.
+- Options to adjust the HUD safe area, like on console.
 
 ### In-Game Trackers
 - In-Game FPS Counter - Toggle for the `cg_drawFPS` command.

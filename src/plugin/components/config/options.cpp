@@ -263,12 +263,10 @@ namespace config::options
 			ImGui::Spacing();
 			ImGui::SeparatorText("Safe Area Settings");
 
-			ImGui::PushItemWidth(100.0f);
-			if (ImGui::Button("APPLY##apply_safe_area"))
+			if (ImGui::Button("APPLY##apply_safe_area", ImVec2(120, 0)))
 			{
 				game::Cbuf_AddText(0, "vid_restart");
 			}
-			ImGui::PopItemWidth();
 
 			dvar_float_slider(
 				"Horizontal Offset",

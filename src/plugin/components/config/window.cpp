@@ -1,5 +1,6 @@
 #include <std_include.hpp>
 
+#include <resource.hpp>
 #include "window.hpp"
 #include "options.hpp"
 #include "config.hpp"
@@ -46,17 +47,38 @@ namespace config::window
 		void register_window_class()
 		{
 			static bool registered = false;
-			if (registered)
-			{
-				return;
-			}
+			if (registered) return;
 
-			WNDCLASS wc = { };
+			HINSTANCE hInst = t5m::g_hInst;
+
+			WNDCLASSEX wc = { };
+			wc.cbSize = sizeof(wc);
+			wc.style = CS_HREDRAW | CS_VREDRAW;
 			wc.lpfnWndProc = WindowProc;
-			wc.hInstance = GetModuleHandle(nullptr);
+			wc.hInstance = hInst;
 			wc.lpszClassName = WINDOW_CLASS_NAME;
 
-			RegisterClass(&wc);
+			wc.hIcon = static_cast<HICON>(
+				LoadImage(
+					hInst,
+					MAKEINTRESOURCE(ID_ICON),
+					IMAGE_ICON,
+					32, 32,
+					LR_DEFAULTCOLOR
+				)
+			);
+
+			wc.hIconSm = static_cast<HICON>(
+				LoadImage(
+					hInst,
+					MAKEINTRESOURCE(ID_ICON),
+					IMAGE_ICON,
+					16, 16,
+					LR_DEFAULTCOLOR
+				)
+			);
+
+			RegisterClassEx(&wc);
 			registered = true;
 		}
 	}
@@ -76,7 +98,9 @@ namespace config::window
 		constexpr int window_height = 500;
 		const int x = (screen_width - window_width) / 2;
 		const int y = (screen_height - window_height) / 2;
-		const DWORD style = WS_OVERLAPPEDWINDOW & ~(WS_THICKFRAME | WS_MAXIMIZEBOX);
+		const DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
+
+		HINSTANCE hInst = t5m::g_hInst;
 
 		HWND window = CreateWindowEx(
 			0,
@@ -84,7 +108,7 @@ namespace config::window
 			WINDOW_TITLE,
 			style,
 			x, y, window_width, window_height,
-			nullptr, nullptr, GetModuleHandle(nullptr), nullptr
+			nullptr, nullptr, hInst, nullptr
 		);
 
 		if (!window)

@@ -10,6 +10,8 @@ plutonium::sdk::iinterface* plutonium_ = nullptr;
 
 namespace t5m
 {
+	HINSTANCE g_hInst = nullptr;
+
 	plutonium::sdk::iinterface* pluto()
 	{
 		return plutonium_;
@@ -108,7 +110,8 @@ PLUTONIUM_API plutonium::sdk::plugin* on_initialize()
 	return (plugin_ = std::make_unique<plugin_impl>()).get();
 }
 
-BOOL APIENTRY DllMain(HMODULE, DWORD, LPVOID)
+BOOL APIENTRY DllMain(HMODULE hInstance, DWORD, LPVOID)
 {
+	t5m::g_hInst = hInstance;
 	return TRUE;
 }

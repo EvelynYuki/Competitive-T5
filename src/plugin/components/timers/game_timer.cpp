@@ -72,17 +72,22 @@ namespace game_timer
             }
 
             const auto total_width = time_width + ms_width;
-            const char* anchor = dvars::cg_gameTimerAnchor->current.string;
+            const int anchor = dvars::cg_gameTimerAnchor->current.integer;
             auto draw_x = x;
 
             // factor in the anchor value
-            if (utils::string::compare(anchor, "Right"))
+            switch (anchor)
             {
-                draw_x = x - total_width;
-            }
-            else if (utils::string::compare(anchor, "Center"))
-            {
+            case dvars::AnchorType::LEFT:
+                break;
+
+            case dvars::AnchorType::CENTER:
                 draw_x = x - total_width / 2.0f;
+                break;
+
+            case dvars::AnchorType::RIGHT:
+                draw_x = x - total_width;
+                break;
             }
 
             // draw game time

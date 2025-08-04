@@ -10,39 +10,27 @@ namespace game
 {
 	Font_s* get_optional_font(const dvar_s* dvar)
 	{
-		const char* font = dvar->current.string;
+		const int font = dvar->current.integer;
 
-		if (utils::string::compare(font, "Large Debug"))
+		switch (font)
 		{
+		case 0:
 			return bigDevFont;
-		}
-		else if (utils::string::compare(font, "Small Debug"))
-		{
+		case 1:
 			return smallDevFont;
-		}
-		else if (utils::string::compare(font, "Extra Large"))
-		{
+		case 2:
 			return extraBigFont;
-		}
-		else if (utils::string::compare(font, "Large"))
-		{
+		case 3:
 			return bigFont;
-		}
-		else if (utils::string::compare(font, "Bold"))
-		{
+		case 4:
 			return boldFont;
-		}
-		else if (utils::string::compare(font, "Normal"))
-		{
+		case 5:
+			return normalFont;
+		case 6:
+			return smallFont;
+		default:
 			return normalFont;
 		}
-		else if (utils::string::compare(font, "Small"))
-		{
-			return smallFont;
-		}
-
-		// in case they set it to some random garbage
-        return normalFont;
 	}
 
 	// because the original crashes if font is nullptr
@@ -305,62 +293,5 @@ namespace game
 		sprintf_s(buffer, "%02d", milliseconds);
 
 		return { buffer };
-	}
-
-	bool add_dvar_flags(dvar_s* dvar, const int flags_to_add)
-	{
-		if (!dvar)
-		{
-			return false;
-		}
-
-		DWORD old_protect;
-		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &old_protect))
-		{
-			dvar->flags |= flags_to_add;
-			VirtualProtect(&dvar->flags, sizeof(dvar->flags), old_protect, &old_protect);
-		}
-		else
-		{
-			return false;
-		}
-
-		return true;
-	}
-
-	bool remove_dvar_flags(dvar_s* dvar, const int flags_to_remove)
-	{
-		if (!dvar)
-		{
-			return false;
-		}
-
-		DWORD old_protect;
-		if (VirtualProtect(&dvar->flags, sizeof(dvar->flags), PAGE_EXECUTE_READWRITE, &old_protect))
-		{
-			dvar->flags &= ~flags_to_remove;
-			VirtualProtect(&dvar->flags, sizeof(dvar->flags), old_protect, &old_protect);
-		}
-		else
-		{
-			return false;
-		}
-
-		return true;
-	}
-
-	bool in_zombies_map()
-	{
-		const int map = *G_LevelID;
-		return map != 0 && map != -1 && map != 5;
-	}
-
-	void set_mouse_control(const bool state)
-	{
-		static auto in_mouse = reinterpret_cast<int**>(0x0276C098);
-		static auto b_in_mouse = reinterpret_cast<bool*>(0x0276C0C1);
-
-		*(*in_mouse + 0x18) = state;
-		*b_in_mouse = state;
 	}
 }

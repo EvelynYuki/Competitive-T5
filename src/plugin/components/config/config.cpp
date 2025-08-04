@@ -7,14 +7,44 @@
 #include "window.hpp"
 #include <plugin.hpp>
 
+#include <rapidjson/document.h>
+#include <rapidjson/prettywriter.h>
+#include <rapidjson/stringbuffer.h>
+
+#include <utils/finally.hpp>
 #include <utils/string.hpp>
+#include <utils/io.hpp>
 
 namespace config
 {
+	std::unordered_map<std::string, std::string> dvar_value_cache;
+	std::mutex config_mutex;
 	bool config_initialized = false;
 
 	namespace
 	{
+		std::unique_lock<std::mutex> lock()
+		{
+			return std::unique_lock(config_mutex);
+		}
+
+		std::string value_to_string(const game::dvar_s* dvar)
+		{
+			switch (dvar->type)
+			{
+			case game::DvarType::DVAR_TYPE_INT:
+				return std::to_string(dvar->current.integer);
+
+			case game::DvarType::DVAR_TYPE_BOOL:
+				return dvar->current.enabled ? "true" : "false";
+
+			case game::DvarType::DVAR_TYPE_FLOAT:
+				return std::to_string(dvar->current.value);
+			default:
+				return {};
+			}
+		}
+
 		void show_config_window(int client_num)
 		{
 			if (!config_initialized)
@@ -25,21 +55,244 @@ namespace config
 			t5m::pluto()->logging()->info("Showing config window.");
 			config::window::show();
 		}
+
+		std::filesystem::path get_appdata_path()
+		{
+			PWSTR path;
+			if (!SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &path)))
+			{
+				throw std::runtime_error("Failed to read APPDATA path!");
+			}
+
+			auto _ = utils::finally([&path]
+			{
+				CoTaskMemFree(path);
+			});
+
+			static auto appdata = std::filesystem::path(path) / "Plutonium";
+			return appdata;
+		}
+
+		std::filesystem::path get_config_file()
+		{
+			static auto config = get_appdata_path() / "storage/t5/players/t5m.json";
+			return config;
+		}
+
+		void save()
+		{
+			try
+			{
+				const auto _ = lock();
+
+				rapidjson::Document doc;
+				doc.SetObject();
+				auto& allocator = doc.GetAllocator();
+
+				// only support certain dvar types
+				for (const auto* dvar : dvars::config_dvars)
+				{
+					if (!dvar || !dvar->name)
+					{
+						t5m::pluto()->logging()->info("Couldn't save dvar.");
+						continue;
+					}
+
+					rapidjson::Value name(dvar->name, allocator);
+
+					switch (dvar->type)
+					{
+					case game::DvarType::DVAR_TYPE_INT:
+						doc.AddMember(name, dvar->current.integer, allocator);
+						break;
+
+					case game::DvarType::DVAR_TYPE_BOOL:
+						doc.AddMember(name, dvar->current.enabled, allocator);
+						break;
+
+					case game::DvarType::DVAR_TYPE_FLOAT:
+						doc.AddMember(name, dvar->current.value, allocator);
+						break;
+
+					// skip other types for now
+					default:
+						break;
+					}
+				}
+
+				rapidjson::StringBuffer buffer;
+				rapidjson::PrettyWriter<rapidjson::StringBuffer> writer(buffer);
+				doc.Accept(writer);
+
+				// write the file
+				utils::io::write_file(
+					get_config_file().string(),
+					buffer.GetString(),
+					false
+				);
+			}
+			catch (const std::exception& e)
+			{
+				t5m::pluto()->logging()->error("Failed to save the config:");
+				t5m::pluto()->logging()->error(e.what());
+			}
+		}
+
+		void load()
+		{
+			try
+			{
+				const auto path = get_config_file();
+				const auto dir = path.parent_path();
+
+				// first time using the mod
+				if (!std::filesystem::exists(dir))
+				{
+					t5m::pluto()->logging()->warn("Config directory did not exist, creating them.");
+					std::filesystem::create_directories(dir);
+				}
+
+				// first time using the mod
+				if (!utils::io::file_exists(path.string()))
+				{
+					t5m::pluto()->logging()->warn("Creating default config.");
+					save();
+					return;
+				}
+
+				// can we even read it?
+				std::string raw;
+				if (!utils::io::read_file(path.string(), &raw))
+				{
+					t5m::pluto()->logging()->error("Config could not be read.");
+					return;
+				}
+
+				// check for any parsing errors
+				// someone will crash the game from the config if we don't
+				rapidjson::Document doc;
+				if (doc.Parse(raw.c_str()).HasParseError())
+				{
+					t5m::pluto()->logging()->error("Config could not be parsed.");
+					return;
+				}
+
+				for (auto* dvar : dvars::config_dvars)
+				{
+					if (!dvar || !dvar->name || !doc.HasMember(dvar->name))
+					{
+						continue;
+					}
+
+					const auto& val = doc[dvar->name];
+
+					// only supporting certain dvar types
+					switch (dvar->type)
+					{
+					case game::DvarType::DVAR_TYPE_INT:
+						if (val.IsInt())
+						{
+							dvar->current.integer = val.GetInt();
+						}
+						break;
+
+					case game::DvarType::DVAR_TYPE_BOOL:
+						if (val.IsBool())
+						{
+							dvar->current.enabled = val.GetBool();
+						}
+						break;
+
+					case game::DvarType::DVAR_TYPE_FLOAT:
+						if (val.IsNumber())
+						{
+							dvar->current.value = val.GetFloat();
+						}
+						break;
+
+					default:
+						break;
+					}
+				}
+
+				// populate the dvar value cache
+				// will be used to detect config changes
+				for (const auto* dvar : dvars::config_dvars)
+				{
+					if (!dvar || !dvar->name)
+					{
+						continue;
+					}
+
+					const std::string name = dvar->name;
+					const std::string val = value_to_string(dvar);
+
+					if (!val.empty())
+					{
+						dvar_value_cache[name] = val;
+					}
+				}
+			}
+			catch (const std::exception& e)
+			{
+				t5m::pluto()->logging()->error("Failed to load the config:");
+				t5m::pluto()->logging()->error(e.what());
+			}
+		}
+
+		scheduler::evaluation check_dvars()
+		{
+			try
+			{
+				bool changed = false;
+
+				// check the cache and see if any of them changed
+				for (const auto* dvar : dvars::config_dvars)
+				{
+					if (!dvar || !dvar->name)
+					{
+						continue;
+					}
+
+					const std::string name = dvar->name;
+					const std::string current_value = value_to_string(dvar);
+
+					// if theres no value, likely not supported
+					if (current_value.empty())
+					{
+						std::string message = "Value for dvar\"" + name + "\" was empty.";
+						t5m::pluto()->logging()->info(message);
+						continue;
+					}
+
+					// check if theres a change
+					auto it = dvar_value_cache.find(name);
+					if (it == dvar_value_cache.end() || it->second != current_value)
+					{
+						dvar_value_cache[name] = current_value;
+						changed = true;
+					}
+				}
+
+				// if there was a change, resave the config
+				if (changed)
+				{
+					save();
+				}
+			}
+			catch (const std::exception& e)
+			{
+				t5m::pluto()->logging()->error("Failed to check config dvars:");
+				t5m::pluto()->logging()->error(e.what());
+			}
+
+			return scheduler::reschedule;
+		}
     }
-
-	void save()
-	{
-
-	}
-
-	void load()
-	{
-
-	}
 
 	void init()
 	{
-		t5m::pluto()->logging()->info("Initializing/loading config.");
+		t5m::pluto()->logging()->info("Initializing config.");
 		load();
 
 		std::thread{ config::window::init }.detach();
@@ -55,6 +308,13 @@ namespace config
 			t5m::pluto()->client_command()->register_client_command(
 				"t5m",
 				show_config_window
+			);
+
+			// save every 1s
+			t5m::pluto()->scheduler()->every(
+				check_dvars,
+				1000,
+				scheduler::thread::main
 			);
         }
 

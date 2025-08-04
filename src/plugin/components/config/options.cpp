@@ -133,13 +133,13 @@ namespace config::options
 			const int count
 		)
 		{
-			const char* current_value = dvar->current.string;
+			const int current_value = dvar->current.integer;
 			int index = 0;
 
 			// get the index of the current value
 			for (int i = 0; i < count; i++)
 			{
-				if (utils::string::compare(current_value, options[i]))
+				if (current_value == i)
 				{
 					index = i;
 					break;
@@ -147,15 +147,13 @@ namespace config::options
 			}
 
 			const int original = index;
-
 			ImGui::Text("%s", label);
-
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 			std::string combo_id = "##" + id + "_combo";
 			if (ImGui::Combo(combo_id.c_str(), &index, options, count) && index != original)
 			{
-				dvar->current.string = options[index];
+				dvar->current.integer = index;
 			}
 
 			ImGui::PopItemWidth();
@@ -203,8 +201,13 @@ namespace config::options
 			// font
 			const char* fonts[] =
 			{
-				"Large Debug", "Small Debug",
-				"Extra Large", "Large", "Bold", "Normal", "Small"
+				"Large Debug", // 0
+				"Small Debug", // 1
+				"Extra Large", // 2
+				"Large", // 3
+				"Bold", // 4
+				"Normal", // 5 
+				"Small" // 6
 			};
 			dvar_combo(
 				"Font",
@@ -257,7 +260,11 @@ namespace config::options
 			ImGui::Spacing();
 			ImGui::Text("Color");
 
-			static float color[3] = { 1.0f, 1.0f, 1.0f };
+			static float color[3] = {
+				dvars::cg_gameTimerColorR->current.value,
+				dvars::cg_gameTimerColorG->current.value,
+				dvars::cg_gameTimerColorB->current.value
+			};
 			if (ImGui::ColorEdit3("##game_timer_color", color))
 			{
 				dvars::cg_gameTimerColorR->current.value = color[0];
@@ -318,8 +325,13 @@ namespace config::options
 			// font
 			const char* fonts[] =
 			{
-				"Large Debug", "Small Debug",
-				"Extra Large", "Large", "Bold", "Normal", "Small"
+				"Large Debug", // 0
+				"Small Debug", // 1
+				"Extra Large", // 2
+				"Large", // 3
+				"Bold", // 4
+				"Normal", // 5 
+				"Small" // 6
 			};
 			dvar_combo(
 				"Font",
@@ -372,7 +384,11 @@ namespace config::options
 			ImGui::Spacing();
 			ImGui::Text("Color");
 
-			static float color[3] = { 1.0f, 1.0f, 1.0f };
+			static float color[3] = {
+				dvars::cg_roundTimerColorR->current.value,
+				dvars::cg_roundTimerColorG->current.value,
+				dvars::cg_roundTimerColorB->current.value
+			};
 			if (ImGui::ColorEdit3("##round_timer_color", color))
 			{
 				dvars::cg_roundTimerColorR->current.value = color[0];
@@ -513,17 +529,14 @@ namespace config::options
 			}
 
 			// knife lunge toggle
-			if (aim_automelee_enabled)
+			bool knife_lunge = dvars::cg_enableKnifeLunge->current.enabled;
+			if (ImGui::Checkbox("Enable Knife Lunge", &knife_lunge))
 			{
-				bool knife_lunge = aim_automelee_enabled->current.enabled;
-				if (ImGui::Checkbox("Enable Knife Lunge", &knife_lunge))
-				{
-					aim_automelee_enabled->current.enabled = knife_lunge;
-				}
-				if (ImGui::IsItemHovered())
-				{
-					ImGui::SetTooltip("Toggle if you should lunge when knifing.");
-				}
+				dvars::cg_enableKnifeLunge->current.enabled = knife_lunge;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Toggle if you should lunge when knifing.");
 			}
 
 			// always dempsey toggle
@@ -623,7 +636,7 @@ namespace config::options
 				ImGui::Spacing();
 				ImGui::Text(MOD_NAME " " MOD_VERSION);
 				ImGui::Text("Build Date: " __DATE__);
-				ImGui::Text("https://gitlab.com/EvelynYuki/t5-mod");
+				ImGui::Text("https://gitlab.com/EvelynYuki/T5-Mod");
 				ImGui::Separator();
 				ImGui::EndTabItem();
 			}

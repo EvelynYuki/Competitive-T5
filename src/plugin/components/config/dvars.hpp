@@ -2,6 +2,18 @@
 
 namespace dvars
 {
+	enum FontType
+	{
+
+	};
+
+	enum AnchorType
+	{
+		LEFT = 0,
+		CENTER = 1,
+		RIGHT = 2
+	};
+
 	extern std::vector<game::dvar_s*> config_dvars;
 
 	// game timer
@@ -42,6 +54,7 @@ namespace dvars
 	extern game::dvar_s* cg_drawVelocity;
 
 	extern game::dvar_s* cg_fixedBackspeed;
+	extern game::dvar_s* cg_enableKnifeLunge;
 	extern game::dvar_s* cg_alwaysFirstCharacter;
 	extern game::dvar_s* cg_enableMuleKick;
 	extern game::dvar_s* cg_muteCharacters;

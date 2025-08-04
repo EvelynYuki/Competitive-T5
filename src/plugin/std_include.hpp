@@ -2,7 +2,7 @@
 
 // version information
 #define MOD_NAME "T5-Mod"
-#define MOD_VERSION "1.0"
+#define MOD_VERSION "1.1"
 #define MOD_DEBUG 0
 
 #define WIN32_LEAN_AND_MEAN
@@ -22,6 +22,8 @@
 
 #include <cassert>
 #include <windows.h>
+#include <ShlObj.h>
+#include <winternl.h>
 #include <algorithm>
 #include <format>
 #include <iostream>
@@ -46,6 +48,7 @@
 #include <array>
 #include <unordered_set>
 #include <condition_variable>
+#include <variant>
 
 // t5m
 #include <plutonium_sdk.hpp>

@@ -57,7 +57,7 @@ namespace round_timer
 
 			if (round_monitor::round_number == 1)
 			{
-				start_delay_ms = 8075;
+				start_delay_ms = 7300;
 			}
 
 			int elapsed = 0;
@@ -101,7 +101,7 @@ namespace round_timer
 
 		void round_start_normal(const int this_round)
 		{
-			round_start(this_round, 2900);
+			round_start(this_round, 2500);
 		}
 
 		void round_start_dog_or_doc(const int this_round)
@@ -406,6 +406,13 @@ namespace round_timer
 		}
 
 		void on_map_init() override
+		{
+			generation.fetch_add(1);
+			round_id.store(0);
+			reset_round_timer();
+		}
+
+		void on_map_shutdown() override
 		{
 			generation.fetch_add(1);
 			round_id.store(0);

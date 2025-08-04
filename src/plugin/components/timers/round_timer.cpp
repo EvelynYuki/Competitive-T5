@@ -135,9 +135,9 @@ namespace round_timer
 				- current_pause_offset;
 		}
 
-		std::string get_round_time()
+		std::string get_round_time(std::chrono::milliseconds elapsed)
 		{
-			const int64_t milliseconds = get_elapsed_round_time().count();
+			const int64_t milliseconds = elapsed.count();
 			const int hours = static_cast<int>(milliseconds / (1000 * 60 * 60));
 			const int minutes = static_cast<int>(milliseconds % (1000 * 60 * 60) / (1000 * 60));
 			const int seconds_val = static_cast<int>(milliseconds % (1000 * 60) / 1000);
@@ -159,9 +159,9 @@ namespace round_timer
 			return std::string(buffer);
 		}
 
-		std::string get_round_ms()
+		std::string get_round_ms(std::chrono::milliseconds elapsed)
 		{
-			const int milliseconds = static_cast<int>(get_elapsed_round_time().count() % 1000);
+			const int milliseconds = static_cast<int>(elapsed.count() % 1000);
 
 			// snap it to 5 steps a second
 			int snapped = 0;
@@ -226,8 +226,9 @@ namespace round_timer
 			}
 
 			// format the time
-			const auto round_time = get_round_time();
-			const auto round_ms = "." + get_round_ms();
+			const auto elapsed = get_elapsed_round_time();
+			const auto round_time = get_round_time(elapsed);
+			const auto round_ms = "." + get_round_ms(elapsed);
 
 			// calculate positions separately
 			const auto time_width = static_cast<int>(

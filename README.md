@@ -15,7 +15,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 
 ### General
 - Automatically sets `cg_flashScriptHashes` to 1, this prevents patching.
-- Toggle for the Plutonim game identifier.
+- Toggle for the Plutonium game identifier.
 - Toggle for an automatic game timer.
 - Toggle for an automatic round timer, with an option to pause at the end of rounds.
 - Toggle for fixed backspeed.

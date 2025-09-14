@@ -421,7 +421,7 @@ namespace config::options
 			}
 
 			// milliseconds
-			bool draw_ms = dvars::cg_drawGameTimerMS->current.enabled;
+			bool draw_ms = dvars::cg_drawRoundTimerMS->current.enabled;
 			if (ImGui::Checkbox(
 				"Show Milliseconds##draw_round_timer_ms",
 				&draw_ms

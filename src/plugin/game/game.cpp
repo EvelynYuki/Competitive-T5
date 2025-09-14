@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #include <game/game.hpp>
+#include <components/config/dvars.hpp>
 
 #include <utils/string.hpp>
 #include <utils/flags.hpp>
@@ -52,7 +53,7 @@ namespace game
 			return text;
 		}
 
-		if (GetDvarInt("cg_reverseLabels") == 1)
+		if (dvars::cg_reverseLabels->current.enabled)
 		{
 			snprintf(buffer, sizeof(buffer), "%s %s", text, label);
 		}

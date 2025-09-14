@@ -2,7 +2,7 @@
 
 // version information
 #define MOD_NAME "T5-Mod"
-#define MOD_VERSION "1.1"
+#define MOD_VERSION "1.2"
 #define MOD_DEBUG 0
 
 #define WIN32_LEAN_AND_MEAN

@@ -37,6 +37,9 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 - Drops Tracker - Draw amount of drops picked up on the current round.
 - Velocity Tracker - Draw the current and max velocity values.
 
+## Is this allowed?
+Yes, it is literally almost every tool the community has used for the last 10 years, combined into one, so that you don't have to open a bunch of programs to play the game competitively.
+
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker
 - [Nukem9](https://github.com/Nukem9/) - LinkerMod

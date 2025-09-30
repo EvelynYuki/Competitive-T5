@@ -6,7 +6,7 @@
 
 #include <utils/hook.hpp>
 
-namespace ingame_trackers
+namespace debug_info
 {
 	utils::hook::detour debug_info_hook;
 
@@ -190,4 +190,4 @@ namespace ingame_trackers
 	};
 }
 
-REGISTER_COMPONENT(ingame_trackers::component)
+REGISTER_COMPONENT(debug_info::component)

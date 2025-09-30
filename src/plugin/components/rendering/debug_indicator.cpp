@@ -19,11 +19,12 @@ namespace debug_indicator
 			constexpr auto scale = 0.75f;
 			constexpr auto x = 12.0f;
 			const auto y = game::R_TextHeight(font) + 3.0f;
-			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-			game::draw_text("T5M DEBUG ENABLED", font, x, y, scale, color, true);
+			constexpr float color[4] = { 1.0f, 0.7f, 0.0f, 0.75f };
+			game::draw_text("THIS IS A DEBUG BUILD OF T5-MOD - DO NOT RELEASE!", font, x, y, scale, color, true);
 		}
 	}
 
+	// yeah, i need a reminder sometimes
 	class component final : public client_component
 	{
 	public:

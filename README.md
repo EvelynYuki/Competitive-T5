@@ -2,7 +2,7 @@
 
 A plugin for Plutonium T5 that adds competitive zombies features.
 
-# [Download 1.2](https://gitlab.com/-/project/69669518/uploads/dadb67719d0c12ddd017afb333aec38c/t5-mod.dll)
+# [Download 1.3](https://gitlab.com/-/project/69669518/uploads/c8015c55d661fba1d05c15d92239b5d6/t5-mod.dll)
 
 # Installing
 1. Download the `t5-mod.dll` file from the download button above.
@@ -14,8 +14,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 ## Features
 
 ### General
-- Automatically sets `cg_flashScriptHashes` to 1, this prevents patching.
-- Toggle for the Plutonium game identifier.
+- Automatically sets `cg_flashScriptHashes` and `cg_drawIdentifier` to prevent cheating.
 - Toggle for an automatic game timer.
 - Toggle for an automatic round timer, with an option to pause at the end of rounds.
 - Toggle for fixed backspeed.
@@ -38,7 +37,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 - Velocity Tracker - Draw the current and max velocity values.
 
 ## Is this allowed?
-Yes, it is literally almost every tool the community has used for the last 10 years, combined into one, so that you don't have to open a bunch of programs to play the game competitively.
+Yes, it is literally almost every tool the community has used for the last 10 years combined into one to make life easier.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

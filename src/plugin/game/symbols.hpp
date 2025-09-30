@@ -69,6 +69,7 @@ namespace game
 
 	WEAK symbol<void __cdecl(const char* value, scriptInstance_t inst)> Scr_AddString{ 0x5FD1F0 };
 	WEAK symbol<void __cdecl(unsigned __int16* to, unsigned int from, scriptInstance_t inst)> Scr_SetString{ 0x406BD0 };
+	WEAK symbol<const char* __cdecl(unsigned int index, scriptInstance_t inst)> Scr_GetString{ 0x567CB0 };
 
 	// SL
 	WEAK symbol<const char* __cdecl(

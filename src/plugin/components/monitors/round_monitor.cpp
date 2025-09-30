@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include <loader/component_loader.hpp>
-#include <components/scheduler.hpp>
 #include <components/monitors/round_monitor.hpp>
 #include <components/monitors/sound_monitor.hpp>
 #include <plugin.hpp>

@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include <loader/component_loader.hpp>
-#include <components/scheduler.hpp>
+#include <components/rendering/renderer.hpp>
 #include <components/config/dvars.hpp>
 
 #include <utils/string.hpp>
@@ -162,7 +162,7 @@ namespace game_timer
 	public:
 		void on_startup() override
 		{
-            t5m::scheduler::loop(draw_game_timer, t5m::scheduler::renderer);
+            renderer::add(draw_game_timer);
 		}
 	};
 }

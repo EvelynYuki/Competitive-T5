@@ -3,7 +3,7 @@
 // version information
 #define MOD_NAME "T5-Mod"
 #define MOD_VERSION "1.5"
-#define MOD_DEBUG 0
+#define MOD_DEBUG 1
 
 //#define BLACK_SCREEN_EXPERIMENT 1
 //#define DVAR_WATCHER_EXPERIMENT 1

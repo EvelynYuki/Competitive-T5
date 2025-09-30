@@ -1,10 +1,11 @@
 #include <std_include.hpp>
 
 #include <loader/component_loader.hpp>
-#include <components/scheduler.hpp>
+#include <components/rendering/renderer.hpp>
 #include <components/monitors/sound_monitor.hpp>
 #include <components/monitors/round_monitor.hpp>
 #include <components/config/dvars.hpp>
+#include <plugin.hpp>
 
 #include <utils/string.hpp>
 #include <atomic>
@@ -333,7 +334,7 @@ namespace round_timer
 			);
 		}
 
-		void update_round_timer()
+		scheduler::evaluation update_round_timer()
 		{
 			const bool game_paused = *game::GamePaused == 4;
 			const bool round_pause = force_paused;
@@ -354,6 +355,8 @@ namespace round_timer
 					last_pause_time = {};
 				}
 			}
+
+			return scheduler::reschedule;
 		}
 	}
 
@@ -363,8 +366,14 @@ namespace round_timer
 		void on_startup() override
 		{
 			// start timer loops
-			t5m::scheduler::loop(draw_round_timer, t5m::scheduler::renderer);
-			t5m::scheduler::loop(update_round_timer, t5m::scheduler::main);
+			renderer::add(draw_round_timer);
+
+			// update every 25ms
+			t5m::pluto()->scheduler()->every(
+				update_round_timer,
+				25,
+				scheduler::thread::main
+			);
 
 			// round starts
 			sound_monitor::add_listener("mus_zombie_round_start", [] {

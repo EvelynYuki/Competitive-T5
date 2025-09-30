@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include <loader/component_loader.hpp>
-#include <components/scheduler.hpp>
+#include <components/rendering/renderer.hpp>
 
 namespace debug_indicator
 {
@@ -30,7 +30,7 @@ namespace debug_indicator
 		void on_startup() override
 		{
 #if MOD_DEBUG >= 1
-			t5m::scheduler::loop(draw_debug_indicator, t5m::scheduler::renderer);
+			renderer::add(draw_debug_indicator);
 #endif
 		}
 	};

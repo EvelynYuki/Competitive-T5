@@ -54,7 +54,7 @@ namespace game
 		game::scriptInstance_t inst,
 		unsigned int notifyListOwnerId,
 		unsigned int stringValue,
-		game::VariableValue value
+		game::VariableValue* value
 	)> VM_Notify{ 0x8A87C0 };
 
 	// Scr
@@ -71,9 +71,9 @@ namespace game
 	WEAK symbol<void __cdecl(unsigned __int16* to, unsigned int from, scriptInstance_t inst)> Scr_SetString{ 0x406BD0 };
 
 	// SL
-	WEAK symbol<const char*(
+	WEAK symbol<const char* __cdecl(
 		int stringValue,
-		int scriptInstance
+		scriptInstance_t scriptInstance
 	)> SL_ConvertToString{ 0x687530 };
 
 	WEAK symbol<unsigned int __cdecl(const char* str, unsigned int user, scriptInstance_t inst)> SL_GetString_{ 0x463130 };

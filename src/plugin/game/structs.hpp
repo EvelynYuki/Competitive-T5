@@ -57,7 +57,7 @@ namespace game
 #define VAR_MAX 65533
 
 // ADDRESSES
-#define SCR_VAR_PUB_ADDY    0x32C8580
+#define SCR_VAR_GLOB_ADDY   0x32C8580
 
 // VAR_STATUS DEFS
 #define VAR_STAT_FREE       0x00

@@ -130,7 +130,7 @@ namespace game
 
 	int get_free_variables()
 	{
-		const DWORD base_address = *reinterpret_cast<DWORD*>(SCR_VAR_PUB_ADDY);
+		const DWORD base_address = *reinterpret_cast<DWORD*>(SCR_VAR_GLOB_ADDY);
 
 		// is the base address valid?
 		if (base_address)

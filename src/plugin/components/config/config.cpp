@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include <loader/component_loader.hpp>
-#include <components/scheduler.hpp>
 
 #include "dvars.hpp"
 #include "window.hpp"

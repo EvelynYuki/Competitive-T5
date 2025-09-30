@@ -57,11 +57,29 @@ namespace game
 		game::VariableValue value
 	)> VM_Notify{ 0x8A87C0 };
 
+	// Scr
+	WEAK symbol<void __cdecl(
+		scriptInstance_t inst,
+		int clientNum,
+		int entnum,
+		int classnum,
+		unsigned int stringValue,
+		unsigned int paramcount
+	)> Scr_NotifyNum_Internal{ 0x41D270 };
+
+	WEAK symbol<void __cdecl(const char* value, scriptInstance_t inst)> Scr_AddString{ 0x5FD1F0 };
+	WEAK symbol<void __cdecl(unsigned __int16* to, unsigned int from, scriptInstance_t inst)> Scr_SetString{ 0x406BD0 };
+
 	// SL
 	WEAK symbol<const char*(
 		int stringValue,
 		int scriptInstance
 	)> SL_ConvertToString{ 0x687530 };
+
+	WEAK symbol<unsigned int __cdecl(const char* str, unsigned int user, scriptInstance_t inst)> SL_GetString_{ 0x463130 };
+	WEAK symbol<unsigned int __cdecl(const char* str, scriptInstance_t inst)> SL_FindString{ 0x42F420 };
+	WEAK symbol<void __cdecl(const char* str, scriptInstance_t inst)> FreeString{ 0x4CA560 };
+	WEAK symbol<char* __cdecl(const char* in, scriptInstance_t inst)> CopyString{ 0x542140 };
 
 	// CL
 	WEAK symbol<int(bool)> CL_PauseGame{ 0x62C2A0 };
@@ -82,9 +100,11 @@ namespace game
 	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
 
 	// Commands
-	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommand{ 0x661400 };
+	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
 	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };
 	WEAK symbol<int __cdecl(const char* cmdName)> Cmd_CommandExists{ 0x479DD0 };
+	WEAK symbol<int __cdecl()> Cmd_Argc{ 0x5E50C0 };
+	WEAK symbol<const char* __cdecl(int index)> Cmd_Argv{ 0x557360 };
 
 	// Command buffer
 	WEAK symbol<void __cdecl(int)> Cbuf_Lock{ 0x5fea60 };
@@ -95,17 +115,24 @@ namespace game
 	WEAK symbol<void __cdecl(int client_num, int controllerIndex, const char* buffer)> Cbuf_ExecuteBuffer{ 0x480A00 };
 
 	// Dvars
-	WEAK symbol<unsigned int __cdecl(const char*)> GetDvarInt{ 0x636670 };
-	WEAK symbol<const char* __cdecl(const char*)> GetDvarString{ 0x57FF80 };
-	WEAK symbol<bool __cdecl(const char*)> GetDvarBool{ 0x68B030 };
-	WEAK symbol<double __cdecl(const char*)> GetDvarFloat{ 0x561EB0 };
+	WEAK symbol<const char* __cdecl(const char*)> Dvar_GetString{ 0x57FF80 };
+	WEAK symbol<int __cdecl(const char*)> Dvar_GetInt{ 0x636670 };
+	WEAK symbol<bool __cdecl(const char*)> Dvar_GetBool{ 0x68B030 };
+	WEAK symbol<double __cdecl(const char*)> Dvar_GetFloat{ 0x561EB0 };
 
-	WEAK symbol<void __cdecl(const char*, int)> SetDvarInt{ 0x500100 };
-	WEAK symbol<void __cdecl(const char*, const char*)> SetDvarString{ 0x666F30 };
-	WEAK symbol<void __cdecl(dvar_s*, bool)> SetDvarBool{ 0x4B0C10 };
-	WEAK symbol<void __cdecl(dvar_s*, float)> SetDvarFloat{ 0x61F7A9 };
-	WEAK symbol<void __cdecl(const char*, float)> SetDvarFloatByName{ 0x441470 };
+	WEAK symbol<void __cdecl(const dvar_s*, const char*)> Dvar_SetString{ 0x44A2A0 };
+	WEAK symbol<void __cdecl(const dvar_s*, int)> Dvar_SetInt{ 0x45A170 };
+	WEAK symbol<void __cdecl(const dvar_s*, bool)> Dvar_SetBool{ 0x4B0C10 };
+	WEAK symbol<void __cdecl(const dvar_s*, float)> Dvar_SetFloat{ 0x4FBD90 };
+	WEAK symbol<void __cdecl(const dvar_s*, float, float)> Dvar_SetVec2{ 0x4B0F20 };
+
+	WEAK symbol<void __cdecl(const char*, const char*)> Dvar_SetStringByName{ 0x666F30 };
+	WEAK symbol<void __cdecl(const char*, int)> Dvar_SetIntByName{ 0x500100 };
+	WEAK symbol<void __cdecl(const char*, bool)> Dvar_SetBoolByName{ 0x454000 };
+	WEAK symbol<void __cdecl(const char*, float)> Dvar_SetFloatByName{ 0x441470 };
+
 	WEAK symbol<void __cdecl(bool)> SetDvarInAutoExec{ 0x53D190 };
+	WEAK symbol<const char* __cdecl(dvar_s* dvar)> Dvar_DisplayableValue{ 0x5B56F0 };
 
 	WEAK symbol<dvar_s* __cdecl(const char*,
 		const char* dvar_name,
@@ -162,7 +189,8 @@ namespace game
 		const char* description
 	)> RegisterDvarEnum{ 0x51BD00 };
 
-	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> GetDvar{ 0x5AE810 };
+	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
+	WEAK symbol<void __cdecl(const dvar_s* dvar, unsigned int flags)> Dvar_AddFlags{ 0x43D730 };
 
 	// misc game values
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
@@ -172,7 +200,8 @@ namespace game
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 	WEAK symbol<int> GamePaused{ 0xc902b4 };
-	WEAK symbol<const char*> g_fileName{ 0xC7934C };
+	WEAK symbol<const char*> g_load{ 0xC7934C };
+	WEAK symbol<scrVarPub_t[2]> gScrVarPub{ 0x32C8680 };
 
 	// Font registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };

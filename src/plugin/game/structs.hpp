@@ -57,7 +57,7 @@ namespace game
 #define VAR_MAX 65533
 
 // ADDRESSES
-#define SCR_VAR_PUB_ADDY    0x032C8580
+#define SCR_VAR_PUB_ADDY    0x32C8580
 
 // VAR_STATUS DEFS
 #define VAR_STAT_FREE       0x00
@@ -477,6 +477,52 @@ namespace game
 		int nonSwapTotal;
 		int nonSwapMinSpecTotal;
 		int typeTotal[54][2];
+	};
+
+	enum HU_ALLOCATION_SCHEME
+	{
+		HU_SCHEME_DEFAULT = 0x0,
+		HU_SCHEME_DEBUG = 0x1,
+		HU_SCHEME_FIRSTFIT = 0x2,
+		HU_SCHEME_FIXED = 0x3,
+		HU_SCHEME_COUNT = 0x4,
+	};
+
+	struct HunkUser
+	{
+		HU_ALLOCATION_SCHEME scheme;
+		unsigned int flags;
+		const char* name;
+		int type;
+	};
+
+	struct scrVarPub_t
+	{
+		const char* fieldBuffer;
+		unsigned __int16 canonicalStrCount;
+		bool developer;
+		bool developer_script;
+		bool evaluate;
+		const char* error_message;
+		int error_index;
+		unsigned int time;
+		unsigned int timeArrayId;
+		unsigned int pauseArrayId;
+		unsigned int levelId;
+		unsigned int gameId;
+		unsigned int animId;
+		unsigned int freeEntList;
+		unsigned int tempVariable;
+		bool bInited;
+		unsigned __int16 savecount;
+		unsigned int checksum;
+		unsigned int entId;
+		unsigned int entFieldName;
+		HunkUser* programHunkUser;
+		const char* programBuffer;
+		const char* endScriptBuffer;
+		unsigned __int16* saveIdMap;
+		unsigned __int16* saveIdMapRev;
 	};
 }
 

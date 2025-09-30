@@ -166,22 +166,6 @@ namespace config::options
 
 		void draw_general_settings()
 		{
-			// pluto game identifier
-			game::dvar_s* drawIdentifier = game::GetDvar("cg_drawIdentifier");
-
-			if (drawIdentifier)
-			{
-				bool draw_identifier = drawIdentifier->current.integer;
-				if (ImGui::Checkbox("Draw Identifier (Plutonium)", &draw_identifier))
-				{
-					drawIdentifier->current.integer = draw_identifier ? 1 : 0;
-				}
-				if (ImGui::IsItemHovered())
-				{
-					ImGui::SetTooltip(drawIdentifier->description);
-				}
-			}
-
 			// fixed backspeed toggle
 			bool fixed_backspeed = dvars::cg_fixedBackspeed->current.enabled;
 			if (ImGui::Checkbox("Fixed Backspeed", &fixed_backspeed))
@@ -271,7 +255,7 @@ namespace config::options
 			dvar_float_slider(
 				"Horizontal Offset",
 				"safe_area_h",
-				game::GetDvar("safearea_adjusted_horizontal"),
+				game::Dvar_FindVar("safearea_adjusted_horizontal"),
 				0.0f,
 				1.0f,
 				0.05f,
@@ -283,7 +267,7 @@ namespace config::options
 			dvar_float_slider(
 				"Vertical Offset",
 				"safe_area_v",
-				game::GetDvar("safearea_adjusted_vertical"),
+				game::Dvar_FindVar("safearea_adjusted_vertical"),
 				0.0f,
 				1.0f,
 				0.05f,

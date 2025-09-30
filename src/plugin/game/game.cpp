@@ -48,7 +48,7 @@ namespace game
 	{
 		static char buffer[128];
 
-		if (GetDvarInt("cg_drawFPSLabels") == 0)
+		if (Dvar_GetInt("cg_drawFPSLabels") == 0)
 		{
 			return text;
 		}

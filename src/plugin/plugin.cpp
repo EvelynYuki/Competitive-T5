@@ -29,7 +29,7 @@ namespace
 			// do not load on multiplayer
 			if (is_mp)
 			{
-				plutonium_->logging()->info("This plugin is not supported on Multiplayer!");
+				plutonium_->logging()->error("This plugin is not supported on Multiplayer!");
 				return;
 			}
 

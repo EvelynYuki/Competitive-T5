@@ -317,7 +317,7 @@ namespace config
 			);*/
 
 			game::cmd_function_s* funcs = new game::cmd_function_s[1];
-			game::Cmd_AddCommand("t5m", show_config_window, &funcs[0]);
+			game::Cmd_AddCommandInternal("t5m", show_config_window, &funcs[0]);
 
 			// save every 1s
 			t5m::pluto()->scheduler()->every(

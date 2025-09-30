@@ -392,7 +392,7 @@ namespace dvars
 
 		void set_knife_lunge()
 		{
-			auto* knife_lunge = game::GetDvar("aim_automelee_enabled");
+			auto* knife_lunge = game::Dvar_FindVar("aim_automelee_enabled");
 
 			if (!knife_lunge)
 			{
@@ -408,7 +408,7 @@ namespace dvars
 
 		void set_norandom_char()
 		{
-			auto* no_random_char = game::GetDvar("zombiefive_norandomchar");
+			auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");
 
 			if (!no_random_char)
 			{
@@ -424,7 +424,7 @@ namespace dvars
 
 		void set_mule_kick()
 		{
-			auto* extra_perk_all = game::GetDvar("scr_zm_extra_perk_all");
+			auto* extra_perk_all = game::Dvar_FindVar("scr_zm_extra_perk_all");
 
 			if (extra_perk_all)
 			{
@@ -441,8 +441,8 @@ namespace dvars
 
 		void set_plutonium_dvars()
 		{
-			auto* flashScriptHashes = game::GetDvar("cg_flashScriptHashes");
-			//auto* drawIdentifier = game::GetDvar("cg_drawIdentifier");
+			auto* flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
+			auto* drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
 
 			// patch prevention
 			if (flashScriptHashes && flashScriptHashes->current.integer != 1)
@@ -451,10 +451,18 @@ namespace dvars
 			}
 
 			// splice prevention
-			/*if (drawIdentifier && drawIdentifier->current.integer != 1)
+			if (drawIdentifier && drawIdentifier->current.integer != 1)
 			{
 				drawIdentifier->current.integer = 1;
-			}*/
+			}
+			
+			// prevent people from covering the identifier
+			float offset_y = cg_debugInfoCornerOffset->current.vector[1];
+			if (offset_y < 16)
+			{
+				const float x = cg_debugInfoCornerOffset->current.vector[0];
+				game::Dvar_SetVec2(cg_debugInfoCornerOffset, x, 16.0);
+			}
 		}
 
 		scheduler::evaluation update_dvars()

@@ -1,5 +1,6 @@
 #pragma once
 
-namespace config::options {
+namespace config::options
+{
 	void render();
 }

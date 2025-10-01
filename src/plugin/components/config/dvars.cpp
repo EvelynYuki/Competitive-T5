@@ -45,10 +45,13 @@ namespace dvars
 	game::dvar_s* cg_drawClaymores;
 	game::dvar_s* cg_drawVelocity;
 
+	// general
 	game::dvar_s* cg_fixedBackspeed;
 	game::dvar_s* cg_enableKnifeLunge;
 	game::dvar_s* cg_alwaysFirstCharacter;
 	game::dvar_s* cg_enableMuleKick;
+	game::dvar_s* cg_drawMenuBlur;
+
 	game::dvar_s* cg_muteCharacters;
 	game::dvar_s* cg_muteZombies;
 	game::dvar_s* cg_muteExcavatorAlarms;
@@ -353,6 +356,12 @@ namespace dvars
 				"Toggle if mule kick should spawn on the next map restart."
 			);
 
+			cg_drawMenuBlur = register_bool(
+				"cg_pauseMenuBlur",
+				true, DVAR_NOFLAG,
+				"Toggle drawing of the blur in menus, such as the pause menu."
+			);
+
 			cg_muteCharacters = register_bool(
 				"cg_muteCharacters",
 				false, DVAR_NOFLAG,
@@ -391,7 +400,7 @@ namespace dvars
 
 		void set_knife_lunge()
 		{
-			auto* knife_lunge = game::Dvar_FindVar("aim_automelee_enabled");
+			auto* knife_lunge = aim_automelee_enabled;
 
 			if (!knife_lunge)
 			{
@@ -407,7 +416,7 @@ namespace dvars
 
 		void set_norandom_char()
 		{
-			auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");
+			static auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");
 
 			if (!no_random_char)
 			{
@@ -423,7 +432,7 @@ namespace dvars
 
 		void set_mule_kick()
 		{
-			auto* extra_perk_all = game::Dvar_FindVar("scr_zm_extra_perk_all");
+			static auto* extra_perk_all = game::Dvar_FindVar("scr_zm_extra_perk_all");
 
 			if (extra_perk_all)
 			{
@@ -435,6 +444,22 @@ namespace dvars
 					game::DVAR_SOURCE_INTERNAL,
 					0
 				);
+			}
+		}
+
+		void set_cg_drawpaused()
+		{
+			auto* draw_paused = cg_drawpaused;
+
+			if (!draw_paused)
+			{
+				return;
+			}
+
+			const auto value = cg_drawMenuBlur->current.enabled;
+			if (draw_paused->current.enabled != value)
+			{
+				draw_paused->current.enabled = value;
 			}
 		}
 
@@ -472,16 +497,13 @@ namespace dvars
 				set_knife_lunge();
 				set_norandom_char();
 				set_mule_kick();
+				set_cg_drawpaused();
 				set_plutonium_dvars();
 			}
 			catch (const std::exception& e)
 			{
 				std::string msg = "Exception in update_dvars: " + std::string(e.what());
 				t5m::pluto()->logging()->error(msg);
-			}
-			catch (...)
-			{
-				t5m::pluto()->logging()->error("Unknown exception in update_dvars.");
 			}
 
 			return scheduler::reschedule;

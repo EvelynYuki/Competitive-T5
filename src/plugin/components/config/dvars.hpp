@@ -57,6 +57,8 @@ namespace dvars
 	extern game::dvar_s* cg_enableKnifeLunge;
 	extern game::dvar_s* cg_alwaysFirstCharacter;
 	extern game::dvar_s* cg_enableMuleKick;
+	extern game::dvar_s* cg_drawMenuBlur;
+
 	extern game::dvar_s* cg_muteCharacters;
 	extern game::dvar_s* cg_muteZombies;
 	extern game::dvar_s* cg_muteExcavatorAlarms;

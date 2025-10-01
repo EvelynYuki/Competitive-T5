@@ -188,6 +188,17 @@ namespace config::options
 				ImGui::SetTooltip("Toggle if you should lunge when knifing.");
 			}
 
+			// mule kick toggle
+			bool mule_kick = dvars::cg_enableMuleKick->current.enabled;
+			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
+			{
+				dvars::cg_enableMuleKick->current.enabled = mule_kick;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(dvars::cg_enableMuleKick->description);
+			}
+
 			// always dempsey toggle
 			bool always_first_char = dvars::cg_alwaysFirstCharacter->current.enabled;
 			if (ImGui::Checkbox("Always First Character", &always_first_char))
@@ -199,16 +210,20 @@ namespace config::options
 				ImGui::SetTooltip(dvars::cg_alwaysFirstCharacter->description);
 			}
 
-			// mule kick toggle
-			bool mule_kick = dvars::cg_enableMuleKick->current.enabled;
-			if (ImGui::Checkbox("Enable Mule Kick", &mule_kick))
+			// menu blur toggle
+			bool draw_menu_blur = dvars::cg_drawMenuBlur->current.enabled;
+			if (ImGui::Checkbox("Draw Menu Blur", &draw_menu_blur))
 			{
-				dvars::cg_enableMuleKick->current.enabled = mule_kick;
+				dvars::cg_drawMenuBlur->current.enabled = draw_menu_blur;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip(dvars::cg_enableMuleKick->description);
+				ImGui::SetTooltip(dvars::cg_drawMenuBlur->description);
 			}
+
+			// allow them to mute certain sounds
+			ImGui::Spacing();
+			ImGui::SeparatorText("Sound Settings");
 
 			// mute character voices
 			bool mute_characters = dvars::cg_muteCharacters->current.enabled;
@@ -233,10 +248,10 @@ namespace config::options
 			}
 
 			// mute excavator alarms
-			bool mute_excavator_alarms = dvars::cg_muteExcavatorAlarms->current.enabled;
-			if (ImGui::Checkbox("Mute Excavator Alarms", &mute_excavator_alarms))
+			bool mute_exca_alarms = dvars::cg_muteExcavatorAlarms->current.enabled;
+			if (ImGui::Checkbox("Mute Excavator Alarms", &mute_exca_alarms))
 			{
-				dvars::cg_muteExcavatorAlarms->current.enabled = mute_excavator_alarms;
+				dvars::cg_muteExcavatorAlarms->current.enabled = mute_exca_alarms;
 			}
 			if (ImGui::IsItemHovered())
 			{
@@ -610,6 +625,13 @@ namespace config::options
 				ImGui::SetTooltip(dvars::cg_drawVelocity->description);
 			}
 		}
+
+#if MOD_DEBUG >= 1
+		void draw_debug_settings()
+		{
+
+		}
+#endif
 	}
 
 	void render()
@@ -658,6 +680,15 @@ namespace config::options
 				draw_tracker_settings();
 				ImGui::EndTabItem();
 			}
+
+#if MOD_DEBUG >= 1
+			if (ImGui::BeginTabItem("Debug"))
+			{
+				ImGui::Spacing();
+				draw_debug_settings();
+				ImGui::EndTabItem();
+			}
+#endif
 
 			if (ImGui::BeginTabItem("About"))
 			{

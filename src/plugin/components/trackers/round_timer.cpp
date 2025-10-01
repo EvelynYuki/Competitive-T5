@@ -71,8 +71,7 @@ namespace round_timer
 					return;
 				}
 
-				const bool game_paused = *game::GamePaused == 4;
-				if (!game_paused)
+				if (!game::is_paused())
 				{
 					auto now = std::chrono::steady_clock::now();
 					elapsed += static_cast<int>(
@@ -136,28 +135,28 @@ namespace round_timer
 				- current_pause_offset;
 		}
 
-		std::string get_round_time(std::chrono::milliseconds elapsed)
+		std::string get_round_time(std::chrono::milliseconds elapsed, bool draw_ms)
 		{
-			const int64_t milliseconds = elapsed.count();
-			const int hours = static_cast<int>(milliseconds / (1000 * 60 * 60));
-			const int minutes = static_cast<int>(milliseconds % (1000 * 60 * 60) / (1000 * 60));
-			const int seconds_val = static_cast<int>(milliseconds % (1000 * 60) / 1000);
+			const int64_t total_ms = elapsed.count();
+			const int hours =		static_cast<int>(total_ms / (1000 * 60 * 60));
+			const int minutes =		static_cast<int>(total_ms % (1000 * 60 * 60) / (1000 * 60));
+			const int seconds =		static_cast<int>(total_ms % (1000 * 60) / 1000);
 
-			char buffer[16];
+			static char buffer[128];
 			if (hours > 0)
 			{
-				sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds_val);
+				sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
 			}
 			else if (minutes > 0)
 			{
-				sprintf_s(buffer, "%d:%02d", minutes, seconds_val);
+				sprintf_s(buffer, "%d:%02d", minutes, seconds);
 			}
 			else
 			{
-				sprintf_s(buffer, "%d", seconds_val);
+				sprintf_s(buffer, draw_ms ? "%d" : "0:%02d", seconds);
 			}
 
-			return std::string(buffer);
+			return { buffer };
 		}
 
 		std::string get_round_ms(std::chrono::milliseconds elapsed)
@@ -175,9 +174,9 @@ namespace round_timer
 				}
 			}
 
-			const int display_cs = snapped / 10;
-			char buffer[8];
-			sprintf_s(buffer, "%02d", display_cs);
+			const int display_ms = snapped / 10;
+			static char buffer[128];
+			sprintf_s(buffer, "%02d", display_ms);
 
 			return std::string(buffer);
 		}
@@ -202,6 +201,7 @@ namespace round_timer
 			// get the position
 			const auto x = dvar_x->current.value;
 			const auto y = dvar_y->current.value;
+			const auto draw_ms = dvars::cg_drawRoundTimerMS->current.enabled;
 
 			// get the scale
 			const auto scale_value = dvar_scale->current.value;
@@ -228,23 +228,19 @@ namespace round_timer
 
 			// format the time
 			const auto elapsed = get_elapsed_round_time();
-			const auto round_time = get_round_time(elapsed);
+			const auto round_time = get_round_time(elapsed, draw_ms);
 			const auto round_ms = "." + get_round_ms(elapsed);
 
 			// calculate positions separately
 			const auto time_width = static_cast<int>(
-				game::R_TextWidth(
-					round_time.c_str(), INT_MAX, font
-				) * scale
+				game::R_TextWidth(round_time.c_str(), INT_MAX, font) * scale
 			);
 
 			auto ms_width = static_cast<int>(
-				game::R_TextWidth(
-					round_ms.c_str(), INT_MAX, font
-				) * ms_scale
+				game::R_TextWidth(round_ms.c_str(), INT_MAX, font) * ms_scale
 			);
 
-			if (!dvars::cg_drawRoundTimerMS->current.enabled)
+			if (!draw_ms)
 			{
 				ms_width = 0;
 			}
@@ -299,7 +295,7 @@ namespace round_timer
 			);
 
 			// draw ms
-			if (!dvars::cg_drawRoundTimerMS->current.enabled)
+			if (!draw_ms)
 			{
 				return;
 			}

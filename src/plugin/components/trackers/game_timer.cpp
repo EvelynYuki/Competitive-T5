@@ -30,6 +30,7 @@ namespace game_timer
             // get the position
             const auto x = dvar_x->current.value;
             const auto y = dvar_y->current.value;
+            const auto draw_ms = dvars::cg_drawGameTimerMS->current.enabled;
             
             // get the scale
             const auto scale_value = dvar_scale->current.value;
@@ -55,8 +56,8 @@ namespace game_timer
             }
 
             // format the time
-            const auto game_time = game::level_time_str();
-            const auto game_time_ms = "." + game::level_time_ms_str();
+            const auto game_time = game::get_formatted_time(draw_ms);
+            const auto game_time_ms = "." + game::get_formatted_time_ms();
 
             // calculate the positions since we will render the milliseconds separately
             const auto time_width = static_cast<int>(
@@ -66,7 +67,7 @@ namespace game_timer
                 game::R_TextWidth(game_time_ms.c_str(), INT_MAX, font) * ms_scale
             );
             
-            if (!dvars::cg_drawGameTimerMS->current.enabled)
+            if (!draw_ms)
             {
                 ms_width = 0;
             }
@@ -121,7 +122,7 @@ namespace game_timer
             );
 
             // draw ms
-            if (!dvars::cg_drawGameTimerMS->current.enabled)
+            if (!draw_ms)
             {
                 return;
             }

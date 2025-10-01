@@ -186,10 +186,10 @@ namespace game
 	int get_claymore_count()
 	{
 		int current_ent = 0x1A7981C;
-		int index = 0;
 		int ent_count = 0;
+		int claymores = 0;
 
-		while (index < *G_EntitiesAllocated)
+		while (ent_count < *G_EntitiesAllocated)
 		{
 			// check if the entity is actually valid
 			// also check the entity type for 4
@@ -197,14 +197,14 @@ namespace game
 			if (*reinterpret_cast<int*>(current_ent - 71) != 0
 				&& *reinterpret_cast<uint16_t*>(current_ent - 102) == 4)
 			{
-				ent_count++;
+				claymores++;
 			}
 
 			current_ent += 844;
-			index++;
+			ent_count++;
 		}
 
-		return ent_count;
+		return claymores;
 	}
 
 	const char* get_reset_estimate()
@@ -245,13 +245,14 @@ namespace game
 	}
 
 
-	std::string level_time_str()
+	std::string get_formatted_time(bool draw_ms)
 	{
 		const int level_time = *G_LevelTime;
 
+		// we don't need to calculate anything if the level isnt valid
 		if (level_time == 0)
 		{
-			return { "0" };
+			return { draw_ms ? "0.00" : "0:00" };
 		}
 
 		const auto time = static_cast<int64_t>(level_time) * 500000LL;
@@ -260,7 +261,7 @@ namespace game
 		const int minutes = static_cast<int>(total_ms % (1000 * 60 * 60) / (1000 * 60));
 		const int seconds = static_cast<int>(total_ms % (1000 * 60) / 1000);
 
-		char buffer[1025];
+		static char buffer[128];
 		if (hours > 0)
 		{
 			sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
@@ -271,28 +272,34 @@ namespace game
 		}
 		else
 		{
-			sprintf_s(buffer, "%d", seconds);
+			sprintf_s(buffer, draw_ms ? "%d" : "0:%02d", seconds);
 		}
 
 		return { buffer };
 	}
 
-	std::string level_time_ms_str()
+	std::string get_formatted_time_ms()
 	{
 		const int level_time = *G_LevelTime;
 
+		// don't need to calculate if its still 0
 		if (level_time == 0)
 		{
-			return { "00" };
+			return "00";
 		}
 
 		const auto time = static_cast<int64_t>(level_time) * 500000LL;
 		const auto total_ms = time / 10000;
 		const int milliseconds = static_cast<int>(total_ms % 1000 / 10); // 2 digits
 
-		char buffer[1025];
+		static char buffer[128];
 		sprintf_s(buffer, "%02d", milliseconds);
 
 		return { buffer };
+	}
+
+	bool is_paused()
+	{
+		return game::Dvar_GetInt("cl_paused") == 1;
 	}
 }

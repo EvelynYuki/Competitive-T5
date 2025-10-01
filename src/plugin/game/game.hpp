@@ -26,8 +26,12 @@ namespace game
 	int get_free_variables();
 	int get_num_ents();
 	int get_claymore_count();
+
 	const char* get_blackscreen_estimate();
 	const char* get_reset_estimate();
-	std::string level_time_str();
-	std::string level_time_ms_str();
+
+	std::string get_formatted_time(bool draw_ms);
+	std::string get_formatted_time_ms();
+
+	bool is_paused();
 }

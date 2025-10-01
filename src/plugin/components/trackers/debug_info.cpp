@@ -32,7 +32,7 @@ namespace debug_info
 
 		float draw_gspawn(float y)
 		{
-			static char buffer[64];
+			static char buffer[128];
 			const int num_entities = game::get_num_ents();
 
 			// max is 1024
@@ -59,7 +59,7 @@ namespace debug_info
 		// todo: fix incrementing with non claymores
 		float draw_claymores(float y)
 		{
-			static char buffer[32];
+			static char buffer[128];
 			const int clays = game::get_claymore_count();
 
 			snprintf(buffer, sizeof(buffer), "%d", clays);
@@ -70,8 +70,8 @@ namespace debug_info
 
 		float draw_box_error(float y)
 		{
-			static char vars_text[32];
-			static char hits_text[32];
+			static char vars_text[128];
+			static char hits_text[128];
 
 			const int free_vars = game::get_free_variables();
 			const int used_vars = VAR_MAX - free_vars;

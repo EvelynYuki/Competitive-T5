@@ -501,9 +501,11 @@ namespace dvars
 				config::init();
 			});
 
+			// theres certain dvars that need to be set
+			// so we'll check and set them every second
 			t5m::pluto()->scheduler()->every(
 				update_dvars,
-				1000, // every 1s
+				1000,
 				scheduler::thread::main
 			);
 		}

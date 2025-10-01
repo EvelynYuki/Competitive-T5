@@ -2,6 +2,20 @@
 
 namespace dvars
 {
+	template <typename T>
+	struct dvar_def
+	{
+		game::dvar_s** out;
+		const char* name;
+		T value;
+
+		// optional because bool and string dont need this
+		std::optional<T> min;
+		std::optional<T> max;
+
+		const char* description;
+	};
+
 	enum FontType
 	{
 

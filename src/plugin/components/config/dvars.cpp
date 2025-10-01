@@ -58,19 +58,87 @@ namespace dvars
 
 	std::vector<game::dvar_s*> config_dvars{};
 
+	static std::unordered_map<game::dvar_s*, game::dvar_s*> dvar_update_queue{};
+
 	namespace
 	{
-		game::dvar_s* register_bool(
-			const char* name,
-			bool default_value,
-			unsigned __int16 flags,
-			const char* description
-		)
+		template <typename register_func, typename... func_args>
+		game::dvar_s* register_dvar(game::DvarType type, register_func registrar, const char* name, func_args&&... args)
 		{
-			auto* dvar = game::RegisterDvarBool(name, default_value, flags, description);
-			dvar->type = game::DvarType::DVAR_TYPE_BOOL;
-			config_dvars.push_back(dvar);
+			auto* dvar = registrar(name, std::forward<func_args>(args)...);
+			if (dvar)
+			{
+				dvar->type = type;
+
+				// have to put it in the vector for the config files
+				config_dvars.push_back(dvar);
+			}
+			else
+			{
+				std::string error = std::format("register_dvar: failed to register \"{}\"", name);
+				t5m::pluto()->logging()->error(error);
+			}
 			return dvar;
+		}
+
+		// we seem to register a lot so this just makes it easier
+		template <typename T>
+		void bulk_register_dvars(const std::vector<dvar_def<T>>& defs)
+		{
+			for (auto& def : defs)
+			{
+				// dvar_bool
+				if constexpr (std::is_same_v<T, bool>)
+				{
+					*def.out = register_dvar(
+						game::DvarType::DVAR_TYPE_BOOL,
+						game::RegisterDvarBool,
+						def.name,
+						def.value,
+						static_cast<unsigned __int16>(DVAR_NOFLAG), // shut the compiler up
+						def.description
+					);
+				}
+				// dvar_int
+				else if constexpr (std::is_same_v<T, int>)
+				{
+					// realized value_or exists, im so thankful for that
+					int min_val = def.min.value_or(INT_MIN);
+					int max_val = def.max.value_or(INT_MAX);
+
+					*def.out = register_dvar(
+						game::DvarType::DVAR_TYPE_INT,
+						game::RegisterDvarInt,
+						def.name,
+						def.value,
+						min_val, max_val,
+						static_cast<unsigned __int16>(DVAR_NOFLAG), // shut the compiler up
+						def.description
+					);
+				}
+				// dvar_float
+				else if constexpr (std::is_same_v<T, float>)
+				{
+					// realized value_or exists, im so thankful for that
+					float min_val = def.min.value_or(-FLT_MAX);
+					float max_val = def.max.value_or(FLT_MAX);
+
+					*def.out = register_dvar(
+						game::DvarType::DVAR_TYPE_FLOAT,
+						game::RegisterDvarFloat,
+						def.name,
+						def.value,
+						min_val, max_val,
+						static_cast<unsigned __int16>(DVAR_NOFLAG), // shut the compiler up
+						def.description
+					);
+				}
+				else
+				{
+					// dumbass you know we don't support this type
+					throw new std::exception("bulk_register_dvars: unsupported type");
+				}
+			}
 		}
 
 		game::dvar_s* register_float(
@@ -103,27 +171,31 @@ namespace dvars
 			return dvar;
 		}
 
+		void register_general_dvars()
+		{
+			t5m::pluto()->logging()->info("Registering general dvars.");
+
+			bulk_register_dvars<bool>({
+				{ &cg_fixedBackspeed,			"cg_fixedBackspeed",			true,	{}, {},		"Fix backspeed to match console." },
+				{ &cg_enableKnifeLunge,			"cg_enableKnifeLunge",			true,	{}, {},		"Enable lunging when you knife." },
+				{ &cg_alwaysFirstCharacter,		"cg_alwaysFirstCharacter",		false,	{}, {},		"Set your character to the first one on every map."	},
+				{ &cg_enableMuleKick,			"cg_enableMuleKick",			true,	{}, {},		"Toggle if mule kick should spawn on the next map restart."	},
+				{ &cg_drawMenuBlur,				"cg_drawMenuBlur",				true,	{}, {},		"Toggle drawing of the blur in menus, such as the pause menu." },
+				{ &cg_muteCharacters,			"cg_muteCharacters",			false,	{}, {},		"Mute character voicelines." },
+				{ &cg_muteZombies,				"cg_muteZombies",				false,	{}, {},		"Mute zombie screams." },
+				{ &cg_muteExcavatorAlarms,		"cg_muteExcavatorAlarms",		false,	{}, {},		"Mute the excavator alarms on Moon." },
+			});
+		}
+
 		void register_timer_dvars()
 		{
 			t5m::pluto()->logging()->info("Registering timer dvars.");
 
-			cg_drawGameTimer = register_bool(
-				"cg_drawGameTimer",
-				true, DVAR_NOFLAG,
-				"Draw an automatic game timer. (Solo Only)"
-			);
-
-			cg_drawGameTimerMS = register_bool(
-				"cg_gameTimerDrawMS",
-				true, DVAR_NOFLAG,
-				"Draw the game timer milliseconds."
-			);
-
-			cg_gameTimerShadow = register_bool(
-				"cg_gameTimerShadow",
-				true, DVAR_NOFLAG,
-				"Draw a text shadow behind the game timer."
-			);
+			bulk_register_dvars<bool>({
+				{ &cg_drawGameTimer,	"cg_drawGameTimer",		true,	{}, {},		"Draw an automatic game timer. (Solo Only)" },
+				{ &cg_drawGameTimerMS,	"cg_drawGameTimerMS",	true,	{}, {},		"Draw the game timer milliseconds." },
+				{ &cg_gameTimerShadow,	"cg_gameTimerShadow",	true,	{}, {},		"Draw a text shadow behind the game timer." },
+			});
 
 			cg_gameTimerFont = register_int(
 				"cg_gameTimerFont",
@@ -191,29 +263,12 @@ namespace dvars
 
 			t5m::pluto()->logging()->info("Registering round timer dvars.");
 
-			cg_drawRoundTimer = register_bool(
-				"cg_drawRoundTimer",
-				true, DVAR_NOFLAG,
-				"Draw an automatic round timer. Disabled on Moon."
-			);
-
-			cg_drawRoundTimerMS = register_bool(
-				"cg_drawRoundTimerMS",
-				true, DVAR_NOFLAG,
-				"Draw the round timer milliseconds."
-			);
-
-			cg_pauseRoundTimer = register_bool(
-				"cg_pauseRoundTimer",
-				true, DVAR_NOFLAG,
-				"Pause the round timer when the round ends for more relevant times."
-			);
-
-			cg_roundTimerShadow = register_bool(
-				"cg_roundTimerShadow",
-				true, DVAR_NOFLAG,
-				"Draw a text shadow behind the round timer."
-			);
+			bulk_register_dvars<bool>({
+				{ &cg_drawRoundTimer,	"cg_drawRoundTimer",	true,	{}, {},	  "Draw an automatic round timer. Disabled on Moon." },
+				{ &cg_drawRoundTimerMS,	"cg_drawRoundTimerMS",	true,	{}, {},	  "Draw the round timer milliseconds." },
+				{ &cg_pauseRoundTimer,	"cg_pauseRoundTimer",	true,	{}, {},	  "Pause the round timer when the round ends for more relevant times." },
+				{ &cg_roundTimerShadow,	"cg_roundTimerShadow",	true,	{}, {},	  "Draw a text shadow behind the round timer." },
+			});
 
 			cg_roundTimerFont = register_int(
 				"cg_roundTimerFont",
@@ -280,207 +335,59 @@ namespace dvars
 			);
 		}
 
-		void register_feature_dvars()
+		void register_ingame_tracker_dvars()
 		{
-			t5m::pluto()->logging()->info("Registering feature dvars.");
+			t5m::pluto()->logging()->info("Registering in-game tracker dvars.");
 
-			cg_reverseLabels = register_bool(
-				"cg_reverseLabels",
-				false, DVAR_NOFLAG,
-				"Reverse the labels of T5-Mod trackers."
-			);
-			
-			cg_drawBlackScreen = register_bool(
-				"cg_drawBlackScreen",
-				false, DVAR_NOFLAG,
-				"Draw remaining time til the 25d black screen."
-			);
-
-			cg_drawReset = register_bool(
-				"cg_drawReset",
-				true, DVAR_NOFLAG,
-				"Draw the current reset time estimate."
-			);
-
-			cg_drawBoxError = register_bool(
-				"cg_drawBoxError",
-				true, DVAR_NOFLAG,
-				"Draw the box error tracker. (Credit: lveez)"
-			);
-			
-			cg_drawClaymores = register_bool(
-				"cg_drawClaymores",
-				false, DVAR_NOFLAG,
-				"Draw the current amount of claymores."
-			);
-			
-			cg_drawGSpawn = register_bool(
-				"cg_drawGSpawn",
-				false, DVAR_NOFLAG,
-				"Draw the entity count for the G_Spawn error."
-			);
-
-			cg_drawDropsGrabbed = register_bool(
-				"cg_drawDropsGrabbed",
-				false, DVAR_NOFLAG,
-				"Draw amount of drops picked up on the current round."
-			);
-
-			cg_drawVelocity = register_bool(
-				"cg_drawVelocity",
-				false, DVAR_NOFLAG,
-				"Draw the current and max velocity values."
-			);
-
-			cg_fixedBackspeed = register_bool(
-				"cg_fixedBackspeed",
-				true, DVAR_NOFLAG,
-				"Fix backspeed to match console."
-			);
-
-			cg_enableKnifeLunge = register_bool(
-				"cg_enableKnifeLunge",
-				true, DVAR_NOFLAG,
-				"Enable lunging when you knife."
-			);
-
-			cg_alwaysFirstCharacter = register_bool(
-				"cg_alwaysFirstCharacter",
-				false, DVAR_NOFLAG,
-				"Set your character to the first one on every map. (Vanilla feature)"
-			);
-
-			cg_enableMuleKick = register_bool(
-				"cg_enableMuleKick",
-				true, DVAR_NOFLAG,
-				"Toggle if mule kick should spawn on the next map restart."
-			);
-
-			cg_drawMenuBlur = register_bool(
-				"cg_pauseMenuBlur",
-				true, DVAR_NOFLAG,
-				"Toggle drawing of the blur in menus, such as the pause menu."
-			);
-
-			cg_muteCharacters = register_bool(
-				"cg_muteCharacters",
-				false, DVAR_NOFLAG,
-				"Mute character voicelines."
-			);
-
-			cg_muteZombies = register_bool(
-				"cg_muteZombies",
-				false, DVAR_NOFLAG,
-				"Mute zombie screams."
-			);
-
-			cg_muteExcavatorAlarms = register_bool(
-				"cg_muteExcavatorAlarms",
-				false, DVAR_NOFLAG,
-				"Mute the excavator alarms on Moon."
-			);
+			bulk_register_dvars<bool>({
+				{ &cg_reverseLabels,	"cg_reverseLabels",		false,		{}, {},		"Reverse the labels of in-game trackers." },
+				{ &cg_drawBlackScreen,	"cg_drawBlackScreen",	false,		{}, {},		"Draw remaining time til the 25d black screen." },
+				{ &cg_drawReset,		"cg_drawReset",			false,		{}, {},		"Draw the current reset time estimate." },
+				{ &cg_drawBoxError,		"cg_drawBoxError",		false,		{}, {},		"Draw the box error tracker. (Credit: lveez)" },
+				{ &cg_drawClaymores,	"cg_drawClaymores",		false,		{}, {},		"Draw the current amount of claymores." },
+				{ &cg_drawGSpawn,		"cg_drawGSpawn",		false,		{}, {},		"Draw the entity count for the G_Spawn error." },
+				{ &cg_drawDropsGrabbed, "cg_drawDropsGrabbed",	false,		{}, {},		"Draw amount of drops picked up on the current round." },
+				{ &cg_drawVelocity,		"cg_drawVelocity",		false,		{}, {},		"Draw the current and max velocity values." },
+			});
 		}
 
-		void set_fixed_backspeed()
+		template <typename T>
+		void sync_dvar(game::dvar_s* target, const T& new_value)
 		{
-			auto* backSpeedScale = player_backSpeedScale;
-			auto* strafeSpeedScale = player_strafeSpeedScale;
-			const auto fixed_backspeed = cg_fixedBackspeed->current.enabled;
-
-			if (backSpeedScale)
-			{
-				backSpeedScale->current.value = fixed_backspeed ? 1 : 0.7f;
-			}
-
-			if (strafeSpeedScale)
-			{
-				strafeSpeedScale->current.value = fixed_backspeed ? 1 : 0.8f;
-			}
-		}
-
-		void set_knife_lunge()
-		{
-			auto* knife_lunge = aim_automelee_enabled;
-
-			if (!knife_lunge)
+			// fucking dvar isnt valid yet
+			if (!target)
 			{
 				return;
 			}
 
-			const auto value = cg_enableKnifeLunge->current.enabled;
-			if (knife_lunge->current.enabled != value)
+			// dvar_bool
+			if constexpr (std::is_same_v<T, bool>)
 			{
-				knife_lunge->current.enabled = value;
+				if (target->current.enabled != new_value)
+				{
+					target->current.enabled = new_value;
+				}
+			}
+			// dvar_int
+			else if constexpr (std::is_same_v<T, int>)
+			{
+				if (target->current.integer != new_value)
+				{
+					target->current.integer = new_value;
+				}
+			}
+			// dvar_float
+			else if constexpr (std::is_same_v<T, float>)
+			{
+				if (target->current.value != new_value)
+				{
+					target->current.value = new_value;
+				}
 			}
 		}
 
-		void set_norandom_char()
+		void check_debug_offset()
 		{
-			static auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");
-
-			if (!no_random_char)
-			{
-				return;
-			}
-
-			const auto value = cg_alwaysFirstCharacter->current.enabled;
-			if (no_random_char->current.enabled != value)
-			{
-				no_random_char->current.enabled = value;
-			}
-		}
-
-		void set_mule_kick()
-		{
-			static auto* extra_perk_all = game::Dvar_FindVar("scr_zm_extra_perk_all");
-
-			if (extra_perk_all)
-			{
-				const auto current = cg_enableMuleKick->current.enabled;
-				const char* value = current ? "1" : "0";
-				game::SetDvarFromStringByNameFromSource(
-					"scr_zm_extra_perk_all",
-					value,
-					game::DVAR_SOURCE_INTERNAL,
-					0
-				);
-			}
-		}
-
-		void set_cg_drawpaused()
-		{
-			auto* draw_paused = cg_drawpaused;
-
-			if (!draw_paused)
-			{
-				return;
-			}
-
-			const auto value = cg_drawMenuBlur->current.enabled;
-			if (draw_paused->current.enabled != value)
-			{
-				draw_paused->current.enabled = value;
-			}
-		}
-
-		void set_plutonium_dvars()
-		{
-			auto* flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
-			auto* drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
-
-			// patch prevention
-			if (flashScriptHashes && flashScriptHashes->current.integer != 1)
-			{
-				flashScriptHashes->current.integer = 1;
-			}
-
-			// splice prevention
-			if (drawIdentifier && drawIdentifier->current.integer != 1)
-			{
-				drawIdentifier->current.integer = 1;
-			}
-			
-			// prevent people from covering the identifier
 			float offset_y = cg_debugInfoCornerOffset->current.vector[1];
 			if (offset_y < 16)
 			{
@@ -493,12 +400,28 @@ namespace dvars
 		{
 			try
 			{
-				set_fixed_backspeed();
-				set_knife_lunge();
-				set_norandom_char();
-				set_mule_kick();
-				set_cg_drawpaused();
-				set_plutonium_dvars();
+				sync_dvar(player_backSpeedScale,	cg_fixedBackspeed->current.enabled ? 1.0f : 0.7f);
+				sync_dvar(player_strafeSpeedScale,	cg_fixedBackspeed->current.enabled ? 1.0f : 0.8f);
+				sync_dvar(aim_automelee_enabled,	cg_enableKnifeLunge->current.enabled ? true : false);
+				sync_dvar(cg_drawpaused, cg_drawMenuBlur->current.enabled ? true : false);
+
+				// gsc set dvars
+				auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");
+				auto* mule_var = game::Dvar_FindVar("scr_zm_extra_perk_all");
+
+				sync_dvar(no_random_char,			cg_alwaysFirstCharacter->current.enabled ? true : false);
+				sync_dvar(mule_var, cg_enableMuleKick->current.enabled ? "1" : "0");
+
+				// these need to always be on
+				auto* flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
+				auto* drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
+
+				sync_dvar(flashScriptHashes,		1);
+				sync_dvar(drawIdentifier,			1);
+
+				// prevent people from covering the identifier
+				// with cg_drawFPS and other draw dvars
+				check_debug_offset();
 			}
 			catch (const std::exception& e)
 			{
@@ -518,18 +441,19 @@ namespace dvars
 			// custom t5m dvars
 			t5m::pluto()->callbacks()->on_after_dvar_init([]()
 			{
-				register_feature_dvars();
+				register_general_dvars();
 				register_timer_dvars();
+				register_ingame_tracker_dvars();
 				config::init();
-			});
 
-			// theres certain dvars that need to be set
-			// so we'll check and set them every second
-			t5m::pluto()->scheduler()->every(
-				update_dvars,
-				1000,
-				scheduler::thread::main
-			);
+				// theres certain dvars that need to be set
+				// so we'll check and set them every second
+				t5m::pluto()->scheduler()->every(
+					update_dvars,
+					1000,
+					scheduler::thread::main
+				);
+			});
 		}
 	};
 }

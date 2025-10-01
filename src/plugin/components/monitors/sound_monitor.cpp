@@ -11,7 +11,7 @@ namespace sound_monitor
 {
     namespace
     {
-        static std::unordered_map<std::string, std::vector<std::function<void()>>> sound_listeners;
+        static std::unordered_map<std::string, std::vector<std::function<void()>>> sound_listeners{};
         std::mutex listener_mutex;
         utils::hook::detour sd_start_alias_hook;
 

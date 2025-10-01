@@ -120,7 +120,8 @@ namespace debug_info
 
 		void debug_info_stub(int localClientNum)
 		{
-			const game::ScreenPlacement* scrPlace = reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
+			const game::ScreenPlacement* scrPlace =
+				reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
 			game::meminfo_t meminfo;
 			float y = cg_debugInfoCornerOffset->current.vector[1];
 
@@ -185,6 +186,9 @@ namespace debug_info
 
 		void on_map_init() override
 		{
+			// doesn't matter if we do this on shutdown
+			// in fact its probably better we use on_map_init
+			// since this factors in fast_restart usages
 			max_velocity_reached = 0;
 		}
 	};

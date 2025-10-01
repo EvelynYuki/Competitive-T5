@@ -16,7 +16,7 @@
 
 namespace config
 {
-	std::unordered_map<std::string, std::string> dvar_value_cache;
+	static std::unordered_map<std::string, std::string> dvar_value_cache{};
 	std::mutex config_mutex;
 	bool config_initialized = false;
 

@@ -53,7 +53,7 @@ namespace dvars
 	game::dvar_s* cg_muteZombies;
 	game::dvar_s* cg_muteExcavatorAlarms;
 
-	std::vector<game::dvar_s*> config_dvars;
+	std::vector<game::dvar_s*> config_dvars{};
 
 	namespace
 	{

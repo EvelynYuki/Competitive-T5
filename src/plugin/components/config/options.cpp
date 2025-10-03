@@ -288,6 +288,37 @@ namespace config::options
 				0.05f,
 				0.10f
 			);
+
+			// allow them to fix the black screen
+			ImGui::Spacing();
+			ImGui::SeparatorText("Fixes");
+
+			if (ImGui::Button("FIX BLACK SCREEN##fix_black_screen", ImVec2(175, 0)))
+			{
+				game::Cbuf_AddText(0, "fade 0 0 0 0 0");
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(
+					"As of September 2025, we have discovered that the 25 day black screen\n"
+					"bug is the map fade-in being overlayed on top of the game.\n\n"
+					"This button runs a command that exists in vanilla to remove it:\n"
+					"\"fade 0 0 0 0 0\""
+				);
+			}
+
+			if (ImGui::Button("FIX SOUND##fix_sound", ImVec2(175, 0)))
+			{
+				game::Cbuf_AddText(0, "snd_restart_soft");
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(
+					"When your audio device disconnects from your system\n"
+					"the game does not register that it reconnects.\n"
+					"You can use this button to fix that."
+				);
+			}
 		}
 
 		void draw_game_timer_settings()

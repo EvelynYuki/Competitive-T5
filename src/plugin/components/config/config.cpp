@@ -343,7 +343,7 @@ namespace config
 
 			// in-game console command, might bring the keybind back later on though
 			game::cmd_function_s* funcs = new game::cmd_function_s[2];
-			game::Cmd_AddCommandInternal("t5c", show_config_window, &funcs[0]);
+			game::Cmd_AddCommandInternal("ct5", show_config_window, &funcs[0]);
 
 			// remove this later
 			game::Cmd_AddCommandInternal("t5m", show_config_window, &funcs[1]);

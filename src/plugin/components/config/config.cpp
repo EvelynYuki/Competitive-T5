@@ -44,7 +44,7 @@ namespace config
 			}
 		}
 
-		void show_config_window(/*int client_num*/)
+		void show_config_window()
 		{
 			if (!config_initialized)
 			{
@@ -73,8 +73,35 @@ namespace config
 
 		std::filesystem::path get_config_file()
 		{
-			static auto config = get_appdata_path() / "storage/t5/players/t5m.json";
+			static auto config = get_appdata_path() / "storage/t5/players/competitive-t5.json";
 			return config;
+		}
+
+		void migrate_if_needed()
+		{
+			try
+			{
+				const auto new_config_path = get_config_file();
+				const auto old_config_path = get_appdata_path() / "storage/t5/players/t5m.json";
+
+				const auto new_config_exists = utils::io::file_exists(new_config_path);
+				const auto old_config_exists = utils::io::file_exists(old_config_path);
+
+				// nothing to migrate
+				// the config already exists or the old one never existed
+				if (new_config_exists || !old_config_exists)
+				{
+					return;
+				}
+
+				// copy the contents of the old one into the new one
+				const auto old_content = utils::io::read_file(old_config_path);
+				utils::io::write_file(new_config_path, old_content);
+			}
+			catch (const std::exception& e)
+			{
+				plugin::pluto()->logging()->error(e.what());
+			}
 		}
 
 		void save()
@@ -238,7 +265,7 @@ namespace config
 			}
 		}
 
-		scheduler::evaluation check_dvars()
+		scheduler::evaluation check_for_changes()
 		{
 			try
 			{
@@ -298,6 +325,7 @@ namespace config
 		}
 
 		plugin::pluto()->logging()->info("Initializing config.");
+		migrate_if_needed();
 		load();
 
 		std::thread{ config::window::init }.detach();
@@ -309,18 +337,21 @@ namespace config
     public:
         void on_startup() override
         {
-			// type "t5m" in the console
-			/*plugin::pluto()->client_command()->register_client_command(
-				"t5m",
-				show_config_window
-			);*/
+			plugin::pluto()->callbacks()->on_after_dvar_init([]()
+			{
+				init();
+			});
 
-			game::cmd_function_s* funcs = new game::cmd_function_s[1];
-			game::Cmd_AddCommandInternal("t5m", show_config_window, &funcs[0]);
+			// in-game console command, might bring the keybind back later on though
+			game::cmd_function_s* funcs = new game::cmd_function_s[2];
+			game::Cmd_AddCommandInternal("t5c", show_config_window, &funcs[0]);
 
+			// remove this later
+			game::Cmd_AddCommandInternal("t5m", show_config_window, &funcs[1]);
+			
 			// save every 1s
 			plugin::pluto()->scheduler()->every(
-				check_dvars,
+				check_for_changes,
 				1000,
 				scheduler::thread::main
 			);

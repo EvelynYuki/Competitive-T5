@@ -34,4 +34,5 @@ namespace game
 	std::string get_formatted_time_ms();
 
 	bool is_paused();
+	bool is_sv_running();
 }

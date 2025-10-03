@@ -49,7 +49,7 @@ namespace config::window
 			static bool registered = false;
 			if (registered) return;
 
-			HINSTANCE hInst = t5m::g_hInst;
+			HINSTANCE hInst = plugin::g_hInst;
 
 			WNDCLASSEX wc = { };
 			wc.cbSize = sizeof(wc);
@@ -100,7 +100,7 @@ namespace config::window
 		const int y = (screen_height - window_height) / 2;
 		const DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
 
-		HINSTANCE hInst = t5m::g_hInst;
+		HINSTANCE hInst = plugin::g_hInst;
 
 		HWND window = CreateWindowEx(
 			0,
@@ -113,14 +113,14 @@ namespace config::window
 
 		if (!window)
 		{
-			t5m::pluto()->logging()->error("CreateWindowEx failed.");
+			plugin::pluto()->logging()->error("CreateWindowEx failed.");
 			return;
 		}
 
 		d3d = Direct3DCreate9(D3D_SDK_VERSION);
 		if (!d3d)
 		{
-			t5m::pluto()->logging()->error("Failed to create D3D.");
+			plugin::pluto()->logging()->error("Failed to create D3D.");
 			return;
 		}
 
@@ -134,7 +134,7 @@ namespace config::window
 		if (FAILED(d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, window,
 			D3DCREATE_HARDWARE_VERTEXPROCESSING, &d3dpp, &device)))
 		{
-			t5m::pluto()->logging()->error("Failed to create D3D device.");
+			plugin::pluto()->logging()->error("Failed to create D3D device.");
 			return;
 		}
 
@@ -162,7 +162,7 @@ namespace config::window
 		// make sure it was created
 		if (handle == nullptr)
 		{
-			t5m::pluto()->logging()->error("Could not create config window.");
+			plugin::pluto()->logging()->error("Could not create config window.");
 			return;
 		}
 
@@ -201,7 +201,7 @@ namespace config::window
 					ImGui_ImplDX9_InvalidateDeviceObjects();
 					if (FAILED(device->Reset(&d3dpp)))
 					{
-						t5m::pluto()->logging()->warn("D3D device reset failed.");
+						plugin::pluto()->logging()->warn("D3D device reset failed.");
 						continue;
 					}
 					ImGui_ImplDX9_CreateDeviceObjects();
@@ -229,11 +229,11 @@ namespace config::window
 		catch (const std::exception& e)
 		{
 			std::string msg = "Exception in config window: " + std::string(e.what());
-			t5m::pluto()->logging()->error(msg);
+			plugin::pluto()->logging()->error(msg);
 		}
 		catch (...)
 		{
-			t5m::pluto()->logging()->error("Unknown exception in config window.");
+			plugin::pluto()->logging()->error("Unknown exception in config window.");
 		}
 
 		ImGui_ImplDX9_Shutdown();
@@ -276,7 +276,7 @@ namespace config::window
 		}
 		else
 		{
-			t5m::pluto()->logging()->error("Could not show config window.");
+			plugin::pluto()->logging()->error("Could not show config window.");
 		}
 	}
 }

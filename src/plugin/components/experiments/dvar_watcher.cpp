@@ -23,7 +23,7 @@ namespace dvar_watcher_experiment
 			const auto arg_count = game::Cmd_Argc();
 			if (arg_count < 3)
 			{
-				t5m::pluto()->logging()->info("USAGE: dvar_set_cheat_protected: <name> <on_off>");
+				plugin::pluto()->logging()->info("USAGE: dvar_set_cheat_protected: <name> <on_off>");
 				return;
 			}
 
@@ -50,7 +50,7 @@ namespace dvar_watcher_experiment
 					dvar_name
 				)
 				: std::format("^1Dvar \"{}\" does not exist.", dvar_name);
-			t5m::pluto()->logging()->info(debug_msg);
+			plugin::pluto()->logging()->info(debug_msg);
 		}
 
 		// have to statically allocate these
@@ -64,7 +64,7 @@ namespace dvar_watcher_experiment
 			const auto arg_count = game::Cmd_Argc();
 			if (arg_count < 3)
 			{
-				t5m::pluto()->logging()->error("USAGE: dvar_override_description: <name> <new_description> <on_off>");
+				plugin::pluto()->logging()->error("USAGE: dvar_override_description: <name> <new_description> <on_off>");
 				return;
 			}
 
@@ -100,7 +100,7 @@ namespace dvar_watcher_experiment
 			const auto debug_msg = dvar
 				? std::format("^2Set \"{}\"'s description successfully.", dvar_name)
 				: std::format("^1Dvar \"{}\" does not exist.", dvar_name);
-			t5m::pluto()->logging()->info(debug_msg);
+			plugin::pluto()->logging()->info(debug_msg);
 		}
 
 		void dvar_override_domain_f()
@@ -114,7 +114,7 @@ namespace dvar_watcher_experiment
 			const auto arg_count = game::Cmd_Argc();
 			if (arg_count < 3)
 			{
-				t5m::pluto()->logging()->error("USAGE: dvar_watch_modified: <name> <on_off>");
+				plugin::pluto()->logging()->error("USAGE: dvar_watch_modified: <name> <on_off>");
 				return;
 			}
 
@@ -123,7 +123,7 @@ namespace dvar_watcher_experiment
 			if (!dvar)
 			{
 				const auto msg = std::format("Dvar \"{}\" does not exist.", name);
-				t5m::pluto()->logging()->error(msg);
+				plugin::pluto()->logging()->error(msg);
 				return;
 			}
 
@@ -137,12 +137,12 @@ namespace dvar_watcher_experiment
 					dvar_watcher_map.insert_or_assign(name, dvar);
 
 					const auto msg = std::format("^2Started watching dvar \"{}\".", name);
-					t5m::pluto()->logging()->info(msg);
+					plugin::pluto()->logging()->info(msg);
 				}
 				else
 				{
 					const auto msg = std::format("Dvar \"{}\" is already being watched.", name);
-					t5m::pluto()->logging()->error(msg);
+					plugin::pluto()->logging()->error(msg);
 					return;
 				}
 			}
@@ -152,7 +152,7 @@ namespace dvar_watcher_experiment
 				if (itr == dvar_watcher_map.end())
 				{
 					const auto msg = std::format("Dvar \"{}\" is not currently being watched.", name);
-					t5m::pluto()->logging()->error(msg);
+					plugin::pluto()->logging()->error(msg);
 					return;
 				}
 				else
@@ -160,7 +160,7 @@ namespace dvar_watcher_experiment
 					dvar_watcher_map.erase(name);
 
 					const auto msg = std::format("^2Removed dvar \"{}\" from the watcher list.", name);
-					t5m::pluto()->logging()->info(msg);
+					plugin::pluto()->logging()->info(msg);
 				}
 			}
 		}
@@ -210,7 +210,7 @@ namespace dvar_watcher_experiment
 				dvar_modified_notify_name,
 				level_id
 			);
-			t5m::pluto()->logging()->warn(debug_msg);
+			plugin::pluto()->logging()->warn(debug_msg);
 
 			// you have to add these in reverse
 			game::Scr_AddString(new_val, game::SCRIPTINSTANCE_SERVER);
@@ -245,7 +245,7 @@ namespace dvar_watcher_experiment
 	public:
 		void on_startup() override
 		{
-			t5m::pluto()->callbacks()->on_after_dvar_init(register_commands);
+			plugin::pluto()->callbacks()->on_after_dvar_init(register_commands);
 
 			utils::hook::jump(0x8620C3, dvar_modified_stub);
 		}

@@ -8,7 +8,7 @@
 
 plutonium::sdk::iinterface* plutonium_ = nullptr;
 
-namespace t5m
+namespace plugin
 {
 	HINSTANCE g_hInst = nullptr;
 
@@ -95,7 +95,7 @@ public:
 			"Version " MOD_VERSION " - Build Date: " __DATE__
 		);
 
-		// init t5m
+		// init plugin
 		std::thread{ init }.detach();
 	}
 
@@ -112,6 +112,6 @@ PLUTONIUM_API plutonium::sdk::plugin* on_initialize()
 
 BOOL APIENTRY DllMain(HMODULE hInstance, DWORD, LPVOID)
 {
-	t5m::g_hInst = hInstance;
+	plugin::g_hInst = hInstance;
 	return TRUE;
 }

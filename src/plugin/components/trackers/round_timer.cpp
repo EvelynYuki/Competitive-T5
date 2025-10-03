@@ -365,7 +365,7 @@ namespace round_timer
 			renderer::add(draw_round_timer);
 
 			// update every 25ms
-			t5m::pluto()->scheduler()->every(
+			plugin::pluto()->scheduler()->every(
 				update_round_timer,
 				25,
 				scheduler::thread::main

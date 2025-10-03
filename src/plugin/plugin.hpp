@@ -1,6 +1,6 @@
 #pragma once
 
-namespace t5m
+namespace plugin
 {
 	extern HINSTANCE g_hInst;
 	plutonium::sdk::iinterface* pluto();

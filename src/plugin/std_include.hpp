@@ -7,7 +7,7 @@
 
 //#define BLACK_SCREEN_EXPERIMENT 1
 //#define DVAR_WATCHER_EXPERIMENT 1
-//#define NOTIFY_WATCHER_EXPERIMENT 1
+#define NOTIFY_WATCHER_EXPERIMENT 1
 
 #define WIN32_LEAN_AND_MEAN
 
@@ -54,7 +54,7 @@
 #include <condition_variable>
 #include <variant>
 
-// t5m
+// plugin
 #include <plutonium_sdk.hpp>
 #include <game/structs.hpp>
 #include <game/game.hpp>

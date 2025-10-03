@@ -302,4 +302,10 @@ namespace game
 	{
 		return game::Dvar_GetInt("cl_paused") == 1;
 	}
+
+	bool is_sv_running()
+	{
+		game::dvar_s* sv_running = game::Dvar_FindVar("sv_running");
+		return sv_running && sv_running->current.enabled;
+	}
 }

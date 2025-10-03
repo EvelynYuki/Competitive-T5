@@ -76,7 +76,7 @@ namespace dvars
 			else
 			{
 				std::string error = std::format("register_dvar: failed to register \"{}\"", name);
-				t5m::pluto()->logging()->error(error);
+				plugin::pluto()->logging()->error(error);
 			}
 			return dvar;
 		}
@@ -173,7 +173,7 @@ namespace dvars
 
 		void register_general_dvars()
 		{
-			t5m::pluto()->logging()->info("Registering general dvars.");
+			plugin::pluto()->logging()->info("Registering general dvars.");
 
 			bulk_register_dvars<bool>({
 				{ &cg_fixedBackspeed,			"cg_fixedBackspeed",			true,	{}, {},		"Fix backspeed to match console." },
@@ -189,7 +189,7 @@ namespace dvars
 
 		void register_timer_dvars()
 		{
-			t5m::pluto()->logging()->info("Registering timer dvars.");
+			plugin::pluto()->logging()->info("Registering timer dvars.");
 
 			bulk_register_dvars<bool>({
 				{ &cg_drawGameTimer,	"cg_drawGameTimer",		true,	{}, {},		"Draw an automatic game timer. (Solo Only)" },
@@ -261,7 +261,7 @@ namespace dvars
 				"Game timer blue."
 			);
 
-			t5m::pluto()->logging()->info("Registering round timer dvars.");
+			plugin::pluto()->logging()->info("Registering round timer dvars.");
 
 			bulk_register_dvars<bool>({
 				{ &cg_drawRoundTimer,	"cg_drawRoundTimer",	true,	{}, {},	  "Draw an automatic round timer. Disabled on Moon." },
@@ -337,7 +337,7 @@ namespace dvars
 
 		void register_ingame_tracker_dvars()
 		{
-			t5m::pluto()->logging()->info("Registering in-game tracker dvars.");
+			plugin::pluto()->logging()->info("Registering in-game tracker dvars.");
 
 			bulk_register_dvars<bool>({
 				{ &cg_reverseLabels,	"cg_reverseLabels",		false,		{}, {},		"Reverse the labels of in-game trackers." },
@@ -426,7 +426,7 @@ namespace dvars
 			catch (const std::exception& e)
 			{
 				std::string msg = "Exception in update_dvars: " + std::string(e.what());
-				t5m::pluto()->logging()->error(msg);
+				plugin::pluto()->logging()->error(msg);
 			}
 
 			return scheduler::reschedule;
@@ -438,8 +438,8 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			// custom t5m dvars
-			t5m::pluto()->callbacks()->on_after_dvar_init([]()
+			// custom plugin dvars
+			plugin::pluto()->callbacks()->on_after_dvar_init([]()
 			{
 				register_general_dvars();
 				register_timer_dvars();
@@ -448,7 +448,7 @@ namespace dvars
 
 				// theres certain dvars that need to be set
 				// so we'll check and set them every second
-				t5m::pluto()->scheduler()->every(
+				plugin::pluto()->scheduler()->every(
 					update_dvars,
 					1000,
 					scheduler::thread::main

@@ -92,7 +92,7 @@ namespace config
 				{
 					if (!dvar || !dvar->name)
 					{
-						t5m::pluto()->logging()->info("Couldn't save dvar.");
+						plugin::pluto()->logging()->info("Couldn't save dvar.");
 						continue;
 					}
 
@@ -131,8 +131,8 @@ namespace config
 			}
 			catch (const std::exception& e)
 			{
-				t5m::pluto()->logging()->error("Failed to save the config:");
-				t5m::pluto()->logging()->error(e.what());
+				plugin::pluto()->logging()->error("Failed to save the config:");
+				plugin::pluto()->logging()->error(e.what());
 			}
 		}
 
@@ -146,14 +146,14 @@ namespace config
 				// first time using the mod
 				if (!std::filesystem::exists(dir))
 				{
-					t5m::pluto()->logging()->warn("Config directory did not exist, creating them.");
+					plugin::pluto()->logging()->warn("Config directory did not exist, creating them.");
 					std::filesystem::create_directories(dir);
 				}
 
 				// first time using the mod
 				if (!utils::io::file_exists(path.string()))
 				{
-					t5m::pluto()->logging()->warn("Creating default config.");
+					plugin::pluto()->logging()->warn("Creating default config.");
 					save();
 					return;
 				}
@@ -162,7 +162,7 @@ namespace config
 				std::string raw;
 				if (!utils::io::read_file(path.string(), &raw))
 				{
-					t5m::pluto()->logging()->error("Config could not be read.");
+					plugin::pluto()->logging()->error("Config could not be read.");
 					return;
 				}
 
@@ -171,7 +171,7 @@ namespace config
 				rapidjson::Document doc;
 				if (doc.Parse(raw.c_str()).HasParseError())
 				{
-					t5m::pluto()->logging()->error("Config could not be parsed.");
+					plugin::pluto()->logging()->error("Config could not be parsed.");
 					return;
 				}
 
@@ -233,8 +233,8 @@ namespace config
 			}
 			catch (const std::exception& e)
 			{
-				t5m::pluto()->logging()->error("Failed to load the config:");
-				t5m::pluto()->logging()->error(e.what());
+				plugin::pluto()->logging()->error("Failed to load the config:");
+				plugin::pluto()->logging()->error(e.what());
 			}
 		}
 
@@ -259,7 +259,7 @@ namespace config
 					if (current_value.empty())
 					{
 						std::string message = "Value for dvar\"" + name + "\" was empty.";
-						t5m::pluto()->logging()->info(message);
+						plugin::pluto()->logging()->info(message);
 						continue;
 					}
 
@@ -280,8 +280,8 @@ namespace config
 			}
 			catch (const std::exception& e)
 			{
-				t5m::pluto()->logging()->error("Failed to check config dvars:");
-				t5m::pluto()->logging()->error(e.what());
+				plugin::pluto()->logging()->error("Failed to check config dvars:");
+				plugin::pluto()->logging()->error(e.what());
 			}
 
 			return scheduler::reschedule;
@@ -293,11 +293,11 @@ namespace config
 		HRESULT hr = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 		if (FAILED(hr))
 		{
-			t5m::pluto()->logging()->error("COM initialization failed.");
+			plugin::pluto()->logging()->error("COM initialization failed.");
 			return;
 		}
 
-		t5m::pluto()->logging()->info("Initializing config.");
+		plugin::pluto()->logging()->info("Initializing config.");
 		load();
 
 		std::thread{ config::window::init }.detach();
@@ -310,7 +310,7 @@ namespace config
         void on_startup() override
         {
 			// type "t5m" in the console
-			/*t5m::pluto()->client_command()->register_client_command(
+			/*plugin::pluto()->client_command()->register_client_command(
 				"t5m",
 				show_config_window
 			);*/
@@ -319,7 +319,7 @@ namespace config
 			game::Cmd_AddCommandInternal("t5m", show_config_window, &funcs[0]);
 
 			// save every 1s
-			t5m::pluto()->scheduler()->every(
+			plugin::pluto()->scheduler()->every(
 				check_dvars,
 				1000,
 				scheduler::thread::main

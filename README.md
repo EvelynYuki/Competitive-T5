@@ -1,15 +1,16 @@
-# T5-Mod
+# Competitive-T5
 
 A plugin for Plutonium T5 that adds competitive zombies features.
 
-# [Download 1.3](https://gitlab.com/-/project/69669518/uploads/c8015c55d661fba1d05c15d92239b5d6/t5-mod.dll)
+# [Download 1.3](https://gitlab.com/-/project/69669518/uploads/e2545fe457fb879ee3271c24b3fb7d49/competitive-t5.dll)
 
 # Installing
-1. Download the `t5-mod.dll` file from the download button above.
-2. Navigate to the `%LocalAppData%/Plutonium/` folder, create a folder called `plugins`
-3. Put `t5-mod.dll` in the newly created plugins folder.
-4. Start Plutonium T5 Zombies in LAN Mode, it will not load without LAN Mode.
-5. Type `t5m` in the in-game console and press Enter to configure the mod's features.
+1. Download the `competitive-t5.dll` file from the download button above.
+2. Navigate to the `%LocalAppData%/Plutonium` folder, create a folder called `plugins`
+3. Put `competitive-t5.dll` in the newly created plugins folder.
+	- If you still have the old `t5-mod.dll`, delete it.
+4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Non-LAN mode.
+5. Type `t5m` in the in-game console and press Enter to configure the plugin's features.
 
 ## Features
 

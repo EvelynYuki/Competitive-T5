@@ -19,8 +19,8 @@ namespace config::window
 	IDirect3DDevice9* device = nullptr;
 	D3DPRESENT_PARAMETERS d3dpp = {};
 
-	constexpr const char* WINDOW_CLASS_NAME = MOD_NAME "Class";
-	constexpr const char* WINDOW_TITLE = MOD_NAME " Config";
+	constexpr const char* WINDOW_CLASS_NAME = PLUGIN_NAME "Class";
+	constexpr const char* WINDOW_TITLE = PLUGIN_NAME " Config";
 
 	namespace
 	{
@@ -139,8 +139,8 @@ namespace config::window
 		}
 
 		IMGUI_CHECKVERSION();
-		ImGuiContext* t5m_context = ImGui::CreateContext();
-		ImGui::SetCurrentContext(t5m_context);
+		ImGuiContext* plugin_context = ImGui::CreateContext();
+		ImGui::SetCurrentContext(plugin_context);
 
 		ImGui::StyleColorsDark();
 		ImGui_ImplWin32_Init(window);
@@ -238,7 +238,7 @@ namespace config::window
 
 		ImGui_ImplDX9_Shutdown();
 		ImGui_ImplWin32_Shutdown();
-		ImGui::DestroyContext(t5m_context);
+		ImGui::DestroyContext(plugin_context);
 
 		if (device)
 		{ 

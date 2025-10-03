@@ -31,7 +31,7 @@ end
 
 dependencies.load()
 
-workspace "t5-mod"
+workspace "competitive-t5"
     startproject "plugin"
     location "./build"
     objdir "%{wks.location}/obj"
@@ -59,7 +59,7 @@ project "plugin"
     kind "SharedLib"
     language "C++"
 
-    targetname "t5-mod"
+    targetname "competitive-t5"
 
     pchheader "std_include.hpp"
     pchsource "src/plugin/std_include.cpp"
@@ -74,8 +74,9 @@ project "plugin"
 
     dependencies.imports()
 
+    -- regenerating resets it in the project so im doing it this way
     postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\t5-mod.dll" "%LocalAppData%\\Plutonium\\plugins"'
+        'move /Y "$(ProjectDir)\\bin\\Release\\competitive-t5.dll" "%LocalAppData%\\Plutonium\\plugins"'
     }
 
 project "common"

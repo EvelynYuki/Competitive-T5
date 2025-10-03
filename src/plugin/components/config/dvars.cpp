@@ -1,10 +1,9 @@
 #include <std_include.hpp>
 
-#include <loader/component_loader.hpp>
-
 #include "dvars.hpp"
-#include "config.hpp"
+
 #include <plugin.hpp>
+#include <loader/component_loader.hpp>
 
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
@@ -444,7 +443,6 @@ namespace dvars
 				register_general_dvars();
 				register_timer_dvars();
 				register_ingame_tracker_dvars();
-				config::init();
 
 				// theres certain dvars that need to be set
 				// so we'll check and set them every second

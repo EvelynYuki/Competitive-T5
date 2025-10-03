@@ -626,7 +626,7 @@ namespace config::options
 			}
 		}
 
-#if MOD_DEBUG >= 1
+#if PLUGIN_DEBUG >= 1
 		void draw_debug_settings()
 		{
 
@@ -681,7 +681,7 @@ namespace config::options
 				ImGui::EndTabItem();
 			}
 
-#if MOD_DEBUG >= 1
+#if PLUGIN_DEBUG >= 1
 			if (ImGui::BeginTabItem("Debug"))
 			{
 				ImGui::Spacing();
@@ -693,11 +693,11 @@ namespace config::options
 			if (ImGui::BeginTabItem("About"))
 			{
 				ImGui::Spacing();
-				ImGui::Text(MOD_NAME " " MOD_VERSION);
+				ImGui::Text(PLUGIN_NAME " " PLUGIN_VERSION);
 				ImGui::Text("Build Date: " __DATE__);
 				ImGui::TextLinkOpenURL(
-					"https://gitlab.com/EvelynYuki/T5-Mod",
-					"https://gitlab.com/EvelynYuki/T5-Mod"
+					"https://gitlab.com/EvelynYuki/" PLUGIN_NAME,
+					"https://gitlab.com/EvelynYuki/" PLUGIN_NAME
 				);
 				ImGui::Separator();
 				ImGui::EndTabItem();

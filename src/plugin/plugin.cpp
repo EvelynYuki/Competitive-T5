@@ -75,7 +75,7 @@ class plugin_impl final : public plutonium::sdk::plugin
 public:
 	const char* plugin_name() override
 	{
-		return MOD_NAME;
+		return PLUGIN_NAME;
 	}
 
 	bool is_game_supported(const plutonium::sdk::game game) override
@@ -92,7 +92,7 @@ public:
 
 		// startup
 		plutonium_->logging()->info(
-			"Version " MOD_VERSION " - Build Date: " __DATE__
+			"Version " PLUGIN_VERSION " - Build Date: " __DATE__
 		);
 
 		// init plugin

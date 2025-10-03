@@ -1,9 +1,9 @@
 #pragma once
 
 // version information
-#define MOD_NAME "T5-Mod"
-#define MOD_VERSION "1.5"
-#define MOD_DEBUG 1
+#define PLUGIN_NAME "Competitive-T5"
+#define PLUGIN_VERSION "1.5"
+#define PLUGIN_DEBUG 1
 
 //#define BLACK_SCREEN_EXPERIMENT 1
 //#define DVAR_WATCHER_EXPERIMENT 1
@@ -64,5 +64,5 @@ using namespace plutonium::sdk::types;
 using namespace std::chrono_literals;
 
 #define UNUSED(x) (void)(x)
-#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
-#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, MOD_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_INFO(msg) MessageBoxA(nullptr, msg, PLUGIN_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+#define SHOW_ERROR(msg) MessageBoxA(nullptr, msg, PLUGIN_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);

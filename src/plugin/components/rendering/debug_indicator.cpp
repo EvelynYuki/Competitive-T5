@@ -20,7 +20,7 @@ namespace debug_indicator
 			constexpr auto x = 12.0f;
 			const auto y = game::R_TextHeight(font) + 3.0f;
 			constexpr float color[4] = { 1.0f, 0.7f, 0.0f, 0.75f };
-			game::draw_text("THIS IS A DEBUG BUILD OF T5-MOD - DO NOT RELEASE!", font, x, y, scale, color, true);
+			game::draw_text("THIS IS A DEBUG BUILD OF THE PLUGIN - DO NOT RELEASE!", font, x, y, scale, color, true);
 		}
 	}
 
@@ -30,7 +30,7 @@ namespace debug_indicator
 	public:
 		void on_startup() override
 		{
-#if MOD_DEBUG >= 1
+#if PLUGIN_DEBUG >= 1
 			renderer::add(draw_debug_indicator);
 #endif
 		}

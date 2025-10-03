@@ -298,6 +298,11 @@ namespace game
 		return { buffer };
 	}
 
+	std::string get_map_name()
+	{
+		return game::Dvar_GetString("mapname");
+	}
+
 	bool is_paused()
 	{
 		return game::Dvar_GetInt("cl_paused") == 1;

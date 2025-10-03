@@ -123,10 +123,10 @@ namespace debug_info
 			const game::ScreenPlacement* scrPlace =
 				reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
 			game::meminfo_t meminfo;
-			float y = cg_debugInfoCornerOffset->current.vector[1];
+			float y = game::cg_debugInfoCornerOffset->current.vector[1];
 
 			// vanilla fps counter
-			if (cg_drawFPS->current.integer)
+			if (game::cg_drawFPS->current.integer)
 			{
 				y = game::CG_DrawFPS(localClientNum, scrPlace, y, &meminfo);
 			}

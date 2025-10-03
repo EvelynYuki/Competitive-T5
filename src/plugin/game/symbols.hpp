@@ -197,7 +197,7 @@ namespace game
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
 	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
-	WEAK symbol<int> G_LevelID{ 0x2F67B6C }; // cg_fakeEntitiesInuseCountFromMap
+	WEAK symbol<int> cg_fakeEntitiesInuseCountFromMap{ 0x2F67B6C };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 	WEAK symbol<int> GamePaused{ 0xc902b4 };

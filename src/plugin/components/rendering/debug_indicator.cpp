@@ -9,7 +9,7 @@ namespace debug_indicator
 	{
 		void draw_debug_indicator()
 		{
-			game::Font_s* font = smallFont;
+			game::Font_s* font = game::smallFont;
 
 			if (!font)
 			{

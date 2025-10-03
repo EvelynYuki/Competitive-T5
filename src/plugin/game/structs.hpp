@@ -1,13 +1,8 @@
 #pragma once
 
-#define STATIC_ASSERT_SIZE(struct, size)				static_assert(sizeof(struct) == size, "Size check")
-#define STATIC_ASSERT_OFFSET(struct, member, offset)	static_assert(offsetof(struct, member) == offset, "Offset check")
-
 namespace game
 {
-
-	// print
-	enum
+	enum ConsoleChannel : __int32
 	{
 		CON_CHANNEL_DONT_FILTER = 0x0,
 		CON_CHANNEL_ERROR = 0x1,
@@ -32,39 +27,31 @@ namespace game
 		CON_CHANNEL_PHYS = 0x14,
 		CON_CHANNEL_FX = 0x15,
 		CON_CHANNEL_LEADERBOARDS = 0x16,
-		CON_CHANNEL_PARSERSCRIPT = 0x17,
-		CON_CHANNEL_SCRIPT = 0x18,
-		CON_CHANNEL_NETWORK = 0x19,
+		CON_CHANNEL_LIVE = 0x17,
+		CON_CHANNEL_PARSERSCRIPT = 0x18,
+		CON_CHANNEL_SCRIPT = 0x19,
+		CON_CHANNEL_SPAWNSYSTEM = 0x1A,
+		CON_CHANNEL_COOPINFO = 0x1B,
+		CON_CHANNEL_SERVERDEMO = 0x1C,
+		CON_CHANNEL_DDL = 0x1D,
+		CON_CHANNEL_NETWORK = 0x1E,
+		CON_CHANNEL_SCHEDULER = 0x1F,
+		CON_FIRST_DEBUG_CHANNEL = 0x1F,
+		CON_CHANNEL_TASK = 0x20,
+		CON_CHANNEL_SPU = 0x21,
 
-		CON_BUILTIN_CHANNEL_COUNT = 0x1A,
+		CON_BUILTIN_CHANNEL_COUNT = 0x22,
 	};
 
-// Map IDs
-#define THEATER_ID 37
-#define PENTAGON_ID 77
-#define COSMODROME_ID 189
-#define COAST_ID 85
-#define TEMPLE_ID 129
-#define MOON_ID 163
-#define PROTOTYPE_ID 3
-#define ASYLUM_ID 50
-#define SUMPF_ID 99
-#define FACTORY_ID 90
-#define FRONTEND_ID 5
-
 // ScrVariable
-
 #define VAR_MAX 65533
 
-// ADDRESSES
 #define SCR_VAR_GLOB_ADDY   0x32C8580
 
-// VAR_STATUS DEFS
 #define VAR_STAT_FREE       0x00
 #define VAR_STAT_MOVABLE    0x20
 #define VAR_STAT_HEAD       0x40
 
-// VAR_TYPE DEFS
 #define VAR_UNDEFINED       0x00
 #define VAR_BEGIN_REF       0x01
 #define VAR_POINTER         0x01
@@ -118,10 +105,6 @@ namespace game
 		VariableUnion u;
 		int type;
 	};
-
-	//
-	// sounds
-	//
 
 	enum snd_asset_format : __int32
 	{
@@ -402,7 +385,6 @@ namespace game
 		DvarLimits limits;
 		dvar_s* hashNext;
 	};
-	static_assert(sizeof(dvar_s) == 0x70, "The size is not correct");
 
 	// text and screen drawing stuff
 	struct ScreenPlacement
@@ -468,9 +450,6 @@ namespace game
 		bool consoleAccess;
 	};
 
-	static_assert(sizeof(cmd_function_s) == 24);
-	static_assert(offsetof(cmd_function_s, consoleAccess) == 20);
-
 	struct meminfo_t
 	{
 		int total[2];
@@ -524,36 +503,44 @@ namespace game
 		unsigned __int16* saveIdMap;
 		unsigned __int16* saveIdMapRev;
 	};
+
+#define DVAR_DEF(name, addr) \
+	static dvar_s*& name = *(dvar_s**)addr;
+
+#define FONT_DEF(name, addr) \
+	static Font_s*& name = *(Font_s**)addr;
+
+#pragma region dvars
+
+	// player_
+	DVAR_DEF(player_backSpeedScale, 0xbcd0dc);
+	DVAR_DEF(player_strafeSpeedScale, 0xbcd1bc);
+
+	// cg_
+	DVAR_DEF(cg_drawFPS, 0x2F67B68);
+	DVAR_DEF(cg_drawFPSLabels, 0x2FF6840);
+	DVAR_DEF(cg_drawpaused, 0x2FF6844);
+	DVAR_DEF(cg_debugInfoCornerOffset, 0x2FF6850);
+
+	// zombie
+	DVAR_DEF(zombietron, 0x247FDE8);
+	DVAR_DEF(zombiemode, 0x243FDD4);
+
+	// aim_
+	DVAR_DEF(aim_automelee_enabled, 0xBA62F0);
+
+#pragma endregion
+
+#pragma region fonts
+
+	FONT_DEF(smallDevFont, 0x2FF55F8);
+	FONT_DEF(bigDevFont, 0x2FF55FC);
+	FONT_DEF(consoleFont, 0x257613C);
+	FONT_DEF(bigFont, 0x2576134);
+	FONT_DEF(smallFont, 0x2576138);
+	FONT_DEF(boldFont, 0x2576140);
+	FONT_DEF(normalFont, 0x2576144);
+	FONT_DEF(extraBigFont, 0x2576148);
+
+#pragma endregion
 }
-
-// linkermod macros
-#define VANILLA_DVAR(NAME, ADDRESS) static game::dvar_s*& NAME = *(game::dvar_s **)ADDRESS;
-#define VANILLA_FONT(NAME, ADDRESS) static game::Font_s*& NAME = *(game::Font_s **)ADDRESS;
-#define VANILLA_VALUE(NAME, TYPE, ADDRESS) static TYPE& NAME = *(TYPE*)ADDRESS;
-
-// player
-VANILLA_DVAR(player_backSpeedScale, 0xbcd0dc);
-VANILLA_DVAR(player_strafeSpeedScale, 0xbcd1bc);
-
-// cg
-VANILLA_DVAR(cg_drawFPS, 0x2f67b68);
-VANILLA_DVAR(cg_drawFPSLabels, 0x2ff6840);
-VANILLA_DVAR(cg_drawpaused, 0x2FF6844);
-VANILLA_DVAR(cg_debugInfoCornerOffset, 0x2ff6850);
-
-// zombie
-VANILLA_DVAR(zombietron, 0x0247FDE8);
-VANILLA_DVAR(zombiemode, 0x0243FDD4);
-
-// aim
-VANILLA_DVAR(aim_automelee_enabled, 0xba62f0);
-
-// fonts
-VANILLA_FONT(smallDevFont, 0x2FF55F8);
-VANILLA_FONT(bigDevFont, 0x2FF55FC);
-VANILLA_FONT(consoleFont, 0x257613C);
-VANILLA_FONT(bigFont, 0x2576134);
-VANILLA_FONT(smallFont, 0x2576138);
-VANILLA_FONT(boldFont, 0x2576140);
-VANILLA_FONT(normalFont, 0x2576144);
-VANILLA_FONT(extraBigFont, 0x2576148);

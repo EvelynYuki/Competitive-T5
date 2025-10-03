@@ -170,14 +170,13 @@ namespace config
 				const auto path = get_config_file();
 				const auto dir = path.parent_path();
 
-				// first time using the mod
+				// first time using the plugin
 				if (!std::filesystem::exists(dir))
 				{
 					plugin::pluto()->logging()->warn("Config directory did not exist, creating them.");
 					std::filesystem::create_directories(dir);
 				}
 
-				// first time using the mod
 				if (!utils::io::file_exists(path.string()))
 				{
 					plugin::pluto()->logging()->warn("Creating default config.");

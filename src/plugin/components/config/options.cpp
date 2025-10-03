@@ -538,14 +538,14 @@ namespace config::options
 			}
 
 			// vanilla fps counter
-			bool draw_fps = cg_drawFPS->current.integer == 1;
+			bool draw_fps = game::cg_drawFPS->current.integer == 1;
 			if (ImGui::Checkbox("In-Game FPS Counter", &draw_fps))
 			{
-				cg_drawFPS->current.integer = draw_fps ? 1 : 0;
+				game::cg_drawFPS->current.integer = draw_fps ? 1 : 0;
 			}
 			if (ImGui::IsItemHovered())
 			{
-				ImGui::SetTooltip(cg_drawFPS->description);
+				ImGui::SetTooltip(game::cg_drawFPS->description);
 			}
 
 			// black screen

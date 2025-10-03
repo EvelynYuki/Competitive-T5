@@ -391,7 +391,7 @@ namespace round_timer
 			});
 
 			sound_monitor::add_listener("zmb_ape_intro_sonicboom_fnt", [] {
-				if (*game::G_LevelID != COSMODROME_ID)
+				if (game::get_map_name() == "zombie_cosmodrome")
 				{
 					return;
 				}

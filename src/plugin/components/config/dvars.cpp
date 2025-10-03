@@ -387,11 +387,11 @@ namespace dvars
 
 		void check_debug_offset()
 		{
-			float offset_y = cg_debugInfoCornerOffset->current.vector[1];
+			float offset_y = game::cg_debugInfoCornerOffset->current.vector[1];
 			if (offset_y < 16)
 			{
-				const float x = cg_debugInfoCornerOffset->current.vector[0];
-				game::Dvar_SetVec2(cg_debugInfoCornerOffset, x, 16.0);
+				const float x = game::cg_debugInfoCornerOffset->current.vector[0];
+				game::Dvar_SetVec2(game::cg_debugInfoCornerOffset, x, 16.0);
 			}
 		}
 
@@ -399,10 +399,10 @@ namespace dvars
 		{
 			try
 			{
-				sync_dvar(player_backSpeedScale,	cg_fixedBackspeed->current.enabled ? 1.0f : 0.7f);
-				sync_dvar(player_strafeSpeedScale,	cg_fixedBackspeed->current.enabled ? 1.0f : 0.8f);
-				sync_dvar(aim_automelee_enabled,	cg_enableKnifeLunge->current.enabled ? true : false);
-				sync_dvar(cg_drawpaused, cg_drawMenuBlur->current.enabled ? true : false);
+				sync_dvar(game::player_backSpeedScale,		cg_fixedBackspeed->current.enabled ? 1.0f : 0.7f);
+				sync_dvar(game::player_strafeSpeedScale,	cg_fixedBackspeed->current.enabled ? 1.0f : 0.8f);
+				sync_dvar(game::aim_automelee_enabled,		cg_enableKnifeLunge->current.enabled ? true : false);
+				sync_dvar(game::cg_drawpaused,				cg_drawMenuBlur->current.enabled ? true : false);
 
 				// gsc set dvars
 				auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");

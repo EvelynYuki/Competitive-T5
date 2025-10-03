@@ -32,6 +32,7 @@ namespace game
 
 	std::string get_formatted_time(bool draw_ms);
 	std::string get_formatted_time_ms();
+	std::string get_map_name();
 
 	bool is_paused();
 	bool is_sv_running();

@@ -113,14 +113,14 @@ namespace config::options
 			// slider
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
 			std::string slider_id = "##" + id + "_slider";
-			bool changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.2f");
+			bool changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
 			ImGui::PopItemWidth();
 
 			// manual input
 			ImGui::SameLine();
 			ImGui::PushItemWidth(COMPONENT_WIDTH);
 			std::string input_id = "##" + id + "_input";
-			changed |= ImGui::InputFloat(input_id.c_str(), &value, step, step_fast, "%.2f");
+			changed |= ImGui::InputFloat(input_id.c_str(), &value, step, step_fast, "%.1f");
 			ImGui::PopItemWidth();
 
 			if (changed && value != original)
@@ -220,6 +220,17 @@ namespace config::options
 			{
 				ImGui::SetTooltip(dvars::cg_drawMenuBlur->description);
 			}
+
+			// fov
+			ImGui::Spacing();
+			dvar_float_slider(
+				"Field of View",
+				"cg_fov_slider",
+				game::cg_fov,
+				65.0f,
+				120.0f,
+				1.0f
+			);
 
 			// black screen fix
 			ImGui::Spacing();

@@ -31,14 +31,15 @@ namespace config
 		{
 			switch (dvar->type)
 			{
-			case game::DvarType::DVAR_TYPE_INT:
+			case game::dvarType_t::DVAR_TYPE_INT:
 				return std::to_string(dvar->current.integer);
 
-			case game::DvarType::DVAR_TYPE_BOOL:
+			case game::dvarType_t::DVAR_TYPE_BOOL:
 				return dvar->current.enabled ? "true" : "false";
 
-			case game::DvarType::DVAR_TYPE_FLOAT:
+			case game::dvarType_t::DVAR_TYPE_FLOAT:
 				return std::to_string(dvar->current.value);
+
 			default:
 				return {};
 			}
@@ -127,15 +128,15 @@ namespace config
 
 					switch (dvar->type)
 					{
-					case game::DvarType::DVAR_TYPE_INT:
+					case game::dvarType_t::DVAR_TYPE_INT:
 						doc.AddMember(name, dvar->current.integer, allocator);
 						break;
 
-					case game::DvarType::DVAR_TYPE_BOOL:
+					case game::dvarType_t::DVAR_TYPE_BOOL:
 						doc.AddMember(name, dvar->current.enabled, allocator);
 						break;
 
-					case game::DvarType::DVAR_TYPE_FLOAT:
+					case game::dvarType_t::DVAR_TYPE_FLOAT:
 						doc.AddMember(name, dvar->current.value, allocator);
 						break;
 
@@ -213,21 +214,21 @@ namespace config
 					// only supporting certain dvar types
 					switch (dvar->type)
 					{
-					case game::DvarType::DVAR_TYPE_INT:
+					case game::dvarType_t::DVAR_TYPE_INT:
 						if (val.IsInt())
 						{
 							dvar->current.integer = val.GetInt();
 						}
 						break;
 
-					case game::DvarType::DVAR_TYPE_BOOL:
+					case game::dvarType_t::DVAR_TYPE_BOOL:
 						if (val.IsBool())
 						{
 							dvar->current.enabled = val.GetBool();
 						}
 						break;
 
-					case game::DvarType::DVAR_TYPE_FLOAT:
+					case game::dvarType_t::DVAR_TYPE_FLOAT:
 						if (val.IsNumber())
 						{
 							dvar->current.value = val.GetFloat();

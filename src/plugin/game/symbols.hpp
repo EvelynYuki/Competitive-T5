@@ -143,7 +143,7 @@ namespace game
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,
-		DvarType type,
+		dvarType_t type,
 		unsigned __int16 flags,
 		DvarValue value,
 		DvarLimits domain,

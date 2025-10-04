@@ -57,7 +57,7 @@ namespace game_timer
 
             // format the time
             const auto game_time = game::get_formatted_time(draw_ms);
-            const auto game_time_ms = "." + game::get_formatted_time_ms();
+            const auto game_time_ms = "." + game::get_formatted_time_ms(draw_ms);
 
             // calculate the positions since we will render the milliseconds separately
             const auto time_width = static_cast<int>(

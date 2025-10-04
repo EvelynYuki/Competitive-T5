@@ -278,14 +278,14 @@ namespace game
 		return { buffer };
 	}
 
-	std::string get_formatted_time_ms()
+	std::string get_formatted_time_ms(bool draw_ms)
 	{
 		const int level_time = *G_LevelTime;
 
 		// don't need to calculate if its still 0
 		if (level_time == 0)
 		{
-			return "00";
+			return { draw_ms ? "" : "00" };
 		}
 
 		const auto time = static_cast<int64_t>(level_time) * 500000LL;
@@ -300,7 +300,39 @@ namespace game
 
 	std::string get_map_name()
 	{
-		return game::Dvar_GetString("mapname");
+		const auto* map_name = game::Dvar_GetString("mapname");
+
+		if (!map_name)
+		{
+			return "";
+		}
+
+		return map_name;
+	}
+
+	std::string get_dvar_type_str(dvarType_t type)
+	{
+		std::string type_str{};
+
+		switch (type)
+		{
+		case game::DVAR_TYPE_BOOL:              type_str = "DVAR_TYPE_BOOL"; break;
+		case game::DVAR_TYPE_FLOAT:             type_str = "DVAR_TYPE_FLOAT"; break;
+		case game::DVAR_TYPE_FLOAT_2:           type_str = "DVAR_TYPE_FLOAT_2"; break;
+		case game::DVAR_TYPE_FLOAT_3:           type_str = "DVAR_TYPE_FLOAT_3"; break;
+		case game::DVAR_TYPE_FLOAT_4:           type_str = "DVAR_TYPE_FLOAT_4"; break;
+		case game::DVAR_TYPE_INT:               type_str = "DVAR_TYPE_INT"; break;
+		case game::DVAR_TYPE_ENUM:              type_str = "DVAR_TYPE_ENUM"; break;
+		case game::DVAR_TYPE_STRING:            type_str = "DVAR_TYPE_STRING"; break;
+		case game::DVAR_TYPE_COLOR:             type_str = "DVAR_TYPE_COLOR"; break;
+		case game::DVAR_TYPE_INT64:             type_str = "DVAR_TYPE_INT64"; break;
+		case game::DVAR_TYPE_LINEAR_COLOR_RGB:  type_str = "DVAR_TYPE_LINEAR_COLOR_RGB"; break;
+		case game::DVAR_TYPE_COLOR_XYZ:         type_str = "DVAR_TYPE_COLOR_XYZ"; break;
+		case game::DVAR_TYPE_COUNT:             type_str = "DVAR_TYPE_COUNT"; break;
+		default:                                type_str = "UNKNOWN_DVAR_TYPE"; break;
+		}
+
+		return type_str;
 	}
 
 	bool is_paused()

@@ -221,6 +221,22 @@ namespace config::options
 				ImGui::SetTooltip(dvars::cg_drawMenuBlur->description);
 			}
 
+			// black screen fix
+			ImGui::Spacing();
+			if (ImGui::Button("FIX 25D BLACK SCREEN##fix_black_screen", ImVec2(180, 0)))
+			{
+				game::Cbuf_AddText(0, "fade 0 0 0 0 0");
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(
+					"As of September 2025, we have discovered that the 25 day black screen\n"
+					"bug is the map fade-in being overlayed on top of the game.\n\n"
+					"This button runs a command that exists in vanilla to fix it:\n"
+					"\"fade 0 0 0 0 0\""
+				);
+			}
+
 			// allow them to mute certain sounds
 			ImGui::Spacing();
 			ImGui::SeparatorText("Sound Settings");
@@ -259,7 +275,8 @@ namespace config::options
 			}
 
 			// sound fix
-			if (ImGui::Button("FIX BROKEN SOUND##fix_broken_sound", ImVec2(175, 0)))
+			ImGui::Spacing();
+			if (ImGui::Button("FIX BROKEN SOUND##fix_broken_sound", ImVec2(160, 0)))
 			{
 				game::Cbuf_AddText(0, "snd_restart_soft");
 			}
@@ -298,29 +315,9 @@ namespace config::options
 			);
 
 			ImGui::Spacing();
-
 			if (ImGui::Button("APPLY##apply_safe_area", ImVec2(120, 0)))
 			{
 				game::Cbuf_AddText(0, "vid_restart");
-			}
-
-			// various game fixes
-			ImGui::Spacing();
-			ImGui::SeparatorText("Fixes");
-
-			// black screen fix
-			if (ImGui::Button("FIX BLACK SCREEN##fix_black_screen", ImVec2(175, 0)))
-			{
-				game::Cbuf_AddText(0, "fade 0 0 0 0 0");
-			}
-			if (ImGui::IsItemHovered())
-			{
-				ImGui::SetTooltip(
-					"As of September 2025, we have discovered that the 25 day black screen\n"
-					"bug is the map fade-in being overlayed on top of the game.\n\n"
-					"This button runs a command that exists in vanilla to fix it:\n"
-					"\"fade 0 0 0 0 0\""
-				);
 			}
 		}
 

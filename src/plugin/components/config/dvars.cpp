@@ -62,7 +62,7 @@ namespace dvars
 	namespace
 	{
 		template <typename register_func, typename... func_args>
-		game::dvar_s* register_dvar(game::DvarType type, register_func registrar, const char* name, func_args&&... args)
+		game::dvar_s* register_dvar(game::dvarType_t type, register_func registrar, const char* name, func_args&&... args)
 		{
 			auto* dvar = registrar(name, std::forward<func_args>(args)...);
 			if (dvar)
@@ -90,7 +90,7 @@ namespace dvars
 				if constexpr (std::is_same_v<T, bool>)
 				{
 					*def.out = register_dvar(
-						game::DvarType::DVAR_TYPE_BOOL,
+						game::dvarType_t::DVAR_TYPE_BOOL,
 						game::RegisterDvarBool,
 						def.name,
 						def.value,
@@ -106,7 +106,7 @@ namespace dvars
 					int max_val = def.max.value_or(INT_MAX);
 
 					*def.out = register_dvar(
-						game::DvarType::DVAR_TYPE_INT,
+						game::dvarType_t::DVAR_TYPE_INT,
 						game::RegisterDvarInt,
 						def.name,
 						def.value,
@@ -123,7 +123,7 @@ namespace dvars
 					float max_val = def.max.value_or(FLT_MAX);
 
 					*def.out = register_dvar(
-						game::DvarType::DVAR_TYPE_FLOAT,
+						game::dvarType_t::DVAR_TYPE_FLOAT,
 						game::RegisterDvarFloat,
 						def.name,
 						def.value,
@@ -150,7 +150,7 @@ namespace dvars
 		)
 		{
 			auto* dvar = game::RegisterDvarFloat(name, value, min, max, flags, description);
-			dvar->type = game::DvarType::DVAR_TYPE_FLOAT;
+			dvar->type = game::dvarType_t::DVAR_TYPE_FLOAT;
 			config_dvars.push_back(dvar);
 			return dvar;
 		}
@@ -165,7 +165,7 @@ namespace dvars
 		)
 		{
 			auto* dvar = game::RegisterDvarInt(name, value, min, max, flags, description);
-			dvar->type = game::DvarType::DVAR_TYPE_INT;
+			dvar->type = game::dvarType_t::DVAR_TYPE_INT;
 			config_dvars.push_back(dvar);
 			return dvar;
 		}
@@ -356,6 +356,7 @@ namespace dvars
 			// fucking dvar isnt valid yet
 			if (!target)
 			{
+				plugin::pluto()->logging()->info("dvar wasnt valid just yet");
 				return;
 			}
 
@@ -383,6 +384,22 @@ namespace dvars
 					target->current.value = new_value;
 				}
 			}
+			// dvar_string
+			else if constexpr (std::is_same_v<T, const char*>)
+			{
+				if (!utils::string::compare(target->current.string, new_value))
+				{
+					const auto msg = std::format(
+						"updating {}, {} -> {}", 
+						target->name,
+						target->current.string,
+						new_value
+					);
+					plugin::pluto()->logging()->info(msg);
+
+					target->current.string = new_value;
+				}
+			}
 		}
 
 		void check_debug_offset()
@@ -395,28 +412,39 @@ namespace dvars
 			}
 		}
 
-		scheduler::evaluation update_dvars()
+		scheduler::evaluation sync_dvars()
 		{
 			try
 			{
 				sync_dvar(game::player_backSpeedScale,		cg_fixedBackspeed->current.enabled ? 1.0f : 0.7f);
 				sync_dvar(game::player_strafeSpeedScale,	cg_fixedBackspeed->current.enabled ? 1.0f : 0.8f);
 				sync_dvar(game::aim_automelee_enabled,		cg_enableKnifeLunge->current.enabled ? true : false);
-				sync_dvar(game::cg_drawpaused,				cg_drawMenuBlur->current.enabled ? true : false);
+
+				// menu blur
+				const auto is_frontend = game::get_map_name() == "frontend";
+				sync_dvar(
+					game::cg_drawpaused,
+					cg_drawMenuBlur->current.enabled
+					? true
+					// always false on the main menu
+					: is_frontend ? false : !game::is_paused()
+				);
 
 				// gsc set dvars
-				auto* no_random_char = game::Dvar_FindVar("zombiefive_norandomchar");
-				auto* mule_var = game::Dvar_FindVar("scr_zm_extra_perk_all");
-
-				sync_dvar(no_random_char,			cg_alwaysFirstCharacter->current.enabled ? true : false);
-				sync_dvar(mule_var, cg_enableMuleKick->current.enabled ? "1" : "0");
+				sync_dvar(
+					game::Dvar_FindVar("scr_zm_extra_perk_all"),
+					cg_enableMuleKick->current.enabled
+					? static_cast<const char*>("1") // the type REALLY MATTERS HERE
+					: static_cast<const char*>("0")
+				);
+				sync_dvar(
+					game::Dvar_FindVar("zombiefive_norandomchar"),
+					cg_alwaysFirstCharacter->current.enabled ? true : false
+				);
 
 				// these need to always be on
-				auto* flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
-				auto* drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
-
-				sync_dvar(flashScriptHashes,		1);
-				sync_dvar(drawIdentifier,			1);
+				sync_dvar(game::Dvar_FindVar("cg_flashScriptHashes"),	1);
+				sync_dvar(game::Dvar_FindVar("cg_drawIdentifier"),		1);
 
 				// prevent people from covering the identifier
 				// with cg_drawFPS and other draw dvars
@@ -424,7 +452,7 @@ namespace dvars
 			}
 			catch (const std::exception& e)
 			{
-				std::string msg = "Exception in update_dvars: " + std::string(e.what());
+				std::string msg = "Exception in sync_dvars: " + std::string(e.what());
 				plugin::pluto()->logging()->error(msg);
 			}
 
@@ -437,18 +465,16 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			// custom plugin dvars
 			plugin::pluto()->callbacks()->on_after_dvar_init([]()
 			{
 				register_general_dvars();
 				register_timer_dvars();
 				register_ingame_tracker_dvars();
 
-				// theres certain dvars that need to be set
-				// so we'll check and set them every second
+				// theres certain dvars that need to be synced
 				plugin::pluto()->scheduler()->every(
-					update_dvars,
-					1000,
+					sync_dvars,
+					50,
 					scheduler::thread::main
 				);
 			});

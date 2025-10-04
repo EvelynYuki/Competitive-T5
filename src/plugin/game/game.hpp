@@ -31,8 +31,9 @@ namespace game
 	const char* get_reset_estimate();
 
 	std::string get_formatted_time(bool draw_ms);
-	std::string get_formatted_time_ms();
+	std::string get_formatted_time_ms(bool draw_ms);
 	std::string get_map_name();
+	std::string get_dvar_type_str(dvarType_t type);
 
 	bool is_paused();
 	bool is_sv_running();

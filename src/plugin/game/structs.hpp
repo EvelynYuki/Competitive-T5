@@ -297,22 +297,22 @@ namespace game
 #define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
 #define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
 
-	enum DvarType
+	enum dvarType_t : __int32
 	{
-		DVAR_TYPE_INVALID = 0x0,
-		DVAR_TYPE_BOOL = 0x1,
-		DVAR_TYPE_FLOAT = 0x2,
-		DVAR_TYPE_FLOAT_2 = 0x3,
-		DVAR_TYPE_FLOAT_3 = 0x4,
-		DVAR_TYPE_FLOAT_4 = 0x5,
-		DVAR_TYPE_INT = 0x6,
-		DVAR_TYPE_ENUM = 0x7,
-		DVAR_TYPE_STRING = 0x8,
-		DVAR_TYPE_COLOR = 0x9,
-		DVAR_TYPE_INT64 = 0xA,
-		DVAR_TYPE_LINEAR_COLOR_RGB = 0xB,
-		DVAR_TYPE_COLOR_XYZ = 0xC,
-		DVAR_TYPE_COUNT = 0xD,
+		DVAR_TYPE_BOOL = 0x0,
+		DVAR_TYPE_FLOAT = 0x1,
+		DVAR_TYPE_FLOAT_2 = 0x2,
+		DVAR_TYPE_FLOAT_3 = 0x3,
+		DVAR_TYPE_FLOAT_4 = 0x4,
+		DVAR_TYPE_INT = 0x5,
+		DVAR_TYPE_ENUM = 0x6,
+		DVAR_TYPE_STRING = 0x7,
+		DVAR_TYPE_COLOR = 0x8,
+		DVAR_TYPE_INT64 = 0x9,
+		DVAR_TYPE_LINEAR_COLOR_RGB = 0xA,
+		DVAR_TYPE_COLOR_XYZ = 0xB,
+
+		DVAR_TYPE_COUNT = 0xC,
 	};
 
 	enum DvarSetSource
@@ -375,7 +375,7 @@ namespace game
 		const char* description;
 		int hash;
 		unsigned int flags;
-		DvarType type;
+		dvarType_t type;
 		bool modified;
 		bool loadedFromSaveGame;
 		DvarValue current;

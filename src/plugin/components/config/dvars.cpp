@@ -351,53 +351,44 @@ namespace dvars
 		}
 
 		template <typename T>
-		void sync_dvar(game::dvar_s* target, const T& new_value)
+		void sync_dvar(game::dvar_s* dvar, const T& new_value)
 		{
-			// fucking dvar isnt valid yet
-			if (!target)
+			// dvar isnt valid
+			if (!dvar)
 			{
-				plugin::pluto()->logging()->info("dvar wasnt valid just yet");
 				return;
 			}
 
 			// dvar_bool
 			if constexpr (std::is_same_v<T, bool>)
 			{
-				if (target->current.enabled != new_value)
+				if (dvar->current.enabled != new_value)
 				{
-					target->current.enabled = new_value;
+					dvar->current.enabled = new_value;
 				}
 			}
 			// dvar_int
 			else if constexpr (std::is_same_v<T, int>)
 			{
-				if (target->current.integer != new_value)
+				if (dvar->current.integer != new_value)
 				{
-					target->current.integer = new_value;
+					dvar->current.integer = new_value;
 				}
 			}
 			// dvar_float
 			else if constexpr (std::is_same_v<T, float>)
 			{
-				if (target->current.value != new_value)
+				if (dvar->current.value != new_value)
 				{
-					target->current.value = new_value;
+					dvar->current.value = new_value;
 				}
 			}
 			// dvar_string
 			else if constexpr (std::is_same_v<T, const char*>)
 			{
-				if (!utils::string::compare(target->current.string, new_value))
+				if (!utils::string::compare(dvar->current.string, new_value))
 				{
-					const auto msg = std::format(
-						"updating {}, {} -> {}", 
-						target->name,
-						target->current.string,
-						new_value
-					);
-					plugin::pluto()->logging()->info(msg);
-
-					target->current.string = new_value;
+					dvar->current.string = new_value;
 				}
 			}
 		}

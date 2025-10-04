@@ -249,12 +249,6 @@ namespace game
 	{
 		const int level_time = *G_LevelTime;
 
-		// we don't need to calculate anything if the level isnt valid
-		if (level_time == 0)
-		{
-			return { draw_ms ? "0.00" : "0:00" };
-		}
-
 		const auto time = static_cast<int64_t>(level_time) * 500000LL;
 		const auto total_ms = time / 10000;
 		const int hours = static_cast<int>(total_ms / (1000 * 60 * 60));
@@ -285,7 +279,7 @@ namespace game
 		// don't need to calculate if its still 0
 		if (level_time == 0)
 		{
-			return { draw_ms ? "" : "00" };
+			return { draw_ms ? "00" : "" };
 		}
 
 		const auto time = static_cast<int64_t>(level_time) * 500000LL;

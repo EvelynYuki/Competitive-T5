@@ -522,6 +522,7 @@ namespace game
 	DVAR_DEF(cg_drawpaused, 0x2FF6844);
 	DVAR_DEF(cg_debugInfoCornerOffset, 0x2FF6850);
 	DVAR_DEF(cg_fov, 0x2FF6888);
+	DVAR_DEF(cg_fov_default, 0x2FF669C);
 
 	// zombie
 	DVAR_DEF(zombietron, 0x247FDE8);

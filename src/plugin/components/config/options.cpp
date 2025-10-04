@@ -232,6 +232,16 @@ namespace config::options
 				1.0f
 			);
 
+			// view model fov
+			dvar_float_slider(
+				"View Model Field of View",
+				"cg_fov_default_slider",
+				game::cg_fov_default,
+				65.0f,
+				90.0f,
+				1.0f
+			);
+
 			// black screen fix
 			ImGui::Spacing();
 			if (ImGui::Button("FIX 25D BLACK SCREEN##fix_black_screen", ImVec2(180, 0)))

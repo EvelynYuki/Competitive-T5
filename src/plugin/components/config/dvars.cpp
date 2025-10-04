@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #include "dvars.hpp"
+#include "config.hpp"
 
 #include <plugin.hpp>
 #include <loader/component_loader.hpp>
@@ -479,6 +480,8 @@ namespace dvars
 				register_general_dvars();
 				register_timer_dvars();
 				register_ingame_tracker_dvars();
+				
+				config::init();
 
 				// theres certain dvars that need to be synced
 				plugin::pluto()->scheduler()->every(

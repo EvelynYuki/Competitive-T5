@@ -337,11 +337,6 @@ namespace config
     public:
         void on_startup() override
         {
-			plugin::pluto()->callbacks()->on_after_dvar_init([]()
-			{
-				init();
-			});
-
 			// in-game console command, might bring the keybind back later on though
 			game::cmd_function_s* funcs = new game::cmd_function_s[2];
 			game::Cmd_AddCommandInternal("ct5", show_config_window, &funcs[0]);

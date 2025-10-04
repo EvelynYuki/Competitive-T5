@@ -7,6 +7,7 @@
 
 #include <utils/memory.hpp>
 #include <utils/string.hpp>
+#include <utils/hook.hpp>
 
 namespace dvars
 {
@@ -58,6 +59,8 @@ namespace dvars
 	std::vector<game::dvar_s*> config_dvars{};
 
 	static std::unordered_map<game::dvar_s*, game::dvar_s*> dvar_update_queue{};
+
+	utils::hook::detour dvar_set_variant_hook;
 
 	namespace
 	{
@@ -449,6 +452,21 @@ namespace dvars
 
 			return scheduler::reschedule;
 		}
+
+		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
+		{
+			const char* dvar_name = dvar->name;
+			bool is_fov = utils::string::compare(dvar_name, "cg_fov")
+				|| utils::string::compare(dvar_name, "cg_fovScale");
+
+			// prevent fov resetting via gsc
+			if (is_fov && source != game::DVAR_SOURCE_EXTERNAL)
+			{
+				return;
+			}
+
+			dvar_set_variant_hook.invoke(dvar, value, source);
+		}
 	}
 
 	class component final : public client_component
@@ -469,6 +487,9 @@ namespace dvars
 					scheduler::thread::main
 				);
 			});
+
+			// need to prevent fov from ever resetting
+			dvar_set_variant_hook.create(0x861DE0, dvar_set_variant_stub);
 		}
 	};
 }

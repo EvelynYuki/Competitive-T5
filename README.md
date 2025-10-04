@@ -2,7 +2,7 @@
 
 A plugin for Plutonium T5 that adds competitive zombies features.
 
-# [Download 1.4](https://gitlab.com/-/project/69669518/uploads/76ac3ae5058a8ebef5f8ccaa36dccce2/ct5.dll)
+# [Download 1.4.1](https://gitlab.com/-/project/69669518/uploads/fb1ebfd41564d8bbbae2514fbc0470ad/ct5.dll)
 
 # Installing
 1. Download the `ct5.dll` file from the download button above.

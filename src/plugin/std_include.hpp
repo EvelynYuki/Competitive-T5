@@ -2,7 +2,7 @@
 
 // version information
 #define PLUGIN_NAME "Competitive-T5"
-#define PLUGIN_VERSION "1.4"
+#define PLUGIN_VERSION "1.4.1"
 #define PLUGIN_DEBUG 0
 
 //#define BLACK_SCREEN_EXPERIMENT 1

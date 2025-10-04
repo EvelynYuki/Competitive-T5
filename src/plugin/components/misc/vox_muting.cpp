@@ -8,7 +8,10 @@ namespace vox_muting
 {
 	static std::vector<const char*> zombie_vox_aliases = {
 		"zmb_vocals_",
-		"zmb_zombie_astronaut_loop"
+		"zmb_zombie_astronaut_loop",
+		"vox_director_",
+		"vox_romero_",
+		"zmb_director_light_hit",
 	};
 
 	static std::vector<const char*> excavator_alarm_aliases = {

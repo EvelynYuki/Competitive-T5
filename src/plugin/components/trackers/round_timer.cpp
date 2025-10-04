@@ -124,7 +124,7 @@ namespace round_timer
 			const auto now = std::chrono::steady_clock::now();
 			std::chrono::milliseconds current_pause_offset{ 0 };
 
-			const bool game_paused = *game::GamePaused == 4;
+			const bool game_paused = game::is_paused();
 			if ((paused || game_paused) && last_pause_time.time_since_epoch().count() != 0)
 			{
 				current_pause_offset = std::chrono::duration_cast<std::chrono::milliseconds>(now - last_pause_time);
@@ -332,7 +332,7 @@ namespace round_timer
 
 		scheduler::evaluation update_round_timer()
 		{
-			const bool game_paused = *game::GamePaused == 4;
+			const bool game_paused = game::is_paused();
 			const bool round_pause = force_paused;
 			const bool should_pause = game_paused || round_pause;
 

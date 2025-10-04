@@ -200,7 +200,6 @@ namespace game
 	WEAK symbol<int> cg_fakeEntitiesInuseCountFromMap{ 0x2F67B6C };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
-	WEAK symbol<int> GamePaused{ 0xc902b4 };
 	WEAK symbol<const char*> g_load{ 0xC7934C };
 	WEAK symbol<scrVarPub_t[2]> gScrVarPub{ 0x32C8680 };
 

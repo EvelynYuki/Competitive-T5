@@ -221,6 +221,33 @@ namespace config::options
 				ImGui::SetTooltip(dvars::cg_drawMenuBlur->description);
 			}
 
+			// borderless window toggle
+			bool r_noborder = game::Dvar_GetBool("r_noborder");
+			if (ImGui::Checkbox("No Border", &r_noborder))
+			{
+				game::Dvar_SetBoolByName("r_noborder", r_noborder);
+
+				// if they're going borderless, adjust the window pos dvars
+				if (r_noborder)
+				{
+					game::dvar_s* vid_xpos = game::Dvar_FindVar("vid_xpos");
+					game::dvar_s* vid_ypos = game::Dvar_FindVar("vid_ypos");
+
+					if (vid_xpos && vid_ypos)
+					{
+						vid_xpos->current.integer = 0;
+						vid_ypos->current.integer = 0;
+					}
+				}
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip(
+					"Remove the window border (borderless).\n"
+					"NOTE: Requires a game restart to take effect!"
+				);
+			}
+
 			// fov
 			ImGui::Spacing();
 			dvar_float_slider(

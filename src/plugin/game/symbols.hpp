@@ -135,11 +135,12 @@ namespace game
 	WEAK symbol<void __cdecl(bool)> SetDvarInAutoExec{ 0x53D190 };
 	WEAK symbol<const char* __cdecl(dvar_s* dvar)> Dvar_DisplayableValue{ 0x5B56F0 };
 
-	WEAK symbol<dvar_s* __cdecl(const char*,
+	WEAK symbol<dvar_s* __cdecl(
 		const char* dvar_name,
+		const char* string_value,
 		DvarSetSource source,
 		unsigned int flags
-	)> SetDvarFromStringByNameFromSource{ 0x426820 };
+	)> Dvar_SetFromStringByNameFromSource{ 0x426820 };
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,

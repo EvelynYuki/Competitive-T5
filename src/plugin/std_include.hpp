@@ -2,8 +2,8 @@
 
 // version information
 #define PLUGIN_NAME "Competitive-T5"
-#define PLUGIN_VERSION "1.4.1"
-#define PLUGIN_DEBUG 0
+#define PLUGIN_VERSION "1.4.2"
+#define PLUGIN_DEBUG 1
 
 //#define BLACK_SCREEN_EXPERIMENT 1
 //#define DVAR_WATCHER_EXPERIMENT 1

@@ -113,14 +113,22 @@ namespace config::window
 
 		if (!window)
 		{
-			plugin::pluto()->logging()->error("CreateWindowEx failed.");
+			const std::string error = std::format(
+				"CreateWindowEx failed. ({})",
+				GetLastError()
+			);
+			plugin::pluto()->logging()->error(error);
 			return;
 		}
 
 		d3d = Direct3DCreate9(D3D_SDK_VERSION);
 		if (!d3d)
 		{
-			plugin::pluto()->logging()->error("Failed to create D3D.");
+			const std::string error = std::format(
+				"Failed to create D3D. ({})",
+				GetLastError()
+			);
+			plugin::pluto()->logging()->error(error);
 			return;
 		}
 
@@ -134,7 +142,11 @@ namespace config::window
 		if (FAILED(d3d->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, window,
 			D3DCREATE_HARDWARE_VERTEXPROCESSING, &d3dpp, &device)))
 		{
-			plugin::pluto()->logging()->error("Failed to create D3D device.");
+			const std::string error = std::format(
+				"Failed to create D3D device. ({})",
+				GetLastError()
+			);
+			plugin::pluto()->logging()->error(error);
 			return;
 		}
 
@@ -231,10 +243,6 @@ namespace config::window
 			std::string msg = "Exception in config window: " + std::string(e.what());
 			plugin::pluto()->logging()->error(msg);
 		}
-		catch (...)
-		{
-			plugin::pluto()->logging()->error("Unknown exception in config window.");
-		}
 
 		ImGui_ImplDX9_Shutdown();
 		ImGui_ImplWin32_Shutdown();
@@ -277,6 +285,7 @@ namespace config::window
 		else
 		{
 			plugin::pluto()->logging()->error("Could not show config window.");
+			plugin::pluto()->logging()->error("Please check for any plugin error messages.");
 		}
 	}
 }

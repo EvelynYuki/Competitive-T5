@@ -45,6 +45,9 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 ## Is this allowed?
 Yes, it is literally almost every tool the community has used for the last 10 years combined into one to make life easier.
 
+## Troubleshooting
+- Launch the game not in fullscreen, this can cause the config window to freeze the game.
+
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker
 - [Nukem9](https://github.com/Nukem9/) - LinkerMod

@@ -46,7 +46,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 Yes, it is literally almost every tool the community has used for the last 10 years combined into one to make life easier.
 
 ## Troubleshooting
-- Launch the game not in fullscreen, this can cause the config window to freeze the game.
+- Launch the game with fullscreen disabled, this can cause the config window to freeze the game, and also your game can crash from it (vanilla issue).
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

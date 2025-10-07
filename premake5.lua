@@ -42,6 +42,7 @@ workspace "competitive-t5"
     cppdialect "C++20"
     architecture "x86"
     systemversion "latest"
+    
     symbols "On"
     staticruntime "Off"
     warnings "Extra"
@@ -58,35 +59,30 @@ workspace "competitive-t5"
 project "plugin"
     kind "SharedLib"
     language "C++"
-
-    -- shorter name
     targetname "ct5"
 
     pchheader "std_include.hpp"
     pchsource "src/plugin/std_include.cpp"
 
     files { "./src/plugin/**.rc", "./src/plugin/**.hpp", "./src/plugin/**.cpp", "./src/plugin/resources/**.*" }
-
     includedirs { "./src/plugin", "./src/common", "%{prj.location}/src" }
-
     resincludedirs { "$(ProjectDir)src" }
 
     links { "common" }
+    linkoptions { "/DYNAMICBASE:NO", "/BASE:0x7FF00000" }
 
     dependencies.imports()
 
-    postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\ct5.dll" "%LocalAppData%\\Plutonium\\plugins"'
-    }
+    -- postbuildcommands {
+    --     'move /Y "$(ProjectDir)\\bin\\Release\\ct5.dll" "%LocalAppData%\\Plutonium\\plugins"'
+    -- }
 
 project "common"
     kind "StaticLib"
     language "C++"
 
     files { "./src/common/**.hpp", "./src/common/**.cpp" }
-
     includedirs { "./src/common", "%{prj.location}/src" }
-
     resincludedirs { "$(ProjectDir)src" }
 
     dependencies.imports()

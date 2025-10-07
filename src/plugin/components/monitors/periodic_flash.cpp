@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
+#include "sound_monitor.hpp"
 #include <loader/component_loader.hpp>
-#include <components/monitors/sound_monitor.hpp>
 #include <plugin.hpp>
 
 #include <utils/string.hpp>

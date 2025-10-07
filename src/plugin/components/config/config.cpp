@@ -338,11 +338,8 @@ namespace config
         void on_startup() override
         {
 			// in-game console command, might bring the keybind back later on though
-			game::cmd_function_s* funcs = new game::cmd_function_s[2];
+			game::cmd_function_s* funcs = new game::cmd_function_s[1];
 			game::Cmd_AddCommandInternal("ct5", show_config_window, &funcs[0]);
-
-			// remove this later
-			game::Cmd_AddCommandInternal("t5m", show_config_window, &funcs[1]);
 			
 			// save every 1s
 			plugin::pluto()->scheduler()->every(

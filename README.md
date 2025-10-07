@@ -11,12 +11,12 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 	- If you still have the old `t5-mod.dll`, delete it.
 4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Non-LAN mode.
 5. Type `ct5` in the in-game console and press Enter to configure the plugin's features.
-	- You can also continue to use `t5m` for a limited time.
 
 ## Features
 
 ### General
-- Automatically sets `cg_flashScriptHashes` and `cg_drawIdentifier` to prevent cheating.
+- Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` to prevent cheating.
+- Automatically flashes every 5 hours at the end of rounds to prevent cheating.
 - Toggle for an automatic game timer.
 - Toggle for an automatic round timer, has an option to pause at the end of rounds.
 - Toggle for fixed backspeed.

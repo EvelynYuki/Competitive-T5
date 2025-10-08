@@ -772,7 +772,7 @@ namespace config::options
 			if (ImGui::BeginTabItem("About"))
 			{
 				ImGui::Spacing();
-				ImGui::Text(PLUGIN_NAME " Plugin " PLUGIN_VERSION);
+				ImGui::Text(PLUGIN_NAME " Plugin " GIT_TAG);
 				ImGui::Text("Build Date: " __DATE__);
 				ImGui::TextLinkOpenURL(
 					"https://gitlab.com/EvelynYuki/" PLUGIN_NAME,

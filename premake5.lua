@@ -1,3 +1,40 @@
+gitVersioningCommand = "git describe --tags --always"
+gitCurrentBranchCommand = "git symbolic-ref -q --short HEAD"
+
+-- Quote the given string input as a C string
+function cstrquote(value)
+    if value == nil then
+        return "\"\""
+    end
+    result = value:gsub("\\", "\\\\")
+    result = result:gsub("\"", "\\\"")
+    result = result:gsub("\n", "\\n")
+    result = result:gsub("\t", "\\t")
+    result = result:gsub("\r", "\\r")
+    result = result:gsub("\a", "\\a")
+    result = result:gsub("\b", "\\b")
+    result = "\"" .. result .. "\""
+    return result
+end
+
+-- Converts tags in "vX.X.X" format and given revision number Y to an array of numbers {X,X,X,Y}.
+-- In the case where the format does not work fall back to padding with zeroes and just ending with the revision number.
+-- partscount can be either 3 or 4.
+function vertonumarr(value, vernumber, partscount)
+    vernum = {}
+    for num in string.gmatch(value or "", "%d+") do
+        if #vernum < 3 then
+            table.insert(vernum, tonumber(num))
+        end
+    end
+    while #vernum < 3 do
+        table.insert(vernum, 0)
+    end
+    if #vernum < partscount then
+        table.insert(vernum, tonumber(vernumber))
+    end
+    return vernum
+end
 
 dependencies = {
     basePath = "deps"
@@ -28,6 +65,86 @@ function dependencies.projects()
         end
     end
 end
+
+newaction {
+    trigger = "generate-buildinfo",
+    description = "Sets up build information file.",
+    onWorkspace = function(wks)
+        -- get old version number from version.hpp if any
+        local oldVersion = "(none)"
+        local oldVersionHeader = io.open(wks.location .. "/src/version.hpp", "r")
+
+        if oldVersionHeader ~= nil then
+            local oldVersionHeaderContent = assert(oldVersionHeader:read('*l'))
+            while oldVersionHeaderContent do
+                m = string.match(oldVersionHeaderContent, "#define GIT_DESCRIBE (.+)%s*$")
+                if m ~= nil then
+                        oldVersion = m
+                end
+
+                oldVersionHeaderContent = oldVersionHeader:read('*l')
+            end
+        end
+
+        -- get current version via git
+        local proc = assert(io.popen(gitVersioningCommand, "r"))
+        local gitDescribeOutput = assert(proc:read('*a')):gsub("%s+", "")
+        proc:close()
+
+        -- generate version.hpp with a revision number if not equal
+        gitDescribeOutputQuoted = cstrquote(gitDescribeOutput)
+        if oldVersion ~= gitDescribeOutputQuoted then
+            local proc = assert(io.popen("git rev-parse HEAD", "r"))
+            local gitCommitHash = assert(proc:read('*a')):gsub("%s+", "")
+            proc:close()
+
+            -- get whether this is a clean revision (no uncommitted changes)
+            proc = assert(io.popen("git status --porcelain", "r"))
+            local revDirty = (assert(proc:read('*a')) ~= "")
+            if revDirty then revDirty = 1 else revDirty = 0 end
+            proc:close()
+
+            -- get current tag name
+            proc = assert(io.popen("git describe --tags --abbrev=0"))
+            local tagName = proc:read('*l')
+
+            -- get current branch name
+            proc = assert(io.popen("git branch --show-current"))
+            local branchName = proc:read('*l')
+
+            -- branch for ci
+            if branchName == nil or branchName == '' then
+                proc = assert(io.popen("git show -s --pretty=%d HEAD"))
+                local branchInfo = proc:read('*l')
+                m = string.match(branchInfo, ".+,.+, ([^)]+)")
+                if m ~= nil then
+                    branchName = m
+                end
+            end
+
+            if branchName == nil then
+                branchName = "main"
+            end
+
+            print("Detected branch: " .. branchName)
+
+            -- get revision number via git
+            local proc = assert(io.popen("git rev-list --count HEAD", "r"))
+            local revNumber = assert(proc:read('*a')):gsub("%s+", "")
+
+            print ("Update " .. oldVersion .. " -> " .. gitDescribeOutputQuoted)
+
+            -- write version header
+            local versionHeader = assert(io.open(wks.location .. "/src/version.hpp", "w"))
+            versionHeader:write("#define GIT_DESCRIBE " .. gitDescribeOutputQuoted .. "\n")
+            versionHeader:write("#define GIT_DIRTY " .. revDirty .. "\n")
+            versionHeader:write("#define GIT_HASH " .. cstrquote(gitCommitHash) .. "\n")
+            versionHeader:write("#define GIT_TAG " .. cstrquote(tagName) .. "\n")
+            versionHeader:write("#define GIT_BRANCH " .. cstrquote(branchName) .. "")
+            versionHeader:close()
+        end
+    end
+}
 
 dependencies.load()
 
@@ -70,6 +187,8 @@ project "plugin"
 
     links { "common" }
     linkoptions { "/DYNAMICBASE:NO", "/BASE:0x7FF00000" }
+
+    prebuildcommands {"pushd %{_MAIN_SCRIPT_DIR}", "premake5 generate-buildinfo", "popd"}
 
     dependencies.imports()
 

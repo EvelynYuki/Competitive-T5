@@ -2,8 +2,6 @@
 
 // version information
 #define PLUGIN_NAME "Competitive-T5"
-#define PLUGIN_VERSION "1.5"
-#define PLUGIN_DEBUG 1
 
 //#define BLACK_SCREEN_EXPERIMENT
 //#define DVAR_WATCHER_EXPERIMENT
@@ -52,17 +50,17 @@
 #include <MinHook.h>
 #pragma comment(lib, "minhook.lib")
 
-// plugin
+// pluto plugin sdk
 #include <plutonium_sdk.hpp>
-#include <game/structs.hpp>
-#include <game/game.hpp>
 
 using namespace plutonium::sdk::interfaces;
 using namespace plutonium::sdk::types;
 using namespace std::chrono_literals;
 
-#define UNUSED(x) \
-	(void)(x)
+// plugin
+#include <game/structs.hpp>
+#include <game/game.hpp>
+#include <version.hpp>
 
 #define SHOW_INFO(msg) \
 	MessageBoxA(nullptr, msg, PLUGIN_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);

@@ -92,7 +92,7 @@ public:
 
 		// startup
 		plutonium_->logging()->info(
-			"Version " PLUGIN_VERSION " - Build Date: " __DATE__
+			"Version " GIT_TAG " - Build Date: " __DATE__
 		);
 
 		// init plugin

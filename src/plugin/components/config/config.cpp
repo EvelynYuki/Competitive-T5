@@ -13,18 +13,19 @@
 #include <utils/finally.hpp>
 #include <utils/string.hpp>
 #include <utils/io.hpp>
+#include <utils/named_mutex.hpp>
 
 namespace config
 {
 	static std::unordered_map<std::string, std::string> dvar_value_cache{};
-	std::mutex config_mutex;
 	bool config_initialized = false;
 
 	namespace
 	{
-		std::unique_lock<std::mutex> lock()
+		std::unique_lock<utils::named_mutex> lock()
 		{
-			return std::unique_lock(config_mutex);
+			static utils::named_mutex mutex{ "ct5-config-lock" };
+			return std::unique_lock{ mutex };
 		}
 
 		std::string value_to_string(const game::dvar_s* dvar)

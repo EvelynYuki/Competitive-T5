@@ -4,7 +4,6 @@
 #include <components/config/dvars.hpp>
 
 #include <utils/string.hpp>
-#include <utils/flags.hpp>
 #include <utils/finally.hpp>
 
 namespace game

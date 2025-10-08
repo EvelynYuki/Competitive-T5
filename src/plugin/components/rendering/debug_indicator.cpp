@@ -16,11 +16,18 @@ namespace debug_indicator
 				return;
 			}
 
+			constexpr auto* text = "THIS IS A DEBUG BUILD OF THE PLUGIN - DO NOT RELEASE!";
 			constexpr auto scale = 0.75f;
-			constexpr auto x = 12.0f;
-			const auto y = game::R_TextHeight(font) + 3.0f;
 			constexpr float color[4] = { 1.0f, 0.7f, 0.0f, 0.75f };
-			game::draw_text("THIS IS A DEBUG BUILD OF THE PLUGIN - DO NOT RELEASE!", font, x, y, scale, color, true);
+
+			const auto screen_width = static_cast<float>(*game::WindowWidth);
+			const auto screen_height = static_cast<float>(*game::WindowHeight);
+			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
+			const auto text_height = game::R_TextHeight(font) * scale;
+			const auto x = (screen_width - text_width) / 2.0f;
+			const auto y = (screen_height - text_height) - 25.0f;
+
+			game::draw_text(text, font, x, y, scale, color, true);
 		}
 	}
 
@@ -30,7 +37,7 @@ namespace debug_indicator
 	public:
 		void on_startup() override
 		{
-#if PLUGIN_DEBUG >= 1
+#if GIT_DIRTY == 1
 			renderer::add(draw_debug_indicator);
 #endif
 		}

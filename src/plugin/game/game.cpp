@@ -14,22 +14,14 @@ namespace game
 
 		switch (font)
 		{
-		case 0:
-			return bigDevFont;
-		case 1:
-			return smallDevFont;
-		case 2:
-			return extraBigFont;
-		case 3:
-			return bigFont;
-		case 4:
-			return boldFont;
-		case 5:
-			return normalFont;
-		case 6:
-			return smallFont;
-		default:
-			return normalFont;
+		case 0:  return bigDevFont;
+		case 1:  return smallDevFont;
+		case 2:  return extraBigFont;
+		case 3:  return bigFont;
+		case 4:  return boldFont;
+		case 5:  return normalFont;
+		case 6:  return smallFont;
+		default: return normalFont;
 		}
 	}
 

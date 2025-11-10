@@ -52,22 +52,7 @@ Yes, it is literally almost every tool the community has used for the last 10 ye
 
 - The `raw_input` dvar being set to `1` is known to cause issues with interacting with the plugin's config window, we recommend setting that to `0` temporarily.
 
-## Game Code Hashes
-As of Plutonium r5124, the following information will be displayed at the end of the flash:
-
-```
-ct5.dll: 0x00000000 (0x00000000)
-pluto (version): 0x00000000
-t5: 0x00000000
-```
-
-- "ct5.dll" is the plugin file's hash, followed by it's code hash in parentheses.
-
-- "pluto (version)" is the Plutonium client's code hash.
-
-- "t5" is the vanilla game's code hash.
-
-None of these hashes should change mid-game at any point, if it does then something was modified in the sections that did change. What exactly changed is impossible to determine, but it doesn't matter since injecting anything into a game is cheating.
+- Make sure you have the latest DirectX version installed.
 
 ## Credits
 - [lveez](https://github.com/lveez) - Box Error Tracker

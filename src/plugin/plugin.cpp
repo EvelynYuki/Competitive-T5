@@ -68,6 +68,9 @@ namespace plugin
 
 	class plugin_impl final : public plutonium::sdk::plugin
 	{
+	private:
+		std::thread worker_;
+
 	public:
 		const char* plugin_name() override
 		{
@@ -89,13 +92,17 @@ namespace plugin
 			);
 
 			// init plugin
-			// TODO: check if is this safe to thread like this
-			std::thread{ init }.detach();
+			worker_ = std::thread{ init };
 		}
 
 		void on_shutdown() override
 		{
 			component_loader::on_shutdown();
+
+			if (worker_.joinable())
+			{
+				worker_.join();
+			}
 		}
 	};
 

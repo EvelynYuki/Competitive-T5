@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
+#include "renderer.hpp"
 #include <loader/component_loader.hpp>
-#include <components/rendering/renderer.hpp>
 
 namespace debug_indicator
 {

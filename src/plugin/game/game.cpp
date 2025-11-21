@@ -47,15 +47,15 @@ namespace game
 	// TODO: move to ui util
 	void draw_text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow)
 	{
-		// draw text shadow
+		const auto max_chars = std::strlen(text);
+
 		if (shadow)
 		{
 			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
-			R_AddCmdDrawText(text, 0, font, x + 1, y + 1, scale, scale, 0, shadow_color, 0);
+			R_AddCmdDrawText(text, max_chars, font, x + 1, y + 1, scale, scale, 0.0f, shadow_color, 0);
 		}
 
-		// draw normal text
-		R_AddCmdDrawText(text, 0, font, x, y, scale, scale, 0, color, 0);
+		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, 0.0f, color, 0);
 	}
 
 	// TODO: move to settings.hpp

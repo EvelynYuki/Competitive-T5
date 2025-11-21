@@ -1,117 +1,111 @@
 #include <std_include.hpp>
 
-#include <plugin.hpp>
+#include "plugin.hpp"
 #include <loader/component_loader.hpp>
+
 #include <utils/finally.hpp>
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
 
-plutonium::sdk::iinterface* plutonium_ = nullptr;
-
 namespace plugin
 {
-	HINSTANCE g_hInst = nullptr;
+	static plutonium::sdk::iinterface* plutonium_ = nullptr;
+	static std::unique_ptr<plutonium::sdk::plugin> plugin_;
 
 	plutonium::sdk::iinterface* pluto()
 	{
 		return plutonium_;
 	}
-}
 
-namespace
-{
-	void init()
+	namespace
 	{
-		try
+		void setup_game_callbacks()
 		{
-			const bool is_mp = *reinterpret_cast<int*>(0x401337) == 0x281488C0;
-
-			// do not load on multiplayer
-			if (is_mp)
-			{
-				plutonium_->logging()->error("This plugin is not supported on Multiplayer!");
-				return;
-			}
-
-			// activate components
-			if (!component_loader::activate())
-			{
-				plutonium_->logging()->info("Components activation failed.");
-				return;
-			}
-
-			if (!component_loader::on_startup())
-			{
-				plutonium_->logging()->info("Components startup failed.");
-			}
-
-			// setup game callbacks
+			// map init (fast_restart, map_restart, etc.)
 			plutonium_->callbacks()->on_game_init(
 				[]([[maybe_unused]] int level_time, [[maybe_unused]] int restart)
 				{
-					component_loader::on_map_init();
+
 				}
 			);
 
+			// map shutdown (all quit outs)
 			plutonium_->callbacks()->on_game_shutdown(
 				[]([[maybe_unused]] int freeing_scripts)
 				{
-					component_loader::on_map_shutdown();
+
 				}
 			);
 		}
-		catch (std::exception& e)
+
+		void init()
 		{
-			SHOW_ERROR(e.what());
-			ExitProcess(0);
+			try
+			{
+				// do not load on multiplayer
+				if (game::is_multiplayer())
+				{
+					plutonium_->logging()->error("This plugin is not supported on Multiplayer!");
+					return;
+				}
+
+				// component setup, init first is important because that "activates" them
+				component_loader::init();
+
+				// the components are ready - call startup functions
+				component_loader::on_startup();
+
+				// do this after so the components are ready for them
+				setup_game_callbacks();
+			}
+			catch (std::exception& e)
+			{
+				SHOW_ERROR(e.what());
+				ExitProcess(0);
+			}
 		}
 	}
+
+	class plugin_impl final : public plutonium::sdk::plugin
+	{
+	public:
+		const char* plugin_name() override
+		{
+			return "Competitive T5";
+		}
+
+		bool is_game_supported(const plutonium::sdk::game game) override
+		{
+			return game == plutonium::sdk::game::t5;
+		}
+
+		void on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game) override
+		{
+			plutonium_ = interface_ptr;
+
+			// startup
+			plutonium_->logging()->info(
+				"Version " GIT_TAG " - Build Date: " __DATE__
+			);
+
+			// init plugin
+			// TODO: check if is this safe to thread like this
+			std::thread{ init }.detach();
+		}
+
+		void on_shutdown() override
+		{
+			component_loader::on_shutdown();
+		}
+	};
+
+	PLUTONIUM_API plutonium::sdk::plugin* on_initialize()
+	{
+		return (plugin_ = std::make_unique<plugin_impl>()).get();
+	}
 }
 
-std::unique_ptr<plutonium::sdk::plugin> plugin_;
-
-class plugin_impl final : public plutonium::sdk::plugin
+BOOL APIENTRY DllMain(HMODULE, DWORD, LPVOID)
 {
-public:
-	const char* plugin_name() override
-	{
-		return PLUGIN_NAME;
-	}
-
-	bool is_game_supported(const plutonium::sdk::game game) override
-	{
-		return game == plutonium::sdk::game::t5;
-	}
-
-	void on_startup(
-		plutonium::sdk::iinterface* interface_ptr,
-		[[maybe_unused]] plutonium::sdk::game game
-	) override
-	{
-		plutonium_ = interface_ptr;
-
-		// startup
-		plutonium_->logging()->info(
-			"Version " GIT_TAG " - Build Date: " __DATE__
-		);
-
-		// init plugin
-		std::thread{ init }.detach();
-	}
-
-	void on_shutdown() override
-	{
-		component_loader::on_shutdown();
-	}
-};
-
-PLUTONIUM_API plutonium::sdk::plugin* on_initialize()
-{
-	return (plugin_ = std::make_unique<plugin_impl>()).get();
-}
-
-BOOL APIENTRY DllMain(HMODULE hInstance, DWORD, LPVOID)
-{
-	plugin::g_hInst = hInstance;
 	return TRUE;
 }

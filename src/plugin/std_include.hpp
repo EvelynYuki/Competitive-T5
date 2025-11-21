@@ -1,14 +1,19 @@
 #pragma once
 
-// version information
-#define PLUGIN_NAME "Competitive-T5"
-
-//#define BLACK_SCREEN_EXPERIMENT
-//#define DVAR_WATCHER_EXPERIMENT
-//#define NOTIFY_WATCHER_EXPERIMENT
-
 // windows libs
 #define WIN32_LEAN_AND_MEAN
+
+// directx
+#include <d3dx9.h>
+#pragma comment(lib, "d3dx9.lib")
+
+// libs
+#include <imgui.h>
+#include <backends/imgui_impl_win32.h>
+#include <backends/imgui_impl_dx9.h>
+
+#include <MinHook.h>
+#pragma comment(lib, "minhook.lib")
 
 #include <cassert>
 #include <windows.h>
@@ -39,17 +44,6 @@
 #include <condition_variable>
 #include <variant>
 
-// libs
-#include <imgui.h>
-#include <backends/imgui_impl_win32.h>
-#include <backends/imgui_impl_dx9.h>
-
-#include <d3d9.h>
-#pragma comment(lib, "d3d9.lib")
-
-#include <MinHook.h>
-#pragma comment(lib, "minhook.lib")
-
 // pluto plugin sdk
 #include <plutonium_sdk.hpp>
 
@@ -63,7 +57,7 @@ using namespace std::chrono_literals;
 #include <version.hpp>
 
 #define SHOW_INFO(msg) \
-	MessageBoxA(nullptr, msg, PLUGIN_NAME, MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+	MessageBoxA(nullptr, msg, "Competitive-T5", MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
 
 #define SHOW_ERROR(msg) \
-	MessageBoxA(nullptr, msg, PLUGIN_NAME, MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+	MessageBoxA(nullptr, msg, "Competitive-T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);

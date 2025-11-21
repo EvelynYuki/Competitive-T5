@@ -1,16 +1,19 @@
 #include <std_include.hpp>
 
 #include "renderer.hpp"
+
 #include <loader/component_loader.hpp>
 
 namespace debug_indicator
 {
 	namespace
 	{
+		// centered on the bottom of the screen
 		void draw_debug_indicator()
 		{
 			game::Font_s* font = game::smallFont;
 
+			// validate the font
 			if (!font)
 			{
 				return;
@@ -18,7 +21,7 @@ namespace debug_indicator
 
 			constexpr auto* text = "THIS IS A DEBUG BUILD OF THE PLUGIN - DO NOT RELEASE!";
 			constexpr auto scale = 0.75f;
-			constexpr float color[4] = { 1.0f, 0.7f, 0.0f, 0.75f };
+			constexpr float color[4] = { 1.0f, 0.7f, 0.0f, 0.75f }; // TODO: make this rainbow via ui util
 
 			const auto screen_width = static_cast<float>(*game::WindowWidth);
 			const auto screen_height = static_cast<float>(*game::WindowHeight);
@@ -31,15 +34,13 @@ namespace debug_indicator
 		}
 	}
 
-	// yeah, i need a reminder sometimes
-	class component final : public client_component
+	// yes, i need a reminder sometimes
+	class component final : public generic_component
 	{
 	public:
 		void on_startup() override
 		{
-#if GIT_DIRTY == 1
 			renderer::add(draw_debug_indicator);
-#endif
 		}
 	};
 }

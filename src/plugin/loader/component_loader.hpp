@@ -5,24 +5,11 @@
 namespace component_loader
 {
 	using registration_functor = std::function<std::unique_ptr<generic_component>()>;
+	void register_component(registration_functor functor);
 
-	void register_component(registration_functor functor, component_type type);
-
-	bool activate();
+	bool init();
 	bool on_startup();
 	void on_shutdown();
-	void on_map_init();
-	void on_map_shutdown();
-
-	[[noreturn]] void trigger_premature_shutdown();
-
-	class premature_shutdown_trigger final : public std::exception
-	{
-		[[nodiscard]] const char* what() const noexcept override
-		{
-			return "Premature shutdown requested";
-		}
-	};
 
 	template <typename T>
 	class installer final
@@ -35,7 +22,7 @@ namespace component_loader
 			register_component([]
 			{
 				return std::make_unique<T>();
-			}, T::type);
+			});
 		}
 	};
 };

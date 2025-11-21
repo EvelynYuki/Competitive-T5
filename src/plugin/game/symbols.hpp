@@ -95,11 +95,6 @@ namespace game
 		int size
 	)> SND_AliasGetFileName{ 0x5050A0 };
 
-	// Console
-	WEAK symbol<field_t> g_consoleField{ 0xC72280 };
-	WEAK symbol<void __cdecl(field_t*)> Field_Clear{ 0x50DB60 };
-	WEAK symbol<void __cdecl(void)> Con_CancelAutoComplete{ 0x51B6B0 };
-
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
 	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };

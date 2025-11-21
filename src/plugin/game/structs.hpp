@@ -2,6 +2,8 @@
 
 namespace game
 {
+
+#pragma region structs
 	enum ConsoleChannel : __int32
 	{
 		CON_CHANNEL_DONT_FILTER = 0x0,
@@ -43,49 +45,54 @@ namespace game
 		CON_BUILTIN_CHANNEL_COUNT = 0x22,
 	};
 
-// ScrVariable
-#define VAR_MAX 65533
+	// ScrVariable
+	constexpr int VAR_MAX = 65533;
+	constexpr int SCR_VAR_GLOB_ADDY = 0x32C8580;
 
-#define SCR_VAR_GLOB_ADDY   0x32C8580
+	enum class VarStat : __int32
+	{
+		FREE = 0x00,
+		MOVABLE = 0x20,
+		HEAD = 0x40
+	};
 
-#define VAR_STAT_FREE       0x00
-#define VAR_STAT_MOVABLE    0x20
-#define VAR_STAT_HEAD       0x40
-
-#define VAR_UNDEFINED       0x00
-#define VAR_BEGIN_REF       0x01
-#define VAR_POINTER         0x01
-#define VAR_STRING          0x02
-#define VAR_ISTRING         0x03
-#define VAR_VECTOR          0x04
-#define VAR_END_REF         0x05
-#define VAR_FLOAT           0x05
-#define VAR_INTEGER         0x06
-#define VAR_CODEPOS         0x07
-#define VAR_PRECODEPOS      0x08
-#define VAR_FUNCTION        0x09
-#define VAR_STACK           0x0a
-#define VAR_ANIMATION       0x0b
-#define VAR_DEV_CODEPOS     0x0c
-#define VAR_INCLUDE_CODEPOS 0x0d
-#define VAR_THREAD          0x0e
-#define VAR_NOTIFY_THREAD   0x0f
-#define VAR_TIME_THREAD     0x10
-#define VAR_CHLD_THREAD     0x11
-#define VAR_OBJECT          0x12
-#define VAR_DEAD_ENTITY     0x13
-#define VAR_ENTITY          0x14
-#define VAR_ARRAY           0x15
-#define VAR_DEAD_THREAD     0x16
-#define VAR_COUNT           0x17
-#define VAR_THREAD_LIST     0x18
-#define VAR_ENDON_LIST      0x19
+	enum class VarType : __int32
+	{
+		UNDEFINED = 0x00,
+		BEGIN_REF = 0x01,
+		POINTER = 0x01,
+		STRING = 0x02,
+		ISTRING = 0x03,
+		VECTOR = 0x04,
+		END_REF = 0x05,
+		FLOAT = 0x05,
+		INTEGER = 0x06,
+		CODEPOS = 0x07,
+		PRECODEPOS = 0x08,
+		FUNCTION = 0x09,
+		STACK = 0x0A,
+		ANIMATION = 0x0B,
+		DEV_CODEPOS = 0x0C,
+		INCLUDE_CODEPOS = 0x0D,
+		THREAD = 0x0E,
+		NOTIFY_THREAD = 0x0F,
+		TIME_THREAD = 0x10,
+		CHLD_THREAD = 0x11,
+		OBJECT = 0x12,
+		DEAD_ENTITY = 0x13,
+		ENTITY = 0x14,
+		ARRAY = 0x15,
+		DEAD_THREAD = 0x16,
+		COUNT = 0x17,
+		THREAD_LIST = 0x18,
+		ENDON_LIST = 0x19
+	};
 
 	enum scriptInstance_t
 	{
-		    SCRIPTINSTANCE_SERVER = 0x0,
-		    SCRIPTINSTANCE_CLIENT = 0x1,
-		    SCRIPT_INSTANCE_MAX = 0x2,
+		SCRIPTINSTANCE_SERVER = 0x0,
+		SCRIPTINSTANCE_CLIENT = 0x1,
+		SCRIPT_INSTANCE_MAX = 0x2,
 	};
 
 	union VariableUnion
@@ -276,26 +283,25 @@ namespace game
 		int playbackId;
 	};
 
-	//
-	// dvars
-	//
-
-#define DVAR_NOFLAG				0				// 0x0000
-#define DVAR_ARCHIVE            (1 << 0)        // 0x0001
-#define DVAR_USERINFO           (1 << 1)        // 0x0002
-#define DVAR_SERVERINFO         (1 << 2)        // 0x0004
-#define DVAR_SYSTEMINFO         (1 << 3)        // 0x0008
-#define DVAR_INIT               (1 << 4)        // 0x0010
-#define DVAR_LATCH              (1 << 5)        // 0x0020
-#define DVAR_ROM                (1 << 6)        // 0x0040
-#define DVAR_CHEAT              (1 << 7)        // 0x0080
-#define DVAR_DEVELOPER          (1 << 8)        // 0x0100
-#define DVAR_SAVED              (1 << 9)        // 0x0200
-#define DVAR_NORESTART          (1 << 10)       // 0x0400
-#define DVAR_CHANGEABLE_RESET   (1 << 12)       // 0x1000
-#define DVAR_EXTERNAL           (1 << 14)       // 0x4000
-#define DVAR_AUTOEXEC           (1 << 15)       // 0x8000
-#define DVAR_UNRESTRICTED		(1 << 16)		// 0x10000
+	enum dvarFlag_t : int32_t
+	{
+		DVAR_NOFLAG = 0,	   // 0x0000
+		DVAR_ARCHIVE = 1 << 0,  // 0x0001
+		DVAR_USERINFO = 1 << 1,  // 0x0002
+		DVAR_SERVERINFO = 1 << 2,  // 0x0004
+		DVAR_SYSTEMINFO = 1 << 3,  // 0x0008
+		DVAR_INIT = 1 << 4,  // 0x0010
+		DVAR_LATCH = 1 << 5,  // 0x0020
+		DVAR_ROM = 1 << 6,  // 0x0040
+		DVAR_CHEAT = 1 << 7,  // 0x0080
+		DVAR_DEVELOPER = 1 << 8,  // 0x0100
+		DVAR_SAVED = 1 << 9,  // 0x0200
+		DVAR_NORESTART = 1 << 10, // 0x0400
+		DVAR_CHANGEABLE_RESET = 1 << 12, // 0x1000
+		DVAR_EXTERNAL = 1 << 14, // 0x4000
+		DVAR_AUTOEXEC = 1 << 15, // 0x8000
+		DVAR_UNRESTRICTED = 1 << 16  // 0x10000
+	};
 
 	enum dvarType_t : __int32
 	{
@@ -427,19 +433,7 @@ namespace game
 		ALIGN_MIDDLE = 0xC
 	};
 
-	// Console
-	struct field_t
-	{
-		int cursor;
-		int scroll;
-		int drawWidth;
-		int widthInPixels;
-		float charHeight;
-		int fixedSize;
-		char buffer[256];
-	};
-
-	// Commands
+	// commands
 	struct cmd_function_s
 	{
 		cmd_function_s* next;
@@ -504,19 +498,21 @@ namespace game
 		unsigned __int16* saveIdMapRev;
 	};
 
+#pragma endregion
+
+#pragma region dvar_definitions
+
 #define DVAR_DEF(name, addr) \
 	static dvar_s*& name = *(dvar_s**)addr;
 
 #define FONT_DEF(name, addr) \
 	static Font_s*& name = *(Font_s**)addr;
 
-#pragma region dvars
+	// player_*
+	DVAR_DEF(player_backSpeedScale, 0xBCD0DC);
+	DVAR_DEF(player_strafeSpeedScale, 0xBCD1BC);
 
-	// player_
-	DVAR_DEF(player_backSpeedScale, 0xbcd0dc);
-	DVAR_DEF(player_strafeSpeedScale, 0xbcd1bc);
-
-	// cg_
+	// cg_*
 	DVAR_DEF(cg_drawFPS, 0x2F67B68);
 	DVAR_DEF(cg_drawFPSLabels, 0x2FF6840);
 	DVAR_DEF(cg_drawpaused, 0x2FF6844);
@@ -524,16 +520,16 @@ namespace game
 	DVAR_DEF(cg_fov, 0x2FF6888);
 	DVAR_DEF(cg_fov_default, 0x2FF669C);
 
-	// zombie
+	// zombie*
 	DVAR_DEF(zombietron, 0x247FDE8);
 	DVAR_DEF(zombiemode, 0x243FDD4);
 
-	// aim_
+	// aim_*
 	DVAR_DEF(aim_automelee_enabled, 0xBA62F0);
 
 #pragma endregion
 
-#pragma region fonts
+#pragma region font_definitions
 
 	FONT_DEF(smallDevFont, 0x2FF55F8);
 	FONT_DEF(bigDevFont, 0x2FF55FC);

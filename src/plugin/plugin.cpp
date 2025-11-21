@@ -85,13 +85,6 @@ namespace plugin
 		void on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game) override
 		{
 			plutonium_ = interface_ptr;
-
-			// startup
-			plutonium_->logging()->info(
-				"Version " GIT_TAG " - Build Date: " __DATE__
-			);
-
-			// init plugin
 			worker_ = std::thread{ init };
 		}
 

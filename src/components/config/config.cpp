@@ -24,6 +24,7 @@ namespace config
 		{
 			// init settings
 			load();
+
 			// init overlay
 
 			// on overlay close, call save

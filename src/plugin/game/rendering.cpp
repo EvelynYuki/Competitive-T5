@@ -1,0 +1,97 @@
+#include <std_include.hpp>
+
+#include "game.hpp"
+#include "rendering.hpp"
+
+#define RAINBOW_SPEED 0.15f
+
+namespace game::rendering
+{
+	namespace
+	{
+		static rgb_sector hue_sector_to_rgb(float hue, float intensity, float secondary)
+		{
+			if (hue < 60.0f)
+			{
+				return { intensity, secondary, 0.0f };
+			}
+
+			if (hue < 120.0f)
+			{
+				return { secondary, intensity, 0.0f };
+			}
+
+			if (hue < 180.0f)
+			{
+				return { 0.0f, intensity, secondary };
+			}
+
+			if (hue < 240.0f)
+			{
+				return { 0.0f, secondary, intensity };
+			}
+
+			if (hue < 300.0f)
+			{
+				return { secondary, 0.0f, intensity };
+			}
+
+			return { intensity, 0.0f, secondary };
+		}
+
+		rgba_sector hsv_to_rgb(float hue, float saturation, float value, float alpha = 1.0f)
+		{
+			const float intensity = value * saturation;
+			const float hue_sector = hue / 60.0f;
+			const float hue_sector_offset = std::fabsf(std::fmodf(hue_sector, 2.0f) - 1.0f);
+
+			const float secondary = intensity * (1.0f - hue_sector_offset);
+			const float match = value - intensity;
+			const rgb_sector color = hue_sector_to_rgb(hue, intensity, secondary);
+
+			return
+			{
+				color.r + match,
+				color.g + match,
+				color.b + match,
+				alpha
+			};
+		}
+	}
+
+	int R_TextHeight(const Font_s* font)
+	{
+		if (!font)
+		{
+			return 0;
+		}
+		return font->pixelHeight;
+	}
+
+	const char* label(const char* label, const char* text)
+	{
+		static char buffer[512];
+		snprintf(buffer, sizeof(buffer), "%s: %s", label, text);
+		return buffer;
+	}
+
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow)
+	{
+		const auto max_chars = std::strlen(text);
+
+		if (shadow)
+		{
+			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
+			R_AddCmdDrawText(text, max_chars, font, x + 1, y + 1, scale, scale, 0.0f, shadow_color, 0);
+		}
+
+		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, 0.0f, color, 0);
+	}
+
+	rgba_sector get_rainbow_color(float alpha)
+	{
+		const float time = static_cast<float>(GetTickCount64()) / 1000.0f;
+		const float hue = std::fmodf(time * 360.0f * RAINBOW_SPEED, 360.0f);
+		return hsv_to_rgb(hue, 0.75f, 1.0f, alpha);
+	}
+}

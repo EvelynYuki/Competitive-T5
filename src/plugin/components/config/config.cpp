@@ -6,12 +6,12 @@ namespace config
 {
 	namespace
 	{
-		void load_config()
+		void load()
 		{
 
 		}
 
-		void save_config()
+		void save()
 		{
 			
 		}
@@ -23,7 +23,7 @@ namespace config
 		void on_startup() override
 		{
 			// init settings
-			load_config();
+			load();
 			// init overlay
 
 			// on overlay close, call save

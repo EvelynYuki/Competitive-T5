@@ -90,8 +90,21 @@ namespace game::rendering
 
 	rgba_sector get_rainbow_color(float alpha)
 	{
-		const float time = static_cast<float>(GetTickCount64()) / 1000.0f;
-		const float hue = std::fmodf(time * 360.0f * RAINBOW_SPEED, 360.0f);
+		static uint64_t last_tick = GetTickCount64();
+		uint64_t now = GetTickCount64();
+
+		float delta = (now - last_tick) / 1000.0f;
+		last_tick = now;
+
+		const float speed = 360.0f * RAINBOW_SPEED;
+		static float hue = 0.0f;
+
+		hue = fmodf(hue + speed * delta, 360.0f);
+		if (hue < 0.0f)
+		{
+			hue += 360.0f;
+		}
+
 		return hsv_to_rgb(hue, 0.75f, 1.0f, alpha);
 	}
 }

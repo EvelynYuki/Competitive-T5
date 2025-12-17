@@ -48,9 +48,6 @@ namespace plugin
 					return;
 				}
 
-				// for debugging
-				printf("Competitive-T5 version: %s", GIT_REVISION_STR);
-
 				// component setup, init first is important because that "activates" them
 				component_loader::init();
 

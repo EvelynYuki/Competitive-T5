@@ -5,12 +5,12 @@
 
 #include <loader/component_loader.hpp>
 
-namespace debug_indicator
+namespace watermark
 {
 	namespace
 	{
-		// centered on the bottom of the screen
-		void draw_debug_indicator()
+		// in theory, right below the pluto watermark
+		void draw_watermark()
 		{
 			game::Font_s* font = game::smallFont;
 			if (!font)
@@ -18,16 +18,17 @@ namespace debug_indicator
 				return;
 			}
 
-			constexpr auto* text = "THIS IS A DEBUG BUILD OF THE PLUGIN - DO NOT RELEASE!";
-			constexpr auto scale = 0.75f;
+			static auto* text = "Competitive-T5 " GIT_REVISION_STR;
+			static auto scale = 0.75f;
 
 			const auto screen_width = static_cast<float>(*game::WindowWidth);
 			const auto screen_height = static_cast<float>(*game::WindowHeight);
 			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
 			const auto text_height = game::rendering::R_TextHeight(font) * scale;
-			const auto x = (screen_width - text_width) / 2.0f;
-			const auto y = (screen_height - text_height) - 25.0f;
+			const auto x = screen_width - text_width - 10.0f;
+			const auto y = text_height + 30.0f;
 
+			// make it rainbow, constantly changes
 			const auto rainbow = game::rendering::get_rainbow_color(0.75f);
 			const float color[4] = { rainbow.r, rainbow.g, rainbow.b, rainbow.a };
 
@@ -35,15 +36,14 @@ namespace debug_indicator
 		}
 	}
 
-	// yes, i need a reminder sometimes
 	class component final : public generic_component
 	{
 	public:
 		void on_startup() override
 		{
-			renderer::add(draw_debug_indicator);
+			renderer::add(draw_watermark);
 		}
 	};
 }
 
-REGISTER_COMPONENT(debug_indicator::component)
+REGISTER_COMPONENT(watermark::component)

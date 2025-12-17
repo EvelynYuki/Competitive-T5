@@ -1,7 +1,6 @@
+#include <std_include.hpp>
+
 #include "nt.hpp"
-
-#include <lmcons.h>
-
 #include "string.hpp"
 
 namespace utils::nt

@@ -1,4 +1,5 @@
 #pragma once
+
 #include "memory.hpp"
 
 template <class Type, size_t n>
@@ -10,7 +11,7 @@ namespace utils::string
 	class va_provider final
 	{
 	public:
-		static_assert(Buffers != 0 && MinBufferSize != 0, "Buffers and MinBufferSize mustn't be 0");
+		static_assert(Buffers != 0 && MinBufferSize != 0, "Buffers and MinBufferSize must not be 0");
 
 		va_provider() : current_buffer_(0)
 		{

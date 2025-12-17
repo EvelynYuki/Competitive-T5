@@ -43,6 +43,8 @@
 #include <unordered_set>
 #include <condition_variable>
 #include <variant>
+#include <TlHelp32.h>
+#include <lmcons.h>
 
 // pluto plugin sdk
 #include <plutonium_sdk.hpp>
@@ -54,7 +56,9 @@ using namespace std::chrono_literals;
 // plugin
 #include <game/structs.hpp>
 #include <game/game.hpp>
+
 #include <version.hpp>
+#include <plugin.hpp>
 
 #define SHOW_INFO(msg) \
 	MessageBoxA(nullptr, msg, "Competitive-T5", MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);

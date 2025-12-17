@@ -1,3 +1,5 @@
+#include <std_include.hpp>
+
 #include "named_mutex.hpp"
 #include "nt.hpp"
 

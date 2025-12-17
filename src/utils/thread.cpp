@@ -1,8 +1,8 @@
+#include <std_include.hpp>
+
 #include "thread.hpp"
 #include "string.hpp"
 #include "finally.hpp"
-
-#include <TlHelp32.h>
 
 namespace utils::thread
 {

@@ -1,7 +1,6 @@
-#include "hook.hpp"
+#include <std_include.hpp>
 
-#include <map>
-#include <MinHook.h>
+#include "hook.hpp"
 
 #include "concurrency.hpp"
 #include "string.hpp"

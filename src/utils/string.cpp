@@ -1,9 +1,6 @@
-#include "string.hpp"
-#include <algorithm>
-#include <cassert>
-#include <cstdarg>
-#include <sstream>
+#include <std_include.hpp>
 
+#include "string.hpp"
 #include "nt.hpp"
 
 namespace utils::string

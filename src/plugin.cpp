@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#include "plugin.hpp"
 #include <loader/component_loader.hpp>
 
 #include <utils/finally.hpp>
@@ -48,6 +47,9 @@ namespace plugin
 					plutonium_->logging()->error("This plugin is not supported on Multiplayer!");
 					return;
 				}
+
+				// for debugging
+				printf("Competitive-T5 version: %s", GIT_REVISION_STR);
 
 				// component setup, init first is important because that "activates" them
 				component_loader::init();

@@ -1,9 +1,7 @@
+#include <std_include.hpp>
+
 #include "memory.hpp"
 #include "nt.hpp"
-
-#include <windows.h>
-#include <cstdint>
-#include <cstring>
 
 namespace utils
 {

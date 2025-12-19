@@ -67,9 +67,6 @@ namespace plugin
 
 	class plugin_impl final : public plutonium::sdk::plugin
 	{
-	private:
-		std::thread worker_;
-
 	public:
 		const char* plugin_name() override
 		{
@@ -84,17 +81,15 @@ namespace plugin
 		void on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game) override
 		{
 			plutonium_ = interface_ptr;
-			worker_ = std::thread{ init };
+			plutonium_->callbacks()->on_after_dvar_init([]()-> void
+			{
+				plutonium_->scheduler()->once(init);
+			});
 		}
 
 		void on_shutdown() override
 		{
 			component_loader::on_shutdown();
-
-			if (worker_.joinable())
-			{
-				worker_.join();
-			}
 		}
 	};
 

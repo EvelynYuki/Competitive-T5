@@ -4,17 +4,19 @@
 
 namespace component_loader
 {
-	using registration_functor = std::function<std::unique_ptr<generic_component>()>;
+	using registration_functor = std::function<std::unique_ptr<component_interface>()>;
 	void register_component(registration_functor functor);
 
 	bool init();
 	bool on_startup();
 	void on_shutdown();
+	void on_game_init([[maybe_unused]] int level_time, [[maybe_unused]] int restart);
+	void on_game_shutdown([[maybe_unused]] int freeing_scripts);
 
 	template <typename T>
 	class installer final
 	{
-		static_assert(std::is_base_of_v<generic_component, T>, "component has invalid base class");
+		static_assert(std::is_base_of_v<component_interface, T>, "component has invalid base class");
 
 	public:
 		installer()

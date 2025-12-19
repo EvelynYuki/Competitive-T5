@@ -1,7 +1,5 @@
 #include <std_include.hpp>
 
-#include <loader/component_loader.hpp>
-
 #include <utils/finally.hpp>
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
@@ -21,20 +19,10 @@ namespace plugin
 		void setup_game_callbacks()
 		{
 			// map init (fast_restart, map_restart, etc.)
-			plutonium_->callbacks()->on_game_init(
-				[]([[maybe_unused]] int level_time, [[maybe_unused]] int restart)
-				{
-
-				}
-			);
+			plutonium_->callbacks()->on_game_init(component_loader::on_game_init);
 
 			// map shutdown (all quit outs)
-			plutonium_->callbacks()->on_game_shutdown(
-				[]([[maybe_unused]] int freeing_scripts)
-				{
-
-				}
-			);
+			plutonium_->callbacks()->on_game_shutdown(component_loader::on_game_shutdown);
 		}
 
 		void init()
@@ -44,15 +32,21 @@ namespace plugin
 				// do not load on multiplayer
 				if (game::is_multiplayer())
 				{
-					plutonium_->logging()->error("This plugin is not supported on Multiplayer!");
 					return;
 				}
 
-				// component setup, init first is important because that "activates" them
-				component_loader::init();
+				// component startup, "init" first because that "activates" them
+				{
+					if (!component_loader::init())
+					{
+						return;
+					}
 
-				// the components are ready - call startup functions
-				component_loader::on_startup();
+					if (!component_loader::on_startup())
+					{
+						return;
+					}
+				}
 
 				// do this after so the components are ready for them
 				setup_game_callbacks();

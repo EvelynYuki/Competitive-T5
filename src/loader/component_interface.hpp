@@ -7,17 +7,14 @@ enum class component_priority
 	high
 };
 
-struct generic_component
+struct component_interface
 {
-	virtual ~generic_component() = default;
+	virtual ~component_interface() = default;
 
-	virtual void on_startup()
-	{
-	}
-
-	virtual void on_shutdown()
-	{
-	}
+	virtual void on_startup() {}
+	virtual void on_shutdown() {}
+	virtual void on_game_init([[maybe_unused]] int level_time, [[maybe_unused]] int restart) {}
+	virtual void on_game_shutdown([[maybe_unused]] int freeing_scripts) {}
 
 	virtual component_priority priority() const
 	{

@@ -3,6 +3,8 @@
 // windows libs
 #define WIN32_LEAN_AND_MEAN
 
+#define CT5_DEBUG
+
 // directx
 #include <d3dx9.h>
 #pragma comment(lib, "d3dx9.lib")
@@ -56,7 +58,7 @@ using namespace std::chrono_literals;
 // plugin
 #include <game/structs.hpp>
 #include <game/game.hpp>
-
+#include <loader/component_loader.hpp>
 #include <version.hpp>
 #include <plugin.hpp>
 

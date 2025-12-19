@@ -2,7 +2,6 @@
 
 #include "renderer.hpp"
 
-#include <loader/component_loader.hpp>
 #include <utils/hook.hpp>
 #include <utils/concurrency.hpp>
 
@@ -70,7 +69,7 @@ namespace renderer
 		handler.add(render_task{ callback });
 	}
 
-	struct component final : generic_component
+	struct component final : component_interface
 	{
 		void on_startup() override
 		{

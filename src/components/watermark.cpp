@@ -22,7 +22,6 @@ namespace watermark
 			static auto scale = 0.75f;
 
 			const auto screen_width = static_cast<float>(*game::WindowWidth);
-			const auto screen_height = static_cast<float>(*game::WindowHeight);
 			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
 			const auto text_height = game::rendering::R_TextHeight(font) * scale;
 			const auto x = screen_width - text_width - 10.0f;
@@ -36,7 +35,7 @@ namespace watermark
 		}
 	}
 
-	class component final : public generic_component
+	class component final : public component_interface
 	{
 	public:
 		void on_startup() override

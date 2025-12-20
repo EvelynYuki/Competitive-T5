@@ -25,6 +25,11 @@ namespace plugin
 			plutonium_->callbacks()->on_game_shutdown(component_loader::on_game_shutdown);
 		}
 
+		bool setup_components()
+		{
+			return component_loader::init() && component_loader::on_startup();
+		}
+
 		void init()
 		{
 			try
@@ -35,17 +40,10 @@ namespace plugin
 					return;
 				}
 
-				// component startup, "init" first because that "activates" them
+				// component startup
+				if (!setup_components())
 				{
-					if (!component_loader::init())
-					{
-						return;
-					}
-
-					if (!component_loader::on_startup())
-					{
-						return;
-					}
+					return;
 				}
 
 				// do this after so the components are ready for them

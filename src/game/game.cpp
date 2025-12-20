@@ -7,18 +7,6 @@
 
 namespace game
 {
-	std::string get_map_name()
-	{
-		const auto* map_name = game::Dvar_GetString("mapname");
-
-		if (!map_name)
-		{
-			return "";
-		}
-
-		return map_name;
-	}
-
 	bool is_paused()
 	{
 		return game::Dvar_GetInt("cl_paused") == 1;
@@ -29,12 +17,47 @@ namespace game
 		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
 	}
 
-	void set_mouse_control(bool state)
+	std::string get_dvar_string(const char* name)
 	{
-		static auto in_mouse = reinterpret_cast<int**>(0x0276C098);
-		static auto b_in_mouse = reinterpret_cast<bool*>(0x0276C0C1);
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return {};
+		}
 
-		*(*in_mouse + 0x18) = state;
-		*b_in_mouse = state;
+		return dvar->current.string;
+	}
+
+	bool get_dvar_bool(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return false;
+		}
+
+		return dvar->current.enabled;
+	}
+
+	int get_dvar_int(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return 0;
+		}
+
+		return dvar->current.integer;
+	}
+
+	float get_dvar_float(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return 0.0f;
+		}
+
+		return dvar->current.value;
 	}
 }

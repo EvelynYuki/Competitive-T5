@@ -499,46 +499,4 @@ namespace game
 	};
 
 #pragma endregion
-
-#pragma region dvar_definitions
-
-#define DVAR_DEF(name, addr) \
-	static dvar_s*& name = *(dvar_s**)addr;
-
-#define FONT_DEF(name, addr) \
-	static Font_s*& name = *(Font_s**)addr;
-
-	// player_*
-	DVAR_DEF(player_backSpeedScale, 0xBCD0DC);
-	DVAR_DEF(player_strafeSpeedScale, 0xBCD1BC);
-
-	// cg_*
-	DVAR_DEF(cg_drawFPS, 0x2F67B68);
-	DVAR_DEF(cg_drawFPSLabels, 0x2FF6840);
-	DVAR_DEF(cg_drawpaused, 0x2FF6844);
-	DVAR_DEF(cg_debugInfoCornerOffset, 0x2FF6850);
-	DVAR_DEF(cg_fov, 0x2FF6888);
-	DVAR_DEF(cg_fov_default, 0x2FF669C);
-
-	// zombie*
-	DVAR_DEF(zombietron, 0x247FDE8);
-	DVAR_DEF(zombiemode, 0x243FDD4);
-
-	// aim_*
-	DVAR_DEF(aim_automelee_enabled, 0xBA62F0);
-
-#pragma endregion
-
-#pragma region font_definitions
-
-	FONT_DEF(smallDevFont, 0x2FF55F8);
-	FONT_DEF(bigDevFont, 0x2FF55FC);
-	FONT_DEF(consoleFont, 0x257613C);
-	FONT_DEF(bigFont, 0x2576134);
-	FONT_DEF(smallFont, 0x2576138);
-	FONT_DEF(boldFont, 0x2576140);
-	FONT_DEF(normalFont, 0x2576144);
-	FONT_DEF(extraBigFont, 0x2576148);
-
-#pragma endregion
 }

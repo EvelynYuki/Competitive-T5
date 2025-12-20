@@ -3,8 +3,6 @@
 #include "renderer.hpp"
 #include "game/rendering.hpp"
 
-#include <loader/component_loader.hpp>
-
 namespace watermark
 {
 	namespace
@@ -12,6 +10,11 @@ namespace watermark
 		// in theory, right below the pluto watermark
 		void draw_watermark()
 		{
+			if (!game::get_dvar_bool("cg_drawPluginWatermark"))
+			{
+				return;
+			}
+
 			game::Font_s* font = game::smallFont;
 			if (!font)
 			{

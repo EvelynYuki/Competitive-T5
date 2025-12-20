@@ -96,18 +96,16 @@ namespace overlay
 			// when enabling the overlay, make the game not want the mouse
 			if (show_overlay)
 			{
-				game::set_mouse_control(false);
 				ImGui::GetIO().MouseDrawCursor = true;
 			}
 			else
 			{
 				ImGui::GetIO().MouseDrawCursor = false;
-				game::set_mouse_control(true);
 				set_overlay_pos = false;
 			}
 
 			// auto pause the game to prevent ending a game
-			const auto is_frontend = game::get_map_name() == "frontend";
+			const auto is_frontend = game::get_dvar_string("mapname") == "frontend";
 			if (show_overlay && !game::is_paused() && !is_frontend)
 			{
 				game::Cbuf_AddText(0, "pause");
@@ -193,12 +191,13 @@ namespace overlay
 
 		// title bar
 		constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
-		ImGui::Begin("Competitive-T5 Overlay", &show_overlay, window_flags);
+		ImGui::Begin("Competitive T5 Overlay", &show_overlay, window_flags);
 
 		if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
 		{
 			const auto categories = settings::get_categories();
 
+			// add each category
 			for (const auto& category : categories)
 			{
 				const auto& name = category->get_name();
@@ -224,7 +223,6 @@ namespace overlay
 		if (!show_overlay)
 		{
 			set_overlay_pos = false;
-			game::set_mouse_control(true);
 		}
 
 		ImGui::End();

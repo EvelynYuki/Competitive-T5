@@ -208,6 +208,13 @@ namespace overlay
 					// draw settings individually
 					for (const auto& setting : category->get_settings())
 					{
+						// if the dvar is null, skip over it
+						if (!setting->get_dvar())
+						{
+							continue;
+						}
+
+						ImGui::Spacing();
 						setting->render();
 
 						// do the description after rendering, but only if we have one

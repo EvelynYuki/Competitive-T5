@@ -5,7 +5,10 @@
 
 #include "settings/overlay/overlay.hpp"
 #include "settings/settings.hpp"
+
 #include "settings/types/toggle.hpp"
+#include "settings/types/combo.hpp"
+#include "settings/types/slider.hpp"
 
 namespace config
 {
@@ -26,14 +29,14 @@ namespace config
 
 		void register_settings()
 		{
-			static settings::Category* general_category = new settings::Category("General");
+			static auto* general_category = new settings::Category("General");
 			settings::register_category(general_category);
 
 			// toggle for watermark
 			{
-				static settings::Setting* draw_watermark = new settings::ToggleSetting(
+				static auto* draw_watermark = new settings::Toggle(
 					"Draw Watermark",
-					"Toggle for drawing the top right watermark.",
+					"Draw the top right watermark?",
 					dvars::pl_drawWatermark
 				);
 				settings::register_setting(general_category, draw_watermark);
@@ -41,16 +44,47 @@ namespace config
 
 			register_timer_settings();
 		}
-	}
 
-	void load()
-	{
+#ifdef CT5_DEBUG
+		void register_debug_settings()
+		{
+			static auto* debug_category = new settings::Category("Debug");
+			settings::register_category(debug_category);
 
-	}
+			// toggle
+			{
+				static auto* pl_toggleTest = game::RegisterDvarBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
+				static auto* toggle = new settings::Toggle("Toggle Setting", "", pl_toggleTest);
+				settings::register_setting(debug_category, toggle);
+			}
 
-	void save()
-	{
+			// combo
+			{
+				static auto* pl_comboTest = game::RegisterDvarString("pl_comboTest", "Option 1", game::DVAR_NOFLAG, "");
+				static auto* combo = new settings::Combo(
+					"Combo Setting",
+					"",
+					{ "Option 1", "Option 2", "Option 3" },
+					pl_comboTest
+				);
+				settings::register_setting(debug_category, combo);
+			}
 
+			// slider
+			{
+				static auto* pl_sliderTest = game::RegisterDvarFloat(
+					"pl_sliderTest",
+					0.5f,
+					0.0f,
+					1.0f,
+					game::DVAR_NOFLAG,
+					""
+				);
+				static auto* slider = new settings::Slider("Slider Setting", "", pl_sliderTest);
+				settings::register_setting(debug_category, slider);
+			}
+		}
+#endif
 	}
 
 	class component final : public component_interface
@@ -58,14 +92,12 @@ namespace config
 	public:
 		void on_startup() override
 		{
-			register_settings();
-			load();
-			overlay::init();
-		}
+#ifdef CT5_DEBUG
+			register_debug_settings();
+#endif
 
-		void on_shutdown() override
-		{
-			save();
+			register_settings();
+			overlay::init();
 		}
 	};
 }

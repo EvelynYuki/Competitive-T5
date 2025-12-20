@@ -378,7 +378,7 @@ namespace game
 	struct dvar_s
 	{
 		const char* name;
-		const char* description_;
+		const char* description;
 		int hash;
 		unsigned int flags;
 		dvarType_t type;

@@ -9,15 +9,28 @@ namespace settings
 	public:
 		virtual ~Setting() = default;
 
-		const std::string& get_name() const { return name_; }
-		const std::string& get_description() const { return description_; }
-		game::dvar_s* get_dvar() const { return dvar_; }
+		const std::string get_name() const
+		{
+			return name_;
+		}
+
+		const std::string get_description() const
+		{
+			return description_;
+		}
+
+		game::dvar_s* get_dvar() const
+		{
+			return dvar_;
+		}
 
 		virtual void render() {}
 
 	protected:
 		Setting(
-			std::string name, std::string description, game::dvar_s* dvar
+			const std::string name,
+			const std::string description,
+			game::dvar_s* dvar
 		) : name_(std::move(name)), description_(std::move(description)), dvar_(dvar) {}
 
 	private:
@@ -33,7 +46,10 @@ namespace settings
 		virtual ~Category() = default;
 
 	public:
-		const std::string& get_name() const { return name_; }
+		const std::string& get_name() const
+		{
+			return name_;
+		}
 
 		void add_setting(Setting* setting)
 		{

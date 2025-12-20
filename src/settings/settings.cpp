@@ -26,9 +26,9 @@ namespace settings
 
 	void register_setting(Category* category, Setting* setting)
 	{
-		if (setting->get_name().empty() || setting->get_description().empty())
+		if (setting->get_name().empty())
 		{
-			throw std::exception("Setting name or description can not be empty.");
+			throw std::exception("Setting name can not be empty.");
 		}
 
 #ifdef CT5_DEBUG

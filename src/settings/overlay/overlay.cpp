@@ -209,6 +209,13 @@ namespace overlay
 					for (const auto& setting : category->get_settings())
 					{
 						setting->render();
+
+						// do the description after rendering, but only if we have one
+						const auto& description = setting->get_description();
+						if (!description.empty() && ImGui::IsItemHovered())
+						{
+							ImGui::SetTooltip(description.c_str());
+						}
 					}
 
 					ImGui::EndTabItem();

@@ -4,14 +4,14 @@
 
 namespace dvars
 {
-	game::dvar_s* cg_drawPluginWatermark;
+	game::dvar_s* pl_drawWatermark;
 
 	class component final : public component_interface
 	{
 	public:
 		void on_startup() override
 		{
-			cg_drawPluginWatermark = game::RegisterDvarBool("cg_drawPluginWatermark", true, game::DVAR_ARCHIVE, "");
+			pl_drawWatermark = game::RegisterDvarBool("pl_drawWatermark", true, game::DVAR_ARCHIVE, "");
 		}
 
 		component_priority priority() const override

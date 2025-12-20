@@ -5,7 +5,7 @@
 
 #include "settings/overlay/overlay.hpp"
 #include "settings/settings.hpp"
-#include "settings/types/bool.hpp"
+#include "settings/types/toggle.hpp"
 
 namespace config
 {
@@ -31,10 +31,10 @@ namespace config
 
 			// toggle for watermark
 			{
-				static settings::Setting* draw_watermark = new settings::BoolSetting(
+				static settings::Setting* draw_watermark = new settings::ToggleSetting(
 					"Draw Watermark",
 					"Toggle for drawing the top right watermark.",
-					dvars::cg_drawPluginWatermark
+					dvars::pl_drawWatermark
 				);
 				settings::register_setting(general_category, draw_watermark);
 			}

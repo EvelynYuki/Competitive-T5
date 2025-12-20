@@ -10,7 +10,7 @@ namespace watermark
 		// in theory, right below the pluto watermark
 		void draw_watermark()
 		{
-			if (!game::get_dvar_bool("cg_drawPluginWatermark"))
+			if (!game::get_dvar_bool("pl_drawWatermark"))
 			{
 				return;
 			}

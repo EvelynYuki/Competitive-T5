@@ -6,10 +6,10 @@
 
 namespace settings
 {
-	class BoolSetting final : public Setting
+	class ToggleSetting final : public Setting
 	{
 	public:
-		BoolSetting(const std::string& name, const std::string& description, game::dvar_s* dvar)
+		ToggleSetting(const std::string& name, const std::string& description, game::dvar_s* dvar)
 			: Setting(name, description, dvar) {}
 
 		bool get() const

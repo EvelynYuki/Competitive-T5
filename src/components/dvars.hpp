@@ -2,5 +2,5 @@
 
 namespace dvars
 {
-	extern game::dvar_s* cg_drawPluginWatermark;
+	extern game::dvar_s* pl_drawWatermark;
 }

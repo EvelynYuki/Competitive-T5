@@ -10,6 +10,7 @@
 #include "settings/types/combo.hpp"
 #include "settings/types/slider.hpp"
 #include "settings/types/button.hpp"
+#include "settings/types/label.hpp"
 
 namespace config
 {
@@ -94,6 +95,12 @@ namespace config
 					plugin::pluto()->logging()->info(msg);
 				});
 				settings::register_setting(debug_category, button);
+			}
+
+			// label
+			{
+				static auto* label = new settings::Label("Label");
+				settings::register_setting(debug_category, label);
 			}
 		}
 #endif

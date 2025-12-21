@@ -2,6 +2,7 @@
 
 #include "handler.hpp"
 #include "overlay.hpp"
+#include "font.hpp"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
@@ -353,7 +354,7 @@ namespace overlay::handler
 			colors[ImGuiCol_TextDisabled] = semi_white;
 
 			// checkbox checks
-			colors[ImGuiCol_CheckMark] = semi_white;
+			colors[ImGuiCol_CheckMark] = white;
 			colors[ImGuiCol_SliderGrab] = mid_white;
 			colors[ImGuiCol_SliderGrabActive] = semi_white;
 
@@ -379,11 +380,18 @@ namespace overlay::handler
 			io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 			io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
 
+			// change the font
+			io.Fonts->Clear();
+			io.Fonts->AddFontFromMemoryCompressedBase85TTF(
+				roboto_medium_compressed_data_base85,
+				20.0f
+			);
+
 			ImGui_ImplWin32_Init(game_window);
 			ImGui_ImplDX9_Init(pDevice);
 			ImGui_ImplDX9_CreateDeviceObjects();
 
-			// change style here, so that its just once
+			// change default colors
 			set_style();
 
 			o_WndProc = reinterpret_cast<WNDPROC>(SetWindowLongPtr(game_window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(WndProc)));
@@ -395,7 +403,6 @@ namespace overlay::handler
 		initialized = false;
 		return FALSE;
 	}
-
 
 	void init()
 	{

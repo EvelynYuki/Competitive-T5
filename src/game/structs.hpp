@@ -2,8 +2,6 @@
 
 namespace game
 {
-
-#pragma region structs
 	enum ConsoleChannel : __int32
 	{
 		CON_CHANNEL_DONT_FILTER = 0x0,
@@ -497,6 +495,4 @@ namespace game
 		unsigned __int16* saveIdMap;
 		unsigned __int16* saveIdMapRev;
 	};
-
-#pragma endregion
 }

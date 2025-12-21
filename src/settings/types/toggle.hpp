@@ -14,10 +14,10 @@ namespace settings
 		{
 		}
 
-		bool get() const;
-
-		void set(bool value);
-
 		void render() override;
+
+	private:
+		bool get() const;
+		void set(bool value);
 	};
 }

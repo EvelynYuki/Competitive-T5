@@ -20,6 +20,8 @@ namespace settings
 		}
 
 		const char* get() const;
+
+	private:
 		void set(const char* value);
 		void render() override;
 

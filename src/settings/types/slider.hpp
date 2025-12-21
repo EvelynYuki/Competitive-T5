@@ -21,9 +21,11 @@ namespace settings
 			step_fast_ = step_fast;
 		}
 
+		void render() override;
+
+	private:
 		float get() const;
 		void set(float value);
-		void render() override;
 
 	private:
 		float step_;

@@ -6,10 +6,10 @@
 
 namespace settings
 {
-	class Combo final : public Setting
+	class Choice final : public Setting
 	{
 	public:
-		Combo(
+		Choice(
 			const std::string name,
 			const std::string description,
 			const std::vector<const char*> allowed_values,

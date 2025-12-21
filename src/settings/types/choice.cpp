@@ -1,6 +1,6 @@
 #include <std_include.hpp>
 
-#include "combo.hpp"
+#include "choice.hpp"
 
 namespace settings
 {
@@ -20,31 +20,33 @@ namespace settings
 		}
 	}
 
-	const char* Combo::get() const
+	const char* Choice::get() const
 	{
 		return game::Dvar_GetString(this->get_dvar()->name);
 	}
 
-	void Combo::set(const char* value)
+	void Choice::set(const char* value)
 	{
 		const auto* dvar = this->get_dvar();
 		game::Dvar_SetString(dvar, value);
 	}
 
-	void Combo::render()
+	void Choice::render()
 	{
-		// force default width
+		// choices will need a label
 		const auto& name = this->get_name();
 		ImGui::Text("%s", name.c_str());
+
+		// force default width
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		// get the current value index
 		const char* current = this->get();
 		index_ = get_current_index(current, allowed_values_);
-		const std::string combo_id = "##" + name + "_combo";
+		const std::string id = "##" + name + "_combo";
 
 		// combo box
-		if (ImGui::Combo(combo_id.c_str(), &index_, allowed_values_.data(), allowed_values_.size()))
+		if (ImGui::Combo(id.c_str(), &index_, allowed_values_.data(), allowed_values_.size()))
 		{
 			this->set(allowed_values_[index_]);
 		}

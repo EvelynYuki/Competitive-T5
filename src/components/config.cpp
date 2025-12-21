@@ -7,7 +7,7 @@
 #include "settings/settings.hpp"
 
 #include "settings/types/toggle.hpp"
-#include "settings/types/combo.hpp"
+#include "settings/types/choice.hpp"
 #include "settings/types/slider.hpp"
 #include "settings/types/button.hpp"
 #include "settings/types/label.hpp"
@@ -56,20 +56,20 @@ namespace config
 			// toggle
 			{
 				static auto* pl_toggleTest = game::RegisterDvarBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
-				static auto* toggle = new settings::Toggle("Toggle Setting", "", pl_toggleTest);
+				static auto* toggle = new settings::Toggle("Toggle", "", pl_toggleTest);
 				settings::register_setting(debug_category, toggle);
 			}
 
-			// combo
+			// choice
 			{
-				static auto* pl_comboTest = game::RegisterDvarString("pl_comboTest", "Option 1", game::DVAR_NOFLAG, "");
-				static auto* combo = new settings::Combo(
-					"Combo Setting",
+				static auto* pl_choiceTest = game::RegisterDvarString("pl_choiceTest", "Option 1", game::DVAR_NOFLAG, "");
+				static auto* choice = new settings::Choice(
+					"Choice",
 					"",
 					{ "Option 1", "Option 2", "Option 3" },
-					pl_comboTest
+					pl_choiceTest
 				);
-				settings::register_setting(debug_category, combo);
+				settings::register_setting(debug_category, choice);
 			}
 
 			// slider
@@ -82,7 +82,7 @@ namespace config
 					game::DVAR_NOFLAG,
 					""
 				);
-				static auto* slider = new settings::Slider("Slider Setting", "", pl_sliderTest);
+				static auto* slider = new settings::Slider("Slider", "", pl_sliderTest);
 				settings::register_setting(debug_category, slider);
 			}
 

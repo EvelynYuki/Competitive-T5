@@ -9,6 +9,7 @@
 #include "settings/types/toggle.hpp"
 #include "settings/types/combo.hpp"
 #include "settings/types/slider.hpp"
+#include "settings/types/button.hpp"
 
 namespace config
 {
@@ -82,6 +83,17 @@ namespace config
 				);
 				static auto* slider = new settings::Slider("Slider Setting", "", pl_sliderTest);
 				settings::register_setting(debug_category, slider);
+			}
+
+			// button
+			{
+				static int count = 0;
+				static auto* button = new settings::Button("Button", "", []() -> void
+				{
+					const auto msg = std::format("count: {}", count++);
+					plugin::pluto()->logging()->info(msg);
+				});
+				settings::register_setting(debug_category, button);
 			}
 		}
 #endif

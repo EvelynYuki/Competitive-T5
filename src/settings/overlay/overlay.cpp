@@ -133,7 +133,8 @@ namespace overlay
 					for (const auto& setting : category->get_settings())
 					{
 						// if the dvar is null, skip over it
-						if (!setting->get_dvar())
+						// but only if the setting has a dvar attached to it
+						if (setting->has_dvar() && !setting->get_dvar())
 						{
 							continue;
 						}

@@ -1,20 +1,20 @@
 #pragma once
 
-#define COMPONENT_WIDTH 200.0f
-
 namespace settings
 {
+	constexpr auto COMPONENT_WIDTH = 200.0f;
+
 	class Setting
 	{
 	public:
 		virtual ~Setting() = default;
 
-		const std::string get_name() const
+		std::string get_name() const
 		{
 			return name_;
 		}
 
-		const std::string get_description() const
+		std::string get_description() const
 		{
 			return description_;
 		}
@@ -24,13 +24,21 @@ namespace settings
 			return dvar_;
 		}
 
+		bool has_dvar() const
+		{
+			return has_dvar_;
+		}
+
 		virtual void render() {}
 
 	protected:
 		Setting(const std::string name, const std::string description, game::dvar_s* dvar)
-			: name_(std::move(name)), description_(std::move(description)), dvar_(dvar)
+			: name_(name), description_(description), dvar_(dvar)
 		{
 		}
+
+	protected:
+		bool has_dvar_ = true;
 
 	private:
 		std::string name_;
@@ -41,27 +49,27 @@ namespace settings
 	class Category
 	{
 	public:
-		Category(std::string name)
-			: name_(std::move(name))
+		Category(const std::string name)
+			: name_(name)
 		{
 		}
 
 		virtual ~Category() = default;
 
 	public:
-		const std::string& get_name() const
+		std::string get_name() const
 		{
 			return name_;
-		}
-
-		void add_setting(Setting* setting)
-		{
-			this->settings_.emplace_back(setting);
 		}
 
 		std::vector<Setting*> get_settings()
 		{
 			return this->settings_;
+		}
+
+		void add_setting(Setting* setting)
+		{
+			this->settings_.emplace_back(setting);
 		}
 
 	private:

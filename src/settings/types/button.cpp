@@ -1,0 +1,16 @@
+#include <std_include.hpp>
+
+#include "button.hpp"
+
+namespace settings
+{
+	void Button::render()
+	{
+		const auto& name = this->get_name();
+
+		if (ImGui::Button(name.c_str(), ImVec2(this->width_, this->height_)))
+		{
+			this->on_click_();
+		}
+	}
+}

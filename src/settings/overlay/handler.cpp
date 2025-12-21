@@ -36,6 +36,7 @@ namespace overlay::handler
 
 				switch (uMsg)
 				{
+				case WM_MOUSEMOVE:
 				case WM_MOUSEWHEEL:
 				case WM_LBUTTONDOWN:
 				case WM_LBUTTONUP:

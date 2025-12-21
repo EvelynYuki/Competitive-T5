@@ -9,85 +9,12 @@
 namespace overlay
 {
 	bool show_overlay = false;
+	bool last_show_state = false;
 	bool set_overlay_pos = false;
 	bool key_pressed = false;
-	bool last_show_state = false;
 
 	namespace
 	{
-		void set_style()
-		{
-			ImGuiStyle& style = ImGui::GetStyle();
-			ImVec4* colors = style.Colors;
-
-			// dark gray shades
-			constexpr float alpha = 0.80f;
-			constexpr auto bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
-			constexpr auto bg_medium = ImVec4(0.15f, 0.15f, 0.15f, alpha);
-			constexpr auto bg_light = ImVec4(0.25f, 0.25f, 0.25f, alpha);
-			constexpr auto accent = ImVec4(0.30f, 0.30f, 0.30f, alpha);
-			constexpr auto white = ImVec4(1.00f, 1.00f, 1.00f, alpha);
-			constexpr auto mid_white = ImVec4(0.55f, 0.55f, 0.55f, alpha);
-			constexpr auto semi_white = ImVec4(0.85f, 0.85f, 0.85f, alpha);
-			constexpr auto bg_darker = ImVec4(0.05f, 0.05f, 0.05f, alpha);
-
-			// windows
-			colors[ImGuiCol_WindowBg] = bg_dark;
-			colors[ImGuiCol_ChildBg] = bg_dark;
-			colors[ImGuiCol_PopupBg] = bg_medium;
-			colors[ImGuiCol_Border] = bg_light;
-
-			// title bars
-			colors[ImGuiCol_TitleBg] = bg_dark;
-			colors[ImGuiCol_TitleBgActive] = bg_medium;
-			colors[ImGuiCol_TitleBgCollapsed] = bg_dark;
-
-			// tabs
-			colors[ImGuiCol_Tab] = bg_medium;
-			colors[ImGuiCol_TabHovered] = bg_light;
-			colors[ImGuiCol_TabActive] = accent;
-			colors[ImGuiCol_TabUnfocused] = bg_medium;
-			colors[ImGuiCol_TabUnfocusedActive] = accent;
-
-			// buttons
-			colors[ImGuiCol_Button] = bg_medium;
-			colors[ImGuiCol_ButtonHovered] = bg_light;
-			colors[ImGuiCol_ButtonActive] = accent;
-
-			// frames (e.g. checkbox backgrounds, sliders)
-			colors[ImGuiCol_FrameBg] = bg_medium;
-			colors[ImGuiCol_FrameBgHovered] = bg_light;
-			colors[ImGuiCol_FrameBgActive] = accent;
-
-			// collapsing sections
-			colors[ImGuiCol_Header] = bg_medium;
-			colors[ImGuiCol_HeaderHovered] = bg_light;
-			colors[ImGuiCol_HeaderActive] = accent;
-
-			// scrollbar
-			colors[ImGuiCol_ScrollbarBg] = bg_dark;
-			colors[ImGuiCol_ScrollbarGrab] = bg_medium;
-			colors[ImGuiCol_ScrollbarGrabHovered] = bg_light;
-			colors[ImGuiCol_ScrollbarGrabActive] = accent;
-
-			// text
-			colors[ImGuiCol_Text] = white;
-			colors[ImGuiCol_TextDisabled] = semi_white;
-
-			// checkbox checks
-			colors[ImGuiCol_CheckMark] = semi_white;
-			colors[ImGuiCol_SliderGrab] = mid_white;
-			colors[ImGuiCol_SliderGrabActive] = semi_white;
-
-			// round the window
-			constexpr float rounding = 3;
-			style.WindowRounding = rounding;
-			style.FrameRounding = rounding;
-			style.GrabRounding = rounding;
-			style.TabRounding = rounding;
-			style.ScrollbarRounding = rounding;
-		}
-
 		void toggle_overlay()
 		{
 			// toggle overlay rendering
@@ -186,9 +113,6 @@ namespace overlay
 			set_overlay_pos = true;
 		}
 
-		// set custom colors
-		set_style();
-
 		// title bar
 		constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
 		ImGui::Begin("Competitive T5 Overlay", &show_overlay, window_flags);
@@ -214,7 +138,6 @@ namespace overlay
 							continue;
 						}
 
-						ImGui::Spacing();
 						setting->render();
 
 						// do the description after rendering, but only if we have one

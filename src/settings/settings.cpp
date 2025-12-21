@@ -50,18 +50,25 @@ namespace settings
 
 	game::Font_s* get_font_from_dvar(const game::dvar_s* dvar_)
 	{
-		const int font = dvar_->current.integer;
+		const auto* value = dvar_->current.string;
 
-		switch (font)
+		static std::map<const char*, game::Font_s*> font_names = {
+			{ "Debug (Large)", game::bigDevFont },
+			{ "Debug (Small)", game::smallDevFont },
+			{ "Extra Large", game::extraBigFont },
+			{ "Large", game::bigFont },
+			{ "Bold", game::boldFont },
+			{ "Default", game::normalFont },
+			{ "Small", game::smallFont }
+		};
+
+		// only return the font if it has it
+		if (font_names.contains(value))
 		{
-		case  0:	return game::bigDevFont;
-		case  1:	return game::smallDevFont;
-		case  2:	return game::extraBigFont;
-		case  3:	return game::bigFont;
-		case  4:	return game::boldFont;
-		case  5:	return game::normalFont;
-		case  6:	return game::smallFont;
-		default:	return game::normalFont;
+			return font_names.at(value);
 		}
+
+		// default to normal
+		return game::normalFont;
 	}
 }

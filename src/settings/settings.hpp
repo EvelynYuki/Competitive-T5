@@ -27,11 +27,10 @@ namespace settings
 		virtual void render() {}
 
 	protected:
-		Setting(
-			const std::string name,
-			const std::string description,
-			game::dvar_s* dvar
-		) : name_(std::move(name)), description_(std::move(description)), dvar_(dvar) {}
+		Setting(const std::string name, const std::string description, game::dvar_s* dvar)
+			: name_(std::move(name)), description_(std::move(description)), dvar_(dvar)
+		{
+		}
 
 	private:
 		std::string name_;
@@ -42,7 +41,11 @@ namespace settings
 	class Category
 	{
 	public:
-		Category(std::string name) : name_(std::move(name)) {}
+		Category(std::string name)
+			: name_(std::move(name))
+		{
+		}
+
 		virtual ~Category() = default;
 
 	public:

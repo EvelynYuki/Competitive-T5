@@ -10,7 +10,7 @@
 #include "settings/types/choice.hpp"
 #include "settings/types/slider.hpp"
 #include "settings/types/button.hpp"
-#include "settings/types/label.hpp"
+#include "settings/types/separator.hpp"
 
 namespace config
 {
@@ -97,10 +97,10 @@ namespace config
 				settings::register_setting(debug_category, button);
 			}
 
-			// label
+			// separator
 			{
-				static auto* label = new settings::Label("Label");
-				settings::register_setting(debug_category, label);
+				static auto* separator = new settings::Separator("Separator");
+				settings::register_setting(debug_category, separator);
 			}
 		}
 #endif

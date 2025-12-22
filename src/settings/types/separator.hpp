@@ -6,10 +6,10 @@
 
 namespace settings
 {
-	class Label final : public Setting
+	class Separator final : public Setting
 	{
 	public:
-		Label(const std::string name)
+		Separator(const std::string name)
 			: Setting(name, "", nullptr)
 		{
 			this->has_dvar_ = false;

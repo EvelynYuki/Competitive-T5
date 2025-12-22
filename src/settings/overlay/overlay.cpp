@@ -186,9 +186,4 @@ namespace overlay
 		// in-game console command
 		Cmd_AddCommand(ct5, toggle_overlay);
 	}
-
-	void shutdown()
-	{
-		// call config save
-	}
 }

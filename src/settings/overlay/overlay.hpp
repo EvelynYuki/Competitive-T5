@@ -6,5 +6,4 @@ namespace overlay
 
 	void draw_overlay();
 	void init();
-	void shutdown();
 }

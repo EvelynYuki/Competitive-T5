@@ -115,7 +115,7 @@ namespace overlay
 
 		// title bar
 		constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
-		ImGui::Begin("Competitive T5 Overlay", &show_overlay, window_flags);
+		ImGui::Begin("Competitive T5", &show_overlay, window_flags);
 
 		if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
 		{

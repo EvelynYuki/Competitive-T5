@@ -91,7 +91,7 @@ namespace config
 				static int count = 0;
 				static auto* button = new settings::Button("Button", "", []() -> void
 				{
-					const auto msg = std::format("count: {}", count++);
+					const auto msg = std::format("count: {}", ++count);
 					plugin::pluto()->logging()->info(msg);
 				});
 				settings::register_setting(debug_category, button);

@@ -21,7 +21,7 @@ namespace watermark
 				return;
 			}
 
-			static auto* text = "Competitive-T5 " GIT_REVISION_STR;
+			static auto* text = "Competitive T5 " GIT_REVISION_STR;
 			static auto scale = 0.75f;
 
 			const auto screen_width = static_cast<float>(*game::WindowWidth);

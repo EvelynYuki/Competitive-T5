@@ -114,10 +114,7 @@ namespace game
 	WEAK symbol<const char* __cdecl(unsigned int index, scriptInstance_t inst)> Scr_GetString{ 0x567CB0 };
 
 	// SL
-	WEAK symbol<const char* __cdecl(
-		int stringValue,
-		scriptInstance_t scriptInstance
-	)> SL_ConvertToString{ 0x687530 };
+	WEAK symbol<const char* __cdecl(int stringValue, scriptInstance_t scriptInstance)> SL_ConvertToString{ 0x687530 };
 
 	WEAK symbol<unsigned int __cdecl(const char* str, unsigned int user, scriptInstance_t inst)> SL_GetString_{ 0x463130 };
 	WEAK symbol<unsigned int __cdecl(const char* str, scriptInstance_t inst)> SL_FindString{ 0x42F420 };
@@ -157,12 +154,14 @@ namespace game
 	WEAK symbol<int __cdecl(const char*)> Dvar_GetInt{ 0x636670 };
 	WEAK symbol<bool __cdecl(const char*)> Dvar_GetBool{ 0x68B030 };
 	WEAK symbol<float __cdecl(const char*)> Dvar_GetFloat{ 0x561EB0 };
+	WEAK symbol<void __cdecl(const dvar_s*, float*)> Dvar_GetUnpackedColor{ 0x407310 };
 
 	WEAK symbol<void __cdecl(const dvar_s*, const char*)> Dvar_SetString{ 0x44A2A0 };
 	WEAK symbol<void __cdecl(const dvar_s*, int)> Dvar_SetInt{ 0x45A170 };
 	WEAK symbol<void __cdecl(const dvar_s*, bool)> Dvar_SetBool{ 0x4B0C10 };
 	WEAK symbol<void __cdecl(const dvar_s*, float)> Dvar_SetFloat{ 0x4FBD90 };
 	WEAK symbol<void __cdecl(const dvar_s*, float, float)> Dvar_SetVec2{ 0x4B0F20 };
+	WEAK symbol<void __cdecl(const dvar_s*, float, float, float, float)> Dvar_SetColor{ 0x5E27C0 };
 
 	WEAK symbol<void __cdecl(const char*, const char*)> Dvar_SetStringByName{ 0x666F30 };
 	WEAK symbol<void __cdecl(const char*, int)> Dvar_SetIntByName{ 0x500100 };
@@ -190,10 +189,20 @@ namespace game
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,
+		float r,
+		float g,
+		float b,
+		float a,
+		unsigned __int16 flags,
+		const char* description
+	)> Dvar_RegisterColor{ 0x619AA0 };
+
+	WEAK symbol<dvar_s* __cdecl(
+		const char* dvarName,
 		const char* value,
 		unsigned __int16 flags,
 		const char* description
-	)> RegisterDvarString{ 0x59B3B0 };
+	)> Dvar_RegisterString{ 0x59B3B0 };
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,
@@ -202,7 +211,7 @@ namespace game
 		int max,
 		unsigned __int16 flags,
 		const char* description
-	)> RegisterDvarInt{ 0x651910 };
+	)> Dvar_RegisterInt{ 0x651910 };
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,
@@ -211,14 +220,14 @@ namespace game
 		float max,
 		unsigned __int16 flags,
 		const char* description
-	)> RegisterDvarFloat{ 0x679020 };
+	)> Dvar_RegisterFloat{ 0x679020 };
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,
 		bool value,
 		unsigned __int16 flags,
 		const char* description
-	)> RegisterDvarBool{ 0x45BB20 };
+	)> Dvar_RegisterBool{ 0x45BB20 };
 
 	WEAK symbol<dvar_s* __cdecl(
 		const char* dvarName,
@@ -226,7 +235,7 @@ namespace game
 		int defaultIndex,
 		unsigned int flags,
 		const char* description
-	)> RegisterDvarEnum{ 0x51BD00 };
+	)> Dvar_RegisterEnum{ 0x51BD00 };
 
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
 	WEAK symbol<void __cdecl(const dvar_s* dvar_, unsigned int flags)> Dvar_AddFlags{ 0x43D730 };

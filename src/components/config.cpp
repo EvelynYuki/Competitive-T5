@@ -9,6 +9,7 @@
 #include "settings/types/toggle.hpp"
 #include "settings/types/choice.hpp"
 #include "settings/types/slider.hpp"
+#include "settings/types/color.hpp"
 #include "settings/types/button.hpp"
 #include "settings/types/separator.hpp"
 
@@ -55,14 +56,14 @@ namespace config
 
 			// toggle
 			{
-				static auto* pl_toggleTest = game::RegisterDvarBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
+				static auto* pl_toggleTest = game::Dvar_RegisterBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
 				static auto* toggle = new settings::Toggle("Toggle", "", pl_toggleTest);
 				settings::register_setting(debug_category, toggle);
 			}
 
 			// choice
 			{
-				static auto* pl_choiceTest = game::RegisterDvarString("pl_choiceTest", "Option 1", game::DVAR_NOFLAG, "");
+				static auto* pl_choiceTest = game::Dvar_RegisterString("pl_choiceTest", "Option 1", game::DVAR_NOFLAG, "");
 				static auto* choice = new settings::Choice(
 					"Choice",
 					"",
@@ -74,7 +75,7 @@ namespace config
 
 			// slider
 			{
-				static auto* pl_sliderTest = game::RegisterDvarFloat(
+				static auto* pl_sliderTest = game::Dvar_RegisterFloat(
 					"pl_sliderTest",
 					0.5f,
 					0.0f,
@@ -86,6 +87,28 @@ namespace config
 				settings::register_setting(debug_category, slider);
 			}
 
+			// color
+			{
+				static auto* pl_colorTest = game::Dvar_RegisterColor(
+					"pl_colorTest",
+					1.0f,
+					1.0f,
+					1.0f,
+					1.0f,
+					game::DVAR_NOFLAG,
+					""
+				);
+
+				static auto* color = new settings::Color("Color", "", pl_colorTest);
+				settings::register_setting(debug_category, color);
+			}
+
+			// separator
+			{
+				static auto* separator = new settings::Separator("Separator");
+				settings::register_setting(debug_category, separator);
+			}
+
 			// button
 			{
 				static int count = 0;
@@ -95,12 +118,6 @@ namespace config
 					plugin::pluto()->logging()->info(msg);
 				});
 				settings::register_setting(debug_category, button);
-			}
-
-			// separator
-			{
-				static auto* separator = new settings::Separator("Separator");
-				settings::register_setting(debug_category, separator);
 			}
 		}
 #endif

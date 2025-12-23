@@ -11,7 +11,7 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			pl_drawWatermark = game::RegisterDvarBool("pl_drawWatermark", true, game::DVAR_ARCHIVE, "");
+			pl_drawWatermark = game::Dvar_RegisterBool("pl_drawWatermark", true, game::DVAR_ARCHIVE, "");
 		}
 
 		component_priority priority() const override

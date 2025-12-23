@@ -30,14 +30,15 @@ namespace settings
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		// slider input
-		const std::string slider_id = "##" + name + "_slider";
+		const auto slider_id = "##" + name + "_slider";
 		bool changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
 		ImGui::PopItemWidth();
 
 		// manual input to the right of the slider
 		ImGui::SameLine();
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
-		const std::string input_id = "##" + name + "_input";
+
+		const auto input_id = "##" + name + "_input";
 		changed |= ImGui::InputFloat(input_id.c_str(), &value, this->step_, this->step_fast_, "%.1f");
 		ImGui::PopItemWidth();
 

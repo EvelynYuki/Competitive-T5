@@ -75,17 +75,17 @@ namespace game::rendering
 		return buffer;
 	}
 
-	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow)
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, float rotation)
 	{
 		const auto max_chars = std::strlen(text);
 
 		if (shadow)
 		{
 			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
-			R_AddCmdDrawText(text, max_chars, font, x + 1, y + 1, scale, scale, 0.0f, shadow_color, 0);
+			R_AddCmdDrawText(text, max_chars, font, x + 1, y + 1, scale, scale, rotation, shadow_color, 0);
 		}
 
-		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, 0.0f, color, 0);
+		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, 0);
 	}
 
 	rgba_sector get_rainbow_color(float alpha)

@@ -43,7 +43,7 @@ namespace settings
 		// get the current value index
 		const char* current = this->get();
 		index_ = get_current_index(current, allowed_values_);
-		const auto id = "##" + name + "_combo";
+		const auto id = "##_" + name + "_combo";
 
 		// combo box
 		if (ImGui::Combo(id.c_str(), &index_, allowed_values_.data(), allowed_values_.size()))

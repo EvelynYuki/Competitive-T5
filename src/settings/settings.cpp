@@ -24,7 +24,7 @@ namespace settings
 		categories_.emplace_back(category);
 	}
 
-	void register_setting(Category* category, Setting* setting)
+	void register_setting(Setting* setting, Category* category)
 	{
 		if (setting->get_name().empty())
 		{

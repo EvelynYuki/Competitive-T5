@@ -4,14 +4,6 @@
 #include "dvars.hpp"
 
 #include "settings/overlay/overlay.hpp"
-#include "settings/settings.hpp"
-
-#include "settings/types/toggle.hpp"
-#include "settings/types/choice.hpp"
-#include "settings/types/slider.hpp"
-#include "settings/types/color.hpp"
-#include "settings/types/button.hpp"
-#include "settings/types/separator.hpp"
 
 namespace config
 {

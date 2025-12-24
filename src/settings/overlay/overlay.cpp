@@ -2,7 +2,6 @@
 
 #include "handler.hpp"
 #include "overlay.hpp"
-#include "settings/settings.hpp"
 
 #include <utils/string.hpp>
 

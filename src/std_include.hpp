@@ -59,11 +59,12 @@ using namespace std::chrono_literals;
 #include <game/structs.hpp>
 #include <game/game.hpp>
 #include <loader/component_loader.hpp>
+#include <settings/settings.hpp>
 #include <version.hpp>
 #include <plugin.hpp>
 
 #define SHOW_INFO(msg) \
-	MessageBoxA(nullptr, msg, "Competitive-T5", MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
+	MessageBoxA(nullptr, msg, "Competitive T5", MB_ICONINFORMATION | MB_SETFOREGROUND | MB_TOPMOST);
 
 #define SHOW_ERROR(msg) \
-	MessageBoxA(nullptr, msg, "Competitive-T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+	MessageBoxA(nullptr, msg, "Competitive T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);

@@ -83,3 +83,10 @@ namespace settings
 
 	std::vector<Category*> get_categories();
 }
+
+#include "settings/types/toggle.hpp"
+#include "settings/types/choice.hpp"
+#include "settings/types/slider.hpp"
+#include "settings/types/color.hpp"
+#include "settings/types/separator.hpp"
+#include "settings/types/button.hpp"

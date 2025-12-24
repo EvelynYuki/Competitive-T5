@@ -1,9 +1,5 @@
 #pragma once
 
-#include <std_include.hpp>
-
-#include "settings/settings.hpp"
-
 namespace settings
 {
 	class Toggle final : public Setting

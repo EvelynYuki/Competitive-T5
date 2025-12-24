@@ -61,6 +61,9 @@ namespace dvars
 
 			// fix fov from resetting on map restarts
 			dvar_set_variant_hook.create(0x861DE0, dvar_set_variant_stub);
+
+			// setup syncing logic
+			dvar_sync::init();
 		}
 
 		component_priority priority() const override

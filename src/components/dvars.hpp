@@ -17,3 +17,5 @@ namespace dvars
 	extern game::dvar_s* pl_muteZombies;
 	extern game::dvar_s* pl_muteExcavatorAlarms;
 }
+
+#include "dvar_sync.hpp"

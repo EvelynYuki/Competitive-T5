@@ -77,6 +77,18 @@ namespace config
 				settings::register_setting(draw_watermark, general);
 			}
 
+			// always first character
+			{
+				static auto* always_first_character = new settings::Toggle(
+					"Always First Character",
+					"When you start a map, you will be given a random character."
+					"\n\nWhen enabled, this option will give you the first character on each map:"
+					"\nJFK (Five), Sarah Gellar (COTD), Dempsey (Other Maps)",
+					dvars::pl_alwaysFirstCharacter
+				);
+				settings::register_setting(always_first_character, general);
+			}
+
 			// pause blur toggle
 			{
 				static auto* pause_blur = new settings::Toggle(

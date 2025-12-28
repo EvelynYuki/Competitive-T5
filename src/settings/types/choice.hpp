@@ -9,10 +9,12 @@ namespace settings
 			const std::string name,
 			const std::string description,
 			const std::vector<const char*> allowed_values,
-			game::dvar_s* dvar
+			game::dvar_s* dvar,
+			const float width = COMPONENT_WIDTH
 		) : Setting(name, description, dvar)
 		{
 			allowed_values_ = allowed_values;
+			width_ = width;
 		}
 
 		const char* get() const;
@@ -24,5 +26,6 @@ namespace settings
 	private:
 		std::vector<const char*> allowed_values_{};
 		int index_ = 0;
+		float width_ = 0.0f;
 	};
 }

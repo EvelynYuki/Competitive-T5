@@ -11,7 +11,6 @@ namespace dvars
 
 	// general
 	game::dvar_s* pl_drawWatermark;
-	game::dvar_s* pl_alwaysFirstCharacter;
 	game::dvar_s* pl_enablePauseBlur;
 
 	// gameplay
@@ -48,7 +47,6 @@ namespace dvars
 		void on_startup() override
 		{
 			pl_drawWatermark = game::Dvar_RegisterBool("pl_drawWatermark", true, game::DVAR_ARCHIVE, "");
-			pl_alwaysFirstCharacter = game::Dvar_RegisterBool("pl_alwaysFirstCharacter", false, game::DVAR_ARCHIVE, "");
 			pl_enablePauseBlur = game::Dvar_RegisterBool("pl_enablePauseBlur", true, game::DVAR_ARCHIVE, "");
 
 			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");

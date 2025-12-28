@@ -134,6 +134,8 @@ namespace game
 		int size
 	)> SND_AliasGetFileName{ 0x5050A0 };
 
+	WEAK symbol<int __cdecl(const char*)> SND_FindAliasID{ 0x653280 };
+
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
 	WEAK symbol<void(const char* cmdName)> Cmd_RemoveCommand{ 0x5F1A90 };

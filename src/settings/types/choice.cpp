@@ -38,7 +38,7 @@ namespace settings
 		ImGui::Text("%s", name.c_str());
 
 		// force default width
-		ImGui::PushItemWidth(COMPONENT_WIDTH);
+		ImGui::PushItemWidth(this->width_);
 
 		// get the current value index
 		const char* current = this->get();

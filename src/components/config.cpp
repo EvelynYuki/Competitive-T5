@@ -2,6 +2,7 @@
 
 #include "config.hpp"
 #include "dvars.hpp"
+#include "characters.hpp"
 
 #include "settings/overlay/overlay.hpp"
 
@@ -77,17 +78,6 @@ namespace config
 				settings::register_setting(draw_watermark, general);
 			}
 
-			// always first character
-			{
-				static auto* always_first_character = new settings::Toggle(
-					"Always First Character",
-					"When enabled, always give you the first character on each map:"
-					"\nJFK (Five), Sarah Gellar (COTD), Dempsey (Other Maps)",
-					dvars::pl_alwaysFirstCharacter
-				);
-				settings::register_setting(always_first_character, general);
-			}
-
 			// pause blur toggle
 			{
 				static auto* pause_blur = new settings::Toggle(
@@ -97,6 +87,25 @@ namespace config
 					dvars::pl_enablePauseBlur
 				);
 				settings::register_setting(pause_blur, general);
+			}
+
+			// character override
+			{
+				static auto* character_override = new settings::Choice(
+					"Character Override",
+					"Allows you to pick your character."
+					"\n\nNOTE: Requires a map restart to take full effect.",
+					{
+						"None",
+						"Dempsey - JFK - Sarah Gellar",
+						"Nikolai - McNamara - Robert Englund",
+						"Takeo - Nixon - Danny Trejo",
+						"Richtofen - Castro - Michael Rooker"
+					},
+					characters::pl_characterOverride,
+					300.0f // this needs to be wide
+				);
+				settings::register_setting(character_override, general);
 			}
 		}
 

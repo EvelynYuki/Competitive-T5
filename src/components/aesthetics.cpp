@@ -16,13 +16,6 @@ namespace aesthetics
 					return blur ? true : (is_frontend ? false : !game::is_paused());
 				}
 			);
-
-			dvar_sync::register_sync<bool>(
-				game::Dvar_FindVar("zombiefive_norandomchar"), []
-				{
-					return dvars::pl_alwaysFirstCharacter->current.enabled;
-				}
-			);
 		}
 	}
 

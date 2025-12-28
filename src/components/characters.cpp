@@ -1,0 +1,263 @@
+#include <std_include.hpp>
+
+#include "characters.hpp"
+
+#include <utils/hook.hpp>
+
+namespace characters
+{
+	game::dvar_s* pl_characterOverride;
+
+	utils::hook::detour g_modelindex_hook;
+	utils::hook::detour snd_find_alias_id_hook;
+
+	static std::vector<const char*> ultimis_maps = {
+		"zombie_theater",
+		"zombie_pentagon",
+		"zombie_cosmodrome",
+		"zombie_temple",
+		"zombie_moon",
+		"zombie_cod5_prototype",
+		"zombie_cod5_asylum",
+		"zombie_cod5_sumpf",
+		"zombie_cod5_factory"
+	};
+
+	static std::vector<character_data> characters = {
+		{ "Dempsey",   "viewmodel_usa_pow_arms",				"vox_plr_0_",		ultimis_maps },
+		{ "Nikolai",   "viewmodel_rus_prisoner_arms",			"vox_plr_1_",		ultimis_maps },
+		{ "Takeo",     "viewmodel_vtn_nva_standard_arms",		"vox_plr_2_",		ultimis_maps },
+		{ "Richtofen", "viewmodel_usa_hazmat_arms",				"vox_plr_3_",		ultimis_maps },
+
+		// Five
+		{ "JFK",       "viewmodel_usa_pow_arms",				"vox_plr_0_",		{ "zombie_pentagon" } },
+		{ "McNamara",  "viewmodel_usa_pow_arms",				"vox_plr_1_",		{ "zombie_pentagon" } },
+		{ "Nixon",     "viewmodel_usa_pow_arms",				"vox_plr_2_",		{ "zombie_pentagon" } },
+		{ "Castro",    "viewmodel_usa_pow_arms",				"vox_plr_3_",		{ "zombie_pentagon" } },
+
+		// COTD
+		{ "Sarah Gellar",		"viewmodel_zom_gellar_arms",	"vox_plr_0_",		{ "zombie_coast" } },
+		{ "Robert Englund",		"viewmodel_zom_englund_arms",	"vox_plr_1_",		{ "zombie_coast" } },
+		{ "Danny Trejo",		"viewmodel_zom_trejo_arms",		"vox_plr_2_",		{ "zombie_coast" } },
+		{ "Michael Rooker",		"viewmodel_zom_rooker_arms",	"vox_plr_3_",		{ "zombie_coast" } }
+	};
+
+	static std::vector<character_group> character_groups = {
+		// white player
+		{
+			"Dempsey - JFK - Sarah Gellar",
+			{
+				"Dempsey",
+				"JFK",
+				"Sarah Gellar"
+			}
+		},
+
+		// blue player
+		{
+			"Nikolai - McNamara - Robert Englund",
+			{
+				"Nikolai",
+				"McNamara",
+				"Robert Englund"
+			}
+		},
+
+		// yellow player
+		{
+			"Takeo - Nixon - Danny Trejo",
+			{
+				"Takeo",
+				"Nixon",
+				"Danny Trejo"
+			}
+		},
+
+		// green player
+		{
+			"Richtofen - Castro - Michael Rooker",
+			{
+				"Richtofen",
+				"Castro",
+				"Michael Rooker"
+			}
+		}
+	};
+
+	namespace
+	{
+		bool is_character_valid_on_map(const character_data& c, const std::string& map)
+		{
+			// early return
+			if (!c.maps.empty())
+			{
+				return std::find(c.maps.begin(), c.maps.end(), map) != c.maps.end();
+			}
+
+			for (const auto& other : characters)
+			{
+				if (!other.maps.empty())
+				{
+					if (std::find(other.maps.begin(), other.maps.end(), map) != other.maps.end())
+					{
+						return false;
+					}
+				}
+			}
+
+			return true;
+		}
+
+		const character_data* get_character_data()
+		{
+			const char* dvar_value = pl_characterOverride->current.string;
+			const auto map = game::get_dvar_string("mapname");
+
+			// the character group is how we find the data for each one
+			const character_group* group = nullptr;
+			for (auto& cg : character_groups)
+			{
+				if (std::strcmp(cg.option_name, dvar_value) == 0)
+				{
+					group = &cg;
+					break;
+				}
+			}
+
+			// no group found, return nullptr so it defaults to vanilla
+			if (!group)
+			{
+				return nullptr;
+			}
+
+			// locate the specific character based on the option name
+			// they are combined into 3 per option, due to how vanilla works
+			const character_data* character = nullptr;
+			for (const auto& name : group->character_names)
+			{
+				for (const auto& c : characters)
+				{
+					// character name does not match
+					if (std::strcmp(c.name, name) != 0)
+					{
+						continue;
+					}
+
+					// character is not on the current map
+					if (!is_character_valid_on_map(c, map))
+					{
+						continue;
+					}
+
+					character = &c;
+					break;
+				}
+
+				if (character)
+				{
+					break;
+				}
+			}
+
+			// no character found, return nullptr so it defaults to vanilla
+			if (!character)
+			{
+				return nullptr;
+			}
+
+			return character;
+		}
+
+		bool is_character_vox(const char* alias_name)
+		{
+			for (const auto& c : characters)
+			{
+				if (std::strncmp(alias_name, c.voice_prefix, std::strlen(c.voice_prefix)) == 0)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		bool is_character_viewmodel(const char* model_name)
+		{
+			for (const auto& c : characters)
+			{
+				if (std::strcmp(model_name, c.model) == 0)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		const char* get_override_model(const char* model_name)
+		{
+			const auto* c = get_character_data();
+			return c ? c->model : model_name;
+		}
+
+		//
+		// STUBS
+		//
+
+		int g_modelindex_stub(const char* model_name)
+		{
+			// filter out irrelevant model names
+			if (!is_character_viewmodel(model_name))
+			{
+				return g_modelindex_hook.invoke<int>(model_name);
+			}
+
+			// get_override_model will return the original if no override was found
+			const char* overridden = get_override_model(model_name);
+			return g_modelindex_hook.invoke<int>(overridden);
+		}
+
+		int snd_find_alias_id_stub(const char* alias_name)
+		{
+			// filter out irrelevant sound aliases
+			if (!is_character_vox(alias_name))
+			{
+				return snd_find_alias_id_hook.invoke<int>(alias_name);
+			}
+
+			// try to find character data based on the dvar
+			const auto* character = get_character_data();
+			if (!character)
+			{
+				return snd_find_alias_id_hook.invoke<int>(alias_name);
+			}
+
+			// replace the vox prefix with the override one
+			for (const auto& other : characters)
+			{
+				if (strncmp(alias_name, other.voice_prefix, strlen(other.voice_prefix)) == 0)
+				{
+					const std::string new_name = std::string(character->voice_prefix) + (alias_name + strlen(other.voice_prefix));
+					return snd_find_alias_id_hook.invoke<int>(new_name.c_str());
+				}
+			}
+
+			// do not override
+			return snd_find_alias_id_hook.invoke<int>(alias_name);
+		}
+	}
+
+	class component final : public component_interface
+	{
+	public:
+		void on_startup() override
+		{
+			pl_characterOverride = game::Dvar_RegisterString("pl_characterOverride", "None", game::DVAR_ARCHIVE, "");
+
+			g_modelindex_hook.create(game::G_ModelIndex, g_modelindex_stub);
+			snd_find_alias_id_hook.create(game::SND_FindAliasID, snd_find_alias_id_stub);
+		}
+	};
+}
+
+REGISTER_COMPONENT(characters::component)

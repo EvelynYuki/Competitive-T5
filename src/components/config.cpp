@@ -81,8 +81,7 @@ namespace config
 			{
 				static auto* always_first_character = new settings::Toggle(
 					"Always First Character",
-					"When you start a map, you will be given a random character."
-					"\n\nWhen enabled, this option will give you the first character on each map:"
+					"When enabled, always give you the first character on each map:"
 					"\nJFK (Five), Sarah Gellar (COTD), Dempsey (Other Maps)",
 					dvars::pl_alwaysFirstCharacter
 				);
@@ -189,10 +188,12 @@ namespace config
 		{
 			register_settings();
 
+			// debugging options always come last
 #ifdef CT5_DEBUG
 			register_debug_settings();
 #endif
 
+			// be sure to init the overlay after settings
 			overlay::init();
 		}
 	};

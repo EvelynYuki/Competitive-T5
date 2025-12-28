@@ -294,6 +294,9 @@ namespace game
 		meminfo_t* meminfo
 	)> CG_DrawFPS{ 0x6779D0 };
 
+	// model
+	WEAK symbol<int __cdecl(const char*)> G_ModelIndex{ 0x4294B0 };
+
 	// Game Window
 	WEAK symbol<int> WindowWidth{ 0x39660E0 };
 	WEAK symbol<int> WindowHeight{ 0x39660E4 };

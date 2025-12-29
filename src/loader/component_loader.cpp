@@ -83,6 +83,10 @@ namespace component_loader
 			{
 				for (const auto& component : get_components())
 				{
+#ifdef CT5_DEBUG
+					plugin::pluto()->logging()->info("starting component: " + component->get_name());
+#endif
+
 					component->on_startup();
 				}
 			}

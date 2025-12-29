@@ -10,8 +10,6 @@ namespace sound_monitor
 	namespace
 	{
 		static std::unordered_map<std::string, std::vector<callback_t>> sound_listeners;
-		std::mutex listener_mutex;
-
 		utils::hook::detour sd_start_alias_hook;
 
 		void process_sound(const std::string& sound_name)
@@ -23,7 +21,6 @@ namespace sound_monitor
 
 			std::vector<std::function<void()>> callbacks;
 			{
-				std::lock_guard lock(listener_mutex);
 				const auto it = sound_listeners.find(sound_name);
 
 				if (it != sound_listeners.end())
@@ -62,7 +59,6 @@ namespace sound_monitor
 
 	void listen(const std::string& sound_name, callback_t callback)
 	{
-		std::lock_guard lock(listener_mutex);
 		sound_listeners[sound_name].emplace_back(std::move(callback));
 	}
 

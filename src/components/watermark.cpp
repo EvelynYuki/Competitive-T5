@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #include "renderer.hpp"
+
 #include "game/rendering.hpp"
 
 namespace watermark

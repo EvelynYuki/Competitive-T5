@@ -2,5 +2,6 @@
 
 namespace renderer
 {
-	void add(const std::function<void()>& callback);
+	using callback_t = std::function<void()>;
+	void add(callback_t callback);
 }

@@ -12,40 +12,39 @@ namespace sound_monitor
 		static std::unordered_map<std::string, std::vector<callback_t>> sound_listeners;
 		utils::hook::detour sd_start_alias_hook;
 
-		void process_sound(const std::string& sound_name)
+		bool process_sound(const std::string& sound_name, game::SndStartAliasInfo* startAliasInfo)
 		{
-			if (sound_name.empty())
+			const auto it = sound_listeners.find(sound_name);
+			if (it == sound_listeners.end())
 			{
-				return;
+				return true;
 			}
 
-			std::vector<std::function<void()>> callbacks;
+			for (const auto& callback : it->second)
 			{
-				const auto it = sound_listeners.find(sound_name);
-
-				if (it != sound_listeners.end())
+				if (callback(startAliasInfo))
 				{
-					callbacks = it->second;
+					return false;
 				}
 			}
 
-			for (auto& cb : callbacks)
-			{
-				cb();
-			}
+			return true;
 		}
 
-		int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, LONG voice)
+		int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, unsigned int voice)
 		{
-			const char* sound_alias = startAliasInfo->alias->name;
+			const auto* sound_alias = startAliasInfo->alias->name;
 
-			if (sound_alias)
+			if (sound_alias && !process_sound(sound_alias, startAliasInfo))
 			{
-				process_sound(sound_alias);
+#ifdef SOUND_DEBUG
+				game::Com_Printf(1, "Sound cancelled: %s\n", sound_alias);
+#endif
+				return -1;
 			}
 
 #ifdef SOUND_DEBUG
-			const char* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
+			const auto* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
 
 			if (sound_alias && sound_path)
 			{
@@ -67,7 +66,7 @@ namespace sound_monitor
 	public:
 		void on_startup() override
 		{
-			sd_start_alias_hook.create(0x5642B0, sd_start_alias_stub);
+			sd_start_alias_hook.create(game::SD_StartAlias, sd_start_alias_stub);
 		}
 	};
 }

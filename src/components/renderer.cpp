@@ -7,13 +7,13 @@
 namespace renderer
 {
 	utils::hook::detour r_end_frame_hook;
-	static std::vector<callback_t> functions{};
+	static std::vector<callback_t> render_funcs{};
 
 	namespace
 	{
-		void r_end_frame_stub()
+		void snd_end_frame_stub()
 		{
-			for (const auto& func : functions)
+			for (const auto& func : render_funcs)
 			{
 				func();
 			}
@@ -24,15 +24,15 @@ namespace renderer
 
 	void add(callback_t render_func)
 	{
-		functions.emplace_back(render_func);
+		render_funcs.emplace_back(render_func);
 	}
 
 	struct component final : component_interface
 	{
 		void on_startup() override
 		{
-			// SND_EndFrame
-			r_end_frame_hook.create(0x55C2E0, r_end_frame_stub);
+			// SND_EndFrame because pluto drawing needs to be above everything
+			r_end_frame_hook.create(game::SND_EndFrame, snd_end_frame_stub);
 		}
 	};
 }

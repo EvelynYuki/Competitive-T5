@@ -96,7 +96,7 @@ namespace game
 		game::scriptInstance_t inst,
 		unsigned int notifyListOwnerId,
 		unsigned int stringValue,
-		game::VariableValue* value
+		game::VariableValue* top
 	)> VM_Notify{ 0x8A87C0 };
 
 	// Scr
@@ -115,7 +115,6 @@ namespace game
 
 	// SL
 	WEAK symbol<const char* __cdecl(int stringValue, scriptInstance_t scriptInstance)> SL_ConvertToString{ 0x687530 };
-
 	WEAK symbol<unsigned int __cdecl(const char* str, unsigned int user, scriptInstance_t inst)> SL_GetString_{ 0x463130 };
 	WEAK symbol<unsigned int __cdecl(const char* str, scriptInstance_t inst)> SL_FindString{ 0x42F420 };
 	WEAK symbol<void __cdecl(const char* str, scriptInstance_t inst)> FreeString{ 0x4CA560 };
@@ -128,13 +127,10 @@ namespace game
 	WEAK symbol<void __cdecl(int localClientNum, int state)> UI_Pause{ 0x4C2860 };
 
 	// Sounds
-	WEAK symbol<void __cdecl(
-		const snd_alias_t* alias,
-		const char* filename,
-		int size
-	)> SND_AliasGetFileName{ 0x5050A0 };
-
+	WEAK symbol<void __cdecl(const snd_alias_t* alias, const char* filename, int size)> SND_AliasGetFileName{ 0x5050A0 };
 	WEAK symbol<int __cdecl(const char*)> SND_FindAliasID{ 0x653280 };
+	WEAK symbol<int __cdecl(SndStartAliasInfo* startAliasInfo, unsigned int voice)> SD_StartAlias{ 0x5642B0 };
+	WEAK symbol<void __cdecl()> SND_EndFrame{ 0x55C2E0 };
 
 	// Commands
 	WEAK symbol<void __cdecl(const char*, void (*)(void), cmd_function_s*)> Cmd_AddCommandInternal{ 0x661400 };
@@ -241,6 +237,7 @@ namespace game
 
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
 	WEAK symbol<void __cdecl(const dvar_s* dvar_, unsigned int flags)> Dvar_AddFlags{ 0x43D730 };
+	WEAK symbol<void __cdecl(dvar_s* dvar, DvarValue value, DvarSetSource source)> Dvar_SetVariant{ 0x861DE0 };
 
 	// misc game values
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
@@ -257,7 +254,7 @@ namespace game
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_LoadObj{ 0x6D3010 };
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont{ 0x4DD5F0 };
 
-	// Drawing
+	// Rendering
 	WEAK symbol<void __cdecl(
 		const char* text,
 		int maxChars,

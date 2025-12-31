@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#include "game.hpp"
 #include "rendering.hpp"
 
 #define RAINBOW_SPEED 0.15f
@@ -65,19 +64,20 @@ namespace game::rendering
 		{
 			return 0;
 		}
+
 		return font->pixelHeight;
 	}
 
 	const char* label(const char* label, const char* text)
 	{
-		static char buffer[512];
+		char buffer[512];
 		snprintf(buffer, sizeof(buffer), "%s: %s", label, text);
 		return buffer;
 	}
 
 	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, float rotation)
 	{
-		const auto max_chars = std::strlen(text);
+		const int max_chars = std::strlen(text);
 
 		if (shadow)
 		{

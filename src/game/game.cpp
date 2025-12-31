@@ -7,16 +7,6 @@
 
 namespace game
 {
-	bool is_paused()
-	{
-		return game::Dvar_GetInt("cl_paused") == 1;
-	}
-
-	bool is_multiplayer()
-	{
-		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
-	}
-
 	std::string get_dvar_string(const char* name)
 	{
 		const auto* dvar = Dvar_FindVar(name);
@@ -59,5 +49,22 @@ namespace game
 		}
 
 		return dvar->current.value;
+	}
+
+	bool is_paused()
+	{
+		return game::Dvar_GetInt("cl_paused") == 1;
+	}
+
+#ifndef STEAM
+	bool is_coop()
+	{
+		return game::Dvar_GetInt("sp_minplayers") > 1;
+	}
+#endif
+
+	bool is_multiplayer()
+	{
+		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
 	}
 }

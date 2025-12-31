@@ -27,12 +27,12 @@ namespace dvars
 	{
 		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
 		{
-			const char* dvar_name = dvar->name;
-			bool is_fov = utils::string::compare(dvar_name, "cg_fov")
-				|| utils::string::compare(dvar_name, "cg_fovScale");
+			const auto* name = dvar->name;
+			const auto is_fov = std::strcmp(name, "cg_fov") == 0;
+			const auto is_fov_scale = std::strcmp(name, "cg_fovScale") == 0;
 
-			// it has to be external, thats the console dvar source
-			if (is_fov && source != game::DVAR_SOURCE_EXTERNAL)
+			// DVAR_SOURCE_EXTERNAL = console, we want to avoid all other sources
+			if ((is_fov || is_fov_scale) && source != game::DVAR_SOURCE_EXTERNAL)
 			{
 				return;
 			}
@@ -58,7 +58,7 @@ namespace dvars
 			pl_muteExcavatorAlarms = game::Dvar_RegisterBool("pl_muteExcavatorAlarms", false, game::DVAR_ARCHIVE, "");
 
 			// fix fov from resetting on map restarts
-			dvar_set_variant_hook.create(0x861DE0, dvar_set_variant_stub);
+			dvar_set_variant_hook.create(game::Dvar_SetVariant, dvar_set_variant_stub);
 
 			// setup syncing logic
 			dvar_sync::init();

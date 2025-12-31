@@ -88,7 +88,6 @@ namespace characters
 	{
 		bool is_character_valid_on_map(const character_data& c, const std::string& map)
 		{
-			// early return
 			if (!c.maps.empty())
 			{
 				return std::find(c.maps.begin(), c.maps.end(), map) != c.maps.end();
@@ -110,7 +109,7 @@ namespace characters
 
 		const character_data* get_character_data()
 		{
-			const char* dvar_value = pl_characterOverride->current.string;
+			const auto* dvar_value = pl_characterOverride->current.string;
 			const auto map = game::get_dvar_string("mapname");
 
 			// the character group is how we find the data for each one
@@ -213,7 +212,7 @@ namespace characters
 			}
 
 			// get_override_model will return the original if no override was found
-			const char* overridden = get_override_model(model_name);
+			const auto* overridden = get_override_model(model_name);
 			return g_modelindex_hook.invoke<int>(overridden);
 		}
 

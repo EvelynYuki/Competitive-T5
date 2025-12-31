@@ -19,9 +19,9 @@ namespace settings
 	{
 		const auto& name = this->get_name();
 		const auto* dvar = this->get_dvar();
+		auto value = this->get();
 
 		// do not change the min/max values
-		auto value = this->get();
 		const auto min = dvar->limits.value.min;
 		const auto max = dvar->limits.value.max;
 
@@ -31,7 +31,7 @@ namespace settings
 
 		// slider input
 		const auto slider_id = "##_" + name + "_slider";
-		bool changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
+		auto changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
 		ImGui::PopItemWidth();
 
 		// manual input to the right of the slider

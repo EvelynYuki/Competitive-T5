@@ -1,6 +1,6 @@
 #pragma once
 
-#include <loader/component_interface.hpp>
+#include "component_interface.hpp"
 
 namespace component_loader
 {

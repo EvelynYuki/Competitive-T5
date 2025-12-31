@@ -41,14 +41,14 @@ namespace settings
 		ImGui::PushItemWidth(this->width_);
 
 		// get the current value index
-		const char* current = this->get();
-		index_ = get_current_index(current, allowed_values_);
+		const auto* current = this->get();
+		this->index_ = get_current_index(current, this->allowed_values_);
 		const auto id = "##_" + name + "_combo";
 
 		// combo box
-		if (ImGui::Combo(id.c_str(), &index_, allowed_values_.data(), allowed_values_.size()))
+		if (ImGui::Combo(id.c_str(), &this->index_, this->allowed_values_.data(), this->allowed_values_.size()))
 		{
-			this->set(allowed_values_[index_]);
+			this->set(this->allowed_values_[this->index_]);
 		}
 
 		ImGui::PopItemWidth();

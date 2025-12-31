@@ -16,5 +16,6 @@ namespace game
 	float get_dvar_float(const char* name);
 
 	bool is_paused();
+	bool is_coop();
 	bool is_multiplayer();
 }

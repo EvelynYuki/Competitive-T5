@@ -4,6 +4,8 @@
 #include "dvars.hpp"
 #include "characters.hpp"
 
+#include "game_timer.hpp"
+
 #include "settings/overlay/overlay.hpp"
 
 namespace config
@@ -196,6 +198,8 @@ namespace config
 		void on_startup() override
 		{
 			register_settings();
+
+			game_timer::register_settings();
 
 			// debugging options always come last
 #ifdef CT5_DEBUG

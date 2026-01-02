@@ -48,10 +48,8 @@ namespace settings
 		return categories_;
 	}
 
-	game::Font_s* get_font_from_dvar(const game::dvar_s* dvar_)
+	game::Font_s* get_font_from_dvar(const char* value)
 	{
-		const auto* value = dvar_->current.string;
-
 		static std::map<const char*, game::Font_s*> font_names = {
 			{ "Debug (Large)", game::bigDevFont },
 			{ "Debug (Small)", game::smallDevFont },

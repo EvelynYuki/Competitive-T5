@@ -26,11 +26,11 @@ namespace settings
 		const auto max = dvar->limits.value.max;
 
 		// label
-		ImGui::Text("%s", name.c_str());
+		ImGui::Text(name.c_str());
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		// slider input
-		const auto slider_id = "##_" + name + "_slider";
+		const auto slider_id = "##_" + this->get_id() + "_slider";
 		auto changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
 		ImGui::PopItemWidth();
 
@@ -38,7 +38,7 @@ namespace settings
 		ImGui::SameLine();
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
-		const auto input_id = "##_" + name + "_input";
+		const auto input_id = "##_" + this->get_id() + "_input";
 		changed |= ImGui::InputFloat(input_id.c_str(), &value, this->step_, this->step_fast_, "%.1f");
 		ImGui::PopItemWidth();
 

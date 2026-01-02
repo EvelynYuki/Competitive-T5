@@ -1,5 +1,7 @@
 #pragma once
 
+#include <utils/uuid.hpp>
+
 namespace settings
 {
 	constexpr auto COMPONENT_WIDTH = 200.0f;
@@ -12,6 +14,11 @@ namespace settings
 		std::string get_name() const
 		{
 			return name_;
+		}
+
+		std::string get_id() const
+		{
+			return id_;
 		}
 
 		std::string get_description() const
@@ -35,6 +42,7 @@ namespace settings
 		Setting(const std::string name, const std::string description, game::dvar_s* dvar)
 			: name_(name), description_(description), dvar_(dvar)
 		{
+			id_ = utils::uuid::generate();
 		}
 
 	protected:
@@ -43,6 +51,7 @@ namespace settings
 	private:
 		std::string name_;
 		std::string description_;
+		std::string id_;
 		game::dvar_s* dvar_;
 	};
 

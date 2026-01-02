@@ -35,7 +35,7 @@ namespace settings
 	{
 		// choices will need a label
 		const auto& name = this->get_name();
-		ImGui::Text("%s", name.c_str());
+		ImGui::Text(name.c_str());
 
 		// force default width
 		ImGui::PushItemWidth(this->width_);
@@ -43,7 +43,7 @@ namespace settings
 		// get the current value index
 		const auto* current = this->get();
 		this->index_ = get_current_index(current, this->allowed_values_);
-		const auto id = "##_" + name + "_combo";
+		const auto id = "##_" + this->get_id() + "_combo";
 
 		// combo box
 		if (ImGui::Combo(id.c_str(), &this->index_, this->allowed_values_.data(), this->allowed_values_.size()))

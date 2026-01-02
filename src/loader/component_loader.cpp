@@ -128,7 +128,7 @@ namespace component_loader
 		{
 			for (const auto& component : get_components())
 			{
-				component->on_game_init(level_time, restart);
+				component->on_game_init();
 			}
 		}
 		catch (const std::exception& e)
@@ -143,7 +143,7 @@ namespace component_loader
 		{
 			for (const auto& component : get_components())
 			{
-				component->on_game_shutdown(freeing_scripts);
+				component->on_game_shutdown();
 			}
 		}
 		catch (const std::exception& e)

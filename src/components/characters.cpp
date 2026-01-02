@@ -23,7 +23,7 @@ namespace characters
 		"zombie_cod5_factory"
 	};
 
-	static std::vector<character_data> characters = {
+	static std::vector<character_data_t> characters = {
 		{ "Dempsey",   "viewmodel_usa_pow_arms",				"vox_plr_0_",		ultimis_maps },
 		{ "Nikolai",   "viewmodel_rus_prisoner_arms",			"vox_plr_1_",		ultimis_maps },
 		{ "Takeo",     "viewmodel_vtn_nva_standard_arms",		"vox_plr_2_",		ultimis_maps },
@@ -42,7 +42,7 @@ namespace characters
 		{ "Michael Rooker",		"viewmodel_zom_rooker_arms",	"vox_plr_3_",		{ "zombie_coast" } }
 	};
 
-	static std::vector<character_group> character_groups = {
+	static std::vector<character_group_t> character_groups = {
 		// white player
 		{
 			"Dempsey - JFK - Sarah Gellar",
@@ -86,7 +86,7 @@ namespace characters
 
 	namespace
 	{
-		bool is_character_valid_on_map(const character_data& c, const std::string& map)
+		bool is_character_valid_on_map(const character_data_t& c, const std::string& map)
 		{
 			if (!c.maps.empty())
 			{
@@ -107,13 +107,13 @@ namespace characters
 			return true;
 		}
 
-		const character_data* get_character_data()
+		const character_data_t* get_character_data()
 		{
 			const auto* dvar_value = pl_characterOverride->current.string;
 			const auto map = game::get_dvar_string("mapname");
 
 			// the character group is how we find the data for each one
-			const character_group* group = nullptr;
+			const character_group_t* group = nullptr;
 			for (auto& cg : character_groups)
 			{
 				if (std::strcmp(cg.option_name, dvar_value) == 0)
@@ -131,7 +131,7 @@ namespace characters
 
 			// locate the specific character based on the option name
 			// they are combined into 3 per option, due to how vanilla works
-			const character_data* character = nullptr;
+			const character_data_t* character = nullptr;
 			for (const auto& name : group->character_names)
 			{
 				for (const auto& c : characters)

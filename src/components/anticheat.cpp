@@ -33,7 +33,7 @@ namespace anticheat
 			set_pluto_dvars();
 		}
 
-		void on_game_init([[maybe_unused]] int level_time, [[maybe_unused]] int restart) override
+		void on_game_init() override
 		{
 			set_pluto_dvars();
 		}

@@ -8,7 +8,7 @@ namespace game::rendering
 {
 	namespace
 	{
-		static rgb_sector hue_sector_to_rgb(float hue, float intensity, float secondary)
+		static rgb_sector_t hue_sector_to_rgb(float hue, float intensity, float secondary)
 		{
 			if (hue < 60.0f)
 			{
@@ -38,7 +38,7 @@ namespace game::rendering
 			return { intensity, 0.0f, secondary };
 		}
 
-		rgba_sector hsv_to_rgb(float hue, float saturation, float value, float alpha = 1.0f)
+		rgba_sector_t hsv_to_rgb(float hue, float saturation, float value, float alpha = 1.0f)
 		{
 			const float intensity = value * saturation;
 			const float hue_sector = hue / 60.0f;
@@ -46,7 +46,7 @@ namespace game::rendering
 
 			const float secondary = intensity * (1.0f - hue_sector_offset);
 			const float match = value - intensity;
-			const rgb_sector color = hue_sector_to_rgb(hue, intensity, secondary);
+			const rgb_sector_t color = hue_sector_to_rgb(hue, intensity, secondary);
 
 			return
 			{
@@ -88,7 +88,7 @@ namespace game::rendering
 		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, 0);
 	}
 
-	rgba_sector get_rainbow_color(float alpha)
+	rgba_sector_t get_rainbow_color(float alpha)
 	{
 		static uint64_t last_tick = GetTickCount64();
 		uint64_t now = GetTickCount64();

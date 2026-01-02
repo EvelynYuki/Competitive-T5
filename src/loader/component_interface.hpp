@@ -13,8 +13,8 @@ struct component_interface
 
 	virtual void on_startup() {}
 	virtual void on_shutdown() {}
-	virtual void on_game_init([[maybe_unused]] int level_time, [[maybe_unused]] int restart) {}
-	virtual void on_game_shutdown([[maybe_unused]] int freeing_scripts) {}
+	virtual void on_game_init() {}
+	virtual void on_game_shutdown() {}
 
 	virtual component_priority priority() const
 	{

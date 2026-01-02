@@ -4,7 +4,7 @@
 
 namespace dvar_sync
 {
-	std::vector<sync_entry> sync_entries;
+	std::vector<sync_entry_t> sync_entries;
 
 	namespace
 	{

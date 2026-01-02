@@ -2,12 +2,12 @@
 
 namespace dvar_sync
 {
-	struct sync_entry
+	struct sync_entry_t
 	{
 		std::function<void()> apply;
 	};
 
-	extern std::vector<sync_entry> sync_entries;
+	extern std::vector<sync_entry_t> sync_entries;
 
 	template <typename T>
 	void sync_dvar(game::dvar_s* dvar, const T& value)

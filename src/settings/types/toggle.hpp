@@ -11,9 +11,9 @@ namespace settings
 		}
 
 		void render() override;
+		bool get() const;
 
 	private:
-		bool get() const;
 		void set(bool value);
 	};
 }

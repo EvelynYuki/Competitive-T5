@@ -19,9 +19,9 @@ namespace settings
 		}
 
 		void render() override;
+		color_value_t get() const;
 
 	private:
-		color_value_t get() const;
 		void set(color_value_t value);
 	};
 }

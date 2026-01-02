@@ -18,9 +18,9 @@ namespace settings
 		}
 
 		void render() override;
+		float get() const;
 
 	private:
-		float get() const;
 		void set(float value);
 
 	private:

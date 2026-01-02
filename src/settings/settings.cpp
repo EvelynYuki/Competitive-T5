@@ -48,22 +48,23 @@ namespace settings
 		return categories_;
 	}
 
-	game::Font_s* get_font_from_dvar(const char* value)
+	game::Font_s* get_font(const char* value)
 	{
-		static std::map<const char*, game::Font_s*> font_names = {
+		static std::unordered_map<std::string, game::Font_s*> font_names = {
 			{ "Debug (Large)", game::bigDevFont },
 			{ "Debug (Small)", game::smallDevFont },
 			{ "Extra Large", game::extraBigFont },
 			{ "Large", game::bigFont },
 			{ "Bold", game::boldFont },
-			{ "Default", game::normalFont },
+			{ "Normal", game::normalFont },
 			{ "Small", game::smallFont }
 		};
 
 		// only return the font if it has it
-		if (font_names.contains(value))
+		auto it = font_names.find(value);
+		if (it != font_names.end())
 		{
-			return font_names.at(value);
+			return it->second;
 		}
 
 		// default to normal

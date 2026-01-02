@@ -79,7 +79,7 @@ namespace settings
 
 	void register_category(Category* category);
 	void register_setting(Setting* setting, Category* category);
-	game::Font_s* get_font_from_dvar(const char* value);
+	game::Font_s* get_font(const char* value);
 
 	std::vector<Category*> get_categories();
 }

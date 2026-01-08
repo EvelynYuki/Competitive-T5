@@ -83,7 +83,7 @@ namespace game_timer
 
 			// get the position
 			auto x = timer_x->get();
-			auto y = timer_y->get();
+			const auto y = timer_y->get();
 			const auto draw_ms = draw_millis->get();
 
 			// get the scale
@@ -112,19 +112,12 @@ namespace game_timer
 			const auto len = std::strlen(game_time.c_str());
 			const auto ms_len = std::strlen(game_time_ms.c_str());
 
-			const auto time_width = static_cast<int>(
-				game::R_TextWidth(game_time.c_str(), len, font) * scale
-			);
-			auto ms_width = static_cast<int>(
-				game::R_TextWidth(game_time_ms.c_str(), ms_len, font) * ms_scale
-			);
+			const auto non_ms_width = static_cast<float>(game::R_TextWidth(game_time.c_str(), len, font));
+			const auto game_time_ms_width = static_cast<float>(game::R_TextWidth(game_time_ms.c_str(), ms_len, font));
 
-			if (!draw_ms)
-			{
-				ms_width = 0;
-			}
-
-			const auto total_width = time_width + ms_width;
+			const auto scaled_non_ms_width = non_ms_width * scale;
+			const auto scaled_ms_width = draw_ms ? game_time_ms_width * ms_scale : 0;
+			const auto total_width = scaled_non_ms_width + scaled_ms_width;
 
 			// factor in the anchor value
 			const auto orientation = timer_orientiation->get();
@@ -142,7 +135,7 @@ namespace game_timer
 				game_time.c_str(),
 				font,
 				x,
-				y * scale - 1,
+				y * scale,
 				scale,
 				color,
 				shadow
@@ -154,8 +147,8 @@ namespace game_timer
 				game::rendering::text(
 					game_time_ms.c_str(),
 					font,
-					x + time_width,
-					y * scale - 1,
+					x + scaled_non_ms_width,
+					(y * scale) - 1.0f,
 					ms_scale,
 					color,
 					shadow
@@ -166,8 +159,8 @@ namespace game_timer
 
 	void register_settings()
 	{
-		static game::dvar_s* pl_drawGT =
-			game::Dvar_RegisterBool("pl_drawGT", true, game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_drawGt =
+			game::Dvar_RegisterBool("pl_drawGt", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtMilliseconds =
 			game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtShadow =
@@ -195,7 +188,7 @@ namespace game_timer
 
 		// toggle
 		{
-			draw_timer = new settings::Toggle("Enabled", "", pl_drawGT);
+			draw_timer = new settings::Toggle("Enabled", "", pl_drawGt);
 			settings::register_setting(draw_timer, game_timer);
 		}
 

@@ -122,6 +122,8 @@ namespace game
 
 	// CL
 	WEAK symbol<int(bool)> CL_PauseGame{ 0x62C2A0 };
+	WEAK symbol<byte> CL_RoundChange{ 0x1A5695D };
+	WEAK symbol<float> CL_XPos{ 0x1A79710 };
 
 	// UI
 	WEAK symbol<void __cdecl(int localClientNum, int state)> UI_Pause{ 0x4C2860 };

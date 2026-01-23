@@ -13,8 +13,12 @@ struct component_interface
 
 	virtual void on_startup() {}
 	virtual void on_shutdown() {}
+
 	virtual void on_game_init() {}
 	virtual void on_game_shutdown() {}
+
+	virtual void on_round_start() {}
+	virtual void on_round_end() {}
 
 	virtual component_priority priority() const
 	{

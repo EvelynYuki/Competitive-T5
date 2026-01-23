@@ -151,4 +151,34 @@ namespace component_loader
 			SHOW_ERROR(e.what());
 		}
 	}
+
+	void on_round_start()
+	{
+		try
+		{
+			for (const auto& component : get_components())
+			{
+				component->on_round_start();
+			}
+		}
+		catch (const std::exception& e)
+		{
+			SHOW_ERROR(e.what());
+		}
+	}
+
+	void on_round_end()
+	{
+		try
+		{
+			for (const auto& component : get_components())
+			{
+				component->on_round_end();
+			}
+		}
+		catch (const std::exception& e)
+		{
+			SHOW_ERROR(e.what());
+		}
+	}
 }

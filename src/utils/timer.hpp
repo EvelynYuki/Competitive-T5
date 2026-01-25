@@ -12,6 +12,7 @@ namespace utils::timer
 		void start();
 		void pause();
 		void resume();
+		void reset();
 		void stop();
 
 		std::chrono::milliseconds elapsed() const;

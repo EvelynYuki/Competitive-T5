@@ -34,6 +34,12 @@ namespace utils::timer
 		this->start_point_ = std::chrono::steady_clock::now();
 	}
 
+	void Timer::reset()
+	{
+		this->accumulated_ = std::chrono::milliseconds::zero();
+		this->start_point_ = std::chrono::steady_clock::now();
+	}
+
 	void Timer::stop()
 	{
 		// cant stop when its not running idiot
@@ -68,23 +74,48 @@ namespace utils::timer
 
 	std::string Timer::format(std::chrono::milliseconds ms, bool with_ms) const
 	{
-		auto total_ms = ms.count();
-		auto secs = total_ms / 1000;
+		const auto total_ms = ms.count();
+		const auto total_secs = total_ms / 1000;
 
-		int hours = static_cast<int>(secs / 3600);
-		int minutes = static_cast<int>((secs % 3600) / 60);
-		int seconds = static_cast<int>(secs % 60);
-		int millis = static_cast<int>(total_ms % 1000);
+		const int hours = static_cast<int>(total_secs / 3600);
+		const int minutes = static_cast<int>((total_secs % 3600) / 60);
+		const int seconds = static_cast<int>(total_secs % 60);
+		const int centis = static_cast<int>((total_ms % 1000) / 10); // 2 digits
+
 		char buffer[32];
-		const auto size = sizeof(buffer);
 
-		if (with_ms)
+		if (hours > 0)
 		{
-			std::snprintf(buffer, size, "%02d:%02d:%02d.%02d", hours, minutes, seconds, millis);
+			if (with_ms)
+			{
+				std::snprintf(buffer, sizeof(buffer), "%d:%02d:%02d.%02d", hours, minutes, seconds, centis);
+			}
+			else
+			{
+				std::snprintf(buffer, sizeof(buffer), "%d:%02d:%02d", hours, minutes, seconds);
+			}
+		}
+		else if (minutes > 0)
+		{
+			if (with_ms)
+			{
+				std::snprintf(buffer, sizeof(buffer), "%d:%02d.%02d", minutes, seconds, centis);
+			}
+			else
+			{
+				std::snprintf(buffer, sizeof(buffer), "%d:%02d", minutes, seconds);
+			}
 		}
 		else
 		{
-			std::snprintf(buffer, size, "%02d:%02d:%02d", hours, minutes, seconds);
+			if (with_ms)
+			{
+				std::snprintf(buffer, sizeof(buffer), "0:%02d.%02d", seconds, centis);
+			}
+			else
+			{
+				std::snprintf(buffer, sizeof(buffer), "0:%02d", seconds);
+			}
 		}
 
 		return buffer;

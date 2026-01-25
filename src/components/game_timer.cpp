@@ -28,44 +28,65 @@ namespace game_timer
 
 			const auto time = static_cast<int64_t>(level_time) * 500000LL;
 			const auto total_ms = time / 10000;
-			const int hours = static_cast<int>(total_ms / (1000 * 60 * 60));
-			const int minutes = static_cast<int>(total_ms % (1000 * 60 * 60) / (1000 * 60));
-			const int seconds = static_cast<int>(total_ms % (1000 * 60) / 1000);
+
+			const auto secs = total_ms / 1000;
+			const int hours = static_cast<int>(secs / 3600);
+			const int minutes = static_cast<int>((secs % 3600) / 60);
+			const int seconds = static_cast<int>(secs % 60);
+			const int millis = static_cast<int>(total_ms % 1000) / 10; // 2 digits
 
 			static char buffer[128];
+
 			if (hours > 0)
 			{
-				sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
+				if (with_ms)
+				{
+					sprintf_s(buffer, "%d:%02d:%02d.%02d", hours, minutes, seconds, millis);
+				}
+				else
+				{
+					sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
+				}
 			}
 			else if (minutes > 0)
 			{
-				sprintf_s(buffer, "%d:%02d", minutes, seconds);
+				if (with_ms)
+				{
+					sprintf_s(buffer, "%d:%02d.%02d", minutes, seconds, millis);
+				}
+				else
+				{
+					sprintf_s(buffer, "%d:%02d", minutes, seconds);
+				}
 			}
 			else
 			{
-				sprintf_s(buffer, with_ms ? "%d" : "0:%02d", seconds);
+				if (with_ms)
+				{
+					sprintf_s(buffer, "0:%02d.%02d", seconds, millis);
+				}
+				else
+				{
+					sprintf_s(buffer, "0:%02d", seconds);
+				}
 			}
 
-			return { buffer };
+			return buffer;
 		}
 
-		std::string get_formatted_time_ms(bool with_ms)
+
+		void apply_orientation(float total_width, float& x)
 		{
-			const int level_time = *game::G_LevelTime;
+			const auto orientation = timer_orientiation->get();
 
-			// don't need to calculate if its still 0
-			if (level_time == 0)
+			if (std::strcmp(orientation, "Center") == 0)
 			{
-				return { with_ms ? "00" : "" };
+				x -= total_width * 0.5f;
 			}
-
-			const auto time = static_cast<int64_t>(level_time) * 500000LL;
-			const auto total_ms = time / 10000;
-			const int milliseconds = static_cast<int>(total_ms % 1000 / 10); // 2 digits
-
-			static char buffer[128];
-			sprintf_s(buffer, "%02d", milliseconds);
-			return { buffer };
+			else if (std::strcmp(orientation, "Right") == 0)
+			{
+				x -= total_width;
+			}
 		}
 
 		void render()
@@ -88,7 +109,6 @@ namespace game_timer
 
 			// get the scale
 			const auto scale = timer_scale->get();
-			const auto ms_scale = 0.85f * scale;
 
 			// get the color
 			const auto c = timer_color->get();
@@ -106,29 +126,12 @@ namespace game_timer
 
 			// format the time
 			const auto game_time = get_formatted_time(draw_ms);
-			const auto game_time_ms = "." + get_formatted_time_ms(draw_ms);
-
-			// calculate the positions since we will render the milliseconds separately
 			const auto len = std::strlen(game_time.c_str());
-			const auto ms_len = std::strlen(game_time_ms.c_str());
-
 			const auto non_ms_width = static_cast<float>(game::R_TextWidth(game_time.c_str(), len, font));
-			const auto game_time_ms_width = static_cast<float>(game::R_TextWidth(game_time_ms.c_str(), ms_len, font));
-
-			const auto scaled_non_ms_width = non_ms_width * scale;
-			const auto scaled_ms_width = draw_ms ? game_time_ms_width * ms_scale : 0;
-			const auto total_width = scaled_non_ms_width + scaled_ms_width;
+			const auto total_width = non_ms_width * scale;
 
 			// factor in the anchor value
-			const auto orientation = timer_orientiation->get();
-			if (std::strcmp(orientation, "Center") == 0)
-			{
-				x = x - total_width / 2.0f;
-			}
-			else if (std::strcmp(orientation, "Right") == 0)
-			{
-				x = x - total_width;
-			}
+			apply_orientation(total_width, x);
 
 			// draw game time
 			game::rendering::text(
@@ -140,20 +143,6 @@ namespace game_timer
 				color,
 				shadow
 			);
-
-			// draw ms
-			if (draw_ms)
-			{
-				game::rendering::text(
-					game_time_ms.c_str(),
-					font,
-					x + scaled_non_ms_width,
-					(y * scale) - 1.0f,
-					ms_scale,
-					color,
-					shadow
-				);
-			}
 		}
 	}
 

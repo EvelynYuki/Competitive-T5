@@ -15,6 +15,8 @@ namespace utils::timer
 		void reset();
 		void stop();
 
+		bool is_paused() const;
+
 		std::chrono::milliseconds elapsed() const;
 		std::string format(std::chrono::milliseconds ms, bool with_ms = true) const;
 

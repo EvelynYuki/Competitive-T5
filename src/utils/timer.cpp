@@ -23,6 +23,11 @@ namespace utils::timer
 		this->paused_ = true;
 	}
 
+	bool Timer::is_paused() const
+	{
+		return this->paused_;
+	}
+
 	void Timer::resume()
 	{
 		if (!this->running_ || !this->paused_)

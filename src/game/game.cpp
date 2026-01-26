@@ -56,12 +56,10 @@ namespace game
 		return game::Dvar_GetInt("cl_paused") == 1;
 	}
 
-#ifndef STEAM
 	bool is_coop()
 	{
 		return game::Dvar_GetInt("sp_minplayers") > 1;
 	}
-#endif
 
 	bool is_multiplayer()
 	{

@@ -43,15 +43,6 @@ namespace config
 
 			// mule kick toggle
 			{
-#ifdef STEAM
-				static auto* mule_kick = new settings::Toggle(
-					"Enable Mule Kick",
-					"When you are play Black Ops in offline mode, it will not have Mule Kick on any map except Moon."
-					"\nThis option allows you to do that without having to run in offline mode."
-					"\n\nNOTE: This requires a map restart to take effect.",
-					dvars::pl_enableMuleKick
-				);
-#else
 				static auto* mule_kick = new settings::Toggle(
 					"Enable Mule Kick",
 					"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon."
@@ -59,7 +50,6 @@ namespace config
 					"\n\nNOTE: This requires a map restart to take effect.",
 					dvars::pl_enableMuleKick
 				);
-#endif
 
 				settings::register_setting(mule_kick, gameplay);
 			}

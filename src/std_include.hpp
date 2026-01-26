@@ -5,7 +5,6 @@
 
 #define CT5_DEBUG
 //#define SOUND_DEBUG
-//#define STEAM
 
 // directx
 #include <d3dx9.h>

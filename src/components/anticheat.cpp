@@ -1,7 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef STEAM
-
 namespace anticheat
 {
 	namespace
@@ -41,4 +39,3 @@ namespace anticheat
 }
 
 REGISTER_COMPONENT(anticheat::component)
-#endif

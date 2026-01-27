@@ -40,6 +40,25 @@ namespace round_timer
 			}
 		}
 
+		void watch_for_pauses()
+		{
+			auto coop = game::is_coop();
+			auto game_paused = game::is_paused();
+
+			// don't pause timer in coop
+			if (!coop)
+			{
+				if (game_paused)
+				{
+					round_timer.pause();
+				}
+				else
+				{
+					round_timer.resume();
+				}
+			}
+		}
+
 		void render()
 		{
 			if (!initalized)
@@ -216,7 +235,12 @@ namespace round_timer
 		{
 			static utils::timer::Timer timer;
 			round_timer = timer;
+
 			renderer::add(render);
+
+			// main thread crashes on pluto regardless of whats in the function
+			// so ill just check this way for now
+			renderer::add(watch_for_pauses);
 		}
 
 		void on_game_shutdown() override
@@ -233,7 +257,7 @@ namespace round_timer
 
 		void on_round_end() override
 		{
-			round_timer.pause();
+			round_timer.stop();
 		}
 	};
 }

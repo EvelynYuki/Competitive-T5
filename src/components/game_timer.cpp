@@ -89,7 +89,7 @@ namespace game_timer
 			}
 		}
 
-		void render()
+		void draw_game_timer()
 		{
 			if (!initalized)
 			{
@@ -261,7 +261,7 @@ namespace game_timer
 	public:
 		void on_startup() override
 		{
-			renderer::add(render);
+			renderer::add(draw_game_timer);
 		}
 	};
 }

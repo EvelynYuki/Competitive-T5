@@ -59,7 +59,7 @@ namespace round_timer
 			}
 		}
 
-		void render()
+		void draw_round_timer()
 		{
 			if (!initalized)
 			{
@@ -236,7 +236,7 @@ namespace round_timer
 			static utils::timer::Timer timer;
 			round_timer = timer;
 
-			renderer::add(render);
+			renderer::add(draw_round_timer);
 
 			// main thread crashes on pluto regardless of whats in the function
 			// so ill just check this way for now

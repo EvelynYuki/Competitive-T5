@@ -38,7 +38,7 @@ namespace sound_monitor
 			if (sound_alias && !process_sound(sound_alias, startAliasInfo))
 			{
 #ifdef SOUND_DEBUG
-				game::Com_Printf(1, "Sound cancelled: %s\n", sound_alias);
+				game::Com_Printf(game::CON_CHANNEL_ERROR, "Sound cancelled: %s\n", sound_alias);
 #endif
 				return -1;
 			}
@@ -48,7 +48,7 @@ namespace sound_monitor
 
 			if (sound_alias && sound_path)
 			{
-				game::Com_Printf(1, "Sound played: %s, path: %s\n", sound_alias, sound_path);
+				game::Com_Printf(game::CON_CHANNEL_ERROR, "Sound played: %s, path: %s\n", sound_alias, sound_path);
 			}
 #endif
 

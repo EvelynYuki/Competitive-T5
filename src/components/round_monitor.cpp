@@ -11,10 +11,18 @@ namespace round_monitor
 	int offset = 0; // 0 = normal, 2 = moon
 	uint8_t last_round_change = 0;
 
+	bool first_round = false;
+
 	namespace
 	{
 		scheduler::evaluation check_for_changes()
 		{
+			// not on a zombies map
+			if (!game::is_zombies_map())
+			{
+				return scheduler::reschedule;
+			}
+
 			const auto is_moon = game::get_dvar_string("mapname") == "zombie_moon";
 			const auto round_change = *game::CL_RoundChange;
 			const auto x = *game::CL_XPos;
@@ -30,11 +38,31 @@ namespace round_monitor
 					round_number = 1;
 				}
 
+#ifdef CT5_DEBUG
+				plugin::pluto()->logging()->info(std::format("step: {}", step));
+#endif
+
+				// round 1 can fuck itself
+				const auto first_split_step = 2 + offset;
+				if (round_number == 1 && first_split_step && !first_round)
+				{
+					component_loader::on_round_start();
+					first_round = true;
+
+#ifdef CT5_DEBUG
+					plugin::pluto()->logging()->info("First round started");
+#endif
+				}
+
 				// round ended
 				const int round_end_step = 3 + offset;
 				if (step == round_end_step)
 				{
 					component_loader::on_round_end();
+
+#ifdef CT5_DEBUG
+					plugin::pluto()->logging()->info(std::format("Round ended: {}", round_number));
+#endif
 				}
 
 				const int split_step = 6 + offset;
@@ -52,6 +80,10 @@ namespace round_monitor
 						round_number++;
 						step = 2 + offset;
 						component_loader::on_round_start();
+
+#ifdef CT5_DEBUG
+						plugin::pluto()->logging()->info(std::format("Round started: {}", round_number));
+#endif
 					}
 				}
 			}
@@ -79,6 +111,7 @@ namespace round_monitor
 			offset = 0;
 			round_number = 0;
 			last_round_change = 0;
+			first_round = false;
 		}
 
 		void on_game_shutdown() override
@@ -87,6 +120,7 @@ namespace round_monitor
 			offset = 0;
 			round_number = 0;
 			last_round_change = 0;
+			first_round = false;
 		}
 	};
 }

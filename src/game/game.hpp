@@ -18,4 +18,5 @@ namespace game
 	bool is_paused();
 	bool is_coop();
 	bool is_multiplayer();
+	bool is_zombies_map();
 }

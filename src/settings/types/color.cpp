@@ -39,7 +39,7 @@ namespace settings
 		ImGui::Spacing();
 		ImGui::Text(name.c_str());
 
-		static float color[4] = { value.r, value.g, value.b, value.a };
+		float color[4] = { value.r, value.g, value.b, value.a };
 		const auto id = "##_" + this->get_id() + "_color";
 
 		if (ImGui::ColorEdit4(id.c_str(), color))

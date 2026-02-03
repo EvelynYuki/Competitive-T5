@@ -125,4 +125,32 @@ namespace utils::timer
 
 		return buffer;
 	}
+
+	void Timer::set_countdown(bool enabled)
+	{
+		countdown_ = enabled;
+	}
+
+	bool Timer::is_countdown() const
+	{
+		return countdown_;
+	}
+
+	void Timer::set_remaining(std::chrono::milliseconds time)
+	{
+		remaining_start_ = time;
+		reset();
+	}
+
+	std::chrono::milliseconds Timer::remaining() const
+	{
+		if (!countdown_)
+		{
+			return 0ms;
+		}
+
+		const auto elapsed_time = elapsed();
+		const auto remaining = remaining_start_ - elapsed_time;
+		return std::max(remaining, 0ms);
+	}
 }

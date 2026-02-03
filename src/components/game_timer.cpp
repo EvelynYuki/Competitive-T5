@@ -14,7 +14,7 @@ namespace game_timer
 	static settings::Toggle* draw_millis;
 	static settings::Toggle* draw_shadow;
 	static settings::Choice* timer_font;
-	static settings::Choice* timer_orientiation;
+	static settings::Choice* timer_alignment;
 	static settings::Slider* timer_scale;
 	static settings::Slider* timer_x;
 	static settings::Slider* timer_y;
@@ -75,15 +75,15 @@ namespace game_timer
 		}
 
 
-		void apply_orientation(float total_width, float& x)
+		void apply_alignment(float total_width, float& x)
 		{
-			const auto orientation = timer_orientiation->get();
+			const auto alignment = timer_alignment->get();
 
-			if (std::strcmp(orientation, "Center") == 0)
+			if (std::strcmp(alignment, "Center") == 0)
 			{
 				x -= total_width * 0.5f;
 			}
-			else if (std::strcmp(orientation, "Right") == 0)
+			else if (std::strcmp(alignment, "Right") == 0)
 			{
 				x -= total_width;
 			}
@@ -131,7 +131,7 @@ namespace game_timer
 			const auto total_width = non_ms_width * scale;
 
 			// factor in the anchor value
-			apply_orientation(total_width, x);
+			apply_alignment(total_width, x);
 
 			// draw game time
 			game::rendering::text(
@@ -156,8 +156,8 @@ namespace game_timer
 			game::Dvar_RegisterBool("pl_gtShadow", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtFont =
 			game::Dvar_RegisterString("pl_gtFont", "Large", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtOrientation =
-			game::Dvar_RegisterString("pl_gtOrientation", "Left", game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_gtAlignment =
+			game::Dvar_RegisterString("pl_gtAlignment", "Left", game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtScale =
 			game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtColor =
@@ -215,8 +215,8 @@ namespace game_timer
 
 		// anchor
 		{
-			timer_orientiation = new settings::Choice(
-				"Orientation", "",
+			timer_alignment = new settings::Choice(
+				"Alignment", "",
 
 				{
 					"Left",
@@ -224,9 +224,9 @@ namespace game_timer
 					"Right"
 				},
 
-				pl_gtOrientation
+				pl_gtAlignment
 			);
-			settings::register_setting(timer_orientiation, game_timer);
+			settings::register_setting(timer_alignment, game_timer);
 		}
 
 		// scale

@@ -16,7 +16,7 @@ namespace round_timer
 	static settings::Toggle* draw_millis;
 	static settings::Toggle* draw_shadow;
 	static settings::Choice* timer_font;
-	static settings::Choice* timer_orientiation;
+	static settings::Choice* timer_alignment;
 	static settings::Slider* timer_scale;
 	static settings::Slider* timer_x;
 	static settings::Slider* timer_y;
@@ -26,15 +26,15 @@ namespace round_timer
 
 	namespace
 	{
-		void apply_orientation(float total_width, float& x)
+		void apply_alignment(float total_width, float& x)
 		{
-			const auto orientation = timer_orientiation->get();
+			const auto alignment = timer_alignment->get();
 
-			if (std::strcmp(orientation, "Center") == 0)
+			if (std::strcmp(alignment, "Center") == 0)
 			{
 				x -= total_width * 0.5f;
 			}
-			else if (std::strcmp(orientation, "Right") == 0)
+			else if (std::strcmp(alignment, "Right") == 0)
 			{
 				x -= total_width;
 			}
@@ -103,7 +103,7 @@ namespace round_timer
 			const auto final_width = text_width * scale;
 
 			// factor in the anchor value
-			apply_orientation(final_width, x);
+			apply_alignment(final_width, x);
 
 			// draw game time
 			game::rendering::text(
@@ -128,8 +128,8 @@ namespace round_timer
 			game::Dvar_RegisterBool("pl_rtShadow", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_rtFont =
 			game::Dvar_RegisterString("pl_rtFont", "Large", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtOrientation =
-			game::Dvar_RegisterString("pl_rtOrientation", "Left", game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_rtAlignment =
+			game::Dvar_RegisterString("pl_rtAlignment", "Left", game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_rtScale =
 			game::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_rtColor =
@@ -187,8 +187,8 @@ namespace round_timer
 
 		// anchor
 		{
-			timer_orientiation = new settings::Choice(
-				"Orientation", "",
+			timer_alignment = new settings::Choice(
+				"Alignment", "",
 
 				{
 					"Left",
@@ -196,9 +196,9 @@ namespace round_timer
 					"Right"
 				},
 
-				pl_rtOrientation
+				pl_rtAlignment
 			);
-			settings::register_setting(timer_orientiation, category);
+			settings::register_setting(timer_alignment, category);
 		}
 
 		// scale

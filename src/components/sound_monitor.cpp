@@ -12,9 +12,38 @@ namespace sound_monitor
 		static std::unordered_map<std::string, std::vector<callback_t>> sound_listeners;
 		utils::hook::detour sd_start_alias_hook;
 
-		bool process_sound(const std::string& sound_name, game::SndStartAliasInfo* startAliasInfo)
+#ifdef SOUND_DEBUG
+		void print_sound_info(game::SndStartAliasInfo* info)
 		{
-			const auto it = sound_listeners.find(sound_name);
+			const auto* alias = info->alias->name;
+			const auto* path = info->alias->soundFile->u.loadSnd->name;
+			const auto origin = game::vec3_t{ info->org[0], info->org[1], info->org[2] };
+
+			const auto msg = std::format(
+				"SOUND PLAYED:\n"
+				"     alias: {}\n"
+				"     path: {}\n"
+				"     origin: ({}, {}, {})\n",
+				alias,
+				path,
+				origin.x,
+				origin.y,
+				origin.z
+			);
+			plugin::pluto()->logging()->warn(msg);
+		}
+#endif
+
+		bool process_sound(game::SndStartAliasInfo* startAliasInfo)
+		{
+			const auto* sound_alias = startAliasInfo->alias->name;
+			if (!sound_alias)
+			{
+				return false;
+			}
+
+			const std::string name = sound_alias;
+			const auto it = sound_listeners.find(name);
 			if (it == sound_listeners.end())
 			{
 				return true;
@@ -24,6 +53,10 @@ namespace sound_monitor
 			{
 				if (callback(startAliasInfo))
 				{
+#ifdef SOUND_DEBUG
+					plugin::pluto()->logging()->warn(std::format("Sound cancelled: {}\n", sound_alias));
+#endif
+
 					return false;
 				}
 			}
@@ -33,23 +66,13 @@ namespace sound_monitor
 
 		int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, unsigned int voice)
 		{
-			const auto* sound_alias = startAliasInfo->alias->name;
-
-			if (sound_alias && !process_sound(sound_alias, startAliasInfo))
+			if (!process_sound(startAliasInfo))
 			{
-#ifdef SOUND_DEBUG
-				game::Com_Printf(game::CON_CHANNEL_ERROR, "Sound cancelled: %s\n", sound_alias);
-#endif
 				return -1;
 			}
 
 #ifdef SOUND_DEBUG
-			const auto* sound_path = startAliasInfo->alias->soundFile->u.loadSnd->name;
-
-			if (sound_alias && sound_path)
-			{
-				game::Com_Printf(game::CON_CHANNEL_ERROR, "Sound played: %s, path: %s\n", sound_alias, sound_path);
-			}
+			print_sound_info(startAliasInfo);
 #endif
 
 			return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);

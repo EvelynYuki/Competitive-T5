@@ -71,4 +71,11 @@ namespace game
 		const auto map_name = get_dvar_string("mapname");
 		return utils::string::starts_with(map_name, "zombie_");
 	}
+
+	bool org_cmp(const vec3_t& a, const vec3_t& b)
+	{
+		return a.x == b.x
+			&& a.y == b.y
+			&& a.z == b.z;
+	}
 }

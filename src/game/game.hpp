@@ -5,6 +5,8 @@
 
 namespace game
 {
+	struct vec3_t { float x, y, z; };
+
 // for adding commands with ease
 #define Cmd_AddCommand(name, func) \
 	static game::cmd_function_s name##_cmd_f{}; \
@@ -19,4 +21,6 @@ namespace game
 	bool is_coop();
 	bool is_multiplayer();
 	bool is_zombies_map();
+
+	bool org_cmp(const vec3_t& a, const vec3_t& b);
 }

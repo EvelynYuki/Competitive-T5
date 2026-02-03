@@ -22,7 +22,7 @@ namespace round_timer
 	static settings::Slider* timer_y;
 	static settings::Color* timer_color;
 
-	static utils::timer::Timer round_timer;
+	static utils::timer::Timer timer;
 
 	namespace
 	{
@@ -50,11 +50,11 @@ namespace round_timer
 			{
 				if (game_paused)
 				{
-					round_timer.pause();
+					timer.pause();
 				}
 				else
 				{
-					round_timer.resume();
+					timer.resume();
 				}
 			}
 		}
@@ -95,7 +95,7 @@ namespace round_timer
 			}
 
 			// format the time
-			const auto round_time = round_timer.format(round_timer.elapsed(), draw_ms);
+			const auto round_time = timer.format(timer.elapsed(), draw_ms);
 
 			// calcuate the width
 			const auto len = std::strlen(round_time.c_str());
@@ -233,9 +233,6 @@ namespace round_timer
 	public:
 		void on_startup() override
 		{
-			static utils::timer::Timer timer;
-			round_timer = timer;
-
 			renderer::add(draw_round_timer);
 
 			// main thread crashes on pluto regardless of whats in the function
@@ -245,19 +242,19 @@ namespace round_timer
 
 		void on_game_shutdown() override
 		{
-			round_timer.reset();
-			round_timer.stop();
+			timer.reset();
+			timer.stop();
 		}
 
 		void on_round_start() override
 		{
-			round_timer.reset();
-			round_timer.start();
+			timer.reset();
+			timer.start();
 		}
 
 		void on_round_end() override
 		{
-			round_timer.stop();
+			timer.stop();
 		}
 	};
 }

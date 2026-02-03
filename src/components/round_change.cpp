@@ -1,10 +1,8 @@
 #include <std_include.hpp>
 
-#include "round_monitor.hpp"
-
 #include <loader/component_loader.hpp>
 
-namespace round_monitor
+namespace round_change
 {
 	int round_number = 0;
 	int step = 0;
@@ -125,4 +123,4 @@ namespace round_monitor
 	};
 }
 
-REGISTER_COMPONENT(round_monitor::component)
+REGISTER_COMPONENT(round_change::component)

@@ -5,7 +5,10 @@
 
 namespace game
 {
-	struct vec3_t { float x, y, z; };
+	struct vec3_t
+	{
+		float x, y, z;
+	};
 
 // for adding commands with ease
 #define Cmd_AddCommand(name, func) \

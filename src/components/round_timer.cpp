@@ -97,7 +97,7 @@ namespace round_timer
 			// format the time
 			const auto round_time = timer.format(timer.elapsed(), draw_ms);
 
-			// calcuate the width
+			// calculate the width
 			const auto len = std::strlen(round_time.c_str());
 			const auto text_width = static_cast<float>(game::R_TextWidth(round_time.c_str(), len, font));
 			const auto final_width = text_width * scale;

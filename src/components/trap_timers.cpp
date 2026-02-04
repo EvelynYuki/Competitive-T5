@@ -8,21 +8,22 @@
 
 namespace trap_timers
 {
-	// important notes:
-	// - trap timers will be a vertical list visually
-	// - the timer name will be next to or above the timer, and the name is a toggle
-	// - each trap piece has multiple unique origins that start sounds play from, so just choose one of them
-
-	// trap timer flow:
-	// 1. player pulls a trap, depending on the map these will vary, this starts a countdown timer
-	//	  the time will be the time that the trap is on for, plus the cooldown of the trap
-	// 2. once the trap cuts off, the timer color changes to the user selected color for cooldowns
-	// 3. once the timer is done, remove the timer
-
 	bool initalized = false;
+
+	static settings::Toggle* enabled;
+	static settings::Toggle* draw_millis;
+	static settings::Toggle* draw_shadow;
+	static settings::Choice* timers_font;
+	static settings::Choice* timers_alignment;
+	static settings::Slider* timers_scale;
+	static settings::Slider* timers_x;
+	static settings::Slider* timers_y;
+	static settings::Color* names_color;
+	static settings::Color* timers_color;
+	static settings::Color* cooldown_color;
+
 	static std::vector<trap_timer_t> known_trap_data;
 	static std::vector<active_trap_timer_t> active_trap_timers;
-
 	static std::vector<game::vec3_t> pending_traps;
 	static bool trap_scheduled = false;
 
@@ -34,33 +35,6 @@ namespace trap_timers
 			{
 				return timer.name == name;
 			});
-		}
-
-		void watch_for_pauses()
-		{
-			auto coop = game::is_coop();
-			auto game_paused = game::is_paused();
-
-			// don't pause timer in coop
-			if (!coop)
-			{
-				for (auto it = active_trap_timers.begin(); it != active_trap_timers.end();)
-				{
-					auto& t = *it;
-					const auto elasped = t.timer.elapsed();
-
-					if (game_paused)
-					{
-						t.timer.pause();
-					}
-					else
-					{
-						t.timer.resume();
-					}
-
-					++it;
-				}
-			}
 		}
 
 		void start_timer(trap_timer_t trap)
@@ -128,6 +102,33 @@ namespace trap_timers
 			return false;
 		}
 
+		void watch_for_pauses()
+		{
+			auto coop = game::is_coop();
+			auto game_paused = game::is_paused();
+
+			// don't pause timer in coop
+			if (!coop)
+			{
+				for (auto it = active_trap_timers.begin(); it != active_trap_timers.end();)
+				{
+					auto& t = *it;
+					const auto elasped = t.timer.elapsed();
+
+					if (game_paused)
+					{
+						t.timer.pause();
+					}
+					else
+					{
+						t.timer.resume();
+					}
+
+					++it;
+				}
+			}
+		}
+
 		void update_trap_timers()
 		{
 			for (auto it = active_trap_timers.begin(); it != active_trap_timers.end();)
@@ -141,72 +142,222 @@ namespace trap_timers
 			}
 		}
 
+		void apply_alignment(float total_width, float& x)
+		{
+			const auto alignment = timers_alignment->get();
+
+			if (std::strcmp(alignment, "Right") == 0)
+			{
+				x -= total_width;
+			}
+		}
+
 		void draw_trap_timers()
 		{
+			if (!initalized)
+			{
+				return;
+			}
+
 			update_trap_timers();
 
 			// attempt to get the font
-			auto* font = settings::get_font("Large");
+			auto* font = settings::get_font(timers_font->get());
 			if (!font)
 			{
 				return;
 			}
 
-			const float x = 40.0f;
-			float y = 200.0f;
+			const float x = timers_x->get();
+			float y = timers_y->get();
 
-			const float scale = 1.0f;
+			const float scale = timers_scale->get();
 			const float label_height = font->pixelHeight * scale;
 			const float time_height = font->pixelHeight * scale;
 
 			const float label_time_gap = 6.0f * scale;
 			const float timer_padding = 12.0f * scale;
 
-			const auto shadow = true;
-			const auto show_ms = true;
+			const auto shadow = draw_shadow->get();
+			const auto show_ms = draw_millis->get();
 
 			for (const auto& t : active_trap_timers)
 			{
-				// yellow while recharging
-				float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+				const auto c = timers_color->get();
+				float color[4] = { c.r, c.g, c.b, c.a };
 				const auto remaining = t.timer.remaining();
 
-				// yellow when active portion is done
+				// change when the traps are recharging
 				if (remaining <= t.cooldown_time)
 				{
-					color[2] = 0.f;
+					const auto cdc = cooldown_color->get();
+					float final_cdc[4] = { cdc.r, cdc.g, cdc.b, cdc.a };
+					std::memcpy(color, final_cdc, sizeof(color));
 				}
 
 				const auto* name = t.name.c_str();
-				const auto time_str = t.timer.format(t.timer.remaining(), show_ms);
+				const auto time_str = t.timer.format(remaining, show_ms);
 				const auto* time = time_str.c_str();
 
 				// name
-				game::rendering::text(
-					name,
-					font,
-					x,
-					y,
-					scale,
-					color,
-					shadow
-				);
+				{
+					const auto name_len = std::strlen(name);
+					const auto name_width = static_cast<float>(game::R_TextWidth(name, name_len, font));
+
+					auto name_x = x;
+					apply_alignment(name_width * scale, name_x);
+
+					game::rendering::text(
+						name,
+						font,
+						name_x,
+						y,
+						scale,
+						color,
+						shadow
+					);
+				}
 
 				// time
-				const float time_y = y + label_height + label_time_gap;
-				game::rendering::text(
-					time,
-					font,
-					x,
-					time_y,
-					scale,
-					color,
-					shadow
-				);
+				{
+					const auto time_len = std::strlen(time);
+					const auto time_width = static_cast<float>(game::R_TextWidth(time, time_len, font));
+
+					auto time_x = x;
+					const float time_y = y + label_height + label_time_gap;
+					apply_alignment(time_width * scale, time_x);
+
+					game::rendering::text(
+						time,
+						font,
+						time_x,
+						time_y,
+						scale,
+						color,
+						shadow
+					);
+				}
 
 				y += label_height + label_time_gap + time_height + timer_padding;
 			}
 		}
+	}
+
+	void register_settings()
+	{
+		static game::dvar_s* pl_drawTt =
+			game::Dvar_RegisterBool("pl_drawTt", true, game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttMilliseconds =
+			game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttShadow =
+			game::Dvar_RegisterBool("pl_ttShadow", true, game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttFont =
+			game::Dvar_RegisterString("pl_ttFont", "Normal", game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttAlignment =
+			game::Dvar_RegisterString("pl_ttAlignment", "Left", game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttScale =
+			game::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttColor =
+			game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+		static game::dvar_s* pl_ttCooldownColor =
+			game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+
+		const auto x = static_cast<float>(*game::WindowWidth);
+		static game::dvar_s* pl_ttX =
+			game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
+
+		const auto y = static_cast<float>(*game::WindowHeight);
+		static game::dvar_s* pl_ttY =
+			game::Dvar_RegisterFloat("pl_ttY", 200.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+
+		// category
+		static auto* category = new settings::Category("Trap Timers");
+		settings::register_category(category);
+
+		// toggle
+		{
+			enabled = new settings::Toggle("Enabled", "", pl_drawTt);
+			settings::register_setting(enabled, category);
+		}
+
+		// milliseconds
+		{
+			draw_millis = new settings::Toggle("Milliseconds", "", pl_ttMilliseconds);
+			settings::register_setting(draw_millis, category);
+		}
+
+		// shadow
+		{
+			draw_shadow = new settings::Toggle("Text Shadow", "", pl_ttShadow);
+			settings::register_setting(draw_shadow, category);
+		}
+
+		// font
+		{
+			timers_font = new settings::Choice(
+				"Font", "",
+
+				{
+					"Debug (Large)",
+					"Debug (Small)",
+					"Extra Large",
+					"Large",
+					"Bold",
+					"Normal",
+					"Small"
+				},
+
+				pl_ttFont
+			);
+			settings::register_setting(timers_font, category);
+		}
+
+		// anchor
+		{
+			timers_alignment = new settings::Choice(
+				"Alignment", "",
+
+				{
+					"Left",
+					"Right"
+				},
+
+				pl_ttAlignment
+			);
+			settings::register_setting(timers_alignment, category);
+		}
+
+		// scale
+		{
+			timers_scale = new settings::Slider("Scale", "", pl_ttScale, 0.1f, 0.5f);
+			settings::register_setting(timers_scale, category);
+		}
+
+		// x
+		{
+			timers_x = new settings::Slider("X Position", "", pl_ttX);
+			settings::register_setting(timers_x, category);
+		}
+
+		// y
+		{
+			timers_y = new settings::Slider("Y Position", "", pl_ttY);
+			settings::register_setting(timers_y, category);
+		}
+
+		// color
+		{
+			timers_color = new settings::Color("Color", "", pl_ttColor);
+			settings::register_setting(timers_color, category);
+		}
+
+		// cooldown color
+		{
+			cooldown_color = new settings::Color("Cooldown Color", "", pl_ttCooldownColor);
+			settings::register_setting(cooldown_color, category);
+		}
+
+		initalized = true;
 	}
 
 	class component final : public component_interface

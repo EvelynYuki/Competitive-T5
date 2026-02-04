@@ -6,6 +6,7 @@
 
 #include "game_timer.hpp"
 #include "round_timer.hpp"
+#include "trap_timers.hpp"
 
 #include "settings/overlay/overlay.hpp"
 
@@ -192,6 +193,7 @@ namespace config
 
 			game_timer::register_settings();
 			round_timer::register_settings();
+			trap_timers::register_settings();
 
 			// debugging options always come last
 #ifdef CT5_DEBUG

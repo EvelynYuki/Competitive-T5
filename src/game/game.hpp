@@ -25,5 +25,9 @@ namespace game
 	bool is_multiplayer();
 	bool is_zombies_map();
 
+#ifdef CT5_DEBUG
+	bool is_strat_tester();
+#endif
+
 	bool org_cmp(const vec3_t& a, const vec3_t& b);
 }

@@ -81,8 +81,8 @@ namespace game::rendering
 
 		if (shadow)
 		{
-			const auto shadow_offset = 2.0f;
-			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.3f };
+			const auto shadow_offset = 1.0f;
+			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.2f };
 			R_AddCmdDrawText(text, max_chars, font, x + shadow_offset, y + shadow_offset, scale, scale, rotation, shadow_color, 0);
 		}
 

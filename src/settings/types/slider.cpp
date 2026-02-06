@@ -18,6 +18,7 @@ namespace settings
 	void Slider::render()
 	{
 		const auto& name = this->get_name();
+		const auto& description = this->get_description();
 		const auto* dvar = this->get_dvar();
 		auto value = this->get();
 
@@ -27,6 +28,11 @@ namespace settings
 
 		// label
 		ImGui::Text(name.c_str());
+		if (!description.empty() && ImGui::IsItemHovered())
+		{
+			ImGui::SetTooltip(description.c_str());
+		}
+
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		// slider input

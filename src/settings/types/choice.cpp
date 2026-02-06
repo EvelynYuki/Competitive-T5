@@ -35,7 +35,13 @@ namespace settings
 	{
 		// choices will need a label
 		const auto& name = this->get_name();
+		const auto& description = this->get_description();
+
 		ImGui::Text(name.c_str());
+		if (!description.empty() && ImGui::IsItemHovered())
+		{
+			ImGui::SetTooltip(description.c_str());
+		}
 
 		// force default width
 		ImGui::PushItemWidth(this->width_);

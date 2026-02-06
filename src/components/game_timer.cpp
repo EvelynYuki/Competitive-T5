@@ -169,7 +169,7 @@ namespace game_timer
 
 		const auto y = static_cast<float>(*game::WindowHeight);
 		static game::dvar_s* pl_gtY =
-			game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_gtY", 75.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* game_timer = new settings::Category("Game Timer");

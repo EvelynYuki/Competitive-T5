@@ -1,7 +1,5 @@
 #pragma once
 
-#include "structs.hpp"
-
 namespace game::rendering
 {
 	struct rgba_sector_t

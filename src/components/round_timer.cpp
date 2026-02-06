@@ -141,7 +141,7 @@ namespace round_timer
 
 		const auto y = static_cast<float>(*game::WindowHeight);
 		static game::dvar_s* pl_rtY =
-			game::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_rtY", 120.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("Round Timer");

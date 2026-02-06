@@ -161,7 +161,7 @@ namespace pap_timer
 	void register_settings()
 	{
 		static game::dvar_s* pl_drawPt =
-			game::Dvar_RegisterBool("pl_drawPt", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_drawPt", false, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_ptMilliseconds =
 			game::Dvar_RegisterBool("pl_ptMilliseconds", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_ptShadow =
@@ -181,7 +181,7 @@ namespace pap_timer
 
 		const auto y = static_cast<float>(*game::WindowHeight);
 		static game::dvar_s* pl_ptY =
-			game::Dvar_RegisterFloat("pl_ptY", 105.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ptY", 165.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("PAP Timer (COTD)");

@@ -10,7 +10,6 @@ namespace dvars
 	utils::hook::detour dvar_set_variant_hook;
 
 	// general
-	game::dvar_s* pl_drawWatermark;
 	game::dvar_s* pl_enablePauseBlur;
 
 	// gameplay
@@ -46,7 +45,6 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			pl_drawWatermark = game::Dvar_RegisterBool("pl_drawWatermark", true, game::DVAR_ARCHIVE, "");
 			pl_enablePauseBlur = game::Dvar_RegisterBool("pl_enablePauseBlur", true, game::DVAR_ARCHIVE, "");
 
 			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");

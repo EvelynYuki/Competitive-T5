@@ -10,7 +10,7 @@ namespace trap_timers
 {
 	bool initalized = false;
 
-	static settings::Toggle* enabled;
+	static settings::Toggle* draw_timers;
 	static settings::Toggle* draw_millis;
 	static settings::Toggle* draw_shadow;
 	static settings::Choice* timers_font;
@@ -246,7 +246,7 @@ namespace trap_timers
 	void register_settings()
 	{
 		static game::dvar_s* pl_drawTt =
-			game::Dvar_RegisterBool("pl_drawTt", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_drawTt", false, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_ttMilliseconds =
 			game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_ttShadow =
@@ -268,7 +268,7 @@ namespace trap_timers
 
 		const auto y = static_cast<float>(*game::WindowHeight);
 		static game::dvar_s* pl_ttY =
-			game::Dvar_RegisterFloat("pl_ttY", 200.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("Trap Timers");
@@ -276,8 +276,8 @@ namespace trap_timers
 
 		// toggle
 		{
-			enabled = new settings::Toggle("Enabled", "", pl_drawTt);
-			settings::register_setting(enabled, category);
+			draw_timers = new settings::Toggle("Enabled", "", pl_drawTt);
+			settings::register_setting(draw_timers, category);
 		}
 
 		// milliseconds

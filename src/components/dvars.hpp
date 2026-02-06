@@ -3,7 +3,6 @@
 namespace dvars
 {
 	// general
-	extern game::dvar_s* pl_drawWatermark;
 	extern game::dvar_s* pl_enablePauseBlur;
 
 	// gameplay

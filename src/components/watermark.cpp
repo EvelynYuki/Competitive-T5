@@ -8,32 +8,20 @@ namespace watermark
 {
 	namespace
 	{
-		// in theory, right below the pluto watermark
 		void draw_watermark()
 		{
-			if (!game::get_dvar_bool("pl_drawWatermark"))
-			{
-				return;
-			}
-
 			game::Font_s* font = game::smallFont;
 			if (!font)
 			{
 				return;
 			}
 
-			static auto* text = "Competitive T5";
-			static auto scale = 0.75f;
+			static auto* text = "CT5";
+			constexpr float scale = 0.85f;
 
-			const auto screen_width = static_cast<float>(*game::WindowWidth);
-			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
-			const auto text_height = game::rendering::R_TextHeight(font) * scale;
-			const auto x = screen_width - text_width - 10.0f;
-			const auto y = text_height + 30.0f;
-
-			// make it rainbow, constantly changes
-			const auto rainbow = game::rendering::get_rainbow_color(0.75f);
-			const float color[4] = { rainbow.r, rainbow.g, rainbow.b, rainbow.a };
+			constexpr float x = 5.0f;
+			const auto y = (font->pixelHeight + 3.0f) * scale;
+			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
 
 			game::rendering::text(text, font, x, y, scale, color, true);
 		}

@@ -63,16 +63,6 @@ namespace config
 			static auto* general = new settings::Category("General");
 			settings::register_category(general);
 
-			// watermark toggle
-			// really no description for this
-			{
-				static auto* draw_watermark = new settings::Toggle(
-					"Draw Watermark", "",
-					dvars::pl_drawWatermark
-				);
-				settings::register_setting(draw_watermark, general);
-			}
-
 			// pause blur toggle
 			{
 				static auto* pause_blur = new settings::Toggle(

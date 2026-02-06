@@ -16,7 +16,7 @@ namespace watermark
 				return;
 			}
 
-			static auto* text = "CT5";
+			constexpr auto* text = "CT5";
 			constexpr float scale = 0.85f;
 
 			constexpr float x = 5.0f;

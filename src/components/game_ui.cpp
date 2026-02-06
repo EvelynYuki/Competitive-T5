@@ -1,12 +1,13 @@
 #include <std_include.hpp>
 
+#include "game_ui.hpp"
 #include "dvars.hpp"
 
-namespace aesthetics
+namespace game_ui
 {
 	namespace
 	{
-		void sync_aesthetic_dvars()
+		void register_syncs()
 		{
 			dvar_sync::register_sync<bool>(
 				game::cg_drawpaused, []
@@ -19,14 +20,19 @@ namespace aesthetics
 		}
 	}
 
+	void register_settings()
+	{
+
+	}
+
 	class component final : public component_interface
 	{
 	public:
 		void on_startup() override
 		{
-			sync_aesthetic_dvars();
+			register_syncs();
 		}
 	};
 }
 
-REGISTER_COMPONENT(aesthetics::component)
+REGISTER_COMPONENT(game_ui::component)

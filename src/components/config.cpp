@@ -2,7 +2,10 @@
 
 #include "config.hpp"
 #include "dvars.hpp"
-#include "characters.hpp"
+
+#include "general.hpp"
+#include "gameplay.hpp"
+#include "game_ui.hpp"
 
 #include "game_timer.hpp"
 #include "round_timer.hpp"
@@ -15,91 +18,6 @@ namespace config
 {
 	namespace
 	{
-		void register_gameplay()
-		{
-			static auto* gameplay = new settings::Category("Gameplay");
-			settings::register_category(gameplay);
-
-			// dead ops arcade movement toggle
-			{
-				static auto* fixed_backspeed = new settings::Toggle(
-					"Fixed Backspeed",
-					"On the console versions of the game, your left right and backwards movement speed is the same."
-					"\nHowever on PC, this is not the case unless you load up Dead Ops Arcade first."
-					"\n\nThis option allows you to automatically set the backspeed values to match console.",
-					dvars::pl_fixedBackspeed
-				);
-				settings::register_setting(fixed_backspeed, gameplay);
-			}
-
-			// knife lunge toggle
-			{
-				static auto* knife_lunge = new settings::Toggle(
-					"Enable Knife Lunge",
-					"On PC, when plugging in a controller, lunging into enemies when knifing is disabled."
-					"\n\nThis option allows anyone to do it, as not everyone has a controller.",
-					dvars::pl_enableKnifeLunge
-				);
-				settings::register_setting(knife_lunge, gameplay);
-			}
-
-			// mule kick toggle
-			{
-				static auto* mule_kick = new settings::Toggle(
-					"Enable Mule Kick",
-					"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon."
-					"\nSince Plutonium does not have an \"offline mode\" natively, this option restores that behavior."
-					"\n\nNOTE: This requires a map restart to take effect.",
-					dvars::pl_enableMuleKick
-				);
-
-				settings::register_setting(mule_kick, gameplay);
-			}
-		}
-
-		void register_general()
-		{
-			// general
-			static auto* general = new settings::Category("General");
-			settings::register_category(general);
-
-			// pause blur toggle
-			{
-				static auto* pause_blur = new settings::Toggle(
-					"Enable Pause Blur",
-					"When you pause the game, there will be a blur in the background."
-					"\n\nThis option allows you to turn that off to save performance.",
-					dvars::pl_enablePauseBlur
-				);
-				settings::register_setting(pause_blur, general);
-			}
-
-			// character override
-			{
-				static auto* character_override = new settings::Choice(
-					"Character Override",
-					"Allows you to pick your character."
-					"\n\nNOTE: Requires a map restart to take full effect.",
-					{
-						"None",
-						"Dempsey - JFK - Sarah Gellar",
-						"Nikolai - McNamara - Robert Englund",
-						"Takeo - Nixon - Danny Trejo",
-						"Richtofen - Castro - Michael Rooker"
-					},
-					characters::pl_characterOverride,
-					300.0f // this needs to be wide
-				);
-				settings::register_setting(character_override, general);
-			}
-		}
-
-		void register_settings()
-		{
-			register_general();
-			register_gameplay();
-		}
-
 #ifdef CT5_DEBUG
 		void register_debug_settings()
 		{
@@ -180,8 +98,9 @@ namespace config
 	public:
 		void on_startup() override
 		{
-			register_settings();
-
+			general::register_settings();
+			gameplay::register_settings();
+			game_ui::register_settings();
 			game_timer::register_settings();
 			round_timer::register_settings();
 			trap_timers::register_settings();

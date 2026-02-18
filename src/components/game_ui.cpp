@@ -79,83 +79,89 @@ namespace game_ui
 			settings::register_setting(pause_blur, game_ui);
 		}
 
-		static auto* fov_sep = new settings::Separator("FOV Options");
-		settings::register_setting(fov_sep, game_ui);
-
-		// fov
 		{
-			pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+			static auto* fov_sep = new settings::Separator("FOV Options");
+			settings::register_setting(fov_sep, game_ui);
 
-			static auto* base_fov = new settings::PreciseSlider(
-				"Base FOV",
-				"Changes the base field of view.",
-				pl_fov,
-				1.0f,
-				2.0f
-			);
+			// fov
+			{
+				pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
 
-			settings::register_setting(base_fov, game_ui);
+				static auto* base_fov = new settings::PreciseSlider(
+					"Base FOV",
+					"Changes the base field of view.",
+					pl_fov,
+					1.0f,
+					2.0f
+				);
+
+				settings::register_setting(base_fov, game_ui);
+			}
+
+			// fov scale
+			{
+				pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
+
+				static auto* base_fov_scale = new settings::PreciseSlider(
+					"Base FOV Scale",
+					"Changes the base field of view scale.",
+					pl_fovScale,
+					0.1f,
+					0.2f
+				);
+
+				settings::register_setting(base_fov_scale, game_ui);
+			}
+
+			// view model fov
+			{
+				pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+
+				static auto* view_model_fov = new settings::PreciseSlider(
+					"View Model FOV",
+					"Changes the field of view that affects the view model.",
+					pl_viewModelFov,
+					1.0f,
+					2.0f
+				);
+				settings::register_setting(view_model_fov, game_ui);
+			}
 		}
 
-		// fov scale
 		{
-			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
+			static auto* debug_info_sep = new settings::Separator("Debug Info Options");
+			settings::register_setting(debug_info_sep, game_ui);
 
-			static auto* base_fov_scale = new settings::PreciseSlider(
-				"Base FOV Scale",
-				"Changes the base field of view scale.",
-				pl_fovScale,
-				0.1f,
-				0.2f
-			);
+			// debug info labels
+			{
+				static auto* info_labels = new settings::Toggle(
+					"Debug Info Labels",
+					"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
+					game::cg_drawFPSLabels
+				);
+				settings::register_setting(info_labels, game_ui);
+			}
 
-			settings::register_setting(base_fov_scale, game_ui);
+			// debug info position
+			{
+				pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
+				pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
+
+				static auto* debug_info_x = new settings::PreciseSlider(
+					"Debug Info X Position", "",
+					pl_debugInfoX
+				);
+				settings::register_setting(debug_info_x, game_ui);
+
+				static auto* debug_info_y = new settings::PreciseSlider(
+					"Debug Info Y Position", "",
+					pl_debugInfoY
+				);
+				settings::register_setting(debug_info_y, game_ui);
+			}
 		}
 
-		// view model fov
-		{
-			pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
 
-			static auto* view_model_fov = new settings::PreciseSlider(
-				"View Model FOV",
-				"Changes the field of view that affects the view model.",
-				pl_viewModelFov,
-				1.0f,
-				2.0f
-			);
-			settings::register_setting(view_model_fov, game_ui);
-		}
-
-		static auto* debug_info_sep = new settings::Separator("Debug Info Options");
-		settings::register_setting(debug_info_sep, game_ui);
-
-		// debug info labels
-		{
-			static auto* info_labels = new settings::Toggle(
-				"Debug Info Labels",
-				"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
-				game::cg_drawFPSLabels
-			);
-			settings::register_setting(info_labels, game_ui);
-		}
-
-		// debug info position
-		{
-			pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
-			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
-
-			static auto* debug_info_x = new settings::PreciseSlider(
-				"Debug Info X Position", "",
-				pl_debugInfoX
-			);
-			settings::register_setting(debug_info_x, game_ui);
-
-			static auto* debug_info_y = new settings::PreciseSlider(
-				"Debug Info Y Position", "",
-				pl_debugInfoY
-			);
-			settings::register_setting(debug_info_y, game_ui);
-		}
 	}
 
 	class component final : public component_interface

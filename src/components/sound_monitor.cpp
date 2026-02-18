@@ -51,7 +51,7 @@ namespace sound_monitor
 				{
 					if (callback(startAliasInfo))
 					{
-#ifdef CT5_DEBUG
+#ifdef SOUND_DEBUG
 						plugin::pluto()->logging()->warn(std::format("Sound cancelled: {}\n", sound_alias));
 #endif
 
@@ -66,7 +66,7 @@ namespace sound_monitor
 				{
 					if (callback(startAliasInfo))
 					{
-#ifdef CT5_DEBUG
+#ifdef SOUND_DEBUG
 						plugin::pluto()->logging()->warn(std::format("Prefixed sound cancelled: {}\n", sound_alias));
 #endif
 						return false;

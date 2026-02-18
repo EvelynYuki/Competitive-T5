@@ -6,13 +6,10 @@
 
 namespace general
 {
-	static game::dvar_s* pl_drawFPS;
-	static game::dvar_s* pl_debugInfoX;
-	static game::dvar_s* pl_debugInfoY;
-
 	static game::dvar_s* pl_fixedBackspeed;
 	static game::dvar_s* pl_enableKnifeLunge;
 	static game::dvar_s* pl_enableMuleKick;
+	static game::dvar_s* pl_drawFPS;
 
 	namespace
 	{
@@ -56,16 +53,6 @@ namespace general
 				game::cg_drawFPS, []
 				{
 					return pl_drawFPS->current.enabled ? 1 : 0;
-				}
-			);
-
-			// cg_debugInfoCornerOffset
-			dvar_sync::register_sync<game::vec2_t>(
-				game::cg_debugInfoCornerOffset, []
-				{
-					const auto x = game::get_dvar_float("pl_debugInfoX");
-					const auto y = game::get_dvar_float("pl_debugInfoY");
-					return game::vec2_t{ x, y };
 				}
 			);
 		}
@@ -142,45 +129,6 @@ namespace general
 			settings::register_setting(character_override, general);
 		}
 
-		static auto* fov_sep = new settings::Separator("FOV Options");
-		settings::register_setting(fov_sep, general);
-
-		// fov
-		{
-			static auto* base_fov = new settings::PreciseSlider(
-				"Base FOV",
-				"Changes the base field of view.",
-				game::cg_fov,
-				1.0f,
-				2.0f
-			);
-			settings::register_setting(base_fov, general);
-		}
-
-		// fov scale
-		{
-			static auto* base_fov_scale = new settings::PreciseSlider(
-				"Base FOV Scale",
-				"Changes the base field of view scale.",
-				game::cg_fovScale,
-				0.1f,
-				0.2f
-			);
-			settings::register_setting(base_fov_scale, general);
-		}
-
-		// view model fov
-		{
-			static auto* view_model_fov = new settings::PreciseSlider(
-				"View Model FOV",
-				"Changes the field of view that affects the view model.",
-				game::cg_fov_default,
-				1.0f,
-				2.0f
-			);
-			settings::register_setting(view_model_fov, general);
-		}
-
 		static auto* fps_sep = new settings::Separator("FPS Options");
 		settings::register_setting(fps_sep, general);
 
@@ -209,37 +157,6 @@ namespace general
 				game::com_maxfps
 			);
 			settings::register_setting(max_fps, general);
-		}
-
-		static auto* debug_info_sep = new settings::Separator("Debug Info Options");
-		settings::register_setting(debug_info_sep, general);
-
-		// debug info labels
-		{
-			static auto* info_labels = new settings::Toggle(
-				"Debug Info Labels",
-				"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
-				game::cg_drawFPSLabels
-			);
-			settings::register_setting(info_labels, general);
-		}
-
-		// debug info position
-		{
-			pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
-			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
-
-			static auto* debug_info_x = new settings::PreciseSlider(
-				"Debug Info X Position", "",
-				pl_debugInfoX
-			);
-			settings::register_setting(debug_info_x, general);
-
-			static auto* debug_info_y = new settings::PreciseSlider(
-				"Debug Info Y Position", "",
-				pl_debugInfoY
-			);
-			settings::register_setting(debug_info_y, general);
 		}
 	}
 

@@ -2,9 +2,6 @@
 
 namespace dvars
 {
-	// general
-	extern game::dvar_s* pl_enablePauseBlur;
-
 	// gameplay
 	extern game::dvar_s* pl_fixedBackspeed;
 	extern game::dvar_s* pl_enableKnifeLunge;

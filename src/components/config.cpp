@@ -4,7 +4,6 @@
 #include "dvars.hpp"
 
 #include "general.hpp"
-#include "gameplay.hpp"
 #include "game_ui.hpp"
 
 #include "game_timer.hpp"
@@ -99,7 +98,6 @@ namespace config
 		void on_startup() override
 		{
 			general::register_settings();
-			gameplay::register_settings();
 			game_ui::register_settings();
 			game_timer::register_settings();
 			round_timer::register_settings();

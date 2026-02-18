@@ -10,9 +10,6 @@ namespace dvars
 	utils::hook::detour dvar_set_variant_hook;
 
 	// general
-	game::dvar_s* pl_enablePauseBlur;
-
-	// gameplay
 	game::dvar_s* pl_fixedBackspeed;
 	game::dvar_s* pl_enableKnifeLunge;
 	game::dvar_s* pl_enableMuleKick;
@@ -45,8 +42,6 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			pl_enablePauseBlur = game::Dvar_RegisterBool("pl_enablePauseBlur", true, game::DVAR_ARCHIVE, "");
-
 			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");
 			pl_enableKnifeLunge = game::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::DVAR_ARCHIVE, "");
 			pl_enableMuleKick = game::Dvar_RegisterBool("pl_enableMuleKick", true, game::DVAR_ARCHIVE, "");

@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include "game_ui.hpp"
-#include "dvars.hpp"
+#include "dvar_sync.hpp"
 
 namespace game_ui
 {

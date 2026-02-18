@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include "config.hpp"
-#include "dvars.hpp"
 
 #include "general.hpp"
 #include "game_ui.hpp"

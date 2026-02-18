@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include "general.hpp"
-#include "dvars.hpp"
+#include "dvar_sync.hpp"
 #include "characters.hpp"
 #include "sound_monitor.hpp"
 
@@ -12,17 +12,24 @@ namespace general
 	static game::dvar_s* pl_enableMuleKick;
 	static game::dvar_s* pl_drawFPS;
 	static game::dvar_s* pl_muteCharacters;
+	static game::dvar_s* pl_muteZombies;
+	static game::dvar_s* pl_muteAlarms;
 
 	namespace
 	{
 		bool on_player_vox([[maybe_unused]] game::SndStartAliasInfo* info)
 		{
-			if (game::get_dvar_bool("pl_muteCharacters"))
-			{
-				return true;
-			}
+			return game::get_dvar_bool("pl_muteCharacters");
+		}
 
-			return false;
+		bool on_zombie_scream([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			return game::get_dvar_bool("pl_muteZombies");
+		}
+
+		bool on_excavator_alarm([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			return game::get_dvar_bool("pl_muteExcavatorAlarms");
 		}
 
 		void register_syncs()
@@ -119,68 +126,101 @@ namespace general
 			settings::register_setting(mule_kick, general);
 		}
 
-		static auto* character_sep = new settings::Separator("Character Options");
-		settings::register_setting(character_sep, general);
-
-		// character override
 		{
-			static auto* character_override = new settings::Choice(
-				"Character Override",
-				"Allows you to pick your character."
-				"\n\nNOTE: Requires a map restart to take full effect.",
-				{
-					"None",
-					"Dempsey - JFK - Sarah Gellar",
-					"Nikolai - McNamara - Robert Englund",
-					"Takeo - Nixon - Danny Trejo",
-					"Richtofen - Castro - Michael Rooker"
-				},
-				characters::pl_characterOverride,
-				300.0f // this needs to be wide
-			);
-			settings::register_setting(character_override, general);
+			static auto* character_sep = new settings::Separator("Character Options");
+			settings::register_setting(character_sep, general);
+
+			// character override
+			{
+				static auto* character_override = new settings::Choice(
+					"Character Override",
+					"Allows you to pick your character."
+					"\n\nNOTE: Requires a map restart to take full effect.",
+					{
+						"None",
+						"Dempsey - JFK - Sarah Gellar",
+						"Nikolai - McNamara - Robert Englund",
+						"Takeo - Nixon - Danny Trejo",
+						"Richtofen - Castro - Michael Rooker"
+					},
+					characters::pl_characterOverride,
+					300.0f // this needs to be wide
+				);
+				settings::register_setting(character_override, general);
+			}
+
+			// mute characters
+			{
+				pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
+
+				static auto* mute_vox = new settings::Toggle(
+					"Mute Voicelines",
+					"This mutes ONLY the character voicelines when enabled.",
+					pl_muteCharacters
+				);
+				settings::register_setting(mute_vox, general);
+			}
 		}
 
-		// mute characters
 		{
-			pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
+			static auto* fps_sep = new settings::Separator("FPS Options");
+			settings::register_setting(fps_sep, general);
 
-			static auto* mute_vox = new settings::Toggle(
-				"Mute Voicelines",
-				"This mutes ONLY the character voicelines when enabled.",
-				pl_muteCharacters
-			);
-			settings::register_setting(mute_vox, general);
+			// fps toggle
+			{
+				pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
+
+				static auto* draw_fps = new settings::Toggle(
+					"FPS Counter",
+					"Displays various in-game FPS information.",
+					pl_drawFPS
+				);
+				settings::register_setting(draw_fps, general);
+			}
+
+			// max fps
+			{
+				// unlegit values are outside these bounds
+				game::com_maxfps->limits.integer.min = 20;
+				game::com_maxfps->limits.integer.max = 250;
+
+				static auto* max_fps = new settings::Slider(
+					"Max FPS",
+					"Allows you to cap your FPS to a specific value."
+					"\nNOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
+					game::com_maxfps
+				);
+				settings::register_setting(max_fps, general);
+			}
 		}
 
-		static auto* fps_sep = new settings::Separator("FPS Options");
-		settings::register_setting(fps_sep, general);
-
-		// fps toggle
 		{
-			pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
+			static auto* snd_sep = new settings::Separator("Sound Options");
+			settings::register_setting(snd_sep, general);
 
-			static auto* draw_fps = new settings::Toggle(
-				"FPS Counter",
-				"Displays various in-game FPS information.",
-				pl_drawFPS
-			);
-			settings::register_setting(draw_fps, general);
-		}
+			// zombie screams toggle
+			{
+				pl_muteZombies = game::Dvar_RegisterBool("pl_muteZombies", false, game::DVAR_ARCHIVE, "");
 
-		// max fps
-		{
-			// unlegit values are outside these bounds
-			game::com_maxfps->limits.integer.min = 20;
-			game::com_maxfps->limits.integer.max = 250;
+				static auto* mute_zombies = new settings::Toggle(
+					"Mute Zombies Screams",
+					"This mutes ONLY the zombie screams when enabled.",
+					pl_muteZombies
+				);
+				settings::register_setting(mute_zombies, general);
+			}
 
-			static auto* max_fps = new settings::Slider(
-				"Max FPS",
-				"Allows you to cap your FPS to a specific value."
-				"\nNOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
-				game::com_maxfps
-			);
-			settings::register_setting(max_fps, general);
+			// excavator alarm toggle
+			{
+				pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
+
+				static auto* mute_alarms = new settings::Toggle(
+					"Mute Excavator Alarms (Moon)",
+					"When an excavator is active, it will not play the alarm sounds. This is especially useful for Tunnel 11.",
+					pl_muteAlarms
+				);
+				settings::register_setting(mute_alarms, general);
+			}
 		}
 	}
 
@@ -190,7 +230,21 @@ namespace general
 		void on_startup() override
 		{
 			game::Dvar_RegisterBool("scr_zm_extra_perk_all", true, game::DVAR_NOFLAG, "");
+
+			// player voice lines
 			sound_monitor::listen_prefix("vox_plr_", on_player_vox);
+
+			// zombie voice lines
+			sound_monitor::listen("zmb_zombie_astronaut_loop", on_zombie_scream);
+			sound_monitor::listen("zmb_director_light_hit", on_zombie_scream);
+			sound_monitor::listen_prefix("zmb_vocals_", on_zombie_scream);
+			sound_monitor::listen_prefix("vox_director_", on_zombie_scream);
+			sound_monitor::listen_prefix("vox_romero_", on_zombie_scream);
+
+			// excavator alarms
+			sound_monitor::listen("evt_zone_alarm", on_excavator_alarm);
+			sound_monitor::listen("evt_digger_rattles_random", on_excavator_alarm);
+
 			register_syncs();
 		}
 	};

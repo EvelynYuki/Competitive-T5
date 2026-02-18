@@ -18,12 +18,10 @@ namespace dvars
 	{
 		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
 		{
-			const auto* name = dvar->name;
-			const auto is_fov = std::strcmp(name, "cg_fov") == 0;
-			const auto is_fov_scale = std::strcmp(name, "cg_fovScale") == 0;
+			const auto is_fov = dvar == game::cg_fov || dvar == game::cg_fovScale;
 
 			// ziplines and other stuff set the fov
-			if ((is_fov || is_fov_scale) && source == game::DVAR_SOURCE_SCRIPT)
+			if (is_fov && source == game::DVAR_SOURCE_SCRIPT)
 			{
 				return;
 			}

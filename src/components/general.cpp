@@ -3,6 +3,7 @@
 #include "general.hpp"
 #include "dvars.hpp"
 #include "characters.hpp"
+#include "sound_monitor.hpp"
 
 namespace general
 {
@@ -10,9 +11,20 @@ namespace general
 	static game::dvar_s* pl_enableKnifeLunge;
 	static game::dvar_s* pl_enableMuleKick;
 	static game::dvar_s* pl_drawFPS;
+	static game::dvar_s* pl_muteCharacters;
 
 	namespace
 	{
+		bool on_player_vox([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			if (game::get_dvar_bool("pl_muteCharacters"))
+			{
+				return true;
+			}
+
+			return false;
+		}
+
 		void register_syncs()
 		{
 			// fixed backspeed
@@ -129,6 +141,18 @@ namespace general
 			settings::register_setting(character_override, general);
 		}
 
+		// mute characters
+		{
+			pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
+
+			static auto* mute_vox = new settings::Toggle(
+				"Mute Voicelines",
+				"This mutes ONLY the character voicelines when enabled.",
+				pl_muteCharacters
+			);
+			settings::register_setting(mute_vox, general);
+		}
+
 		static auto* fps_sep = new settings::Separator("FPS Options");
 		settings::register_setting(fps_sep, general);
 
@@ -166,6 +190,7 @@ namespace general
 		void on_startup() override
 		{
 			game::Dvar_RegisterBool("scr_zm_extra_perk_all", true, game::DVAR_NOFLAG, "");
+			sound_monitor::listen_prefix("vox_plr_", on_player_vox);
 			register_syncs();
 		}
 	};

@@ -9,6 +9,10 @@ namespace game_ui
 	static game::dvar_s* pl_debugInfoX;
 	static game::dvar_s* pl_debugInfoY;
 
+	static game::dvar_s* pl_fov;
+	static game::dvar_s* pl_fovScale;
+	static game::dvar_s* pl_viewModelFov;
+
 	namespace
 	{
 		void register_syncs()
@@ -21,6 +25,30 @@ namespace game_ui
 					return blur ? true : (is_frontend ? false : !game::is_paused());
 				}
 			);
+
+			// resolve fov conflicts
+			{
+				dvar_sync::register_sync<float>(
+					game::cg_fov, []
+					{
+						return pl_fov ? pl_fov->current.value : 65.0f;
+					}
+				);
+
+				dvar_sync::register_sync<float>(
+					game::cg_fovScale, []
+					{
+						return pl_fovScale ? pl_fovScale->current.value : 1.0f;
+					}
+				);
+
+				dvar_sync::register_sync<float>(
+					game::cg_fov_default, []
+					{
+						return pl_viewModelFov ? pl_viewModelFov->current.value : 65.0f;
+					}
+				);
+			}
 
 			// cg_debugInfoCornerOffset
 			dvar_sync::register_sync<game::vec2_t>(
@@ -56,34 +84,42 @@ namespace game_ui
 
 		// fov
 		{
+			pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+
 			static auto* base_fov = new settings::PreciseSlider(
 				"Base FOV",
 				"Changes the base field of view.",
-				game::cg_fov,
+				pl_fov,
 				1.0f,
 				2.0f
 			);
+
 			settings::register_setting(base_fov, game_ui);
 		}
 
 		// fov scale
 		{
+			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
+
 			static auto* base_fov_scale = new settings::PreciseSlider(
 				"Base FOV Scale",
 				"Changes the base field of view scale.",
-				game::cg_fovScale,
+				pl_fovScale,
 				0.1f,
 				0.2f
 			);
+
 			settings::register_setting(base_fov_scale, game_ui);
 		}
 
 		// view model fov
 		{
+			pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+
 			static auto* view_model_fov = new settings::PreciseSlider(
 				"View Model FOV",
 				"Changes the field of view that affects the view model.",
-				game::cg_fov_default,
+				pl_viewModelFov,
 				1.0f,
 				2.0f
 			);

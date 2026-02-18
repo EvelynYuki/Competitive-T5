@@ -10,6 +10,7 @@ namespace sound_monitor
 	namespace
 	{
 		static std::unordered_map<std::string, std::vector<callback_t>> sound_listeners;
+		static std::vector<std::pair<std::string, callback_t>> sound_prefix_listeners;
 		utils::hook::detour sd_start_alias_hook;
 
 #ifdef SOUND_DEBUG
@@ -44,20 +45,32 @@ namespace sound_monitor
 
 			const std::string name = sound_alias;
 			const auto it = sound_listeners.find(name);
-			if (it == sound_listeners.end())
+			if (it != sound_listeners.end())
 			{
-				return true;
-			}
-
-			for (const auto& callback : it->second)
-			{
-				if (callback(startAliasInfo))
+				for (const auto& callback : it->second)
 				{
-#ifdef SOUND_DEBUG
-					plugin::pluto()->logging()->warn(std::format("Sound cancelled: {}\n", sound_alias));
+					if (callback(startAliasInfo))
+					{
+#ifdef CT5_DEBUG
+						plugin::pluto()->logging()->warn(std::format("Sound cancelled: {}\n", sound_alias));
 #endif
 
-					return false;
+						return false;
+					}
+				}
+			}
+
+			for (const auto& [prefix, callback] : sound_prefix_listeners)
+			{
+				if (name.starts_with(prefix))
+				{
+					if (callback(startAliasInfo))
+					{
+#ifdef CT5_DEBUG
+						plugin::pluto()->logging()->warn(std::format("Prefixed sound cancelled: {}\n", sound_alias));
+#endif
+						return false;
+					}
 				}
 			}
 
@@ -82,6 +95,11 @@ namespace sound_monitor
 	void listen(const std::string& sound_name, callback_t callback)
 	{
 		sound_listeners[sound_name].emplace_back(std::move(callback));
+	}
+
+	void listen_prefix(const std::string& prefix, callback_t callback)
+	{
+		sound_prefix_listeners.emplace_back(prefix, std::move(callback));
 	}
 
 	class component final : public component_interface

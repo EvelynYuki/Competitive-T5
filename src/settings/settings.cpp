@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include "settings.hpp"
-#include "types/toggle.hpp"
 
 #include <utils/string.hpp>
 

@@ -4,15 +4,15 @@
 
 namespace settings
 {
-	float Slider::get() const
+	int Slider::get() const
 	{
-		return game::Dvar_GetFloat(this->get_dvar()->name);
+		return game::Dvar_GetInt(this->get_dvar()->name);
 	}
 
-	void Slider::set(float value)
+	void Slider::set(int value)
 	{
 		const auto* dvar = this->get_dvar();
-		game::Dvar_SetFloat(dvar, value);
+		game::Dvar_SetInt(dvar, value);
 	}
 
 	void Slider::render()
@@ -23,8 +23,8 @@ namespace settings
 		auto value = this->get();
 
 		// do not change the min/max values
-		const auto min = dvar->limits.value.min;
-		const auto max = dvar->limits.value.max;
+		const auto min = dvar->limits.integer.min;
+		const auto max = dvar->limits.integer.max;
 
 		// label
 		ImGui::Text(name.c_str());
@@ -37,7 +37,7 @@ namespace settings
 
 		// slider input
 		const auto slider_id = "##_" + this->get_id() + "_slider";
-		auto changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
+		auto changed = ImGui::SliderInt(slider_id.c_str(), &value, min, max);
 		ImGui::PopItemWidth();
 
 		// manual input to the right of the slider
@@ -45,7 +45,7 @@ namespace settings
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		const auto input_id = "##_" + this->get_id() + "_input";
-		changed |= ImGui::InputFloat(input_id.c_str(), &value, this->step_, this->step_fast_, "%.1f");
+		changed |= ImGui::InputInt(input_id.c_str(), &value, this->step_, this->step_fast_);
 		ImGui::PopItemWidth();
 
 		// handle the change

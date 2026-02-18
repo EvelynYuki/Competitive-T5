@@ -44,16 +44,30 @@ namespace config
 
 			// slider
 			{
-				static auto* pl_sliderTest = game::Dvar_RegisterFloat(
+				static auto* pl_sliderTest = game::Dvar_RegisterInt(
 					"pl_sliderTest",
+					1,
+					0,
+					100,
+					game::DVAR_NOFLAG,
+					""
+				);
+				static auto* slider = new settings::PreciseSlider("Slider", "", pl_sliderTest);
+				settings::register_setting(slider, debug_category);
+			}
+
+			// precise slider
+			{
+				static auto* pl_preciseSliderTest = game::Dvar_RegisterFloat(
+					"pl_preciseSliderTest",
 					0.5f,
 					0.0f,
 					1.0f,
 					game::DVAR_NOFLAG,
 					""
 				);
-				static auto* slider = new settings::Slider("Slider", "", pl_sliderTest);
-				settings::register_setting(slider, debug_category);
+				static auto* precise_slider = new settings::PreciseSlider("Precise Slider", "", pl_preciseSliderTest);
+				settings::register_setting(precise_slider, debug_category);
 			}
 
 			// color

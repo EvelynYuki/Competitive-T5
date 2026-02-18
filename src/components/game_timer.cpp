@@ -15,9 +15,9 @@ namespace game_timer
 	static settings::Toggle* draw_shadow;
 	static settings::Choice* timer_font;
 	static settings::Choice* timer_alignment;
-	static settings::Slider* timer_scale;
-	static settings::Slider* timer_x;
-	static settings::Slider* timer_y;
+	static settings::PreciseSlider* timer_scale;
+	static settings::PreciseSlider* timer_x;
+	static settings::PreciseSlider* timer_y;
 	static settings::Color* timer_color;
 
 	namespace
@@ -231,19 +231,19 @@ namespace game_timer
 
 		// scale
 		{
-			timer_scale = new settings::Slider("Scale", "", pl_gtScale, 0.1f, 0.5f);
+			timer_scale = new settings::PreciseSlider("Scale", "", pl_gtScale, 0.1f, 0.5f);
 			settings::register_setting(timer_scale, game_timer);
 		}
 
 		// x
 		{
-			timer_x = new settings::Slider("X Position", "", pl_gtX);
+			timer_x = new settings::PreciseSlider("X Position", "", pl_gtX);
 			settings::register_setting(timer_x, game_timer);
 		}
 
 		// y
 		{
-			timer_y = new settings::Slider("Y Position", "", pl_gtY);
+			timer_y = new settings::PreciseSlider("Y Position", "", pl_gtY);
 			settings::register_setting(timer_y, game_timer);
 		}
 

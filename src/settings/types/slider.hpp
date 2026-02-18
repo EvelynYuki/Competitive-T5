@@ -9,8 +9,8 @@ namespace settings
 			const std::string name,
 			const std::string description,
 			game::dvar_s* dvar,
-			float step = 0.5f,
-			float step_fast = 1.0f
+			int step = 1,
+			int step_fast = 2
 		) : Setting(name, description, dvar)
 		{
 			step_ = step;
@@ -18,13 +18,13 @@ namespace settings
 		}
 
 		void render() override;
-		float get() const;
+		int get() const;
 
 	private:
-		void set(float value);
+		void set(int value);
 
 	private:
-		float step_;
-		float step_fast_;
+		int step_;
+		int step_fast_;
 	};
 }

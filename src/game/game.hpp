@@ -10,6 +10,11 @@ namespace game
 		float x, y, z;
 	};
 
+	struct vec2_t
+	{
+		float x, y;
+	};
+
 // for adding commands with ease
 #define Cmd_AddCommand(name, func) \
 	static game::cmd_function_s name##_cmd_f{}; \

@@ -40,12 +40,12 @@ namespace game
 #define DVAR_DEF(name, addr) \
 	static dvar_s*& name = *(dvar_s**)addr;
 
-#define FONT_DEF(name, addr) \
-	static Font_s*& name = *(Font_s**)addr;
-
 	// player_*
 	DVAR_DEF(player_backSpeedScale, 0xBCD0DC);
 	DVAR_DEF(player_strafeSpeedScale, 0xBCD1BC);
+
+	// com_*
+	DVAR_DEF(com_maxfps, 0x2481760);
 
 	// cg_*
 	DVAR_DEF(cg_drawFPS, 0x2F67B68);
@@ -53,6 +53,7 @@ namespace game
 	DVAR_DEF(cg_drawpaused, 0x2FF6844);
 	DVAR_DEF(cg_debugInfoCornerOffset, 0x2FF6850);
 	DVAR_DEF(cg_fov, 0x2FF6888);
+	DVAR_DEF(cg_fovScale, 0x2FF66A8);
 	DVAR_DEF(cg_fov_default, 0x2FF669C);
 
 	// zombie*
@@ -65,6 +66,9 @@ namespace game
 #pragma endregion
 
 #pragma region font_definitions
+
+#define FONT_DEF(name, addr) \
+	static Font_s*& name = *(Font_s**)addr;
 
 	FONT_DEF(smallDevFont, 0x2FF55F8);
 	FONT_DEF(bigDevFont, 0x2FF55FC);

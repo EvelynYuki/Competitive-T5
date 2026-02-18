@@ -18,8 +18,19 @@ namespace dvar_sync
 			return;
 		}
 
+		if constexpr (std::is_same_v<T, game::vec2_t>)
+		{
+			const auto val = static_cast<game::vec2_t>(value);
+			const auto vec = dvar->current.vector;
+			const auto matches = vec[0] == val.x && vec[1] == val.y;
+
+			if (!matches)
+			{
+				game::Dvar_SetVec2(dvar, val.x, val.y);
+			}
+		}
 		// bool
-		if constexpr (std::is_same_v<T, bool>)
+		 else if constexpr (std::is_same_v<T, bool>)
 		{
 			if (dvar->current.enabled != value)
 			{

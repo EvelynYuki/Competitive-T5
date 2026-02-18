@@ -15,9 +15,9 @@ namespace trap_timers
 	static settings::Toggle* draw_shadow;
 	static settings::Choice* timers_font;
 	static settings::Choice* timers_alignment;
-	static settings::Slider* timers_scale;
-	static settings::Slider* timers_x;
-	static settings::Slider* timers_y;
+	static settings::PreciseSlider* timers_scale;
+	static settings::PreciseSlider* timers_x;
+	static settings::PreciseSlider* timers_y;
 	static settings::Color* names_color;
 	static settings::Color* timers_color;
 	static settings::Color* cooldown_color;
@@ -329,19 +329,19 @@ namespace trap_timers
 
 		// scale
 		{
-			timers_scale = new settings::Slider("Scale", "", pl_ttScale, 0.1f, 0.5f);
+			timers_scale = new settings::PreciseSlider("Scale", "", pl_ttScale, 0.1f, 0.5f);
 			settings::register_setting(timers_scale, category);
 		}
 
 		// x
 		{
-			timers_x = new settings::Slider("X Position", "", pl_ttX);
+			timers_x = new settings::PreciseSlider("X Position", "", pl_ttX);
 			settings::register_setting(timers_x, category);
 		}
 
 		// y
 		{
-			timers_y = new settings::Slider("Y Position", "", pl_ttY);
+			timers_y = new settings::PreciseSlider("Y Position", "", pl_ttY);
 			settings::register_setting(timers_y, category);
 		}
 

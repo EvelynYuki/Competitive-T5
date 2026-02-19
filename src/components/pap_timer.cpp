@@ -278,16 +278,10 @@ namespace pap_timer
 			sound_monitor::listen("zmb_pap_lightning_1", on_lighthouse_freakout);
 		}
 
-		void on_game_init() override
-		{
-			timer.stop();
-			timer.reset();
-		}
-
 		void on_game_shutdown() override
 		{
-			timer.stop();
 			timer.reset();
+			timer.stop();
 		}
 	};
 }

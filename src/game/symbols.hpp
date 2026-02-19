@@ -66,6 +66,12 @@ namespace game
 	DVAR_DEF(lowAmmoWarningColor1, 0xBE3B84);
 	DVAR_DEF(lowAmmoWarningColor2, 0xBE3B80);
 
+	DVAR_DEF(lowAmmoWarningNoReloadColor1, 0xBE3B70);
+	DVAR_DEF(lowAmmoWarningNoReloadColor2, 0xBE3B68);
+
+	DVAR_DEF(lowAmmoWarningNoAmmoColor1, 0xBE3B60);
+	DVAR_DEF(lowAmmoWarningNoAmmoColor2, 0xBE3B6C);
+
 	// zombie*
 	DVAR_DEF(zombietron, 0x247FDE8);
 	DVAR_DEF(zombiemode, 0x243FDD4);

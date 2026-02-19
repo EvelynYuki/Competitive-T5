@@ -22,6 +22,12 @@ namespace game_ui
 	static game::dvar_s* pl_reloadWarningColor1;
 	static game::dvar_s* pl_reloadWarningColor2;
 
+	static game::dvar_s* pl_lowAmmoWarningColor1;
+	static game::dvar_s* pl_lowAmmoWarningColor2;
+
+	static game::dvar_s* pl_noAmmoWarningColor1;
+	static game::dvar_s* pl_noAmmoWarningColor2;
+
 	namespace
 	{
 		void register_syncs()
@@ -179,6 +185,72 @@ namespace game_ui
 					}
 				);
 			}
+
+			// low ammo warning
+			{
+				dvar_sync::register_sync<game::color_t>(
+					game::lowAmmoWarningNoReloadColor1, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor1, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::lowAmmoWarningNoReloadColor2, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor2, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+			}
+
+			// no ammo warning
+			{
+				dvar_sync::register_sync<game::color_t>(
+					game::lowAmmoWarningNoAmmoColor1, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_noAmmoWarningColor1, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::lowAmmoWarningNoAmmoColor2, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_noAmmoWarningColor2, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+			}
 		}
 	}
 
@@ -324,7 +396,7 @@ namespace game_ui
 
 		// reload warning colors
 		{
-			static auto* reload_colors_sep = new settings::Separator("Reload Warning Colors");
+			static auto* reload_colors_sep = new settings::Separator("Reload Warning");
 			settings::register_setting(reload_colors_sep, game_ui);
 
 			{
@@ -337,6 +409,42 @@ namespace game_ui
 				pl_reloadWarningColor2 = game::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
 				static auto* reload_color2 = new settings::Color("Reload Warning Color 2", "", pl_reloadWarningColor2);
 				settings::register_setting(reload_color2, game_ui);
+			}
+		}
+
+		// low ammo warning colors
+		{
+			static auto* low_ammo_colors_sep = new settings::Separator("Low Ammo Warning");
+			settings::register_setting(low_ammo_colors_sep, game_ui);
+
+			{
+				pl_lowAmmoWarningColor1 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor1", 0.701f, 0.701f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* low_ammo_color1 = new settings::Color("Low Ammo Warning Color 1", "", pl_lowAmmoWarningColor1);
+				settings::register_setting(low_ammo_color1, game_ui);
+			}
+
+			{
+				pl_lowAmmoWarningColor2 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor2", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* low_ammo_color2 = new settings::Color("Low Ammo Warning Color 2", "", pl_lowAmmoWarningColor2);
+				settings::register_setting(low_ammo_color2, game_ui);
+			}
+		}
+
+		// no ammo warning colors
+		{
+			static auto* no_ammo_colors_sep = new settings::Separator("No Ammo Warning");
+			settings::register_setting(no_ammo_colors_sep, game_ui);
+
+			{
+				pl_noAmmoWarningColor1 = game::Dvar_RegisterColor("pl_noAmmoWarningColor1", 0.8f, 0.0f, 0.0f, 0.8f, game::DVAR_ARCHIVE, "");
+				static auto* no_ammo_color1 = new settings::Color("No Ammo Warning Color 1", "", pl_noAmmoWarningColor1);
+				settings::register_setting(no_ammo_color1, game_ui);
+			}
+
+			{
+				pl_noAmmoWarningColor2 = game::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* no_ammo_color2 = new settings::Color("No Ammo Warning Color 2", "", pl_noAmmoWarningColor2);
+				settings::register_setting(no_ammo_color2, game_ui);
 			}
 		}
 	}

@@ -10,8 +10,10 @@ namespace dvar_sync
 	extern std::vector<sync_entry_t> sync_entries;
 
 	template <typename T>
-	void sync_dvar(game::dvar_s* dvar, const T& value)
+	void sync_dvar(const char* target, const T& value)
 	{
+		const auto* dvar = game::Dvar_FindVar(target);
+
 		// dvar was invalid
 		if (!dvar)
 		{
@@ -84,7 +86,7 @@ namespace dvar_sync
 	}
 
 	template <typename T>
-	void register_sync(game::dvar_s* target, std::function<T()> compute)
+	void register_sync(const char* target, std::function<T()> compute)
 	{
 		sync_entries.push_back(
 		{

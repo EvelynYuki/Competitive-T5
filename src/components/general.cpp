@@ -36,15 +36,13 @@ namespace general
 		{
 			// fixed backspeed
 			{
-				dvar_sync::register_sync<float>(
-					game::player_backSpeedScale, []
+				dvar_sync::register_sync<float>("player_backSpeedScale", []
 					{
 						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.7f;
 					}
 				);
 
-				dvar_sync::register_sync<float>(
-					game::player_strafeSpeedScale, []
+				dvar_sync::register_sync<float>("player_strafeSpeedScale", []
 					{
 						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.8f;
 					}
@@ -52,24 +50,21 @@ namespace general
 			}
 
 			// knife lunge
-			dvar_sync::register_sync<bool>(
-				game::aim_automelee_enabled, []
+			dvar_sync::register_sync<bool>("aim_automelee_enabled", []
 				{
 					return pl_enableKnifeLunge->current.enabled;
 				}
 			);
 
 			// mule kick
-			dvar_sync::register_sync<bool>(
-				game::Dvar_FindVar("scr_zm_extra_perk_all"), []
+			dvar_sync::register_sync<bool>("scr_zm_extra_perk_all", []
 				{
 					return pl_enableMuleKick->current.enabled;
 				}
 			);
 
 			// cg_drawFPS
-			dvar_sync::register_sync<int>(
-				game::cg_drawFPS, []
+			dvar_sync::register_sync<int>("cg_drawFPS", []
 				{
 					return pl_drawFPS->current.enabled ? 1 : 0;
 				}

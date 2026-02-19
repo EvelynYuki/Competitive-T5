@@ -6,7 +6,7 @@ namespace utils::timer
 	{
 	public:
 		Timer() : running_(false), paused_(false), countdown_(false),
-			accumulated_(0), remaining_start_(0ms)
+			accumulated_(0), remaining_(0ms)
 		{
 		}
 
@@ -34,6 +34,6 @@ namespace utils::timer
 
 		std::chrono::steady_clock::time_point start_point_;
 		std::chrono::steady_clock::duration accumulated_;
-		std::chrono::milliseconds remaining_start_;
+		std::chrono::milliseconds remaining_;
 	};
 }

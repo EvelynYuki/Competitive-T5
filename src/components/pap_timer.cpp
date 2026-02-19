@@ -280,8 +280,8 @@ namespace pap_timer
 
 		void on_game_shutdown() override
 		{
-			timer.reset();
 			timer.stop();
+			timer.set_remaining(0ms);
 		}
 	};
 }

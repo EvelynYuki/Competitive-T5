@@ -138,7 +138,7 @@ namespace utils::timer
 
 	void Timer::set_remaining(std::chrono::milliseconds time)
 	{
-		remaining_start_ = time;
+		remaining_ = time;
 		reset();
 	}
 
@@ -150,7 +150,7 @@ namespace utils::timer
 		}
 
 		const auto elapsed_time = elapsed();
-		const auto remaining = remaining_start_ - elapsed_time;
+		const auto remaining = remaining_ - elapsed_time;
 		return std::max(remaining, 0ms);
 	}
 }

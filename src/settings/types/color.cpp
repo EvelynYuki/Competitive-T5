@@ -6,8 +6,14 @@ namespace settings
 {
 	game::color_t Color::get() const
 	{
+		const auto* dvar = this->get_dvar();
+		if (!dvar)
+		{
+			return { 1.0f, 1.0f, 1.0f, 1.0f };
+		}
+
 		float color[4]{};
-		game::Dvar_GetUnpackedColor(this->get_dvar(), color);
+		game::Dvar_GetUnpackedColor(dvar, color);
 
 		const auto r = color[0];
 		const auto g = color[1];
@@ -20,7 +26,10 @@ namespace settings
 	void Color::set(game::color_t value)
 	{
 		const auto* dvar = this->get_dvar();
-		game::Dvar_SetColor(dvar, value.r, value.g, value.b, value.a);
+		if (dvar)
+		{
+			game::Dvar_SetColor(dvar, value.r, value.g, value.b, value.a);
+		}
 	}
 
 	void Color::render()

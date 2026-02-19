@@ -9,7 +9,7 @@ namespace settings
 			const std::string name,
 			const std::string description,
 			const std::vector<const char*> allowed_values,
-			game::dvar_s* dvar,
+			const char* dvar,
 			const float width = COMPONENT_WIDTH
 		) : Setting(name, description, dvar)
 		{

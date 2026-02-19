@@ -91,7 +91,7 @@ namespace general
 				"On the console versions of the game, your left right and backwards movement speed is the same."
 				"\nHowever on PC, this is not the case unless you load up Dead Ops Arcade first."
 				"\n\nThis option allows you to automatically set the backspeed values to match console.",
-				pl_fixedBackspeed
+				"pl_fixedBackspeed"
 			);
 
 			settings::register_setting(fixed_backspeed, general);
@@ -105,7 +105,7 @@ namespace general
 				"Enable Knife Lunge",
 				"On PC, when plugging in a controller, lunging into enemies when knifing is disabled."
 				"\n\nThis option allows anyone to do it, as not everyone has a controller.",
-				pl_enableKnifeLunge
+				"pl_enableKnifeLunge"
 			);
 
 			settings::register_setting(knife_lunge, general);
@@ -117,10 +117,12 @@ namespace general
 
 			static auto* mule_kick = new settings::Toggle(
 				"Enable Mule Kick",
+
 				"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon."
 				"\nSince Plutonium does not have an \"offline mode\" natively, this option restores that behavior."
 				"\n\nNOTE: This requires a map restart to take effect.",
-				pl_enableMuleKick
+
+				"pl_enableMuleKick"
 			);
 
 			settings::register_setting(mule_kick, general);
@@ -134,8 +136,9 @@ namespace general
 			// aim assist
 			{
 				static auto* aim_assist = new settings::Toggle(
-					"Aim Assist", "",
-					game::Dvar_FindVar("cg_aimAssistEnabled")
+					"Aim Assist",
+					"",
+					"cg_aimAssistEnabled"
 				);
 
 				settings::register_setting(aim_assist, general);
@@ -144,8 +147,9 @@ namespace general
 			// vibration
 			{
 				static auto* rumble = new settings::Toggle(
-					"Rumble/Vibration", "",
-					game::Dvar_FindVar("gpad_rumble")
+					"Rumble/Vibration",
+					"",
+					"gpad_rumble"
 				);
 
 				settings::register_setting(rumble, general);
@@ -156,12 +160,26 @@ namespace general
 			static auto* character_sep = new settings::Separator("Character Options");
 			settings::register_setting(character_sep, general);
 
+			// muting
+			{
+				pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
+
+				static auto* mute_vox = new settings::Toggle(
+					"Mute Voicelines",
+					"This mutes ONLY the character voicelines when enabled.",
+					"pl_muteCharacters"
+				);
+				settings::register_setting(mute_vox, general);
+			}
+
 			// character override
 			{
 				static auto* character_override = new settings::Choice(
 					"Character Override",
+
 					"Allows you to pick your character."
 					"\n\nNOTE: Requires a map restart to take full effect.",
+
 					{
 						"None",
 						"Dempsey - JFK - Sarah Gellar",
@@ -169,22 +187,11 @@ namespace general
 						"Takeo - Nixon - Danny Trejo",
 						"Richtofen - Castro - Michael Rooker"
 					},
-					characters::pl_characterOverride,
+
+					"pl_characterOverride",
 					300.0f // this needs to be wide
 				);
 				settings::register_setting(character_override, general);
-			}
-
-			// mute characters
-			{
-				pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
-
-				static auto* mute_vox = new settings::Toggle(
-					"Mute Voicelines",
-					"This mutes ONLY the character voicelines when enabled.",
-					pl_muteCharacters
-				);
-				settings::register_setting(mute_vox, general);
 			}
 		}
 
@@ -199,7 +206,7 @@ namespace general
 				static auto* draw_fps = new settings::Toggle(
 					"FPS Counter",
 					"Displays various in-game FPS information.",
-					pl_drawFPS
+					"pl_drawFPS"
 				);
 				settings::register_setting(draw_fps, general);
 			}
@@ -214,7 +221,7 @@ namespace general
 					"Max FPS",
 					"Allows you to cap your FPS to a specific value."
 					"\nNOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
-					game::com_maxfps
+					"com_maxfps"
 				);
 				settings::register_setting(max_fps, general);
 			}
@@ -231,7 +238,7 @@ namespace general
 				static auto* mute_zombies = new settings::Toggle(
 					"Mute Zombies Screams",
 					"This mutes ONLY the zombie screams when enabled.",
-					pl_muteZombies
+					"pl_muteZombies"
 				);
 				settings::register_setting(mute_zombies, general);
 			}
@@ -242,8 +249,11 @@ namespace general
 
 				static auto* mute_alarms = new settings::Toggle(
 					"Mute Excavator Alarms (Moon)",
-					"When an excavator is active, it will not play the alarm sounds. This is especially useful for Tunnel 11.",
-					pl_muteAlarms
+
+					"When an excavator is active, it will not play the alarm sounds."
+					"\nThis is especially useful for Tunnel 11.",
+
+					"pl_muteAlarms"
 				);
 				settings::register_setting(mute_alarms, general);
 			}

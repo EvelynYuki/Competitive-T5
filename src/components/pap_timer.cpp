@@ -189,19 +189,19 @@ namespace pap_timer
 
 		// toggle
 		{
-			draw_timer = new settings::Toggle("Enabled", "", pl_drawPt);
+			draw_timer = new settings::Toggle("Enabled", "", "pl_drawPt");
 			settings::register_setting(draw_timer, category);
 		}
 
 		// milliseconds
 		{
-			draw_millis = new settings::Toggle("Milliseconds", "", pl_ptMilliseconds);
+			draw_millis = new settings::Toggle("Milliseconds", "", "pl_ptMilliseconds");
 			settings::register_setting(draw_millis, category);
 		}
 
 		// shadow
 		{
-			draw_shadow = new settings::Toggle("Text Shadow", "", pl_ptShadow);
+			draw_shadow = new settings::Toggle("Text Shadow", "", "pl_ptShadow");
 			settings::register_setting(draw_shadow, category);
 		}
 
@@ -220,7 +220,7 @@ namespace pap_timer
 					"Small"
 				},
 
-				pl_ptFont
+				"pl_ptFont"
 			);
 			settings::register_setting(timer_font, category);
 		}
@@ -236,32 +236,32 @@ namespace pap_timer
 					"Right"
 				},
 
-				pl_ptAlignment
+				"pl_ptAlignment"
 			);
 			settings::register_setting(timer_alignment, category);
 		}
 
 		// scale
 		{
-			timer_scale = new settings::PreciseSlider("Scale", "", pl_ptScale, 0.1f, 0.5f);
+			timer_scale = new settings::PreciseSlider("Scale", "", "pl_ptScale", 0.1f, 0.5f);
 			settings::register_setting(timer_scale, category);
 		}
 
 		// x
 		{
-			timer_x = new settings::PreciseSlider("X Position", "", pl_ptX);
+			timer_x = new settings::PreciseSlider("X Position", "", "pl_ptX");
 			settings::register_setting(timer_x, category);
 		}
 
 		// y
 		{
-			timer_y = new settings::PreciseSlider("Y Position", "", pl_ptY);
+			timer_y = new settings::PreciseSlider("Y Position", "", "pl_ptY");
 			settings::register_setting(timer_y, category);
 		}
 
 		// color
 		{
-			timer_color = new settings::Color("Color", "", pl_ptColor);
+			timer_color = new settings::Color("Color", "", "pl_ptColor");
 			settings::register_setting(timer_color, category);
 		}
 

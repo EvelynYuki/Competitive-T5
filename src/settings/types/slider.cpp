@@ -6,7 +6,7 @@ namespace settings
 {
 	int Slider::get() const
 	{
-		return game::Dvar_GetInt(this->get_dvar()->name);
+		return game::get_dvar_int(this->get_dvar()->name);
 	}
 
 	void Slider::set(int value)

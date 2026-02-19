@@ -275,19 +275,19 @@ namespace trap_timers
 
 		// toggle
 		{
-			draw_timers = new settings::Toggle("Enabled", "", pl_drawTt);
+			draw_timers = new settings::Toggle("Enabled", "", "pl_drawTt");
 			settings::register_setting(draw_timers, category);
 		}
 
 		// milliseconds
 		{
-			draw_millis = new settings::Toggle("Milliseconds", "", pl_ttMilliseconds);
+			draw_millis = new settings::Toggle("Milliseconds", "", "pl_ttMilliseconds");
 			settings::register_setting(draw_millis, category);
 		}
 
 		// shadow
 		{
-			draw_shadow = new settings::Toggle("Text Shadow", "", pl_ttShadow);
+			draw_shadow = new settings::Toggle("Text Shadow", "", "pl_ttShadow");
 			settings::register_setting(draw_shadow, category);
 		}
 
@@ -306,7 +306,7 @@ namespace trap_timers
 					"Small"
 				},
 
-				pl_ttFont
+				"pl_ttFont"
 			);
 			settings::register_setting(timers_font, category);
 		}
@@ -321,38 +321,38 @@ namespace trap_timers
 					"Right"
 				},
 
-				pl_ttAlignment
+				"pl_ttAlignment"
 			);
 			settings::register_setting(timers_alignment, category);
 		}
 
 		// scale
 		{
-			timers_scale = new settings::PreciseSlider("Scale", "", pl_ttScale, 0.1f, 0.5f);
+			timers_scale = new settings::PreciseSlider("Scale", "", "pl_ttScale", 0.1f, 0.5f);
 			settings::register_setting(timers_scale, category);
 		}
 
 		// x
 		{
-			timers_x = new settings::PreciseSlider("X Position", "", pl_ttX);
+			timers_x = new settings::PreciseSlider("X Position", "", "pl_ttX");
 			settings::register_setting(timers_x, category);
 		}
 
 		// y
 		{
-			timers_y = new settings::PreciseSlider("Y Position", "", pl_ttY);
+			timers_y = new settings::PreciseSlider("Y Position", "", "pl_ttY");
 			settings::register_setting(timers_y, category);
 		}
 
 		// color
 		{
-			timers_color = new settings::Color("Color", "", pl_ttColor);
+			timers_color = new settings::Color("Color", "", "pl_ttColor");
 			settings::register_setting(timers_color, category);
 		}
 
 		// cooldown color
 		{
-			cooldown_color = new settings::Color("Cooldown Color", "", pl_ttCooldownColor);
+			cooldown_color = new settings::Color("Cooldown Color", "", "pl_ttCooldownColor");
 			settings::register_setting(cooldown_color, category);
 		}
 

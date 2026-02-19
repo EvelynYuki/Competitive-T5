@@ -22,13 +22,23 @@ namespace settings
 
 	const char* Choice::get() const
 	{
-		return game::Dvar_GetString(this->get_dvar()->name);
+		const auto* dvar = this->get_dvar();
+
+		if (!dvar)
+		{
+			return {};
+		}
+
+		return game::Dvar_GetString(dvar->name);
 	}
 
 	void Choice::set(const char* value)
 	{
 		const auto* dvar = this->get_dvar();
-		game::Dvar_SetString(dvar, value);
+		if (dvar)
+		{
+			game::Dvar_SetString(dvar, value);
+		}
 	}
 
 	void Choice::render()

@@ -266,7 +266,7 @@ namespace game_ui
 				"Pause Menu Blur",
 				"When you pause the game, there will be a blur in the background."
 				"\n\nThis option allows you to turn that off to save performance.",
-				pl_pauseMenuBlur
+				"pl_pauseMenuBlur"
 			);
 			settings::register_setting(pause_blur, game_ui);
 		}
@@ -282,7 +282,7 @@ namespace game_ui
 				static auto* base_fov = new settings::PreciseSlider(
 					"Base FOV",
 					"Changes the base field of view.",
-					pl_fov,
+					"pl_fov",
 					1.0f,
 					2.0f
 				);
@@ -297,7 +297,7 @@ namespace game_ui
 				static auto* base_fov_scale = new settings::PreciseSlider(
 					"Base FOV Scale",
 					"Changes the base field of view scale.",
-					pl_fovScale,
+					"pl_fovScale",
 					0.1f,
 					0.2f
 				);
@@ -312,7 +312,7 @@ namespace game_ui
 				static auto* view_model_fov = new settings::PreciseSlider(
 					"View Model FOV",
 					"Changes the field of view that affects the view model.",
-					pl_viewModelFov,
+					"pl_viewModelFov",
 					1.0f,
 					2.0f
 				);
@@ -329,7 +329,7 @@ namespace game_ui
 				static auto* info_labels = new settings::Toggle(
 					"Debug Info Labels",
 					"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
-					game::cg_drawFPSLabels
+					"cg_drawFPSLabels"
 				);
 				settings::register_setting(info_labels, game_ui);
 			}
@@ -341,13 +341,13 @@ namespace game_ui
 
 				static auto* debug_info_x = new settings::PreciseSlider(
 					"Debug Info X Position", "",
-					pl_debugInfoX
+					"pl_debugInfoX"
 				);
 				settings::register_setting(debug_info_x, game_ui);
 
 				static auto* debug_info_y = new settings::PreciseSlider(
 					"Debug Info Y Position", "",
-					pl_debugInfoY
+					"pl_debugInfoY"
 				);
 				settings::register_setting(debug_info_y, game_ui);
 			}
@@ -361,35 +361,35 @@ namespace game_ui
 			// background color
 			{
 				pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* bg_color = new settings::Color("Scoreboard Background Color", "", pl_scoreBgColor);
+				static auto* bg_color = new settings::Color("Scoreboard Background Color", "", "pl_scoreBgColor");
 				settings::register_setting(bg_color, game_ui);
 			}
 
 			// player 1 color
 			{
 				pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player0_color = new settings::Color("Player 1 Color", "", pl_scorePlayer0_Color);
+				static auto* player0_color = new settings::Color("Player 1 Color", "", "pl_scorePlayer0_Color");
 				settings::register_setting(player0_color, game_ui);
 			}
 
 			// player 2 color
 			{
 				pl_scorePlayer1_Color = game::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player1_color = new settings::Color("Player 2 Color", "", pl_scorePlayer1_Color);
+				static auto* player1_color = new settings::Color("Player 2 Color", "", "pl_scorePlayer1_Color");
 				settings::register_setting(player1_color, game_ui);
 			}
 
 			// player 3 color
 			{
 				pl_scorePlayer2_Color = game::Dvar_RegisterColor("pl_scorePlayer2_Color", 0.965f, 0.792f, 0.314f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player2_color = new settings::Color("Player 3 Color", "", pl_scorePlayer2_Color);
+				static auto* player2_color = new settings::Color("Player 3 Color", "", "pl_scorePlayer2_Color");
 				settings::register_setting(player2_color, game_ui);
 			}
 
 			// player 4 color
 			{
 				pl_scorePlayer3_Color = game::Dvar_RegisterColor("pl_scorePlayer3_Color", 0.514f, 0.925f, 0.533f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player3_color = new settings::Color("Player 4 Color", "", pl_scorePlayer3_Color);
+				static auto* player3_color = new settings::Color("Player 4 Color", "", "pl_scorePlayer3_Color");
 				settings::register_setting(player3_color, game_ui);
 			}
 		}
@@ -401,13 +401,13 @@ namespace game_ui
 
 			{
 				pl_reloadWarningColor1 = game::Dvar_RegisterColor("pl_reloadWarningColor1", 0.901f, 0.901f, 0.901f, 0.8f, game::DVAR_ARCHIVE, "");
-				static auto* reload_color1 = new settings::Color("Reload Warning Color 1", "", pl_reloadWarningColor1);
+				static auto* reload_color1 = new settings::Color("Reload Warning Color 1", "", "pl_reloadWarningColor1");
 				settings::register_setting(reload_color1, game_ui);
 			}
 
 			{
 				pl_reloadWarningColor2 = game::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* reload_color2 = new settings::Color("Reload Warning Color 2", "", pl_reloadWarningColor2);
+				static auto* reload_color2 = new settings::Color("Reload Warning Color 2", "", "pl_reloadWarningColor2");
 				settings::register_setting(reload_color2, game_ui);
 			}
 		}
@@ -419,13 +419,13 @@ namespace game_ui
 
 			{
 				pl_lowAmmoWarningColor1 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor1", 0.701f, 0.701f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* low_ammo_color1 = new settings::Color("Low Ammo Warning Color 1", "", pl_lowAmmoWarningColor1);
+				static auto* low_ammo_color1 = new settings::Color("Low Ammo Warning Color 1", "", "pl_lowAmmoWarningColor1");
 				settings::register_setting(low_ammo_color1, game_ui);
 			}
 
 			{
 				pl_lowAmmoWarningColor2 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor2", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* low_ammo_color2 = new settings::Color("Low Ammo Warning Color 2", "", pl_lowAmmoWarningColor2);
+				static auto* low_ammo_color2 = new settings::Color("Low Ammo Warning Color 2", "", "pl_lowAmmoWarningColor2");
 				settings::register_setting(low_ammo_color2, game_ui);
 			}
 		}
@@ -437,13 +437,13 @@ namespace game_ui
 
 			{
 				pl_noAmmoWarningColor1 = game::Dvar_RegisterColor("pl_noAmmoWarningColor1", 0.8f, 0.0f, 0.0f, 0.8f, game::DVAR_ARCHIVE, "");
-				static auto* no_ammo_color1 = new settings::Color("No Ammo Warning Color 1", "", pl_noAmmoWarningColor1);
+				static auto* no_ammo_color1 = new settings::Color("No Ammo Warning Color 1", "", "pl_noAmmoWarningColor1");
 				settings::register_setting(no_ammo_color1, game_ui);
 			}
 
 			{
 				pl_noAmmoWarningColor2 = game::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* no_ammo_color2 = new settings::Color("No Ammo Warning Color 2", "", pl_noAmmoWarningColor2);
+				static auto* no_ammo_color2 = new settings::Color("No Ammo Warning Color 2", "", "pl_noAmmoWarningColor2");
 				settings::register_setting(no_ammo_color2, game_ui);
 			}
 		}

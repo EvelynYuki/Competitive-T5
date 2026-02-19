@@ -8,7 +8,7 @@ namespace settings
 		Slider(
 			const std::string name,
 			const std::string description,
-			game::dvar_s* dvar,
+			const char* dvar,
 			int step = 1,
 			int step_fast = 2
 		) : Setting(name, description, dvar)

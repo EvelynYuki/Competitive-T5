@@ -8,7 +8,7 @@ namespace settings
 		PreciseSlider(
 			const std::string name,
 			const std::string description,
-			game::dvar_s* dvar,
+			const char* dvar,
 			float step = 0.5f,
 			float step_fast = 1.0f
 		) : Setting(name, description, dvar)

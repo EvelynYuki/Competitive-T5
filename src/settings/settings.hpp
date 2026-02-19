@@ -28,7 +28,7 @@ namespace settings
 
 		game::dvar_s* get_dvar() const
 		{
-			return dvar_;
+			return game::Dvar_FindVar(dvar_name_);
 		}
 
 		bool has_dvar() const
@@ -39,8 +39,8 @@ namespace settings
 		virtual void render() {}
 
 	protected:
-		Setting(const std::string name, const std::string description, game::dvar_s* dvar)
-			: name_(name), description_(description), dvar_(dvar)
+		Setting(const std::string name, const std::string description, const char* dvar)
+			: name_(name), description_(description), dvar_name_(dvar)
 		{
 			id_ = utils::uuid::generate();
 		}
@@ -52,7 +52,7 @@ namespace settings
 		std::string name_;
 		std::string description_;
 		std::string id_;
-		game::dvar_s* dvar_;
+		const char* dvar_name_;
 	};
 
 	class Category

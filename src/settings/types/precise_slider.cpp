@@ -6,7 +6,7 @@ namespace settings
 {
 	float PreciseSlider::get() const
 	{
-		return game::Dvar_GetFloat(this->get_dvar()->name);
+		return game::get_dvar_float(this->get_dvar()->name);
 	}
 
 	void PreciseSlider::set(float value)

@@ -5,7 +5,7 @@ namespace settings
 	class Toggle final : public Setting
 	{
 	public:
-		Toggle(const std::string name, const std::string description, game::dvar_s* dvar)
+		Toggle(const std::string name, const std::string description, const char* dvar)
 			: Setting(name, description, dvar)
 		{
 		}

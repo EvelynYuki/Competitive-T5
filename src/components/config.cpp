@@ -9,6 +9,7 @@
 #include "round_timer.hpp"
 #include "trap_timers.hpp"
 #include "pap_timer.hpp"
+#include "trackers.hpp"
 
 #include "settings/overlay/overlay.hpp"
 
@@ -25,7 +26,7 @@ namespace config
 			// toggle
 			{
 				static auto* pl_toggleTest = game::Dvar_RegisterBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
-				static auto* toggle = new settings::Toggle("Toggle", "", pl_toggleTest);
+				static auto* toggle = new settings::Toggle("Toggle", "", "pl_toggleTest");
 				settings::register_setting(toggle, debug_category);
 			}
 
@@ -36,7 +37,7 @@ namespace config
 					"Choice",
 					"",
 					{ "Option 1", "Option 2", "Option 3" },
-					pl_choiceTest
+					"pl_choiceTest"
 				);
 				settings::register_setting(choice, debug_category);
 			}
@@ -51,7 +52,7 @@ namespace config
 					game::DVAR_NOFLAG,
 					""
 				);
-				static auto* slider = new settings::PreciseSlider("Slider", "", pl_sliderTest);
+				static auto* slider = new settings::PreciseSlider("Slider", "", "pl_sliderTest");
 				settings::register_setting(slider, debug_category);
 			}
 
@@ -65,7 +66,7 @@ namespace config
 					game::DVAR_NOFLAG,
 					""
 				);
-				static auto* precise_slider = new settings::PreciseSlider("Precise Slider", "", pl_preciseSliderTest);
+				static auto* precise_slider = new settings::PreciseSlider("Precise Slider", "", "pl_preciseSliderTest");
 				settings::register_setting(precise_slider, debug_category);
 			}
 
@@ -81,7 +82,7 @@ namespace config
 					""
 				);
 
-				static auto* color = new settings::Color("Color", "", pl_colorTest);
+				static auto* color = new settings::Color("Color", "", "pl_colorTest");
 				settings::register_setting(color, debug_category);
 			}
 
@@ -111,6 +112,7 @@ namespace config
 		void on_startup() override
 		{
 			general::register_settings();
+			trackers::register_settings();
 			game_ui::register_settings();
 			game_timer::register_settings();
 			round_timer::register_settings();

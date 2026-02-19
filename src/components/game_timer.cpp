@@ -177,19 +177,19 @@ namespace game_timer
 
 		// toggle
 		{
-			draw_timer = new settings::Toggle("Enabled", "", pl_drawGt);
+			draw_timer = new settings::Toggle("Enabled", "", "pl_drawGt");
 			settings::register_setting(draw_timer, game_timer);
 		}
 
 		// milliseconds
 		{
-			draw_millis = new settings::Toggle("Milliseconds", "", pl_gtMilliseconds);
+			draw_millis = new settings::Toggle("Milliseconds", "", "pl_gtMilliseconds");
 			settings::register_setting(draw_millis, game_timer);
 		}
 
 		// shadow
 		{
-			draw_shadow = new settings::Toggle("Text Shadow", "", pl_gtShadow);
+			draw_shadow = new settings::Toggle("Text Shadow", "", "pl_gtShadow");
 			settings::register_setting(draw_shadow, game_timer);
 		}
 
@@ -208,7 +208,7 @@ namespace game_timer
 					"Small"
 				},
 
-				pl_gtFont
+				"pl_gtFont"
 			);
 			settings::register_setting(timer_font, game_timer);
 		}
@@ -224,32 +224,32 @@ namespace game_timer
 					"Right"
 				},
 
-				pl_gtAlignment
+				"pl_gtAlignment"
 			);
 			settings::register_setting(timer_alignment, game_timer);
 		}
 
 		// scale
 		{
-			timer_scale = new settings::PreciseSlider("Scale", "", pl_gtScale, 0.1f, 0.5f);
+			timer_scale = new settings::PreciseSlider("Scale", "", "pl_gtScale", 0.1f, 0.5f);
 			settings::register_setting(timer_scale, game_timer);
 		}
 
 		// x
 		{
-			timer_x = new settings::PreciseSlider("X Position", "", pl_gtX);
+			timer_x = new settings::PreciseSlider("X Position", "", "pl_gtX");
 			settings::register_setting(timer_x, game_timer);
 		}
 
 		// y
 		{
-			timer_y = new settings::PreciseSlider("Y Position", "", pl_gtY);
+			timer_y = new settings::PreciseSlider("Y Position", "", "pl_gtY");
 			settings::register_setting(timer_y, game_timer);
 		}
 
 		// color
 		{
-			timer_color = new settings::Color("Color", "", pl_gtColor);
+			timer_color = new settings::Color("Color", "", "pl_gtColor");
 			settings::register_setting(timer_color, game_timer);
 		}
 

@@ -6,7 +6,7 @@ namespace settings
 {
 	bool Toggle::get() const
 	{
-		return game::Dvar_GetBool(this->get_dvar()->name);
+		return game::get_dvar_bool(this->get_dvar()->name);
 	}
 
 	void Toggle::set(bool value)

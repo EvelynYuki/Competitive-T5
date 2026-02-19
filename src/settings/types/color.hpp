@@ -5,7 +5,7 @@ namespace settings
 	class Color final : public Setting
 	{
 	public:
-		Color(const std::string name, const std::string description, game::dvar_s* dvar)
+		Color(const std::string name, const std::string description, const char* dvar)
 			: Setting(name, description, dvar)
 		{
 		}

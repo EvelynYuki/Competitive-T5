@@ -13,6 +13,15 @@ namespace game_ui
 	static game::dvar_s* pl_fovScale;
 	static game::dvar_s* pl_viewModelFov;
 
+	static game::dvar_s* pl_scoreBgColor;
+	static game::dvar_s* pl_scorePlayer0_Color;
+	static game::dvar_s* pl_scorePlayer1_Color;
+	static game::dvar_s* pl_scorePlayer2_Color;
+	static game::dvar_s* pl_scorePlayer3_Color;
+
+	static game::dvar_s* pl_reloadWarningColor1;
+	static game::dvar_s* pl_reloadWarningColor2;
+
 	namespace
 	{
 		void register_syncs()
@@ -59,6 +68,117 @@ namespace game_ui
 					return game::vec2_t{ x, y };
 				}
 			);
+
+			// scoreboard
+			{
+				dvar_sync::register_sync<game::color_t>(
+					game::cg_ScoresColor_Zombie, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_scoreBgColor, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::cg_ScoresColor_Gamertag_0, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_scorePlayer0_Color, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::cg_ScoresColor_Gamertag_1, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_scorePlayer1_Color, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::cg_ScoresColor_Gamertag_2, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_scorePlayer2_Color, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::cg_ScoresColor_Gamertag_3, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_scorePlayer3_Color, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+			}
+
+			// reload warning
+			{
+				dvar_sync::register_sync<game::color_t>(
+					game::lowAmmoWarningColor1, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_reloadWarningColor1, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+
+				dvar_sync::register_sync<game::color_t>(
+					game::lowAmmoWarningColor2, []
+					{
+						float color[4]{};
+						game::Dvar_GetUnpackedColor(pl_reloadWarningColor2, color);
+
+						return game::color_t{
+							color[0],
+							color[1],
+							color[2],
+							color[3]
+						};
+					}
+				);
+			}
 		}
 	}
 
@@ -161,7 +281,64 @@ namespace game_ui
 			}
 		}
 
+		// score colors
+		{
+			static auto* score_colors_sep = new settings::Separator("Scoreboard Colors");
+			settings::register_setting(score_colors_sep, game_ui);
 
+			// background color
+			{
+				pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* bg_color = new settings::Color("Scoreboard Background Color", "", pl_scoreBgColor);
+				settings::register_setting(bg_color, game_ui);
+			}
+
+			// player 1 color
+			{
+				pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* player0_color = new settings::Color("Player 1 Color", "", pl_scorePlayer0_Color);
+				settings::register_setting(player0_color, game_ui);
+			}
+
+			// player 2 color
+			{
+				pl_scorePlayer1_Color = game::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* player1_color = new settings::Color("Player 2 Color", "", pl_scorePlayer1_Color);
+				settings::register_setting(player1_color, game_ui);
+			}
+
+			// player 3 color
+			{
+				pl_scorePlayer2_Color = game::Dvar_RegisterColor("pl_scorePlayer2_Color", 0.965f, 0.792f, 0.314f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* player2_color = new settings::Color("Player 3 Color", "", pl_scorePlayer2_Color);
+				settings::register_setting(player2_color, game_ui);
+			}
+
+			// player 4 color
+			{
+				pl_scorePlayer3_Color = game::Dvar_RegisterColor("pl_scorePlayer3_Color", 0.514f, 0.925f, 0.533f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* player3_color = new settings::Color("Player 4 Color", "", pl_scorePlayer3_Color);
+				settings::register_setting(player3_color, game_ui);
+			}
+		}
+
+		// reload warning colors
+		{
+			static auto* reload_colors_sep = new settings::Separator("Reload Warning Colors");
+			settings::register_setting(reload_colors_sep, game_ui);
+
+			{
+				pl_reloadWarningColor1 = game::Dvar_RegisterColor("pl_reloadWarningColor1", 0.901f, 0.901f, 0.901f, 0.8f, game::DVAR_ARCHIVE, "");
+				static auto* reload_color1 = new settings::Color("Reload Warning Color 1", "", pl_reloadWarningColor1);
+				settings::register_setting(reload_color1, game_ui);
+			}
+
+			{
+				pl_reloadWarningColor2 = game::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+				static auto* reload_color2 = new settings::Color("Reload Warning Color 2", "", pl_reloadWarningColor2);
+				settings::register_setting(reload_color2, game_ui);
+			}
+		}
 	}
 
 	class component final : public component_interface

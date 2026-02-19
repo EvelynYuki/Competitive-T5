@@ -86,4 +86,12 @@ namespace game
 			&& a.y == b.y
 			&& a.z == b.z;
 	}
+
+	bool compare_colors(game::color_t a, game::color_t b)
+	{
+		return a.r == b.r
+			&& a.g == b.g
+			&& a.b == b.b
+			&& a.a == b.a;
+	}
 }

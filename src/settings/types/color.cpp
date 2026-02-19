@@ -4,15 +4,7 @@
 
 namespace settings
 {
-	namespace
-	{
-		bool compare_colors(color_value_t a, color_value_t b)
-		{
-			return a.r != b.r || a.g != b.g || a.b != b.b || a.a != b.a;
-		}
-	}
-
-	color_value_t Color::get() const
+	game::color_t Color::get() const
 	{
 		float color[4]{};
 		game::Dvar_GetUnpackedColor(this->get_dvar(), color);
@@ -25,7 +17,7 @@ namespace settings
 		return { r, g, b, a };
 	}
 
-	void Color::set(color_value_t value)
+	void Color::set(game::color_t value)
 	{
 		const auto* dvar = this->get_dvar();
 		game::Dvar_SetColor(dvar, value.r, value.g, value.b, value.a);
@@ -44,10 +36,10 @@ namespace settings
 
 		if (ImGui::ColorEdit4(id.c_str(), color))
 		{
-			color_value_t next = { color[0], color[1], color[2], color[3] };
-			const auto changed = compare_colors(value, next);
+			game::color_t next = { color[0], color[1], color[2], color[3] };
+			const auto matches = game::compare_colors(value, next);
 
-			if (changed)
+			if (!matches)
 			{
 				this->set({ color[0], color[1], color[2], color[3] });
 			}

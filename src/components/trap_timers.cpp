@@ -18,7 +18,6 @@ namespace trap_timers
 	static settings::PreciseSlider* timers_scale;
 	static settings::PreciseSlider* timers_x;
 	static settings::PreciseSlider* timers_y;
-	static settings::Color* names_color;
 	static settings::Color* timers_color;
 	static settings::Color* cooldown_color;
 

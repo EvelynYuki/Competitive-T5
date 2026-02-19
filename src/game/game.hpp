@@ -5,6 +5,11 @@
 
 namespace game
 {
+	struct color_t
+	{
+		float r, g, b, a;
+	};
+
 	struct vec3_t
 	{
 		float x, y, z;
@@ -35,4 +40,5 @@ namespace game
 #endif
 
 	bool org_cmp(const vec3_t& a, const vec3_t& b);
+	bool compare_colors(color_t a, color_t b);
 }

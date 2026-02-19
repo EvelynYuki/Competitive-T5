@@ -29,6 +29,26 @@ namespace dvar_sync
 				game::Dvar_SetVec2(dvar, val.x, val.y);
 			}
 		}
+		else if constexpr (std::is_same_v<T, game::color_t>)
+		{
+			float color[4]{};
+			game::Dvar_GetUnpackedColor(dvar, color);
+
+			const auto final_color = game::color_t{
+				color[0],
+				color[1],
+				color[2],
+				color[3]
+			};
+
+			const auto val = static_cast<game::color_t>(value);
+			const auto matches = game::compare_colors(val, final_color);
+
+			if (!matches)
+			{
+				game::Dvar_SetColor(dvar, val.r, val.g, val.b, val.a);
+			}
+		}
 		// bool
 		 else if constexpr (std::is_same_v<T, bool>)
 		{

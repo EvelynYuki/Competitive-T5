@@ -56,6 +56,16 @@ namespace game
 	DVAR_DEF(cg_fovScale, 0x2FF66A8);
 	DVAR_DEF(cg_fov_default, 0x2FF669C);
 
+	DVAR_DEF(cg_ScoresColor_Zombie, 0x2FF82E0);
+	DVAR_DEF(cg_ScoresColor_Gamertag_0, 0x2FF82E8);
+	DVAR_DEF(cg_ScoresColor_Gamertag_1, 0x2FF82D0);
+	DVAR_DEF(cg_ScoresColor_Gamertag_2, 0x2FF82F8);
+	DVAR_DEF(cg_ScoresColor_Gamertag_3, 0x2FF8298);
+
+	// lowAmmo*
+	DVAR_DEF(lowAmmoWarningColor1, 0xBE3B84);
+	DVAR_DEF(lowAmmoWarningColor2, 0xBE3B80);
+
 	// zombie*
 	DVAR_DEF(zombietron, 0x247FDE8);
 	DVAR_DEF(zombiemode, 0x243FDD4);

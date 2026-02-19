@@ -126,6 +126,32 @@ namespace general
 			settings::register_setting(mule_kick, general);
 		}
 
+		// controller stuff
+		{
+			static auto* controller_sep = new settings::Separator("Controller Options");
+			settings::register_setting(controller_sep, general);
+
+			// aim assist
+			{
+				static auto* aim_assist = new settings::Toggle(
+					"Aim Assist", "",
+					game::Dvar_FindVar("cg_aimAssistEnabled")
+				);
+
+				settings::register_setting(aim_assist, general);
+			}
+
+			// vibration
+			{
+				static auto* rumble = new settings::Toggle(
+					"Rumble/Vibration", "",
+					game::Dvar_FindVar("gpad_rumble")
+				);
+
+				settings::register_setting(rumble, general);
+			}
+		}
+
 		{
 			static auto* character_sep = new settings::Separator("Character Options");
 			settings::register_setting(character_sep, general);

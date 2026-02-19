@@ -72,13 +72,11 @@ namespace game
 		return utils::string::starts_with(map_name, "zombie_");
 	}
 
-#ifdef CT5_DEBUG
 	bool is_strat_tester()
 	{
 		const auto fs_game = game::get_dvar_string("fs_game");
 		return fs_game == "mods/Strat Tester";
 	}
-#endif
 
 	bool org_cmp(const vec3_t& a, const vec3_t& b)
 	{

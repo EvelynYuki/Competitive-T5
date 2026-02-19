@@ -13,24 +13,15 @@ namespace anticheat
 		{
 			const auto* cg_drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
 			const auto* cg_flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
+			const auto disable = game::is_strat_tester();
 
 			if (!cg_drawIdentifier || !cg_flashScriptHashes)
 			{
 				return;
 			}
 
-#ifdef CT5_DEBUG
-			// im doing fast_restart a lot when debugging
-			if (game::is_strat_tester())
-			{
-				game::Dvar_SetBool(cg_drawIdentifier, false);
-				game::Dvar_SetInt(cg_flashScriptHashes, 0);
-				return;
-			}
-#endif
-
-			game::Dvar_SetBool(cg_drawIdentifier, true);
-			game::Dvar_SetInt(cg_flashScriptHashes, 1);
+			game::Dvar_SetBool(cg_drawIdentifier, !disable);
+			game::Dvar_SetInt(cg_flashScriptHashes, disable ? 0 : 1);
 		}
 
 		void flash_hashes()

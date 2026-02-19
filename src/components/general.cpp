@@ -137,10 +137,9 @@ namespace general
 			{
 				static auto* aim_assist = new settings::Toggle(
 					"Aim Assist",
-					"",
+					"Like on console, you will have aim assist for the zombies, this allows you to turn that off.",
 					"cg_aimAssistEnabled"
 				);
-
 				settings::register_setting(aim_assist, general);
 			}
 
@@ -148,10 +147,9 @@ namespace general
 			{
 				static auto* rumble = new settings::Toggle(
 					"Rumble/Vibration",
-					"",
+					"When you shoot or take damage, your controller will vibrate exactly like on console, this allows you to turn that off.",
 					"gpad_rumble"
 				);
-
 				settings::register_setting(rumble, general);
 			}
 		}

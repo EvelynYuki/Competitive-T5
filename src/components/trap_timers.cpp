@@ -4,7 +4,6 @@
 
 #include "renderer.hpp"
 #include "sound_monitor.hpp"
-#include "game/rendering.hpp"
 
 namespace trap_timers
 {
@@ -299,6 +298,7 @@ namespace trap_timers
 				{
 					"Debug (Large)",
 					"Debug (Small)",
+					"Console",
 					"Extra Large",
 					"Large",
 					"Bold",

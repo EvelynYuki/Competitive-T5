@@ -3,7 +3,6 @@
 #include "round_timer.hpp"
 
 #include "renderer.hpp"
-#include "game/rendering.hpp"
 #include "settings/settings.hpp"
 
 #include <utils/timer.hpp>
@@ -173,6 +172,7 @@ namespace round_timer
 				{
 					"Debug (Large)",
 					"Debug (Small)",
+					"Console",
 					"Extra Large",
 					"Large",
 					"Bold",

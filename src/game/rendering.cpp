@@ -6,6 +6,15 @@
 
 namespace game::rendering
 {
+	Font_s* smallDevFont;
+	Font_s* bigDevFont;
+	Font_s* consoleFont;
+	Font_s* bigFont;
+	Font_s* smallFont;
+	Font_s* boldFont;
+	Font_s* normalFont;
+	Font_s* extraBigFont;
+
 	namespace
 	{
 		static rgb_sector_t hue_sector_to_rgb(float hue, float intensity, float secondary)
@@ -56,6 +65,18 @@ namespace game::rendering
 				alpha
 			};
 		}
+	}
+
+	void setup_fonts()
+	{
+		smallDevFont	= game::R_RegisterFont("fonts/smallDevFont", 1);
+		bigDevFont		= game::R_RegisterFont("fonts/bigDevFont",	 1);
+		consoleFont		= game::R_RegisterFont("fonts/consoleFont",	 1);
+		bigFont			= game::R_RegisterFont("fonts/bigFont",		 1);
+		smallFont		= game::R_RegisterFont("fonts/smallFont",	 1);
+		boldFont		= game::R_RegisterFont("fonts/boldFont",	 1);
+		normalFont		= game::R_RegisterFont("fonts/normalFont",	 1);
+		extraBigFont	= game::R_RegisterFont("fonts/extraBigFont", 1);
 	}
 
 	int R_TextHeight(const Font_s* font)

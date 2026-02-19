@@ -59,6 +59,7 @@ using namespace std::chrono_literals;
 // plugin
 #include <game/structs.hpp>
 #include <game/game.hpp>
+#include <game/rendering.hpp>
 #include <loader/component_loader.hpp>
 #include <settings/settings.hpp>
 #include <version.hpp>

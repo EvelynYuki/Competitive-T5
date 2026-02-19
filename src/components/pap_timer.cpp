@@ -4,7 +4,6 @@
 
 #include "renderer.hpp"
 #include "sound_monitor.hpp"
-#include "game/rendering.hpp"
 
 #include <utils/timer.hpp>
 
@@ -213,6 +212,7 @@ namespace pap_timer
 				{
 					"Debug (Large)",
 					"Debug (Small)",
+					"Console",
 					"Extra Large",
 					"Large",
 					"Bold",

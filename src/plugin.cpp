@@ -40,6 +40,8 @@ namespace plugin
 					return;
 				}
 
+				game::rendering::setup_fonts();
+
 				// component startup
 				if (!setup_components())
 				{

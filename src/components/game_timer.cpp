@@ -3,7 +3,6 @@
 #include "game_timer.hpp"
 
 #include "renderer.hpp"
-#include "game/rendering.hpp"
 #include "settings/settings.hpp"
 
 namespace game_timer
@@ -201,6 +200,7 @@ namespace game_timer
 				{
 					"Debug (Large)",
 					"Debug (Small)",
+					"Console",
 					"Extra Large",
 					"Large",
 					"Bold",

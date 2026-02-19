@@ -1,42 +1,9 @@
 #pragma once
 
-#define WEAK __declspec(selectany)
+#include <utils/symbol.hpp>
 
 namespace game
 {
-	template <typename T> struct base_symbol
-	{
-		base_symbol(const std::size_t address) : address_(address) {}
-
-		[[nodiscard]] T* get() const { return reinterpret_cast<T*>(this->address_); }
-
-		operator T* () const { return this->get(); }
-
-		T* operator->() const { return this->get(); }
-
-	private:
-		std::size_t address_{};
-	};
-
-	template <typename T> struct symbol : base_symbol<T>
-	{
-		using base_symbol<T>::base_symbol;
-	};
-
-	template <typename T, typename... Args>
-	struct symbol<T(Args...)> : base_symbol<T(Args...)>
-	{
-		using func_type = T(Args...);
-		using base_symbol<func_type>::base_symbol;
-
-		T operator()(Args... args) const
-		{
-			return ((T(*)(Args...))(this->get()))(args...);
-		}
-	};
-
-#pragma region dvar_definitions
-
 #define DVAR_DEF(name, addr) \
 	static dvar_s*& name = *(dvar_s**)addr;
 
@@ -78,24 +45,6 @@ namespace game
 
 	// aim_*
 	DVAR_DEF(aim_automelee_enabled, 0xBA62F0);
-
-#pragma endregion
-
-#pragma region font_definitions
-
-#define FONT_DEF(name, addr) \
-	static Font_s*& name = *(Font_s**)addr;
-
-	FONT_DEF(smallDevFont, 0x2FF55F8);
-	FONT_DEF(bigDevFont, 0x2FF55FC);
-	FONT_DEF(consoleFont, 0x257613C);
-	FONT_DEF(bigFont, 0x2576134);
-	FONT_DEF(smallFont, 0x2576138);
-	FONT_DEF(boldFont, 0x2576140);
-	FONT_DEF(normalFont, 0x2576144);
-	FONT_DEF(extraBigFont, 0x2576148);
-
-#pragma endregion
 
 	// Com
 	WEAK symbol<void(int channel, const char* fmt, ...)> Com_Printf{ 0x43BF30 };

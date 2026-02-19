@@ -50,13 +50,14 @@ namespace settings
 	game::Font_s* get_font(const char* value)
 	{
 		static std::unordered_map<std::string, game::Font_s*> font_names = {
-			{ "Debug (Large)", game::bigDevFont },
-			{ "Debug (Small)", game::smallDevFont },
-			{ "Extra Large", game::extraBigFont },
-			{ "Large", game::bigFont },
-			{ "Bold", game::boldFont },
-			{ "Normal", game::normalFont },
-			{ "Small", game::smallFont }
+			{ "Debug (Large)",	game::rendering::bigDevFont },
+			{ "Debug (Small)",	game::rendering::smallDevFont },
+			{ "Console",		game::rendering::consoleFont },
+			{ "Extra Large",	game::rendering::extraBigFont },
+			{ "Large",			game::rendering::bigFont },
+			{ "Bold",			game::rendering::boldFont },
+			{ "Normal",			game::rendering::normalFont },
+			{ "Small",			game::rendering::smallFont }
 		};
 
 		// only return the font if it has it
@@ -67,6 +68,6 @@ namespace settings
 		}
 
 		// default to normal
-		return game::normalFont;
+		return game::rendering::normalFont;
 	}
 }

@@ -2,15 +2,13 @@
 
 #include "renderer.hpp"
 
-#include "game/rendering.hpp"
-
 namespace watermark
 {
 	namespace
 	{
 		void draw_watermark()
 		{
-			game::Font_s* font = game::smallFont;
+			game::Font_s* font = game::rendering::smallFont;
 			if (!font)
 			{
 				return;

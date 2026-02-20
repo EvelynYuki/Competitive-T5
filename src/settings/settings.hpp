@@ -6,6 +6,12 @@ namespace settings
 {
 	constexpr auto COMPONENT_WIDTH = 200.0f;
 
+	enum class layout_type
+	{
+		FULL,
+		HALF
+	};
+
 	class Setting
 	{
 	public:
@@ -37,6 +43,11 @@ namespace settings
 		}
 
 		virtual void render() {}
+
+		virtual layout_type get_layout() const
+		{
+			return layout_type::FULL;
+		}
 
 	protected:
 		Setting(const std::string name, const std::string description, const char* dvar)

@@ -95,14 +95,13 @@ namespace overlay
 		const float overlay_width = window_width * size;
 		const float overlay_height = window_height * size;
 
-		const ImVec2 overlay_size(overlay_width, overlay_height);
-
 		// center position
 		const auto center_pos = ImVec2(
 			(window_width - overlay_width) * 0.5f,
 			(window_height - overlay_height) * 0.5f
 		);
 
+		const ImVec2 overlay_size(overlay_width, overlay_height);
 		ImGui::SetNextWindowSize(overlay_size, ImGuiCond_Always);
 
 		// set position and size only once
@@ -124,9 +123,11 @@ namespace overlay
 			for (const auto& category : categories)
 			{
 				const auto& name = category->get_name();
+
 				if (ImGui::BeginTabItem(name.c_str()))
 				{
 					ImGui::Spacing();
+					bool table_open = false;
 
 					// draw settings individually
 					for (const auto& setting : category->get_settings())
@@ -144,7 +145,33 @@ namespace overlay
 							continue;
 						}
 
-						setting->render();
+						// makes stuff like checkboxes side by side, meant to help condense menu real estate
+						const auto layout = setting->get_layout();
+						if (layout == settings::layout_type::HALF)
+						{
+							if (!table_open)
+							{
+								const auto flags = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
+								if (ImGui::BeginTable( "##ToggleTable", 2, flags))
+								{
+									table_open = true;
+								}
+							}
+
+							ImGui::TableNextColumn();
+							setting->render();
+						}
+						else
+						{
+							// end the table
+							if (table_open)
+							{
+								ImGui::EndTable();
+								table_open = false;
+							}
+
+							setting->render();
+						}
 
 						// do the description after rendering, but only if we have one
 						const auto& description = setting->get_description();
@@ -152,6 +179,11 @@ namespace overlay
 						{
 							ImGui::SetTooltip(description.c_str());
 						}
+					}
+
+					if (table_open)
+					{
+						ImGui::EndTable();
 					}
 
 					ImGui::EndTabItem();

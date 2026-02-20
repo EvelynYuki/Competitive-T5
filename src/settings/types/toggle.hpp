@@ -13,6 +13,11 @@ namespace settings
 		void render() override;
 		bool get() const;
 
+		layout_type get_layout() const override
+		{
+			return layout_type::HALF;
+		}
+
 	private:
 		void set(bool value);
 	};

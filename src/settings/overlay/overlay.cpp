@@ -126,7 +126,6 @@ namespace overlay
 
 				if (ImGui::BeginTabItem(name.c_str()))
 				{
-					ImGui::Spacing();
 					bool table_open = false;
 
 					// draw settings individually

@@ -9,6 +9,9 @@ namespace game_ui
 	static game::dvar_s* pl_debugInfoX;
 	static game::dvar_s* pl_debugInfoY;
 
+	static game::dvar_s* pl_trackersOffsetX;
+	static game::dvar_s* pl_trackersOffsetY;
+
 	static game::dvar_s* pl_fov;
 	static game::dvar_s* pl_fovScale;
 	static game::dvar_s* pl_viewModelFov;
@@ -323,14 +326,17 @@ namespace game_ui
 				pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
 				pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
 
+				pl_trackersOffsetX = game::Dvar_RegisterFloat("pl_trackersOffsetX", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
+				pl_trackersOffsetY = game::Dvar_RegisterFloat("pl_trackersOffsetY", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
+
 				static auto* debug_info_x = new settings::PreciseSlider(
-					"Debug Info X Position", "",
+					"Debug Info X Offset", "",
 					"pl_debugInfoX"
 				);
 				settings::register_setting(debug_info_x, game_ui);
 
 				static auto* debug_info_y = new settings::PreciseSlider(
-					"Debug Info Y Position", "",
+					"Debug Info Y Offset", "",
 					"pl_debugInfoY"
 				);
 				settings::register_setting(debug_info_y, game_ui);

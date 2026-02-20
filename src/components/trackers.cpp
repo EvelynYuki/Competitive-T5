@@ -1,18 +1,66 @@
 #include <std_include.hpp>
 
+#include "renderer.hpp"
 #include "trackers.hpp"
-#include "dvar_sync.hpp"
+#include "sound_monitor.hpp"
+
+#include <utils/hook.hpp>
 
 namespace trackers
 {
+	utils::hook::detour debug_info_hook;
+
+	static int current_drops;
 	static game::dvar_s* pl_dropsGrabbed;
-	static game::dvar_s* pl_claymoresCount;
+	static game::dvar_s* pl_drawLabels;
 
 	namespace
 	{
-		void register_syncs()
+		bool on_drop_grabbed([[maybe_unused]] game::SndStartAliasInfo* info)
 		{
+			current_drops++;
+			return false;
+		}
 
+		void reset_counters()
+		{
+			current_drops = 0;
+		}
+
+		float debug_text(const char* text, float y)
+		{
+			constexpr float scale = 0.75f;
+			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
+			game::ScreenPlacement* scr_place_full = reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
+
+			// base the x off the screen placement and debug corner offset
+			const float x = scr_place_full->virtualViewableMax[0] - scr_place_full->virtualViewableMin[0]
+				+ game::get_dvar_float("pl_trackersOffsetX");
+
+			return game::CG_DrawDevString(scr_place_full, x, y, scale, scale, text, color, 6, game::rendering::smallDevFont) * scale;
+		}
+
+		void draw_trackers()
+		{
+			const auto show_labels = game::get_dvar_bool("pl_drawLabels");
+			auto y = game::get_dvar_float("pl_trackersOffsetY");
+
+			if (game::get_dvar_bool("pl_dropsGrabbed"))
+			{
+				const auto text = show_labels
+					? current_drops == 1
+					? std::format("{} drop grabbed", current_drops)
+					: std::format("{} drops grabbed", current_drops)
+					: std::format("{}", current_drops);
+				y = debug_text(text.c_str(), y);
+			}
+		}
+
+		void debug_info_stub(int localClientNum)
+		{
+			// call original to preserve plutonium's draws
+			debug_info_hook.invoke<void>(localClientNum);
+			draw_trackers();
 		}
 	}
 
@@ -21,110 +69,161 @@ namespace trackers
 		static auto* trackers = new settings::Category("Trackers");
 		settings::register_category(trackers);
 
-		// reset
+		// pluto
 		{
-			static auto* draw_reset = new settings::Toggle(
-				"Reset/Black Screen",
+			static auto* pluto_sep = new settings::Separator("Plutonium Trackers");
+			settings::register_setting(pluto_sep, trackers);
 
-				"Will display the following information:"
-				"\n- nextSnapshotEntities value"
-				"\n- Estimated time until reset occurs"
-				"\n- Time the server has been alive for"
-				"\n- Frame time, useful for the 25 day black screen",
+			// reset
+			{
+				static auto* draw_reset = new settings::Toggle(
+					"Reset/Black Screen",
 
-				"cg_drawReset"
-			);
+					"Will display the following information:"
+					"\n- nextSnapshotEntities value"
+					"\n- Estimated time until reset occurs"
+					"\n- Time the server has been alive for"
+					"\n- Frame time, useful for the 25 day black screen",
 
-			settings::register_setting(draw_reset, trackers);
+					"cg_drawReset"
+				);
+
+				settings::register_setting(draw_reset, trackers);
+			}
+
+			// hunk
+			{
+				static auto* draw_mem_usage = new settings::Toggle(
+					"Memory Usage (Hunk Error)",
+
+					"Will display the following information:"
+					"\n- Hunk high value"
+					"\n- Hunk low value"
+					"\n- Current MB in use"
+					"\n- Peak MB used by the game",
+
+					"cg_drawMemUsage"
+				);
+
+				settings::register_setting(draw_mem_usage, trackers);
+			}
+
+			// anims
+			{
+				static auto* draw_anim_usage = new settings::Toggle(
+					"Anim Usage",
+
+					"Will display the following information:"
+					"\n- g_xAnimInfo value"
+					"\n- g_xAnimInfo value peak",
+
+					"cg_drawAnimInfo"
+				);
+
+				settings::register_setting(draw_anim_usage, trackers);
+			}
+
+			// entities
+			{
+				static auto* draw_ent_usage = new settings::Toggle(
+					"Entity Usage (G_Spawn Error)",
+
+					"Will display the following information:"
+					"\n- Fake entities value"
+					"\n- Fake entities value peak"
+					"\n- Current entities count"
+					"\n- Current entities count peak"
+					"\n- Current entity handles value"
+					"\n- Entity handles value peak",
+
+					"cg_drawEntityUsage"
+				);
+
+				settings::register_setting(draw_ent_usage, trackers);
+			}
+
+			// variables
+			{
+				static auto* draw_script_usage = new settings::Toggle(
+					"Script Usage (Box Error)",
+
+					"Will display the following information:"
+					"\n- Current GSC parent variables"
+					"\n- GSC parent variables peak"
+					"\n- Current GSC child variables"
+					"\n- GSC child variables peak"
+					"\n- Current GSC threads count"
+					"\n- Current CSC parent variables"
+					"\n- CSC parent variables peak"
+					"\n- Current CSC child variables"
+					"\n- CSC child variables peak"
+					"\n- Current CSC threads count",
+
+					"cg_drawScriptUsage"
+				);
+
+				settings::register_setting(draw_script_usage, trackers);
+			}
+
+			// memtree
+			{
+				static auto* draw_string_usage = new settings::Toggle(
+					"String Usage (Memtree Error)",
+
+					"Will display the following information:"
+					"\n- Peak client memtree value"
+					"\n- Peak server memtree value",
+
+					"cg_drawStringUsage"
+				);
+
+				settings::register_setting(draw_string_usage, trackers);
+			}
 		}
 
-		// hunk
+		// plugin
 		{
-			static auto* draw_mem_usage = new settings::Toggle(
-				"Memory Usage (Hunk Error)",
+			static auto* ct5_sep = new settings::Separator("CT5 Trackers");
+			settings::register_setting(ct5_sep, trackers);
 
-				"Will display the following information:"
-				"\n- Hunk high value"
-				"\n- Hunk low value"
-				"\n- Current MB in use"
-				"\n- Peak MB used by the game",
+			// drops grabbed counter
+			{
+				static auto* drops_grabbed = new settings::Toggle(
+					"Drops Grabbed",
 
-				"cg_drawMemUsage"
-			);
+					"This will display the amount of drops you have grabbed on the current round."
+					"\nIt will reset at the start of a new one.",
 
-			settings::register_setting(draw_mem_usage, trackers);
+					"pl_dropsGrabbed"
+				);
+
+				settings::register_setting(drops_grabbed, trackers);
+			}
 		}
 
-		// anims
 		{
-			static auto* draw_anim_usage = new settings::Toggle(
-				"Anim Usage",
+			static auto* ct5_sep = new settings::Separator("CT5 Tracker Options");
+			settings::register_setting(ct5_sep, trackers);
 
-				"Will display the following information:"
-				"\n- g_xAnimInfo value"
-				"\n- g_xAnimInfo value peak",
+			{
+				static auto* ct5_labels = new settings::Toggle(
+					"Draw Labels", "",
+					"pl_drawLabels"
+				);
+				settings::register_setting(ct5_labels, trackers);
 
-				"cg_drawAnimInfo"
-			);
+				static auto* trackers_x_pos = new settings::PreciseSlider(
+					"X Offset", "",
+					"pl_trackersOffsetX"
+				);
+				settings::register_setting(trackers_x_pos, trackers);
 
-			settings::register_setting(draw_anim_usage, trackers);
-		}
-
-		// entities
-		{
-			static auto* draw_ent_usage = new settings::Toggle(
-				"Entity Usage (G_Spawn Error)",
-
-				"Will display the following information:"
-				"\n- Fake entities value"
-				"\n- Fake entities value peak"
-				"\n- Current entities count"
-				"\n- Current entities count peak"
-				"\n- Current entity handles value"
-				"\n- Entity handles value peak",
-
-				"cg_drawEntityUsage"
-			);
-
-			settings::register_setting(draw_ent_usage, trackers);
-		}
-
-		// variables
-		{
-			static auto* draw_script_usage = new settings::Toggle(
-				"Script Usage (Box Error)",
-
-				"Will display the following information:"
-				"\n- Current GSC parent variables"
-				"\n- GSC parent variables peak"
-				"\n- Current GSC child variables"
-				"\n- GSC child variables peak"
-				"\n- Current GSC threads count"
-				"\n- Current CSC parent variables"
-				"\n- CSC parent variables peak"
-				"\n- Current CSC child variables"
-				"\n- CSC child variables peak"
-				"\n- Current CSC threads count",
-
-				"cg_drawScriptUsage"
-			);
-
-			settings::register_setting(draw_script_usage, trackers);
-		}
-
-		// memtree
-		{
-			static auto* draw_string_usage = new settings::Toggle(
-				"String Usage (Memtree Error)",
-
-				"Will display the following information:"
-				"\n- Peak client memtree value"
-				"\n- Peak server memtree value",
-
-				"cg_drawStringUsage"
-			);
-
-			settings::register_setting(draw_string_usage, trackers);
+				static auto* trackers_y_pos = new settings::PreciseSlider(
+					"Y Offset", "",
+					"pl_trackersOffsetY"
+				);
+				settings::register_setting(trackers_y_pos, trackers);
+			}
 		}
 	}
 
@@ -133,7 +232,26 @@ namespace trackers
 	public:
 		void on_startup() override
 		{
-			register_syncs();
+			debug_info_hook.create(0x5BF0F0, debug_info_stub);
+			pl_drawLabels = game::Dvar_RegisterBool("pl_drawLabels", true, game::DVAR_ARCHIVE, "");
+			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
+
+			sound_monitor::listen("zmb_powerup_grabbed", on_drop_grabbed);
+		}
+
+		void on_round_start() override
+		{
+			reset_counters();
+		}
+
+		void on_game_init()
+		{
+			reset_counters();
+		}
+
+		void on_game_shutdown()
+		{
+			reset_counters();
 		}
 	};
 }

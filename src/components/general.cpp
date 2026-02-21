@@ -29,7 +29,7 @@ namespace general
 
 		bool on_excavator_alarm([[maybe_unused]] game::SndStartAliasInfo* info)
 		{
-			return game::get_dvar_bool("pl_muteExcavatorAlarms");
+			return game::get_dvar_bool("pl_muteAlarms");
 		}
 
 		void register_syncs()

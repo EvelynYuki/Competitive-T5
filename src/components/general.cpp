@@ -49,6 +49,21 @@ namespace general
 				);
 			}
 
+			// r_noborder
+			{
+				dvar_sync::register_sync<int>("vid_xpos", []
+					{
+						return 0;
+					}
+				);
+
+				dvar_sync::register_sync<int>("vid_ypos", []
+					{
+						return 0;
+					}
+				);
+			}
+
 			// knife lunge
 			dvar_sync::register_sync<bool>("aim_automelee_enabled", []
 				{
@@ -83,9 +98,9 @@ namespace general
 
 			static auto* fixed_backspeed = new settings::Toggle(
 				"Fixed Backspeed",
-				"On the console versions of the game, your left right and backwards movement speed is the same."
-				"\nHowever on PC, this is not the case unless you load up Dead Ops Arcade first."
-				"\n\nThis option allows you to automatically set the backspeed values to match console.",
+				"On the console versions of the game, your left right and backwards movement speed is the same.\n"
+				"However on PC, this is not the case unless you load up Dead Ops Arcade first.\n\n"
+				"This option allows you to automatically set the backspeed values to match console.",
 				"pl_fixedBackspeed"
 			);
 
@@ -98,8 +113,8 @@ namespace general
 
 			static auto* knife_lunge = new settings::Toggle(
 				"Enable Knife Lunge",
-				"On PC, when plugging in a controller, lunging into enemies when knifing is disabled."
-				"\n\nThis option allows anyone to do it, as not everyone has a controller.",
+				"On PC, when plugging in a controller, lunging into enemies when knifing is disabled.\n\n"
+				"This option allows anyone to do it, as not everyone has a controller.",
 				"pl_enableKnifeLunge"
 			);
 
@@ -113,14 +128,28 @@ namespace general
 			static auto* mule_kick = new settings::Toggle(
 				"Enable Mule Kick",
 
-				"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon."
-				"\nSince Plutonium does not have an \"offline mode\" natively, this option restores that behavior."
-				"\n\nNOTE: This requires a map restart to take effect.",
+				"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon.\n"
+				"Since Plutonium does not have an \"offline mode\" natively, this option restores that behavior.\n\n"
+				"NOTE: This requires a map restart to take effect.",
 
 				"pl_enableMuleKick"
 			);
 
 			settings::register_setting(mule_kick, general);
+		}
+
+		// r_noborder toggle
+		{
+			static auto* no_border = new settings::Toggle(
+				"No Border",
+
+				"It is highly recommended for this setting to be enabled in order to prevent crashing related to playing in fullscreen.\n\n"
+				"NOTE: This will require a game restart to take affect.",
+
+				"r_noborder"
+			);
+
+			settings::register_setting(no_border, general);
 		}
 
 		// controller stuff
@@ -170,8 +199,8 @@ namespace general
 				static auto* character_override = new settings::Choice(
 					"Character Override",
 
-					"Allows you to pick your character."
-					"\n\nNOTE: Requires a map restart to take full effect.",
+					"Allows you to pick your character.\n\n"
+					"NOTE: Requires a map restart to take full effect.",
 
 					{
 						"None",
@@ -212,8 +241,10 @@ namespace general
 
 				static auto* max_fps = new settings::Slider(
 					"Max FPS",
-					"Allows you to cap your FPS to a specific value."
-					"\nNOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
+
+					"Allows you to cap your FPS to a specific value.\n"
+					"NOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
+
 					"com_maxfps"
 				);
 				settings::register_setting(max_fps, general);
@@ -243,8 +274,8 @@ namespace general
 				static auto* mute_alarms = new settings::Toggle(
 					"Mute Excavator Alarms (Moon)",
 
-					"When an excavator is active, it will not play the alarm sounds."
-					"\nThis is especially useful for Tunnel 11.",
+					"When an excavator is active, it will not play the alarm sounds.\n"
+					"This is especially useful for Tunnel 11.",
 
 					"pl_muteAlarms"
 				);

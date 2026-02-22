@@ -251,8 +251,8 @@ namespace game_ui
 			pl_pauseMenuBlur = game::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::DVAR_ARCHIVE, "");
 			static auto* pause_blur = new settings::Toggle(
 				"Pause Menu Blur",
-				"When you pause the game, there will be a blur in the background."
-				"\n\nThis option allows you to turn that off to save performance.",
+				"When you pause the game, there will be a blur in the background.\n\n"
+				"This option allows you to turn that off to save performance.",
 				"pl_pauseMenuBlur"
 			);
 			settings::register_setting(pause_blur, game_ui);

@@ -6,6 +6,7 @@
 
 namespace characters
 {
+	const character_data_t* cached_character = nullptr;
 	game::dvar_s* pl_characterOverride;
 
 	utils::hook::detour g_modelindex_hook;
@@ -225,7 +226,7 @@ namespace characters
 			}
 
 			// try to find character data based on the dvar
-			const auto* character = get_character_data();
+			const auto* character = cached_character;
 			if (!character)
 			{
 				return snd_find_alias_id_hook.invoke<int>(alias_name);
@@ -255,6 +256,11 @@ namespace characters
 
 			g_modelindex_hook.create(game::G_ModelIndex, g_modelindex_stub);
 			snd_find_alias_id_hook.create(game::SND_FindAliasID, snd_find_alias_id_stub);
+		}
+
+		void on_game_init() override
+		{
+			cached_character = get_character_data();
 		}
 	};
 }

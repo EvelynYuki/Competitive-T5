@@ -171,7 +171,7 @@ namespace general
 		// fix sound issues
 		{
 			static auto* sound_button = new settings::Button(
-				"Fix Sound Bug",
+				"Restart Sound System",
 				"Sometimes you can lose all game sound, this button serves as a way to fix it.",
 				[]() -> void
 				{
@@ -302,7 +302,7 @@ namespace general
 				pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
 
 				static auto* mute_alarms = new settings::Toggle(
-					"Mute Excavator Alarms (Moon)",
+					"Mute Excavator Alarms",
 
 					"When an excavator is active, it will not play the alarm sounds.\n"
 					"This is especially useful for Tunnel 11.",

@@ -12,6 +12,9 @@ namespace overlay::handler
 
 	namespace
 	{
+		static IDirect3DDevice9* last_device = nullptr;
+		static HWND last_hwnd = nullptr;
+
 		typedef HRESULT(APIENTRY* EndScene) (IDirect3DDevice9*);
 		EndScene end_scene_hook = nullptr;
 
@@ -78,6 +81,22 @@ namespace overlay::handler
 			}
 
 			return TRUE;
+		}
+
+		void shutdown_imgui()
+		{
+			if (!initialized)
+			{
+				return;
+			}
+
+			SetWindowLongPtr(game_window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(o_WndProc));
+
+			ImGui_ImplDX9_Shutdown();
+			ImGui_ImplWin32_Shutdown();
+			ImGui::DestroyContext();
+
+			initialized = false;
 		}
 
 		bool destroy_dx_window()
@@ -218,19 +237,40 @@ namespace overlay::handler
 
 		void start_overlay(IDirect3DDevice9* pDevice)
 		{
-			if (!initialized)
+			// device recreation
+			if (pDevice != last_device)
+			{
+				shutdown_imgui();
+				last_device = pDevice;
+			}
+
+			// window recreation
+			HWND current_hwnd = nullptr;
+			EnumWindows(EnumWindowsProc, reinterpret_cast<LPARAM>(&current_hwnd));
+
+			if (current_hwnd && current_hwnd != last_hwnd)
+			{
+				shutdown_imgui();
+				game_window = current_hwnd;
+				last_hwnd = current_hwnd;
+			}
+
+			if (!initialized && game_window)
 			{
 				init_imgui(pDevice);
+			}
+
+			if (!initialized)
+			{
+				return;
 			}
 
 			ImGui_ImplDX9_NewFrame();
 			ImGui_ImplWin32_NewFrame();
 			ImGui::NewFrame();
-			ImGui::GetIO().MouseDrawCursor = overlay::show_overlay;
-			ImGui::GetIO().WantCaptureMouse = overlay::show_overlay;
-			ImGui::GetIO().WantCaptureKeyboard = overlay::show_overlay;
 
-			// draw the actual overlay
+			ImGui::GetIO().MouseDrawCursor = overlay::show_overlay;
+
 			if (overlay::show_overlay)
 			{
 				overlay::draw_overlay();
@@ -400,8 +440,7 @@ namespace overlay::handler
 			return TRUE;
 		}
 
-		initialized = false;
-		return FALSE;
+		return initialized;
 	}
 
 	void init()

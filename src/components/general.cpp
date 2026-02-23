@@ -152,6 +152,36 @@ namespace general
 			settings::register_setting(no_border, general);
 		}
 
+		// 25d fix
+		{
+			static auto* fade_button = new settings::Button(
+				"Fix 25 Day Black Screen",
+				"This button will allow you to fix a bug that occurs after 25 days,\n"
+				"where the map fade-in overlays on top of the game.\n\n"
+				"NOTE: You must click the button AFTER the black screen kicks in.",
+				[]() -> void
+				{
+					game::Cbuf_AddText(0, "fade 0 0 0 0 0\n");
+				},
+				250.0f
+			);
+			settings::register_setting(fade_button, general);
+		}
+
+		// fix sound issues
+		{
+			static auto* sound_button = new settings::Button(
+				"Fix Sound Bug",
+				"Sometimes you can lose all game sound, this button serves as a way to fix it.",
+				[]() -> void
+				{
+					game::Cbuf_AddText(0, "snd_restart_soft\n");
+				},
+				250.0f
+			);
+			settings::register_setting(sound_button, general);
+		}
+
 		// controller stuff
 		{
 			static auto* controller_sep = new settings::Separator("Controller Options");

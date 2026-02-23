@@ -17,7 +17,7 @@ namespace settings
 			step_fast_ = step_fast;
 		}
 
-		void render() override;
+		void draw_ui_component() override;
 		int get() const;
 
 	private:

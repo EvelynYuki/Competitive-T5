@@ -32,7 +32,7 @@ namespace settings
 		}
 	}
 
-	void Color::render()
+	void Color::draw_ui_component()
 	{
 		const auto& name = this->get_name();
 		auto value = this->get();

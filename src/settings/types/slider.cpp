@@ -15,7 +15,7 @@ namespace settings
 		game::Dvar_SetInt(dvar, value);
 	}
 
-	void Slider::render()
+	void Slider::draw_ui_component()
 	{
 		const auto& name = this->get_name();
 		const auto& description = this->get_description();

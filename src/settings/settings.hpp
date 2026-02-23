@@ -42,7 +42,7 @@ namespace settings
 			return has_dvar_;
 		}
 
-		virtual void render() {}
+		virtual void draw_ui_component() {}
 
 		virtual layout_type get_layout() const
 		{

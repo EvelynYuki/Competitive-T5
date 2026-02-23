@@ -158,7 +158,7 @@ namespace overlay
 							}
 
 							ImGui::TableNextColumn();
-							setting->render();
+							setting->draw_ui_component();
 						}
 						else
 						{
@@ -169,7 +169,7 @@ namespace overlay
 								table_open = false;
 							}
 
-							setting->render();
+							setting->draw_ui_component();
 						}
 
 						// do the description after rendering, but only if we have one

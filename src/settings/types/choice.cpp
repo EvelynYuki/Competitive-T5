@@ -41,7 +41,7 @@ namespace settings
 		}
 	}
 
-	void Choice::render()
+	void Choice::draw_ui_component()
 	{
 		// choices will need a label
 		const auto& name = this->get_name();

@@ -10,7 +10,7 @@ namespace settings
 		{
 		}
 
-		void render() override;
+		void draw_ui_component() override;
 		bool get() const;
 
 		layout_type get_layout() const override

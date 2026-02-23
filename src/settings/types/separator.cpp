@@ -4,7 +4,7 @@
 
 namespace settings
 {
-	void Separator::render()
+	void Separator::draw_ui_component()
 	{
 		const auto& name = this->get_name();
 		ImGui::SeparatorText(name.c_str());

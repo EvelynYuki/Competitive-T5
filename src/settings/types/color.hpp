@@ -10,7 +10,7 @@ namespace settings
 		{
 		}
 
-		void render() override;
+		void draw_ui_component() override;
 		game::color_t get() const;
 
 	private:

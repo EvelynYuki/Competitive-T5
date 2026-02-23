@@ -21,7 +21,7 @@ namespace settings
 
 	private:
 		void set(const char* value);
-		void render() override;
+		void draw_ui_component() override;
 
 	private:
 		std::vector<const char*> allowed_values_{};

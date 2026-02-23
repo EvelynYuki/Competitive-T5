@@ -11,6 +11,6 @@ namespace settings
 			this->has_dvar_ = false;
 		}
 
-		void render() override;
+		void draw_ui_component() override;
 	};
 }

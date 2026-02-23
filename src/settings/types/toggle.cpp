@@ -15,7 +15,7 @@ namespace settings
 		game::Dvar_SetBool(dvar, value);
 	}
 
-	void Toggle::render()
+	void Toggle::draw_ui_component()
 	{
 		const auto& name = this->get_name();
 		auto value = this->get();

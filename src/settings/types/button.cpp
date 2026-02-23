@@ -4,7 +4,7 @@
 
 namespace settings
 {
-	void Button::render()
+	void Button::draw_ui_component()
 	{
 		const auto& name = this->get_name();
 

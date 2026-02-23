@@ -15,7 +15,7 @@ namespace settings
 		game::Dvar_SetFloat(dvar, value);
 	}
 
-	void PreciseSlider::render()
+	void PreciseSlider::draw_ui_component()
 	{
 		const auto& name = this->get_name();
 		const auto& description = this->get_description();
@@ -37,7 +37,7 @@ namespace settings
 
 		// slider input
 		const auto slider_id = "##_" + this->get_id() + "_slider";
-		auto changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.1f");
+		auto changed = ImGui::SliderFloat(slider_id.c_str(), &value, min, max, "%.2f");
 		ImGui::PopItemWidth();
 
 		// manual input to the right of the slider
@@ -45,7 +45,7 @@ namespace settings
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		const auto input_id = "##_" + this->get_id() + "_input";
-		changed |= ImGui::InputFloat(input_id.c_str(), &value, this->step_, this->step_fast_, "%.1f");
+		changed |= ImGui::InputFloat(input_id.c_str(), &value, this->step_, this->step_fast_, "%.2f");
 		ImGui::PopItemWidth();
 
 		// handle the change

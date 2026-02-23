@@ -167,12 +167,13 @@ namespace trackers
 
 			// memtree
 			{
-				static auto* draw_string_usage = new settings::Toggle(
+				static auto* draw_string_usage = new settings::Slider(
 					"String Usage (Memtree Error)",
 
 					"Will display the following information:"
-					"\n- Peak client memtree value"
-					"\n- Peak server memtree value",
+					"\n- 0: Displays nothing Peak client memtree value"
+					"\n- 1: Displays peak client/server memtree values"
+					"\n- 2: Displays client/server memtree values, plus peak values",
 
 					"cg_drawStringUsage"
 				);

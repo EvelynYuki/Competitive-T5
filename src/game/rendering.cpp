@@ -1,0 +1,133 @@
+#include <std_include.hpp>
+
+#include "rendering.hpp"
+
+#define RAINBOW_SPEED 0.15f
+
+namespace game::rendering
+{
+	Font_s* smallDevFont;
+	Font_s* bigDevFont;
+	Font_s* consoleFont;
+	Font_s* bigFont;
+	Font_s* smallFont;
+	Font_s* boldFont;
+	Font_s* normalFont;
+	Font_s* extraBigFont;
+
+	namespace
+	{
+		static rgb_sector_t hue_sector_to_rgb(float hue, float intensity, float secondary)
+		{
+			if (hue < 60.0f)
+			{
+				return { intensity, secondary, 0.0f };
+			}
+
+			if (hue < 120.0f)
+			{
+				return { secondary, intensity, 0.0f };
+			}
+
+			if (hue < 180.0f)
+			{
+				return { 0.0f, intensity, secondary };
+			}
+
+			if (hue < 240.0f)
+			{
+				return { 0.0f, secondary, intensity };
+			}
+
+			if (hue < 300.0f)
+			{
+				return { secondary, 0.0f, intensity };
+			}
+
+			return { intensity, 0.0f, secondary };
+		}
+
+		rgba_sector_t hsv_to_rgb(float hue, float saturation, float value, float alpha = 1.0f)
+		{
+			const float intensity = value * saturation;
+			const float hue_sector = hue / 60.0f;
+			const float hue_sector_offset = std::fabsf(std::fmodf(hue_sector, 2.0f) - 1.0f);
+
+			const float secondary = intensity * (1.0f - hue_sector_offset);
+			const float match = value - intensity;
+			const rgb_sector_t color = hue_sector_to_rgb(hue, intensity, secondary);
+
+			return
+			{
+				color.r + match,
+				color.g + match,
+				color.b + match,
+				alpha
+			};
+		}
+	}
+
+	void setup_fonts()
+	{
+		smallDevFont	= game::R_RegisterFont("fonts/smallDevFont", 1);
+		bigDevFont		= game::R_RegisterFont("fonts/bigDevFont",	 1);
+		consoleFont		= game::R_RegisterFont("fonts/consoleFont",	 1);
+		bigFont			= game::R_RegisterFont("fonts/bigFont",		 1);
+		smallFont		= game::R_RegisterFont("fonts/smallFont",	 1);
+		boldFont		= game::R_RegisterFont("fonts/boldFont",	 1);
+		normalFont		= game::R_RegisterFont("fonts/normalFont",	 1);
+		extraBigFont	= game::R_RegisterFont("fonts/extraBigFont", 1);
+	}
+
+	int R_TextHeight(const Font_s* font)
+	{
+		if (!font)
+		{
+			return 0;
+		}
+
+		return font->pixelHeight;
+	}
+
+	const char* label(const char* label, const char* text)
+	{
+		char buffer[512];
+		snprintf(buffer, sizeof(buffer), "%s: %s", label, text);
+		return buffer;
+	}
+
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, float rotation)
+	{
+		const int max_chars = std::strlen(text);
+
+		if (shadow)
+		{
+			const float base_shadow_offset = 1.0f;
+			const float shadow_offset = base_shadow_offset * scale;
+			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.3f };
+			R_AddCmdDrawText(text, max_chars, font, x + shadow_offset, y + shadow_offset, scale, scale, rotation, shadow_color, 0);
+		}
+
+		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, 0);
+	}
+
+	rgba_sector_t get_rainbow_color(float alpha)
+	{
+		static uint64_t last_tick = GetTickCount64();
+		uint64_t now = GetTickCount64();
+
+		float delta = (now - last_tick) / 1000.0f;
+		last_tick = now;
+
+		const float speed = 360.0f * RAINBOW_SPEED;
+		static float hue = 0.0f;
+
+		hue = fmodf(hue + speed * delta, 360.0f);
+		if (hue < 0.0f)
+		{
+			hue += 360.0f;
+		}
+
+		return hsv_to_rgb(hue, 0.75f, 1.0f, alpha);
+	}
+}

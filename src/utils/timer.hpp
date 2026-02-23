@@ -1,0 +1,39 @@
+#pragma once
+
+namespace utils::timer
+{
+	class Timer
+	{
+	public:
+		Timer() : running_(false), paused_(false), countdown_(false),
+			accumulated_(0), remaining_(0ms)
+		{
+		}
+
+		void start();
+		void pause();
+		void resume();
+		void reset();
+		void stop();
+
+		void set_countdown(bool enabled);
+		void set_remaining(std::chrono::milliseconds time);
+
+		bool is_paused() const;
+		bool is_countdown() const;
+
+		std::chrono::milliseconds elapsed() const;
+		std::chrono::milliseconds remaining() const;
+
+		std::string format(std::chrono::milliseconds ms, bool with_ms = true) const;
+
+	private:
+		bool running_;
+		bool paused_;
+		bool countdown_;
+
+		std::chrono::steady_clock::time_point start_point_;
+		std::chrono::steady_clock::duration accumulated_;
+		std::chrono::milliseconds remaining_;
+	};
+}

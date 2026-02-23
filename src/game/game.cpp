@@ -1,0 +1,95 @@
+#include <std_include.hpp>
+
+#include "game.hpp"
+
+#include <utils/string.hpp>
+#include <utils/finally.hpp>
+
+namespace game
+{
+	std::string get_dvar_string(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return {};
+		}
+
+		return dvar->current.string;
+	}
+
+	bool get_dvar_bool(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return false;
+		}
+
+		return dvar->current.enabled;
+	}
+
+	int get_dvar_int(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return 0;
+		}
+
+		return dvar->current.integer;
+	}
+
+	float get_dvar_float(const char* name)
+	{
+		const auto* dvar = Dvar_FindVar(name);
+		if (!dvar)
+		{
+			return 0.0f;
+		}
+
+		return dvar->current.value;
+	}
+
+	bool is_paused()
+	{
+		return game::Dvar_GetInt("cl_paused") == 1;
+	}
+
+	bool is_coop()
+	{
+		return game::Dvar_GetInt("sp_minplayers") > 1;
+	}
+
+	bool is_multiplayer()
+	{
+		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
+	}
+
+	bool is_zombies_map()
+	{
+		const auto map_name = get_dvar_string("mapname");
+		return utils::string::starts_with(map_name, "zombie_");
+	}
+
+	bool is_strat_tester()
+	{
+		const auto fs_game = game::get_dvar_string("fs_game");
+		return fs_game == "mods/Strat Tester";
+	}
+
+	bool org_cmp(const vec3_t& a, const vec3_t& b)
+	{
+		return a.x == b.x
+			&& a.y == b.y
+			&& a.z == b.z;
+	}
+
+	bool compare_colors(game::color_t a, game::color_t b)
+	{
+		return a.r == b.r
+			&& a.g == b.g
+			&& a.b == b.b
+			&& a.a == b.a;
+	}
+}

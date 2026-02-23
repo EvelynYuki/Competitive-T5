@@ -1,0 +1,313 @@
+#include <std_include.hpp>
+
+#include "general.hpp"
+#include "dvar_sync.hpp"
+#include "characters.hpp"
+#include "sound_monitor.hpp"
+
+namespace general
+{
+	static game::dvar_s* pl_fixedBackspeed;
+	static game::dvar_s* pl_enableKnifeLunge;
+	static game::dvar_s* pl_enableMuleKick;
+	static game::dvar_s* pl_drawFPS;
+	static game::dvar_s* pl_muteCharacters;
+	static game::dvar_s* pl_muteZombies;
+	static game::dvar_s* pl_muteAlarms;
+
+	namespace
+	{
+		bool on_player_vox([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			return game::get_dvar_bool("pl_muteCharacters");
+		}
+
+		bool on_zombie_scream([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			return game::get_dvar_bool("pl_muteZombies");
+		}
+
+		bool on_excavator_alarm([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			return game::get_dvar_bool("pl_muteAlarms");
+		}
+
+		void register_syncs()
+		{
+			// fixed backspeed
+			{
+				dvar_sync::register_sync<float>("player_backSpeedScale", []
+					{
+						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.7f;
+					}
+				);
+
+				dvar_sync::register_sync<float>("player_strafeSpeedScale", []
+					{
+						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.8f;
+					}
+				);
+			}
+
+			// r_noborder
+			{
+				dvar_sync::register_sync<int>("vid_xpos", []
+					{
+						return 0;
+					}
+				);
+
+				dvar_sync::register_sync<int>("vid_ypos", []
+					{
+						return 0;
+					}
+				);
+			}
+
+			// knife lunge
+			dvar_sync::register_sync<bool>("aim_automelee_enabled", []
+				{
+					return pl_enableKnifeLunge->current.enabled;
+				}
+			);
+
+			// mule kick
+			dvar_sync::register_sync<bool>("scr_zm_extra_perk_all", []
+				{
+					return pl_enableMuleKick->current.enabled;
+				}
+			);
+
+			// cg_drawFPS
+			dvar_sync::register_sync<int>("cg_drawFPS", []
+				{
+					return pl_drawFPS->current.enabled ? 1 : 0;
+				}
+			);
+		}
+	}
+
+	void register_settings()
+	{
+		static auto* general = new settings::Category("General");
+		settings::register_category(general);
+
+		// dead ops arcade movement toggle
+		{
+			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");
+
+			static auto* fixed_backspeed = new settings::Toggle(
+				"Fixed Backspeed",
+				"On the console versions of the game, your left right and backwards movement speed is the same.\n"
+				"However on PC, this is not the case unless you load up Dead Ops Arcade first.\n\n"
+				"This option allows you to automatically set the backspeed values to match console.",
+				"pl_fixedBackspeed"
+			);
+
+			settings::register_setting(fixed_backspeed, general);
+		}
+
+		// knife lunge toggle
+		{
+			pl_enableKnifeLunge = game::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::DVAR_ARCHIVE, "");
+
+			static auto* knife_lunge = new settings::Toggle(
+				"Enable Knife Lunge",
+				"On PC, when plugging in a controller, lunging into enemies when knifing is disabled.\n\n"
+				"This option allows anyone to do it, as not everyone has a controller.",
+				"pl_enableKnifeLunge"
+			);
+
+			settings::register_setting(knife_lunge, general);
+		}
+
+		// mule kick toggle
+		{
+			pl_enableMuleKick = game::Dvar_RegisterBool("pl_enableMuleKick", true, game::DVAR_ARCHIVE, "");
+
+			static auto* mule_kick = new settings::Toggle(
+				"Enable Mule Kick",
+
+				"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon.\n"
+				"Since Plutonium does not have an \"offline mode\" natively, this option restores that behavior.\n\n"
+				"NOTE: This requires a map restart to take effect.",
+
+				"pl_enableMuleKick"
+			);
+
+			settings::register_setting(mule_kick, general);
+		}
+
+		// r_noborder toggle
+		{
+			static auto* no_border = new settings::Toggle(
+				"No Border",
+
+				"It is highly recommended for this setting to be enabled in order to prevent crashing related to playing in fullscreen.\n\n"
+				"NOTE: This will require a game restart to take affect.",
+
+				"r_noborder"
+			);
+
+			settings::register_setting(no_border, general);
+		}
+
+		// controller stuff
+		{
+			static auto* controller_sep = new settings::Separator("Controller Options");
+			settings::register_setting(controller_sep, general);
+
+			// aim assist
+			{
+				static auto* aim_assist = new settings::Toggle(
+					"Aim Assist",
+					"Like on console, you will have aim assist for the zombies, this allows you to turn that off.",
+					"cg_aimAssistEnabled"
+				);
+				settings::register_setting(aim_assist, general);
+			}
+
+			// vibration
+			{
+				static auto* rumble = new settings::Toggle(
+					"Rumble/Vibration",
+					"When you shoot or take damage, your controller will vibrate exactly like on console, this allows you to turn that off.",
+					"gpad_rumble"
+				);
+				settings::register_setting(rumble, general);
+			}
+		}
+
+		{
+			static auto* character_sep = new settings::Separator("Character Options");
+			settings::register_setting(character_sep, general);
+
+			// muting
+			{
+				pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
+
+				static auto* mute_vox = new settings::Toggle(
+					"Mute Voicelines",
+					"This mutes ONLY the character voicelines when enabled.",
+					"pl_muteCharacters"
+				);
+				settings::register_setting(mute_vox, general);
+			}
+
+			// character override
+			{
+				static auto* character_override = new settings::Choice(
+					"Character Override",
+
+					"Allows you to pick your character.\n\n"
+					"NOTE: Requires a map restart to take full effect.",
+
+					{
+						"None",
+						"Dempsey - JFK - Sarah Gellar",
+						"Nikolai - McNamara - Robert Englund",
+						"Takeo - Nixon - Danny Trejo",
+						"Richtofen - Castro - Michael Rooker"
+					},
+
+					"pl_characterOverride",
+					300.0f // this needs to be wide
+				);
+				settings::register_setting(character_override, general);
+			}
+		}
+
+		{
+			static auto* fps_sep = new settings::Separator("FPS Options");
+			settings::register_setting(fps_sep, general);
+
+			// fps toggle
+			{
+				pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
+
+				static auto* draw_fps = new settings::Toggle(
+					"FPS Counter",
+					"Displays various in-game FPS information.",
+					"pl_drawFPS"
+				);
+				settings::register_setting(draw_fps, general);
+			}
+
+			// max fps
+			{
+				// unlegit values are outside these bounds
+				game::com_maxfps->limits.integer.min = 20;
+				game::com_maxfps->limits.integer.max = 250;
+
+				static auto* max_fps = new settings::Slider(
+					"Max FPS",
+
+					"Allows you to cap your FPS to a specific value.\n"
+					"NOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
+
+					"com_maxfps"
+				);
+				settings::register_setting(max_fps, general);
+			}
+		}
+
+		{
+			static auto* snd_sep = new settings::Separator("Sound Options");
+			settings::register_setting(snd_sep, general);
+
+			// zombie screams toggle
+			{
+				pl_muteZombies = game::Dvar_RegisterBool("pl_muteZombies", false, game::DVAR_ARCHIVE, "");
+
+				static auto* mute_zombies = new settings::Toggle(
+					"Mute Zombies Screams",
+					"This mutes ONLY the zombie screams when enabled.",
+					"pl_muteZombies"
+				);
+				settings::register_setting(mute_zombies, general);
+			}
+
+			// excavator alarm toggle
+			{
+				pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
+
+				static auto* mute_alarms = new settings::Toggle(
+					"Mute Excavator Alarms (Moon)",
+
+					"When an excavator is active, it will not play the alarm sounds.\n"
+					"This is especially useful for Tunnel 11.",
+
+					"pl_muteAlarms"
+				);
+				settings::register_setting(mute_alarms, general);
+			}
+		}
+	}
+
+	class component final : public component_interface
+	{
+	public:
+		void on_startup() override
+		{
+			game::Dvar_RegisterBool("scr_zm_extra_perk_all", true, game::DVAR_NOFLAG, "");
+
+			// player voice lines
+			sound_monitor::listen_prefix("vox_plr_", on_player_vox);
+
+			// zombie voice lines
+			sound_monitor::listen("zmb_zombie_astronaut_loop", on_zombie_scream);
+			sound_monitor::listen("zmb_director_light_hit", on_zombie_scream);
+			sound_monitor::listen_prefix("zmb_vocals_", on_zombie_scream);
+			sound_monitor::listen_prefix("vox_director_", on_zombie_scream);
+			sound_monitor::listen_prefix("vox_romero_", on_zombie_scream);
+
+			// excavator alarms
+			sound_monitor::listen("evt_zone_alarm", on_excavator_alarm);
+			sound_monitor::listen("evt_digger_rattles_random", on_excavator_alarm);
+
+			register_syncs();
+		}
+	};
+}
+
+REGISTER_COMPONENT(general::component)

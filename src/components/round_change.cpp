@@ -1,93 +1,53 @@
 #include <std_include.hpp>
 
-#include <loader/component_loader.hpp>
+#include "sound_monitor.hpp"
 
 namespace round_change
 {
-	int round_number = 0;
-	int step = 0;
-	int offset = 0; // 0 = normal, 2 = moon
-	uint8_t last_round_change = 0;
-
-	bool first_round = false;
+	int round_number = 1;
 
 	namespace
 	{
-		scheduler::evaluation check_for_changes()
+		bool on_round_start_snd(game::SndStartAliasInfo* info)
 		{
-			// not on a zombies map
-			if (!game::is_zombies_map())
+			auto start_delay = 0;
+			const auto* alias = info->alias->name;
+			const auto is_dogs = std::strcmp(alias, "mus_zombie_dog_start") == 0;
+			const auto is_monkeys = std::strcmp(alias, "zmb_ape_intro_sonicboom_fnt") == 0;
+			const auto is_first_round = round_number == 1;
+
+			// each one has a different starting time
+			if (is_first_round)
 			{
-				return scheduler::reschedule;
+				start_delay = 7300;
+			}
+			else if (is_dogs)
+			{
+				start_delay = 0;
+			}
+			else if (is_monkeys)
+			{
+				start_delay = 1500;
+			}
+			else
+			{
+				start_delay = 2500;
 			}
 
-			const auto is_moon = game::get_dvar_string("mapname") == "zombie_moon";
-			const auto round_change = *game::CL_RoundChange;
-			const auto x = *game::CL_XPos;
+			round_number++;
+			plugin::pluto()->scheduler()->delay(
+				component_loader::on_round_start,
+				start_delay,
+				scheduler::thread::game
+			);
 
-			if (round_change != last_round_change)
-			{
-				step++;
+			return false;
+		}
 
-				// determine the offset
-				if (step == 1)
-				{
-					offset = is_moon ? 2 : 0;
-					round_number = 1;
-				}
-
-#ifdef CT5_DEBUG
-				plugin::pluto()->logging()->info(std::format("step: {}", step));
-#endif
-
-				// round 1 can fuck itself
-				const auto first_split_step = 2 + offset;
-				if (round_number == 1 && first_split_step && !first_round)
-				{
-					component_loader::on_round_start();
-					first_round = true;
-
-#ifdef CT5_DEBUG
-					plugin::pluto()->logging()->info("First round started");
-#endif
-				}
-
-				// round ended
-				const int round_end_step = 3 + offset;
-				if (step == round_end_step)
-				{
-					component_loader::on_round_end();
-
-#ifdef CT5_DEBUG
-					plugin::pluto()->logging()->info(std::format("Round ended: {}", round_number));
-#endif
-				}
-
-				const int split_step = 6 + offset;
-				if (step == split_step)
-				{
-					// prevent false increments on moon
-					if (offset == 2 && x > 13000.0f)
-					{
-						step = 0;
-						last_round_change = round_change;
-						return scheduler::reschedule;
-					}
-					else
-					{
-						round_number++;
-						step = 2 + offset;
-						component_loader::on_round_start();
-
-#ifdef CT5_DEBUG
-						plugin::pluto()->logging()->info(std::format("Round started: {}", round_number));
-#endif
-					}
-				}
-			}
-
-			last_round_change = round_change;
-			return scheduler::reschedule;
+		bool on_round_end_snd([[maybe_unused]] game::SndStartAliasInfo* info)
+		{
+			component_loader::on_round_end();
+			return false;
 		}
 	}
 
@@ -96,29 +56,26 @@ namespace round_change
 	public:
 		void on_startup() override
 		{
-			plugin::pluto()->scheduler()->every(
-				check_for_changes,
-				10,
-				scheduler::thread::game
-			);
+			// round starts
+			sound_monitor::listen("mus_zombie_round_start",			on_round_start_snd);
+			sound_monitor::listen("mus_zombie_dog_start",			on_round_start_snd);
+			sound_monitor::listen("zmb_ape_intro_sonicboom_fnt",	on_round_start_snd);
+
+			// round end sounds
+			sound_monitor::listen("mus_zombie_round_over",			on_round_end_snd);
+			sound_monitor::listen("mus_zombie_dog_end",				on_round_end_snd);
+			sound_monitor::listen("zmb_vox_pentann_thiefend_bad",	on_round_end_snd);
+			sound_monitor::listen("zmb_vox_pentann_thiefend_good",	on_round_end_snd);
 		}
 
 		void on_game_init() override
 		{
-			step = 0;
-			offset = 0;
-			round_number = 0;
-			last_round_change = 0;
-			first_round = false;
+			round_number = 1;
 		}
 
 		void on_game_shutdown() override
 		{
-			step = 0;
-			offset = 0;
-			round_number = 0;
-			last_round_change = 0;
-			first_round = false;
+			round_number = 1;
 		}
 	};
 }

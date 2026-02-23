@@ -258,6 +258,48 @@ namespace game_ui
 			settings::register_setting(pause_blur, game_ui);
 		}
 
+		// safe area
+		{
+			static auto* safe_area_sep = new settings::Separator("Safe Area Options");
+			settings::register_setting(safe_area_sep, game_ui);
+
+			// horizontal
+			{
+				static auto* horizontal_offset = new settings::PreciseSlider(
+					"Horizontal Offset",
+					"Adjusts the safe area horizontal axis.",
+					"safearea_adjusted_horizontal",
+					0.05f,
+					0.10f
+				);
+
+				settings::register_setting(horizontal_offset, game_ui);
+			}
+
+			// vertical
+			{
+				static auto* vertical_offset = new settings::PreciseSlider(
+					"Vertical Offset",
+					"Adjusts the safe area vertical axis.",
+					"safearea_adjusted_vertical",
+					0.05f,
+					0.10f
+				);
+
+				settings::register_setting(vertical_offset, game_ui);
+			}
+
+			// apply
+			{
+				static auto* apply = new settings::Button("Apply", "", []() -> void
+				{
+					const auto* cmd = "vid_restart";
+					game::Cbuf_AddText(0, cmd);
+				});
+				settings::register_setting(apply, game_ui);
+			}
+		}
+
 		{
 			static auto* fov_sep = new settings::Separator("FOV Options");
 			settings::register_setting(fov_sep, game_ui);

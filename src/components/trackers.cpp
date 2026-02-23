@@ -8,11 +8,12 @@
 
 namespace trackers
 {
+	static int current_drops;
 	utils::hook::detour debug_info_hook;
 
-	static int current_drops;
-	static game::dvar_s* pl_dropsGrabbed;
 	static game::dvar_s* pl_drawLabels;
+	static game::dvar_s* pl_dropsGrabbed;
+	static game::dvar_s* pl_drawClaymores;
 
 	namespace
 	{
@@ -25,6 +26,30 @@ namespace trackers
 		void reset_counters()
 		{
 			current_drops = 0;
+		}
+
+		int get_claymore_count()
+		{
+			int current_ent = 0x1A7981C;
+			int ent_count = 0;
+			int claymores = 0;
+
+			while (ent_count < *game::G_EntitiesAllocated)
+			{
+				// check if the entity is actually valid
+				// also check the entity type for 4
+				// this does also take grenades into account but its mostly claymores
+				if (*reinterpret_cast<int*>(current_ent - 71) != 0
+					&& *reinterpret_cast<uint16_t*>(current_ent - 102) == 4)
+				{
+					claymores++;
+				}
+
+				current_ent += 844;
+				ent_count++;
+			}
+
+			return claymores;
 		}
 
 		float debug_text(const char* text, float y)
@@ -52,7 +77,18 @@ namespace trackers
 					? std::format("{} drop grabbed", current_drops)
 					: std::format("{} drops grabbed", current_drops)
 					: std::format("{}", current_drops);
-				y = debug_text(text.c_str(), y);
+				y += debug_text(text.c_str(), y);
+			}
+
+			if (game::get_dvar_bool("pl_drawClaymores"))
+			{
+				const auto clays = get_claymore_count();
+				const auto text = show_labels
+					? clays == 1
+					? std::format("{} claymore", clays)
+					: std::format("{} claymores", clays)
+					: std::format("{}", clays);
+				y += debug_text(text.c_str(), y);
 			}
 		}
 
@@ -192,13 +228,25 @@ namespace trackers
 				static auto* drops_grabbed = new settings::Toggle(
 					"Drops Grabbed",
 
-					"This will display the amount of drops you have grabbed on the current round."
-					"\nIt will reset at the start of a new one.",
+					"This will display the amount of drops you have grabbed on the current round.",
 
 					"pl_dropsGrabbed"
 				);
 
 				settings::register_setting(drops_grabbed, trackers);
+			}
+
+			// claymores counter
+			{
+				static auto* claymores = new settings::Toggle(
+					"Claymores Counter",
+
+					"This will display the amount of claymores you have on the map.",
+
+					"pl_drawClaymores"
+				);
+
+				settings::register_setting(claymores, trackers);
 			}
 		}
 
@@ -234,8 +282,10 @@ namespace trackers
 		void on_startup() override
 		{
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
+
 			pl_drawLabels = game::Dvar_RegisterBool("pl_drawLabels", true, game::DVAR_ARCHIVE, "");
 			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
+			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
 
 			sound_monitor::listen("zmb_powerup_grabbed", on_drop_grabbed);
 		}

@@ -12,6 +12,7 @@ namespace game_ui
 	static game::dvar_s* pl_trackersOffsetX;
 	static game::dvar_s* pl_trackersOffsetY;
 
+	static game::dvar_s* pl_overrideFov;
 	static game::dvar_s* pl_fov;
 	static game::dvar_s* pl_fovScale;
 	static game::dvar_s* pl_viewModelFov;
@@ -45,23 +46,26 @@ namespace game_ui
 
 			// resolve fov conflicts
 			{
-				dvar_sync::register_sync<float>("cg_fov", []
-					{
-						return pl_fov ? pl_fov->current.value : 65.0f;
-					}
-				);
+				if (game::get_dvar_bool("pl_overrideFov"))
+				{
+					dvar_sync::register_sync<float>("cg_fov", []
+						{
+							return pl_fov->current.value;
+						}
+					);
 
-				dvar_sync::register_sync<float>("cg_fovScale", []
-					{
-						return pl_fovScale ? pl_fovScale->current.value : 1.0f;
-					}
-				);
+					dvar_sync::register_sync<float>("cg_fovScale", []
+						{
+							return pl_fovScale->current.value;
+						}
+					);
 
-				dvar_sync::register_sync<float>("cg_fov_default", []
-					{
-						return pl_viewModelFov ? pl_viewModelFov->current.value : 65.0f;
-					}
-				);
+					dvar_sync::register_sync<float>("cg_fov_default", []
+						{
+							return pl_viewModelFov->current.value;
+						}
+					);
+				}
 			}
 
 			// cg_debugInfoCornerOffset
@@ -248,7 +252,6 @@ namespace game_ui
 
 		// pause blur toggle
 		{
-			pl_pauseMenuBlur = game::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::DVAR_ARCHIVE, "");
 			static auto* pause_blur = new settings::Toggle(
 				"Pause Menu Blur",
 				"When you pause the game, there will be a blur in the background.\n\n"
@@ -304,10 +307,20 @@ namespace game_ui
 			static auto* fov_sep = new settings::Separator("FOV Options");
 			settings::register_setting(fov_sep, game_ui);
 
+			// override fov
+			{
+				static auto* override_fov = new settings::Toggle(
+					"Allow Plugin to set FOV",
+					"By default, the FOV will not get set by the plugin.\n\n"
+					"NOTE: Requires a game restart to take affect.",
+					"pl_overrideFov"
+				);
+
+				settings::register_setting(override_fov, game_ui);
+			}
+
 			// fov
 			{
-				pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
-
 				static auto* base_fov = new settings::PreciseSlider(
 					"Base FOV",
 					"Changes the base field of view.",
@@ -321,8 +334,6 @@ namespace game_ui
 
 			// fov scale
 			{
-				pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
-
 				static auto* base_fov_scale = new settings::PreciseSlider(
 					"Base FOV Scale",
 					"Changes the base field of view scale.",
@@ -336,8 +347,6 @@ namespace game_ui
 
 			// view model fov
 			{
-				pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
-
 				static auto* view_model_fov = new settings::PreciseSlider(
 					"View Model FOV",
 					"Changes the field of view that affects the view model.",
@@ -365,12 +374,6 @@ namespace game_ui
 
 			// debug info position
 			{
-				pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
-				pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
-
-				pl_trackersOffsetX = game::Dvar_RegisterFloat("pl_trackersOffsetX", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
-				pl_trackersOffsetY = game::Dvar_RegisterFloat("pl_trackersOffsetY", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
-
 				static auto* debug_info_x = new settings::PreciseSlider(
 					"Debug Info X Offset", "",
 					"pl_debugInfoX"
@@ -392,36 +395,51 @@ namespace game_ui
 
 			// background color
 			{
-				pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* bg_color = new settings::Color("Scoreboard Background Color", "", "pl_scoreBgColor");
+				static auto* bg_color = new settings::Color(
+					"Scoreboard Background Color",
+					"",
+					"pl_scoreBgColor"
+				);
 				settings::register_setting(bg_color, game_ui);
 			}
 
 			// player 1 color
 			{
-				pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player0_color = new settings::Color("Player 1 Color", "", "pl_scorePlayer0_Color");
+				static auto* player0_color = new settings::Color(
+					"Player 1 Color",
+					"",
+					"pl_scorePlayer0_Color"
+				);
 				settings::register_setting(player0_color, game_ui);
 			}
 
 			// player 2 color
 			{
-				pl_scorePlayer1_Color = game::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player1_color = new settings::Color("Player 2 Color", "", "pl_scorePlayer1_Color");
+				static auto* player1_color = new settings::Color(
+					"Player 2 Color",
+					"",
+					"pl_scorePlayer1_Color"
+				);
 				settings::register_setting(player1_color, game_ui);
 			}
 
 			// player 3 color
 			{
-				pl_scorePlayer2_Color = game::Dvar_RegisterColor("pl_scorePlayer2_Color", 0.965f, 0.792f, 0.314f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player2_color = new settings::Color("Player 3 Color", "", "pl_scorePlayer2_Color");
+				static auto* player2_color = new settings::Color(
+					"Player 3 Color",
+					"",
+					"pl_scorePlayer2_Color"
+				);
 				settings::register_setting(player2_color, game_ui);
 			}
 
 			// player 4 color
 			{
-				pl_scorePlayer3_Color = game::Dvar_RegisterColor("pl_scorePlayer3_Color", 0.514f, 0.925f, 0.533f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* player3_color = new settings::Color("Player 4 Color", "", "pl_scorePlayer3_Color");
+				static auto* player3_color = new settings::Color(
+					"Player 4 Color",
+					"",
+					"pl_scorePlayer3_Color"
+				);
 				settings::register_setting(player3_color, game_ui);
 			}
 		}
@@ -432,14 +450,20 @@ namespace game_ui
 			settings::register_setting(reload_colors_sep, game_ui);
 
 			{
-				pl_reloadWarningColor1 = game::Dvar_RegisterColor("pl_reloadWarningColor1", 0.901f, 0.901f, 0.901f, 0.8f, game::DVAR_ARCHIVE, "");
-				static auto* reload_color1 = new settings::Color("Reload Warning Color 1", "", "pl_reloadWarningColor1");
+				static auto* reload_color1 = new settings::Color(
+					"Reload Warning Color 1",
+					"",
+					"pl_reloadWarningColor1"
+				);
 				settings::register_setting(reload_color1, game_ui);
 			}
 
 			{
-				pl_reloadWarningColor2 = game::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* reload_color2 = new settings::Color("Reload Warning Color 2", "", "pl_reloadWarningColor2");
+				static auto* reload_color2 = new settings::Color(
+					"Reload Warning Color 2",
+					"",
+					"pl_reloadWarningColor2"
+				);
 				settings::register_setting(reload_color2, game_ui);
 			}
 		}
@@ -450,14 +474,20 @@ namespace game_ui
 			settings::register_setting(low_ammo_colors_sep, game_ui);
 
 			{
-				pl_lowAmmoWarningColor1 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor1", 0.701f, 0.701f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* low_ammo_color1 = new settings::Color("Low Ammo Warning Color 1", "", "pl_lowAmmoWarningColor1");
+				static auto* low_ammo_color1 = new settings::Color(
+					"Low Ammo Warning Color 1",
+					"",
+					"pl_lowAmmoWarningColor1"
+				);
 				settings::register_setting(low_ammo_color1, game_ui);
 			}
 
 			{
-				pl_lowAmmoWarningColor2 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor2", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* low_ammo_color2 = new settings::Color("Low Ammo Warning Color 2", "", "pl_lowAmmoWarningColor2");
+				static auto* low_ammo_color2 = new settings::Color(
+					"Low Ammo Warning Color 2",
+					"",
+					"pl_lowAmmoWarningColor2"
+				);
 				settings::register_setting(low_ammo_color2, game_ui);
 			}
 		}
@@ -468,14 +498,20 @@ namespace game_ui
 			settings::register_setting(no_ammo_colors_sep, game_ui);
 
 			{
-				pl_noAmmoWarningColor1 = game::Dvar_RegisterColor("pl_noAmmoWarningColor1", 0.8f, 0.0f, 0.0f, 0.8f, game::DVAR_ARCHIVE, "");
-				static auto* no_ammo_color1 = new settings::Color("No Ammo Warning Color 1", "", "pl_noAmmoWarningColor1");
+				static auto* no_ammo_color1 = new settings::Color(
+					"No Ammo Warning Color 1",
+					"",
+					"pl_noAmmoWarningColor1"
+				);
 				settings::register_setting(no_ammo_color1, game_ui);
 			}
 
 			{
-				pl_noAmmoWarningColor2 = game::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-				static auto* no_ammo_color2 = new settings::Color("No Ammo Warning Color 2", "", "pl_noAmmoWarningColor2");
+				static auto* no_ammo_color2 = new settings::Color(
+					"No Ammo Warning Color 2",
+					"",
+					"pl_noAmmoWarningColor2"
+				);
 				settings::register_setting(no_ammo_color2, game_ui);
 			}
 		}
@@ -486,6 +522,34 @@ namespace game_ui
 	public:
 		void on_startup() override
 		{
+			pl_pauseMenuBlur = game::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::DVAR_ARCHIVE, "");
+			pl_overrideFov = game::Dvar_RegisterBool("pl_overrideFov", false, game::DVAR_ARCHIVE, "");
+
+			pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
+			pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+
+			pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
+			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
+
+			pl_trackersOffsetX = game::Dvar_RegisterFloat("pl_trackersOffsetX", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
+			pl_trackersOffsetY = game::Dvar_RegisterFloat("pl_trackersOffsetY", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
+
+			pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_scorePlayer1_Color = game::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_scorePlayer2_Color = game::Dvar_RegisterColor("pl_scorePlayer2_Color", 0.965f, 0.792f, 0.314f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_scorePlayer3_Color = game::Dvar_RegisterColor("pl_scorePlayer3_Color", 0.514f, 0.925f, 0.533f, 1.0f, game::DVAR_ARCHIVE, "");
+
+			pl_reloadWarningColor1 = game::Dvar_RegisterColor("pl_reloadWarningColor1", 0.901f, 0.901f, 0.901f, 0.8f, game::DVAR_ARCHIVE, "");
+			pl_reloadWarningColor2 = game::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+
+			pl_lowAmmoWarningColor1 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor1", 0.701f, 0.701f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_lowAmmoWarningColor2 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor2", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+
+			pl_noAmmoWarningColor1 = game::Dvar_RegisterColor("pl_noAmmoWarningColor1", 0.8f, 0.0f, 0.0f, 0.8f, game::DVAR_ARCHIVE, "");
+			pl_noAmmoWarningColor2 = game::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+
 			register_syncs();
 		}
 	};

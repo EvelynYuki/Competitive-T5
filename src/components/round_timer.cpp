@@ -120,7 +120,7 @@ namespace round_timer
 	void register_settings()
 	{
 		static game::dvar_s* pl_drawRt =
-			game::Dvar_RegisterBool("pl_drawRt", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_drawRt", false, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_rtMilliseconds =
 			game::Dvar_RegisterBool("pl_rtMilliseconds", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_rtShadow =

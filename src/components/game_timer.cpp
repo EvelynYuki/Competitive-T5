@@ -148,7 +148,7 @@ namespace game_timer
 	void register_settings()
 	{
 		static game::dvar_s* pl_drawGt =
-			game::Dvar_RegisterBool("pl_drawGt", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_drawGt", false, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtMilliseconds =
 			game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
 		static game::dvar_s* pl_gtShadow =

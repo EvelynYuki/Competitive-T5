@@ -26,12 +26,6 @@ namespace plugin
 		{
 			try
 			{
-				// do not load on multiplayer
-				if (game::is_multiplayer())
-				{
-					return;
-				}
-
 				// for some reason the dev fonts are destroyed
 				// and we want the hud to be able to use those
 				game::rendering::setup_fonts();
@@ -53,7 +47,7 @@ namespace plugin
 
 	bool plugin::is_game_supported(const plutonium::sdk::game game)
 	{
-		return game == plutonium::sdk::game::t5;
+		return game == plutonium::sdk::game::t5 && !game::is_multiplayer();
 	}
 
 	void plugin::on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game)

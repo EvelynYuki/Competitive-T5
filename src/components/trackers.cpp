@@ -251,8 +251,8 @@ namespace trackers
 		}
 
 		{
-			static auto* ct5_sep = new settings::Separator("CT5 Tracker Options");
-			settings::register_setting(ct5_sep, trackers);
+			static auto* ct5_trackers_sep = new settings::Separator("CT5 Tracker Options");
+			settings::register_setting(ct5_trackers_sep, trackers);
 
 			{
 				static auto* ct5_labels = new settings::Toggle(

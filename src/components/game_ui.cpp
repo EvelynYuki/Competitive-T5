@@ -247,7 +247,7 @@ namespace game_ui
 		{
 			static auto* draw_hud = new settings::Toggle(
 				"Show HUD",
-				"Removes the round number, points, etc.",
+				"Removes points, ammo, etc. from the HUD.",
 				"cg_drawHUD"
 			);
 			settings::register_setting(draw_hud, game_ui);

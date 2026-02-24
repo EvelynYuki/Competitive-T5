@@ -243,6 +243,16 @@ namespace game_ui
 			settings::register_setting(pause_blur, game_ui);
 		}
 
+		// hud
+		{
+			static auto* draw_hud = new settings::Toggle(
+				"Show HUD",
+				"Removes the round number, points, etc.",
+				"cg_drawHUD"
+			);
+			settings::register_setting(draw_hud, game_ui);
+		}
+
 		// safe area
 		{
 			static auto* safe_area_sep = new settings::Separator("Safe Area Options");

@@ -265,4 +265,17 @@ namespace overlay
 		// in-game console command
 		Cmd_AddCommand(ct5, toggle_overlay);
 	}
+
+	class component final : public component_interface
+	{
+	public:
+		void on_game_shutdown() override
+		{
+			warning_timer.stop();
+			warning_timer.reset();
+			show_warning = false;
+		}
+	};
 }
+
+REGISTER_COMPONENT(overlay::component)

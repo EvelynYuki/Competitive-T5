@@ -384,10 +384,10 @@ namespace trap_timers
 				{ { 856, -343, 226 },	"zmb_elec_start",		"DT Trap",			25s, 25s },
 
 				// snn
-				{ { 11266, 3332, -656 },	"zmb_elec_start",		"Doctors Quarters Trap",	25s, 25s },
-				{ { 12238, -1024, -640 },	"zmb_elec_start",		"Storage Trap",				25s, 25s },
-				{ { 8007, -1053, -688 },	"zmb_elec_start",		"Comm Room Trap",			25s, 25s },
-				{ { 8254, 3054, -664 },		"zmb_elec_start",		"Fishing Hut Trap",			25s, 25s },
+				{ { 11266, 3332, -656 },	"zmb_elec_start",		"Doctors Quarters Trap",	25s, 90s },
+				{ { 12238, -1024, -640 },	"zmb_elec_start",		"Storage Trap",				25s, 90s },
+				{ { 8007, -1053, -688 },	"zmb_elec_start",		"Comm Room Trap",			25s, 90s },
+				{ { 8254, 3054, -664 },		"zmb_elec_start",		"Fishing Hut Trap",			25s, 90s },
 				{ { 9560, 1360, -576 },		"motor_start_right",	"Flogger",					30s, 45s },
 
 				// der riese

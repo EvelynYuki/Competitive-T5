@@ -17,7 +17,7 @@ namespace settings
 
 #ifdef CT5_DEBUG
 		const auto register_msg = std::format("Registering category \"{}\"", category->get_name());
-		plugin::pluto()->logging()->info(register_msg);
+		plugin::get()->get_interface()->logging()->info(register_msg);
 #endif
 
 		categories_.emplace_back(category);
@@ -36,7 +36,7 @@ namespace settings
 			setting->get_name(),
 			category->get_name()
 		);
-		plugin::pluto()->logging()->info(register_msg);
+		plugin::get()->get_interface()->logging()->info(register_msg);
 #endif
 
 		category->add_setting(setting);

@@ -21,7 +21,7 @@ namespace dvar_sync
 
 	void init()
 	{
-		plugin::pluto()->scheduler()->every(
+		plugin::get()->get_interface()->scheduler()->every(
 			sync_dvars,
 			50,
 			scheduler::thread::game

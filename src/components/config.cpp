@@ -98,7 +98,7 @@ namespace config
 				static auto* button = new settings::Button("Button", "", []() -> void
 				{
 					const auto msg = std::format("count: {}", ++count);
-					plugin::pluto()->logging()->info(msg);
+					plugin::get()->get_interface()->logging()->info(msg);
 				});
 				settings::register_setting(button, debug_category);
 			}

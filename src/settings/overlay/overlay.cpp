@@ -136,7 +136,7 @@ namespace overlay
 						if (setting->has_dvar() && !setting->get_dvar())
 						{
 #ifdef CT5_DEBUG
-							plugin::pluto()->logging()->error(std::format(
+							plugin::get()->get_interface()->logging()->error(std::format(
 								"setting '{}' has invalid dvar!",
 								setting->get_name()
 							));
@@ -206,14 +206,14 @@ namespace overlay
 	{
 		// wait til the main menu loads
 		// should give vanilla/plutonium time to setup
-		plugin::pluto()->scheduler()->every(
+		plugin::get()->get_interface()->scheduler()->every(
 			init_safe,
 			25,
 			scheduler::thread::game
 		);
 
 		// opening menu via F9 key
-		plugin::pluto()->scheduler()->every(
+		plugin::get()->get_interface()->scheduler()->every(
 			check_toggle_key,
 			25,
 			scheduler::thread::game

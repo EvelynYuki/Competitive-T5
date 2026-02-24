@@ -42,6 +42,15 @@ namespace anticheat
 	public:
 		void on_startup() override
 		{
+#ifndef CT5_DEBUG
+			const auto version = game::get_pluto_version();
+			if (version > MIN_PLUTO_VER)
+			{
+				SHOW_ERROR("CT5 only supports the latest Plutonium version.");
+				ExitProcess(0);
+			}
+#endif
+
 			set_pluto_dvars();
 			reset_timer();
 		}

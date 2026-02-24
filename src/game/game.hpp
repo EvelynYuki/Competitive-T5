@@ -30,6 +30,8 @@ namespace game
 	int get_dvar_int(const char* name);
 	float get_dvar_float(const char* name);
 
+	int get_pluto_version();
+
 	bool is_paused();
 	bool is_coop();
 	bool is_multiplayer();

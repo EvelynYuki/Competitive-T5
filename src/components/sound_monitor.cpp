@@ -31,7 +31,7 @@ namespace sound_monitor
 				origin.y,
 				origin.z
 			);
-			plugin::pluto()->logging()->warn(msg);
+			plugin::get()->get_interface()->logging()->warn(msg);
 		}
 #endif
 
@@ -52,7 +52,7 @@ namespace sound_monitor
 					if (callback(startAliasInfo))
 					{
 #ifdef SOUND_DEBUG
-						plugin::pluto()->logging()->warn(std::format("Sound cancelled: {}\n", sound_alias));
+						plugin::get()->get_interface()->logging()->warn(std::format("Sound cancelled: {}\n", sound_alias));
 #endif
 
 						return false;
@@ -67,7 +67,7 @@ namespace sound_monitor
 					if (callback(startAliasInfo))
 					{
 #ifdef SOUND_DEBUG
-						plugin::pluto()->logging()->warn(std::format("Prefixed sound cancelled: {}\n", sound_alias));
+						plugin::get()->get_interface()->logging()->warn(std::format("Prefixed sound cancelled: {}\n", sound_alias));
 #endif
 						return false;
 					}

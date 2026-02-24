@@ -6,23 +6,15 @@
 
 namespace plugin
 {
-	static plutonium::sdk::iinterface* plutonium_ = nullptr;
-	static std::unique_ptr<plutonium::sdk::plugin> plugin_;
-
-	plutonium::sdk::iinterface* pluto()
-	{
-		return plutonium_;
-	}
-
 	namespace
 	{
-		void setup_game_callbacks()
+		void setup_callbacks()
 		{
 			// map init (fast_restart, map_restart, etc.)
-			plutonium_->callbacks()->on_game_init(component_loader::on_game_init);
+			get()->get_interface()->callbacks()->on_game_init(component_loader::on_game_init);
 
 			// map shutdown (all quit outs)
-			plutonium_->callbacks()->on_game_shutdown(component_loader::on_game_shutdown);
+			get()->get_interface()->callbacks()->on_game_shutdown(component_loader::on_game_shutdown);
 		}
 
 		bool setup_components()
@@ -40,16 +32,16 @@ namespace plugin
 					return;
 				}
 
+				// for some reason the dev fonts are destroyed
+				// and we want the hud to be able to use those
 				game::rendering::setup_fonts();
 
-				// component startup
 				if (!setup_components())
 				{
 					return;
 				}
 
-				// do this after so the components are ready for them
-				setup_game_callbacks();
+				setup_callbacks();
 			}
 			catch (std::exception& e)
 			{
@@ -59,41 +51,39 @@ namespace plugin
 		}
 	}
 
-	class plugin_impl final : public plutonium::sdk::plugin
+	bool plugin::is_game_supported(const plutonium::sdk::game game)
 	{
-	public:
-		const char* plugin_name() override
-		{
-			return "Competitive T5";
-		}
-
-		bool is_game_supported(const plutonium::sdk::game game) override
-		{
-			return game == plutonium::sdk::game::t5;
-		}
-
-		void on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game) override
-		{
-			plutonium_ = interface_ptr;
-			plutonium_->callbacks()->on_after_dvar_init([]()-> void
-			{
-				plutonium_->scheduler()->once(init);
-			});
-		}
-
-		void on_shutdown() override
-		{
-			component_loader::on_shutdown();
-		}
-	};
-
-	PLUTONIUM_API plutonium::sdk::plugin* on_initialize()
-	{
-		return (plugin_ = std::make_unique<plugin_impl>()).get();
+		return game == plutonium::sdk::game::t5;
 	}
-}
 
-BOOL APIENTRY DllMain(HMODULE, DWORD, LPVOID)
-{
-	return TRUE;
+	void plugin::on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game)
+	{
+		this->interface_ = interface_ptr;
+
+		this->interface_->callbacks()->on_after_dvar_init([]()-> void
+		{
+			get()->get_interface()->scheduler()->once(init);
+		});
+	}
+
+	void plugin::on_shutdown()
+	{
+		component_loader::on_shutdown();
+	}
+
+	plutonium::sdk::iinterface* plugin::get_interface()
+	{
+		return this->interface_;
+	}
+
+	const char* plugin::plugin_name()
+	{
+		return "Competitive T5";
+	}
+
+	plugin* get()
+	{
+		static plugin instance;
+		return &instance;
+	}
 }

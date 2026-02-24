@@ -35,7 +35,7 @@ namespace round_change
 			}
 
 			round_number++;
-			plugin::pluto()->scheduler()->delay(
+			plugin::get()->get_interface()->scheduler()->delay(
 				component_loader::on_round_start,
 				start_delay,
 				scheduler::thread::game

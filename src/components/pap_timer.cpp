@@ -40,7 +40,7 @@ namespace pap_timer
 			timer.start();
 
 #ifdef CT5_DEBUG
-			plugin::pluto()->logging()->warn("Started PAP timer");
+			plugin::get()->get_interface()->logging()->warn("Started PAP timer");
 #endif
 		}
 
@@ -52,7 +52,7 @@ namespace pap_timer
 				return false;
 			}
 
-			plugin::pluto()->scheduler()->once(&start_timer, scheduler::thread::game);
+			plugin::get()->get_interface()->scheduler()->once(&start_timer, scheduler::thread::game);
 			return false;
 		}
 

@@ -55,7 +55,7 @@ namespace trap_timers
 			active_trap_timers.emplace_back(std::move(t));
 
 #ifdef CT5_DEBUG
-			plugin::pluto()->logging()->warn(
+			plugin::get()->get_interface()->logging()->warn(
 				std::format("Started trap timer: {}", trap.name)
 			);
 #endif
@@ -94,7 +94,7 @@ namespace trap_timers
 			if (!trap_scheduled)
 			{
 				trap_scheduled = true;
-				plugin::pluto()->scheduler()->once(&process_pending_traps, scheduler::thread::game);
+				plugin::get()->get_interface()->scheduler()->once(&process_pending_traps, scheduler::thread::game);
 			}
 
 			return false;

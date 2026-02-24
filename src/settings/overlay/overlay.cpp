@@ -17,7 +17,7 @@ namespace overlay
 
 	static utils::timer::Timer warning_timer;
 	bool show_warning = false;
-	constexpr auto warning_time = 7s;
+	constexpr auto warning_time = 5s;
 
 	namespace
 	{
@@ -42,7 +42,7 @@ namespace overlay
 				return;
 			}
 
-			constexpr auto* text = "To access CT5, load a Zombies map first.";
+			constexpr auto* text = "To access CT5, you must be in a Zombies map.";
 			constexpr auto scale = 1.0f;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);

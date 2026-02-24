@@ -152,6 +152,39 @@ namespace general
 			settings::register_setting(no_border, general);
 		}
 
+		// 
+		{
+
+		}
+
+		// higher polling rate fix
+		{
+			static auto* fix_mouse_lag = new settings::Toggle(
+				"Polling Rate Fix",
+
+				"Helps reduce hitches with aiming while using higher polling rates.\n\n"
+				"NOTE: This will require a game restart to take affect.",
+
+				"fix_mouse_lag"
+			);
+
+			settings::register_setting(fix_mouse_lag, general);
+		}
+
+		// raw input
+		{
+			static auto* raw_input = new settings::Toggle(
+				"Raw Mouse Input",
+
+				"Makes the game use raw, unprocessed data directly from your mouse sensor.\n\n"
+				"NOTE: This will make the CT5 menu not usable, and will require a game restart to take affect.",
+
+				"raw_input"
+			);
+
+			settings::register_setting(raw_input, general);
+		}
+
 		// 25d fix
 		{
 			static auto* fade_button = new settings::Button(

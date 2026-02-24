@@ -3,7 +3,10 @@
 #include "handler.hpp"
 #include "overlay.hpp"
 
+#include "components/renderer.hpp"
+
 #include <utils/string.hpp>
+#include <utils/timer.hpp>
 
 namespace overlay
 {
@@ -12,10 +15,58 @@ namespace overlay
 	bool set_overlay_pos = false;
 	bool key_pressed = false;
 
+	static utils::timer::Timer warning_timer;
+	bool show_warning = false;
+	constexpr auto warning_time = 7s;
+
 	namespace
 	{
+		void draw_warning()
+		{
+			const auto timer_up = warning_timer.elapsed() > warning_time;
+			if (timer_up)
+			{
+				warning_timer.stop();
+				warning_timer.reset();
+				show_warning = false;
+			}
+
+			if (!show_warning)
+			{
+				return;
+			}
+
+			auto* font = game::rendering::bigFont;
+
+			if (!font)
+			{
+				return;
+			}
+
+			constexpr auto* text = "To access CT5, load a Zombies map first.";
+			constexpr auto scale = 1.0f;
+			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+
+			const auto screen_width = static_cast<float>(*game::WindowWidth);
+			const auto screen_height = static_cast<float>(*game::WindowHeight);
+			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
+			const auto text_height = game::rendering::R_TextHeight(font) * scale;
+			const auto x = (screen_width - text_width) / 2.0f;
+			const auto y = (screen_height - text_height) - 35.0f;
+
+			game::rendering::text(text, font, x, y, scale, color, true);
+		}
+
 		void toggle_overlay()
 		{
+			// have to be in a map
+			if (!game::is_zombies_map())
+			{
+				show_warning = true;
+				warning_timer.start();
+				return;
+			}
+
 			// toggle overlay rendering
 			show_overlay = !show_overlay;
 
@@ -30,9 +81,8 @@ namespace overlay
 				set_overlay_pos = false;
 			}
 
-			// auto pause the game to prevent ending a game
-			const auto is_frontend = game::get_dvar_string("mapname") == "frontend";
-			if (show_overlay && !game::is_paused() && !is_frontend)
+			// auto pause to prevent ending a game
+			if (show_overlay && !game::is_paused())
 			{
 				game::Cbuf_AddText(0, "pause");
 			}
@@ -218,6 +268,8 @@ namespace overlay
 			25,
 			scheduler::thread::game
 		);
+
+		renderer::add(draw_warning);
 
 		// in-game console command
 		Cmd_AddCommand(ct5, toggle_overlay);

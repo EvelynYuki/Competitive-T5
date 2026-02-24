@@ -276,11 +276,11 @@ namespace game_ui
 
 			// apply
 			{
-				static auto* apply = new settings::Button("Apply", "", []() -> void
+				static auto* apply = new settings::Button("Apply Safe Area", "", []() -> void
 				{
 					const auto* cmd = "vid_restart";
 					game::Cbuf_AddText(0, cmd);
-				});
+				}, 200.0f);
 				settings::register_setting(apply, game_ui);
 			}
 		}
@@ -330,9 +330,10 @@ namespace game_ui
 			// apply
 			{
 				static auto* apply = new settings::Button(
-					"Apply",
+					"Apply FOV",
 					"",
-					apply_fov
+					apply_fov,
+					200.0f
 				);
 
 				settings::register_setting(apply, game_ui);

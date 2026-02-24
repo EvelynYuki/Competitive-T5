@@ -37,7 +37,6 @@ namespace overlay
 			}
 
 			auto* font = game::rendering::bigFont;
-
 			if (!font)
 			{
 				return;
@@ -46,15 +45,7 @@ namespace overlay
 			constexpr auto* text = "To access CT5, load a Zombies map first.";
 			constexpr auto scale = 1.0f;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-
-			const auto screen_width = static_cast<float>(*game::WindowWidth);
-			const auto screen_height = static_cast<float>(*game::WindowHeight);
-			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
-			const auto text_height = game::rendering::R_TextHeight(font) * scale;
-			const auto x = (screen_width - text_width) / 2.0f;
-			const auto y = (screen_height - text_height) - 35.0f;
-
-			game::rendering::text(text, font, x, y, scale, color, true);
+			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
 		}
 
 		void toggle_overlay()

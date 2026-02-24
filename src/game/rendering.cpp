@@ -96,9 +96,24 @@ namespace game::rendering
 		return buffer;
 	}
 
-	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, float rotation)
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation)
 	{
 		const int max_chars = std::strlen(text);
+
+		if (centered)
+		{
+			const auto screen_width = static_cast<float>(*game::WindowWidth);
+			const auto screen_height = static_cast<float>(*game::WindowHeight);
+
+			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
+			const auto text_height = R_TextHeight(font) * scale;
+
+			const auto centered_x = (screen_width - text_width) / 2.0f + x;
+			const auto centered_y = (screen_height - text_height) + y;
+
+			x = centered_x;
+			y = centered_y;
+		}
 
 		if (shadow)
 		{

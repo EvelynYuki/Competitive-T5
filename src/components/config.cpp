@@ -15,9 +15,11 @@
 
 namespace config
 {
-#ifdef CT5_DEBUG
+	utils::hook::detour in_mouse_event_hook;
+
 	namespace
 	{
+#ifdef CT5_DEBUG
 		void register_debug_settings()
 		{
 			static auto* debug_category = new settings::Category("Debug");
@@ -103,14 +105,26 @@ namespace config
 				settings::register_setting(button, debug_category);
 			}
 		}
-	}
 #endif
+
+		void in_mouse_event_stub(int mstate)
+		{
+			if (overlay::show_overlay)
+			{
+				return;
+			}
+
+			in_mouse_event_hook.invoke(mstate);
+		}
+	}
 
 	class component final : public component_interface
 	{
 	public:
 		void on_startup() override
 		{
+			in_mouse_event_hook.create(game::IN_MouseEvent, in_mouse_event_stub);
+
 			general::register_settings();
 			trackers::register_settings();
 			game_ui::register_settings();

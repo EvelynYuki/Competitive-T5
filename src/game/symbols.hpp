@@ -284,4 +284,7 @@ namespace game
 	WEAK symbol<float> G_AspectRatio{ 0x2EE752C };
 	WEAK symbol<int> RendererStarted{ 0x2B10C98 };
 
+	// IN
+	WEAK symbol<void(int)> IN_MouseEvent{ 0x5C24A0 };
+
 } // game

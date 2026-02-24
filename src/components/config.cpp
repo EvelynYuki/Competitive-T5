@@ -15,9 +15,9 @@
 
 namespace config
 {
+#ifdef CT5_DEBUG
 	namespace
 	{
-#ifdef CT5_DEBUG
 		void register_debug_settings()
 		{
 			static auto* debug_category = new settings::Category("Debug");
@@ -103,8 +103,8 @@ namespace config
 				settings::register_setting(button, debug_category);
 			}
 		}
-#endif
 	}
+#endif
 
 	class component final : public component_interface
 	{

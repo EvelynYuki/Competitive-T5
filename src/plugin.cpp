@@ -72,7 +72,7 @@ namespace plugin
 
 	const char* plugin::plugin_name()
 	{
-		return "Competitive T5";
+		return "Competitive T5 " GIT_REVISION_STR;
 	}
 
 	plugin* get()

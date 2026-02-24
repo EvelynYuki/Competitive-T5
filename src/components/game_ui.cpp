@@ -12,7 +12,6 @@ namespace game_ui
 	static game::dvar_s* pl_trackersOffsetX;
 	static game::dvar_s* pl_trackersOffsetY;
 
-	static game::dvar_s* pl_overrideFov;
 	static game::dvar_s* pl_fov;
 	static game::dvar_s* pl_fovScale;
 	static game::dvar_s* pl_viewModelFov;
@@ -43,30 +42,6 @@ namespace game_ui
 					return blur ? true : (is_frontend ? false : !game::is_paused());
 				}
 			);
-
-			// resolve fov conflicts
-			{
-				if (game::get_dvar_bool("pl_overrideFov"))
-				{
-					dvar_sync::register_sync<float>("cg_fov", []
-						{
-							return pl_fov->current.value;
-						}
-					);
-
-					dvar_sync::register_sync<float>("cg_fovScale", []
-						{
-							return pl_fovScale->current.value;
-						}
-					);
-
-					dvar_sync::register_sync<float>("cg_fov_default", []
-						{
-							return pl_viewModelFov->current.value;
-						}
-					);
-				}
-			}
 
 			// cg_debugInfoCornerOffset
 			dvar_sync::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
@@ -243,6 +218,13 @@ namespace game_ui
 				);
 			}
 		}
+
+		void apply_fov()
+		{
+			game::Dvar_SetFloatByName("cg_fov",			pl_fov->current.value);
+			game::Dvar_SetFloatByName("cg_fovScale",	pl_fovScale->current.value);
+			game::Dvar_SetFloatByName("cg_fov_default", pl_viewModelFov->current.value);
+		}
 	}
 
 	void register_settings()
@@ -307,18 +289,6 @@ namespace game_ui
 			static auto* fov_sep = new settings::Separator("FOV Options");
 			settings::register_setting(fov_sep, game_ui);
 
-			// override fov
-			{
-				static auto* override_fov = new settings::Toggle(
-					"Allow Plugin to set FOV",
-					"By default, the FOV will not get set by the plugin.\n\n"
-					"NOTE: Requires a game restart to take affect.",
-					"pl_overrideFov"
-				);
-
-				settings::register_setting(override_fov, game_ui);
-			}
-
 			// fov
 			{
 				static auto* base_fov = new settings::PreciseSlider(
@@ -355,6 +325,17 @@ namespace game_ui
 					2.0f
 				);
 				settings::register_setting(view_model_fov, game_ui);
+			}
+
+			// apply
+			{
+				static auto* apply = new settings::Button(
+					"Apply",
+					"",
+					apply_fov
+				);
+
+				settings::register_setting(apply, game_ui);
 			}
 		}
 
@@ -523,7 +504,6 @@ namespace game_ui
 		void on_startup() override
 		{
 			pl_pauseMenuBlur = game::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::DVAR_ARCHIVE, "");
-			pl_overrideFov = game::Dvar_RegisterBool("pl_overrideFov", false, game::DVAR_ARCHIVE, "");
 
 			pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
 			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");

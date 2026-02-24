@@ -9,7 +9,7 @@ namespace settings
 			const std::string name,
 			const std::string description,
 			const std::function<void()> on_click,
-			const float width = 150.0f,
+			const float width = 200.0f,
 			const float height = 30.0f
 		) : Setting(name, description, nullptr)
 		{
@@ -20,6 +20,11 @@ namespace settings
 		}
 
 		void draw_ui_component() override;
+
+		layout_type get_layout() const override
+		{
+			return layout_type::HALF;
+		}
 
 	private:
 		float width_;

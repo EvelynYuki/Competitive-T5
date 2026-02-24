@@ -152,11 +152,6 @@ namespace general
 			settings::register_setting(no_border, general);
 		}
 
-		// 
-		{
-
-		}
-
 		// higher polling rate fix
 		{
 			static auto* fix_mouse_lag = new settings::Toggle(
@@ -223,8 +218,9 @@ namespace general
 			// aim assist
 			{
 				static auto* aim_assist = new settings::Toggle(
-					"Aim Assist",
-					"Like on console, you will have aim assist for the zombies, this allows you to turn that off.",
+					"Aim Assist/Disable Dual Input",
+					"Like on console, you will have aim assist for the zombies, this allows you to turn that off.\n\n"
+					"When disabled, dual input with keyboard/mouse and a controller will work again.",
 					"cg_aimAssistEnabled"
 				);
 				settings::register_setting(aim_assist, general);

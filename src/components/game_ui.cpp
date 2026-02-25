@@ -542,6 +542,17 @@ namespace game_ui
 
 			register_syncs();
 		}
+
+		void on_game_init() override
+		{
+			const auto cg_fov = game::get_dvar_float("cg_fov");
+			const auto cg_fov_scale = game::get_dvar_float("cg_fovScale");
+			const auto cg_fov_default = game::get_dvar_float("cg_fov_default");
+
+			game::Dvar_SetFloatByName("pl_fov",				cg_fov);
+			game::Dvar_SetFloatByName("pl_fovScale",		cg_fov_scale);
+			game::Dvar_SetFloatByName("pl_viewModelFov",	cg_fov_default);
+		}
 	};
 }
 

@@ -73,7 +73,6 @@ namespace game_timer
 			return buffer;
 		}
 
-
 		void apply_alignment(float total_width, float& x)
 		{
 			const auto alignment = timer_alignment->get();
@@ -173,6 +172,21 @@ namespace game_timer
 		// category
 		static auto* game_timer = new settings::Category("Game Timer");
 		settings::register_category(game_timer);
+
+		// disclaimer
+		{
+			static auto* info = new settings::Text(
+				"Disclaimer: This will not work for offhost players."
+				"\nOn coop games, you may have to fast restart in order for it to be accurate.",
+				{
+					1.0f,
+					200.0f / 255.0f,
+					55.0f / 255.0f,
+					0.85f
+				}
+			);
+			settings::register_setting(info, game_timer);
+		}
 
 		// toggle
 		{

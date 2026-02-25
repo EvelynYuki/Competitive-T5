@@ -105,6 +105,20 @@ namespace trackers
 		static auto* trackers = new settings::Category("Trackers");
 		settings::register_category(trackers);
 
+		// disclaimer
+		{
+			static auto* info = new settings::Text(
+				"Disclaimer: The claymores counter will not work for offhost players.",
+				{
+					1.0f,
+					200.0f / 255.0f,
+					55.0f / 255.0f,
+					0.85f
+				}
+			);
+			settings::register_setting(info, trackers);
+		}
+
 		// pluto
 		{
 			static auto* pluto_sep = new settings::Separator("Plutonium Trackers");

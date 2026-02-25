@@ -254,8 +254,10 @@ namespace general
 			{
 				static auto* aim_assist = new settings::Toggle(
 					"Aim Assist/Disable Dual Input",
+
 					"Like on console, you will have aim assist for the zombies, this allows you to turn that off.\n\n"
-					"When disabled, dual input with keyboard/mouse and a controller will work again.",
+					"When disabled, dual input with keyboard/mouse and a controller will be enabled.",
+
 					"cg_aimAssistEnabled"
 				);
 				settings::register_setting(aim_assist, general);
@@ -293,7 +295,7 @@ namespace general
 					"Character Override",
 
 					"Allows you to pick your character.\n\n"
-					"NOTE: Requires a map restart to take full effect.",
+					"NOTE: Requires a map/fast restart to take full effect.",
 
 					{
 						"None",

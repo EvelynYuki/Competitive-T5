@@ -272,6 +272,20 @@ namespace trap_timers
 		static auto* category = new settings::Category("Trap Timers");
 		settings::register_category(category);
 
+		// disclaimer
+		{
+			static auto* info = new settings::Text(
+				"Disclaimer: On certain maps this might not work correctly.",
+				{
+					1.0f,
+					200.0f / 255.0f,
+					55.0f / 255.0f,
+					0.85f
+				}
+			);
+			settings::register_setting(info, category);
+		}
+
 		// toggle
 		{
 			draw_timers = new settings::Toggle("Enabled", "", "pl_drawTt");

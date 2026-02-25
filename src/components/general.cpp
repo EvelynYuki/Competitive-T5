@@ -114,7 +114,7 @@ namespace general
 			static auto* fixed_backspeed = new settings::Toggle(
 				"Fixed Backspeed",
 
-				"On the console versions of the game, your left right and backwards movement speed is the same.\n"
+				"On the console versions of the game, your side-to-side and backwards movement speed is the same.\n"
 				"However on PC, this is not the case unless you load up Dead Ops Arcade first.\n\n"
 				"This option allows you to automatically set the backspeed values to match console.",
 
@@ -129,7 +129,7 @@ namespace general
 			static auto* knife_lunge = new settings::Toggle(
 				"Enable Knife Lunge",
 
-				"On PC, when plugging in a controller, lunging into enemies when knifing is disabled.\n\n"
+				"On PC, when plugging in a controller, lunging into enemies when knifing gets disabled.\n\n"
 				"This option allows anyone to do it, as not everyone has a controller.",
 
 				"pl_enableKnifeLunge"
@@ -143,8 +143,8 @@ namespace general
 			static auto* mule_kick = new settings::Toggle(
 				"Enable Mule Kick",
 
-				"When you are play Black Ops in offline mode, it will not have Mule Kick on any map except Moon.\n"
-				"Since Plutonium does not have an \"offline mode\" natively, this option restores that behavior.\n\n"
+				"When you play Black Ops in offline mode, it will not have Mule Kick on any map except Moon.\n"
+				"Since Plutonium does not have an \"offline mode\" natively, this option lets you replicate that behavior.\n\n"
 				"NOTE: This requires a map restart to take effect.",
 
 				"pl_enableMuleKick"
@@ -159,7 +159,7 @@ namespace general
 				"No Border (Recommended)",
 
 				"Removes the window border so you don't have to play in fullscreen, which avoids crashes related to it.\n\n"
-				"NOTE: This will require a game restart to take affect.",
+				"NOTE: This requires a game restart to take affect.",
 
 				"r_noborder"
 			);
@@ -222,7 +222,7 @@ namespace general
 					"Polling Rate Fix",
 
 					"Helps reduce hitches with aiming while using higher polling rates.\n\n"
-					"NOTE: This will require a game restart to take affect.",
+					"NOTE: This requires a game restart to take affect.",
 
 					"fix_mouse_lag"
 				);
@@ -237,7 +237,7 @@ namespace general
 
 					"Makes the game use raw, unprocessed data directly from your mouse sensor.\n"
 					"This can result in more accurate aim, and even negate issues with drivers.\n\n"
-					"NOTE: This will require a game restart to take affect.",
+					"NOTE: This requires a game restart to take affect.",
 
 					"raw_input"
 				);
@@ -256,7 +256,7 @@ namespace general
 				static auto* aim_assist = new settings::Toggle(
 					"Aim Assist/Disable Dual Input",
 
-					"Like on console, you will have aim assist for the zombies, this allows you to turn that off.\n\n"
+					"Like on console, you will have aim assist in zombies, this allows you to turn that off.\n\n"
 					"When disabled, dual input with keyboard/mouse and a controller will be enabled.",
 
 					"cg_aimAssistEnabled"
@@ -268,7 +268,7 @@ namespace general
 			{
 				static auto* rumble = new settings::Toggle(
 					"Rumble/Vibration",
-					"When you shoot or take damage, your controller will vibrate exactly like on console, this allows you to turn that off.",
+					"When you shoot or take damage, your controller will vibrate, this allows you to turn that off.",
 					"gpad_rumble"
 				);
 				settings::register_setting(rumble, general);
@@ -284,7 +284,7 @@ namespace general
 			{
 				static auto* mute_vox = new settings::Toggle(
 					"Mute Voicelines",
-					"This mutes ONLY the character voicelines when enabled.",
+					"",
 					"pl_muteCharacters"
 				);
 				settings::register_setting(mute_vox, general);
@@ -353,7 +353,7 @@ namespace general
 			{
 				static auto* mute_zombies = new settings::Toggle(
 					"Mute Zombies Screams",
-					"This mutes ONLY the zombie screams when enabled.",
+					"",
 					"pl_muteZombies"
 				);
 				settings::register_setting(mute_zombies, general);
@@ -363,10 +363,7 @@ namespace general
 			{
 				static auto* mute_alarms = new settings::Toggle(
 					"Mute Excavator Alarms",
-
-					"When an excavator is active, it will not play the alarm sounds.\n"
-					"This is especially useful for Tunnel 11.",
-
+					"",
 					"pl_muteAlarms"
 				);
 				settings::register_setting(mute_alarms, general);

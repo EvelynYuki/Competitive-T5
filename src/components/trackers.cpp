@@ -130,7 +130,7 @@ namespace trackers
 					"Reset/Black Screen",
 
 					"Will display the following information:"
-					"\n- nextSnapshotEntities value"
+					"\n- Current accumulated entities count"
 					"\n- Estimated time until reset occurs"
 					"\n- Time the server has been alive for"
 					"\n- Frame time, useful for the 25 day black screen",
@@ -221,7 +221,7 @@ namespace trackers
 					"String Usage (Memtree Error)",
 
 					"Will display the following information:"
-					"\n- 0: Displays nothing Peak client memtree value"
+					"\n- 0: Displays nothing"
 					"\n- 1: Displays peak client/server memtree values"
 					"\n- 2: Displays client/server memtree values, plus peak values",
 
@@ -241,9 +241,7 @@ namespace trackers
 			{
 				static auto* drops_grabbed = new settings::Toggle(
 					"Drops Grabbed",
-
-					"This will display the amount of drops you have grabbed on the current round.",
-
+					"This will display the amount of drops that have been grabbed on the current round.",
 					"pl_dropsGrabbed"
 				);
 
@@ -254,9 +252,7 @@ namespace trackers
 			{
 				static auto* claymores = new settings::Toggle(
 					"Claymores Counter",
-
-					"This will display the amount of claymores you have on the map.",
-
+					"This will display the amount of claymores that are on the map.",
 					"pl_drawClaymores"
 				);
 
@@ -270,19 +266,22 @@ namespace trackers
 
 			{
 				static auto* ct5_labels = new settings::Toggle(
-					"Draw Labels", "",
+					"Draw Labels",
+					"",
 					"pl_drawLabels"
 				);
 				settings::register_setting(ct5_labels, trackers);
 
 				static auto* trackers_x_pos = new settings::PreciseSlider(
-					"X Offset", "",
+					"X Offset",
+					"",
 					"pl_trackersOffsetX"
 				);
 				settings::register_setting(trackers_x_pos, trackers);
 
 				static auto* trackers_y_pos = new settings::PreciseSlider(
-					"Y Offset", "",
+					"Y Offset",
+					"",
 					"pl_trackersOffsetY"
 				);
 				settings::register_setting(trackers_y_pos, trackers);

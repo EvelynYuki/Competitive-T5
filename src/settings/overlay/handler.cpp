@@ -9,6 +9,7 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg
 namespace overlay::handler
 {
 	bool initialized = false;
+	bool raw_input_enabled = false;
 
 	namespace
 	{
@@ -60,7 +61,7 @@ namespace overlay::handler
 				const ImGuiIO& io = ImGui::GetIO();
 
 				// gotta handle raw input explicitly
-				if (game::get_dvar_bool("raw_input") && uMsg == WM_INPUT)
+				if (raw_input_enabled && uMsg == WM_INPUT)
 				{
 					if (io.WantCaptureMouse || io.WantCaptureKeyboard)
 					{
@@ -539,6 +540,7 @@ namespace overlay::handler
 
 	void init()
 	{
+		raw_input_enabled = game::get_dvar_bool("raw_input");
 		find_game_window();
 		init_hooks();
 	}

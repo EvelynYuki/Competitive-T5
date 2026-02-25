@@ -236,8 +236,8 @@ namespace game_ui
 		{
 			static auto* pause_blur = new settings::Toggle(
 				"Pause Menu Blur",
-				"When you pause the game, there will be a blur in the background.\n\n"
-				"This option allows you to turn that off to save performance.",
+				"When you pause the game, the background of the menu gets blurred.\n"
+				"This option allows you to turn that off.",
 				"pl_pauseMenuBlur"
 			);
 			settings::register_setting(pause_blur, game_ui);
@@ -295,6 +295,7 @@ namespace game_ui
 			}
 		}
 
+		// fov
 		{
 			static auto* fov_sep = new settings::Separator("FOV Options");
 			settings::register_setting(fov_sep, game_ui);
@@ -302,7 +303,7 @@ namespace game_ui
 			// fov
 			{
 				static auto* base_fov = new settings::PreciseSlider(
-					"Base FOV",
+					"FOV",
 					"Changes the base field of view.",
 					"pl_fov",
 					1.0f,
@@ -315,7 +316,7 @@ namespace game_ui
 			// fov scale
 			{
 				static auto* base_fov_scale = new settings::PreciseSlider(
-					"Base FOV Scale",
+					"FOV Scale",
 					"Changes the base field of view scale.",
 					"pl_fovScale",
 					0.1f,
@@ -329,7 +330,7 @@ namespace game_ui
 			{
 				static auto* view_model_fov = new settings::PreciseSlider(
 					"View Model FOV",
-					"Changes the field of view that affects the view model.",
+					"Changes the field of view value that affects the view model.",
 					"pl_viewModelFov",
 					1.0f,
 					2.0f
@@ -349,6 +350,7 @@ namespace game_ui
 			}
 		}
 
+		// cg_draws
 		{
 			static auto* debug_info_sep = new settings::Separator("Debug Info Options");
 			settings::register_setting(debug_info_sep, game_ui);
@@ -366,13 +368,15 @@ namespace game_ui
 			// debug info position
 			{
 				static auto* debug_info_x = new settings::PreciseSlider(
-					"Debug Info X Offset", "",
+					"Debug Info X Offset",
+					"",
 					"pl_debugInfoX"
 				);
 				settings::register_setting(debug_info_x, game_ui);
 
 				static auto* debug_info_y = new settings::PreciseSlider(
-					"Debug Info Y Offset", "",
+					"Debug Info Y Offset",
+					"",
 					"pl_debugInfoY"
 				);
 				settings::register_setting(debug_info_y, game_ui);

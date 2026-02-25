@@ -60,7 +60,7 @@ Everything is OFF by default, except for the following anticheat features:
 - Button to open the folder that contains the demo files.
 - Controls to start and stop recording a demo manually.
 
-# Watching
+### Watching
 - Toggle for pausing the current demo you're watching.
 - Options for skipping ahead in the current demo you're watching.
 

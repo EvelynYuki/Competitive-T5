@@ -175,7 +175,8 @@ namespace general
 				"Modifies the seconds before a player disconnects from a coop game to the maximum values.\n\n"
 				"NOTE: If you're going to enable this, ALL players in the game must also enable it.",
 
-				"pl_maxTimeouts"
+				"pl_maxTimeouts",
+				settings::layout_type::FULL // avoid conflicting with the 25d button
 			);
 			settings::register_setting(max_timeouts, general);
 		}

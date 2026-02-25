@@ -17,14 +17,10 @@ namespace settings
 			this->height_ = height;
 			this->on_click_ = on_click;
 			this->has_dvar_ = false;
+			this->layout_ = layout_type::HALF;
 		}
 
 		void draw_ui_component() override;
-
-		layout_type get_layout() const override
-		{
-			return layout_type::HALF;
-		}
 
 	private:
 		float width_;

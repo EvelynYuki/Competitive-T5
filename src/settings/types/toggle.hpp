@@ -5,18 +5,14 @@ namespace settings
 	class Toggle final : public Setting
 	{
 	public:
-		Toggle(const std::string name, const std::string description, const char* dvar)
+		Toggle(const std::string name, const std::string description, const char* dvar, const layout_type layout = layout_type::HALF)
 			: Setting(name, description, dvar)
 		{
+			this->layout_ = layout;
 		}
 
 		void draw_ui_component() override;
 		bool get() const;
-
-		layout_type get_layout() const override
-		{
-			return layout_type::HALF;
-		}
 
 	private:
 		void set(bool value);

@@ -46,7 +46,7 @@ namespace settings
 
 		virtual layout_type get_layout() const
 		{
-			return layout_type::FULL;
+			return this->layout_;
 		}
 
 	protected:
@@ -54,10 +54,12 @@ namespace settings
 			: name_(name), description_(description), dvar_name_(dvar)
 		{
 			id_ = utils::uuid::generate();
+			layout_ = layout_type::FULL;
 		}
 
 	protected:
 		bool has_dvar_ = true;
+		layout_type layout_;
 
 	private:
 		std::string name_;

@@ -168,8 +168,6 @@ namespace overlay
 				if (ImGui::BeginTabItem(name.c_str()))
 				{
 					bool table_open = false;
-					const std::type_info* previous_type = nullptr;
-					bool previous_was_half = false;
 
 					// draw settings individually
 					for (const auto& setting : category->get_settings())
@@ -189,46 +187,19 @@ namespace overlay
 
 						// makes stuff like checkboxes side by side, meant to help condense menu real estate
 						const auto layout = setting->get_layout();
-						const std::type_info& current_type = typeid(*setting);
-
-						// only pair if the previous type is the same
-						const auto type_matches = previous_type && (*previous_type == current_type);
-						const auto is_half = layout == settings::layout_type::HALF;
-						const auto can_pair = is_half && previous_was_half && type_matches;
-
-						if (is_half)
+						if (layout == settings::layout_type::HALF)
 						{
-							if (!can_pair)
+							if (!table_open)
 							{
-								// close previous table if open
-								if (table_open)
-								{
-									ImGui::EndTable();
-									table_open = false;
-								}
-
-								// make a mini table out of the two settings
-								const auto table_flags = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
-								if (ImGui::BeginTable("##SettingPairTable", 2, table_flags))
+								const auto flags = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings;
+								if (ImGui::BeginTable( "##ToggleTable", 2, flags))
 								{
 									table_open = true;
-									ImGui::TableNextColumn();
-									setting->draw_ui_component();
 								}
-
-								previous_was_half = true;
-								previous_type = &current_type;
 							}
-							else
-							{
-								// second item of same type pair
-								ImGui::TableNextColumn();
-								setting->draw_ui_component();
 
-								// force next one to start new row
-								previous_was_half = false;
-								previous_type = nullptr;
-							}
+							ImGui::TableNextColumn();
+							setting->draw_ui_component();
 						}
 						else
 						{
@@ -240,8 +211,6 @@ namespace overlay
 							}
 
 							setting->draw_ui_component();
-							previous_was_half = false;
-							previous_type = nullptr;
 						}
 
 						// do the description after rendering, but only if we have one

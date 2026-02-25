@@ -143,7 +143,7 @@ namespace general
 			static auto* mule_kick = new settings::Toggle(
 				"Enable Mule Kick",
 
-				"When you are play Black Ops in offline mode, it will not have mule kick on any map except Moon.\n"
+				"When you are play Black Ops in offline mode, it will not have Mule Kick on any map except Moon.\n"
 				"Since Plutonium does not have an \"offline mode\" natively, this option restores that behavior.\n\n"
 				"NOTE: This requires a map restart to take effect.",
 
@@ -216,7 +216,7 @@ namespace general
 			static auto* mouse_sep = new settings::Separator("Mouse Options");
 			settings::register_setting(mouse_sep, general);
 
-			// higher polling rate fix
+			// polling rate fix
 			{
 				static auto* fix_mouse_lag = new settings::Toggle(
 					"Polling Rate Fix",
@@ -235,8 +235,9 @@ namespace general
 				static auto* raw_input = new settings::Toggle(
 					"Raw Mouse Input",
 
-					"Makes the game use raw, unprocessed data directly from your mouse sensor.\n\n"
-					"NOTE: This will make the CT5 menu not usable, and will require a game restart to take affect.",
+					"Makes the game use raw, unprocessed data directly from your mouse sensor.\n"
+					"This can result in more accurate aim, and even negate issues with drivers.\n\n"
+					"NOTE: This will require a game restart to take affect.",
 
 					"raw_input"
 				);

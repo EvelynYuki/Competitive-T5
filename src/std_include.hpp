@@ -22,6 +22,7 @@
 
 #include <cassert>
 #include <windows.h>
+#include <windowsx.h>
 #include <ShlObj.h>
 #include <shellapi.h>
 #include <winternl.h>

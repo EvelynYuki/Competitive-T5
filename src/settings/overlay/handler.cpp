@@ -27,16 +27,89 @@ namespace overlay::handler
 		WNDPROC o_WndProc{};
 		unsigned int* hook_table;
 
+		// track overlay visibility across frames so we can restore capture/focus when closed
+		static bool overlay_was_visible = false;
+
 		LRESULT APIENTRY WndProc(const HWND hwnd, const UINT uMsg, const WPARAM wParam, const LPARAM lParam)
 		{
 			if (show_overlay)
 			{
+				// prevent potential mouse input deadlock
+				switch (uMsg)
+				{
+				case WM_LBUTTONDOWN:
+				case WM_RBUTTONDOWN:
+				case WM_MBUTTONDOWN:
+				case WM_XBUTTONDOWN:
+					if (GetForegroundWindow() != hwnd)
+					{
+						SetForegroundWindow(hwnd);
+						SetFocus(hwnd);
+					}
+					break;
+				default:
+					break;
+				}
+
+				// process imgui first
 				if (ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam))
 				{
 					return TRUE;
 				}
 
 				const ImGuiIO& io = ImGui::GetIO();
+
+				// gotta handle raw input explicitly
+				if (game::get_dvar_bool("raw_input") && uMsg == WM_INPUT)
+				{
+					if (io.WantCaptureMouse || io.WantCaptureKeyboard)
+					{
+						UINT size = 0;
+						if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT, nullptr, &size, sizeof(RAWINPUTHEADER)) == 0 && size > 0)
+						{
+							std::vector<BYTE> raw_buffer;
+							raw_buffer.resize(size);
+
+							if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT, raw_buffer.data(), &size, sizeof(RAWINPUTHEADER)) == size)
+							{
+								RAWINPUT* raw = reinterpret_cast<RAWINPUT*>(raw_buffer.data());
+								if (raw && raw->header.dwType == RIM_TYPEMOUSE)
+								{
+									ImGuiIO& modifiable_io = const_cast<ImGuiIO&>(io);
+
+									// update the imgui mouse position
+									POINT mouse_pos;
+									if (GetCursorPos(&mouse_pos) && ScreenToClient(hwnd, &mouse_pos))
+									{
+										modifiable_io.AddMousePosEvent(static_cast<float>(mouse_pos.x), static_cast<float>(mouse_pos.y));
+									}
+
+									const USHORT flags = raw->data.mouse.usButtonFlags;
+									if (flags & RI_MOUSE_LEFT_BUTTON_DOWN)		modifiable_io.AddMouseButtonEvent(0, true);
+									if (flags & RI_MOUSE_LEFT_BUTTON_UP)		modifiable_io.AddMouseButtonEvent(0, false);
+									if (flags & RI_MOUSE_RIGHT_BUTTON_DOWN)		modifiable_io.AddMouseButtonEvent(1, true);
+									if (flags & RI_MOUSE_RIGHT_BUTTON_UP)		modifiable_io.AddMouseButtonEvent(1, false);
+									if (flags & RI_MOUSE_MIDDLE_BUTTON_DOWN)	modifiable_io.AddMouseButtonEvent(2, true);
+									if (flags & RI_MOUSE_MIDDLE_BUTTON_UP)		modifiable_io.AddMouseButtonEvent(2, false);
+									if (flags & RI_MOUSE_BUTTON_4_DOWN)			modifiable_io.AddMouseButtonEvent(3, true);
+									if (flags & RI_MOUSE_BUTTON_4_UP)			modifiable_io.AddMouseButtonEvent(3, false);
+									if (flags & RI_MOUSE_BUTTON_5_DOWN)			modifiable_io.AddMouseButtonEvent(4, true);
+									if (flags & RI_MOUSE_BUTTON_5_UP)			modifiable_io.AddMouseButtonEvent(4, false);
+
+									// we gotta be able to scroll
+									if (flags & RI_MOUSE_WHEEL)
+									{
+										SHORT wheel = static_cast<SHORT>(raw->data.mouse.usButtonData);
+										modifiable_io.AddMouseWheelEvent(0.0f, static_cast<float>(wheel) / static_cast<float>(WHEEL_DELTA));
+									}
+
+									// don't send it to the game
+									return TRUE;
+								}
+							}
+						}
+					}
+				}
 
 				switch (uMsg)
 				{
@@ -253,6 +326,27 @@ namespace overlay::handler
 				shutdown_imgui();
 				game_window = current_hwnd;
 				last_hwnd = current_hwnd;
+			}
+
+			// more potential mouse deadlock preventions
+			if (overlay::show_overlay && !overlay_was_visible)
+			{
+				overlay_was_visible = true;
+				if (game_window)
+				{
+					SetForegroundWindow(game_window);
+					SetFocus(game_window);
+				}
+			}
+			else if (!overlay::show_overlay && overlay_was_visible)
+			{
+				overlay_was_visible = false;
+				ReleaseCapture();
+				if (game_window)
+				{
+					SetForegroundWindow(game_window);
+					SetFocus(game_window);
+				}
 			}
 
 			if (!initialized && game_window)

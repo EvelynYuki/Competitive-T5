@@ -28,7 +28,7 @@ Everything is OFF by default, except for the following anticheat features:
 - Button to fix various sound bugs by restarting the sound system.
 
 ### Mouse
-- Toggle for raw input (Warning: breaks interaction with CT5's menu).
+- Toggle for raw mouse input.
 - Toggle for the polling rate fix in Plutonium.
 
 ### Controller
@@ -94,6 +94,4 @@ All timers in the plugin are highly customizable, and are inside of the game as 
 - Trap Timers that displays all traps that have been hit.
 
 # Troubleshooting
-- The plugin's menu will not work with the `raw_input` dvar being set to 1, until a fix is found, we recommend setting it to 0 temporarily.
-
 - Make sure you have the latest DirectX version installed.

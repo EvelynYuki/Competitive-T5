@@ -152,8 +152,8 @@ namespace utils::nt
 	{
 		if (!this->is_valid()) return {};
 
-		const auto path = std::filesystem::path(this->get_path());
-		return path.parent_path().generic_string();
+		const auto path = this->get_path();
+		return path.parent_path();
 	}
 
 	void library::free()

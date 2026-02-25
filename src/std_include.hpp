@@ -18,10 +18,12 @@
 
 #include <MinHook.h>
 #pragma comment(lib, "minhook.lib")
+#pragma comment(lib, "Shell32.lib")
 
 #include <cassert>
 #include <windows.h>
 #include <ShlObj.h>
+#include <shellapi.h>
 #include <winternl.h>
 #include <algorithm>
 #include <format>

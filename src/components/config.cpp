@@ -3,15 +3,17 @@
 #include "config.hpp"
 
 #include "general.hpp"
+#include "trackers.hpp"
+#include "demos.hpp"
 #include "game_ui.hpp"
-
 #include "game_timer.hpp"
 #include "round_timer.hpp"
 #include "trap_timers.hpp"
 #include "pap_timer.hpp"
-#include "trackers.hpp"
 
 #include "settings/overlay/overlay.hpp"
+
+#include <utils/hook.hpp>
 
 namespace config
 {
@@ -127,6 +129,7 @@ namespace config
 
 			general::register_settings();
 			trackers::register_settings();
+			demos::register_settings();
 			game_ui::register_settings();
 			game_timer::register_settings();
 			round_timer::register_settings();

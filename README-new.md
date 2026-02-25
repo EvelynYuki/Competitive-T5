@@ -70,9 +70,9 @@ Everything is OFF by default, except for the following anticheat features:
 - Adjust the HUD safe area, very similar to Xbox 360.
 
 ### FOV
-- Base FOV.
-- Base FOV Scale.
-- View Model FOV.
+- Base FOV
+- Base FOV Scale
+- View Model FOV
 
 ### Debug Info
 - Toggle for the labels on FPS and Plutonium trackers.
@@ -88,9 +88,9 @@ The following colors can be changed in the **Game UI** section:
 # Timers
 All timers in the plugin are highly customizable, and are inside of the game as well.
 
-- Game Timer (still hooked to entities, in the future will be changed to when the player can move)
+- Game Timer (still hooked to entities, in the future will be changed to when the player can move).
 - Round Timer, will pause at the end of rounds.
-- Pack a Punch timer (COTD only, displays how long the machine has left on the map for)
+- Pack a Punch timer (COTD only, displays how long the machine has left on the map for).
 - Trap Timers that displays all traps that have been hit.
 
 # Troubleshooting

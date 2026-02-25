@@ -156,9 +156,9 @@ namespace general
 		// r_noborder toggle
 		{
 			static auto* no_border = new settings::Toggle(
-				"No Border",
+				"No Border (Recommended)",
 
-				"It is highly recommended for this setting to be enabled in order to prevent crashing related to playing in fullscreen.\n\n"
+				"Removes the window border so you don't have to play in fullscreen, which avoids crashes related to it.\n\n"
 				"NOTE: This will require a game restart to take affect.",
 
 				"r_noborder"

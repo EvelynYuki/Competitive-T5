@@ -95,7 +95,8 @@ namespace demos
 				"A demo allows you to have the game record itself, so if you ever lose gameplay, then you have a backup.\n\n"
 
 				"Demos will not take up much space on their own, but will add up eventually.\n"
-				"However, a full game to reset is only a few gigabytes of storage.\n\n"
+				"However, a full game to reset is only a few gigabytes of storage.\n"
+				"You'll want to save the demo file for your game somewhere safe.\n\n"
 
 				"To play back a demo, go to the main menu, open the console and type \"demo [file name]\", then press Enter.\n"
 				"Example: \"demo my_cool_demo.dm_7\"",

@@ -111,3 +111,4 @@ namespace settings
 #include "settings/types/color.hpp"
 #include "settings/types/separator.hpp"
 #include "settings/types/button.hpp"
+#include "settings/types/text.hpp"

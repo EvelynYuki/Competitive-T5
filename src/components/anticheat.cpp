@@ -66,6 +66,7 @@ namespace anticheat
 			if (timer.elapsed() >= FLASH_INTERVAL)
 			{
 				flash_hashes();
+				reset_timer();
 			}
 		}
 	};

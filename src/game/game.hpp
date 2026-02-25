@@ -40,4 +40,5 @@ namespace game
 
 	bool org_cmp(const vec3_t& a, const vec3_t& b);
 	bool compare_colors(color_t a, color_t b);
+	std::filesystem::path get_pluto_path();
 }

@@ -99,4 +99,10 @@ namespace game
 			&& a.b == b.b
 			&& a.a == b.a;
 	}
+
+	std::filesystem::path get_pluto_path()
+	{
+		static utils::nt::library self{};
+		return self.get_folder().parent_path();
+	}
 }

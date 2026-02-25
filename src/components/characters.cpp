@@ -7,7 +7,6 @@
 namespace characters
 {
 	const character_data_t* cached_character = nullptr;
-	game::dvar_s* pl_characterOverride;
 
 	utils::hook::detour g_modelindex_hook;
 	utils::hook::detour snd_find_alias_id_hook;
@@ -110,14 +109,14 @@ namespace characters
 
 		const character_data_t* get_character_data()
 		{
-			const auto* dvar_value = pl_characterOverride->current.string;
+			const auto override_name = game::get_dvar_string("pl_characterOverride");
 			const auto map = game::get_dvar_string("mapname");
 
 			// the character group is how we find the data for each one
 			const character_group_t* group = nullptr;
 			for (auto& cg : character_groups)
 			{
-				if (std::strcmp(cg.option_name, dvar_value) == 0)
+				if (std::strcmp(cg.option_name, override_name.c_str()) == 0)
 				{
 					group = &cg;
 					break;
@@ -200,10 +199,6 @@ namespace characters
 			return c ? c->model : model_name;
 		}
 
-		//
-		// STUBS
-		//
-
 		int g_modelindex_stub(const char* model_name)
 		{
 			// filter out irrelevant model names
@@ -252,8 +247,6 @@ namespace characters
 	public:
 		void on_startup() override
 		{
-			pl_characterOverride = game::Dvar_RegisterString("pl_characterOverride", "None", game::DVAR_ARCHIVE, "");
-
 			g_modelindex_hook.create(game::G_ModelIndex, g_modelindex_stub);
 			snd_find_alias_id_hook.create(game::SND_FindAliasID, snd_find_alias_id_stub);
 		}

@@ -2,8 +2,6 @@
 
 namespace characters
 {
-	extern game::dvar_s* pl_characterOverride;
-
 	struct character_data_t
 	{
 		const char* name;

@@ -10,8 +10,10 @@ namespace general
 	static game::dvar_s* pl_fixedBackspeed;
 	static game::dvar_s* pl_enableKnifeLunge;
 	static game::dvar_s* pl_enableMuleKick;
+	static game::dvar_s* pl_maxTimeouts;
 	static game::dvar_s* pl_drawFPS;
 	static game::dvar_s* pl_muteCharacters;
+	static game::dvar_s* pl_characterOverride;
 	static game::dvar_s* pl_muteZombies;
 	static game::dvar_s* pl_muteAlarms;
 
@@ -84,6 +86,21 @@ namespace general
 					return pl_drawFPS->current.enabled ? 1 : 0;
 				}
 			);
+
+			// coops timeout
+			{
+				dvar_sync::register_sync<int>("sv_timeout", []
+					{
+						return pl_maxTimeouts->current.enabled ? 1800 : 30;
+					}
+				);
+
+				dvar_sync::register_sync<float>("cl_timeout", []
+					{
+						return pl_maxTimeouts->current.enabled ? 3600.0f : 30.0f;
+					}
+				);
+			}
 		}
 	}
 
@@ -94,13 +111,13 @@ namespace general
 
 		// dead ops arcade movement toggle
 		{
-			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");
-
 			static auto* fixed_backspeed = new settings::Toggle(
 				"Fixed Backspeed",
+
 				"On the console versions of the game, your left right and backwards movement speed is the same.\n"
 				"However on PC, this is not the case unless you load up Dead Ops Arcade first.\n\n"
 				"This option allows you to automatically set the backspeed values to match console.",
+
 				"pl_fixedBackspeed"
 			);
 
@@ -109,12 +126,12 @@ namespace general
 
 		// knife lunge toggle
 		{
-			pl_enableKnifeLunge = game::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::DVAR_ARCHIVE, "");
-
 			static auto* knife_lunge = new settings::Toggle(
 				"Enable Knife Lunge",
+
 				"On PC, when plugging in a controller, lunging into enemies when knifing is disabled.\n\n"
 				"This option allows anyone to do it, as not everyone has a controller.",
+
 				"pl_enableKnifeLunge"
 			);
 
@@ -123,8 +140,6 @@ namespace general
 
 		// mule kick toggle
 		{
-			pl_enableMuleKick = game::Dvar_RegisterBool("pl_enableMuleKick", true, game::DVAR_ARCHIVE, "");
-
 			static auto* mule_kick = new settings::Toggle(
 				"Enable Mule Kick",
 
@@ -150,6 +165,19 @@ namespace general
 			);
 
 			settings::register_setting(no_border, general);
+		}
+
+		// coops
+		{
+			static auto* max_timeouts = new settings::Toggle(
+				"Max Coop Timeouts",
+
+				"Modifies the seconds before a player disconnects from a coop game to the maximum values.\n\n"
+				"NOTE: If you're going to enable this, ALL players in the game must also enable it.",
+
+				"pl_maxTimeouts"
+			);
+			settings::register_setting(max_timeouts, general);
 		}
 
 		// 25d fix
@@ -243,14 +271,13 @@ namespace general
 			}
 		}
 
+		// characters
 		{
 			static auto* character_sep = new settings::Separator("Character Options");
 			settings::register_setting(character_sep, general);
 
 			// muting
 			{
-				pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
-
 				static auto* mute_vox = new settings::Toggle(
 					"Mute Voicelines",
 					"This mutes ONLY the character voicelines when enabled.",
@@ -276,7 +303,7 @@ namespace general
 					},
 
 					"pl_characterOverride",
-					300.0f // this needs to be wide
+					315.0f // this needs to be wide
 				);
 				settings::register_setting(character_override, general);
 			}
@@ -288,8 +315,6 @@ namespace general
 
 			// fps toggle
 			{
-				pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
-
 				static auto* draw_fps = new settings::Toggle(
 					"FPS Counter",
 					"Displays various in-game FPS information.",
@@ -322,8 +347,6 @@ namespace general
 
 			// zombie screams toggle
 			{
-				pl_muteZombies = game::Dvar_RegisterBool("pl_muteZombies", false, game::DVAR_ARCHIVE, "");
-
 				static auto* mute_zombies = new settings::Toggle(
 					"Mute Zombies Screams",
 					"This mutes ONLY the zombie screams when enabled.",
@@ -334,8 +357,6 @@ namespace general
 
 			// excavator alarm toggle
 			{
-				pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
-
 				static auto* mute_alarms = new settings::Toggle(
 					"Mute Excavator Alarms",
 
@@ -355,6 +376,16 @@ namespace general
 		void on_startup() override
 		{
 			game::Dvar_RegisterBool("scr_zm_extra_perk_all", true, game::DVAR_NOFLAG, "");
+
+			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");
+			pl_enableKnifeLunge = game::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::DVAR_ARCHIVE, "");
+			pl_enableMuleKick = game::Dvar_RegisterBool("pl_enableMuleKick", true, game::DVAR_ARCHIVE, "");
+			pl_maxTimeouts = game::Dvar_RegisterBool("pl_maxTimeouts", false, game::DVAR_ARCHIVE, "");
+			pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
+			pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
+			pl_characterOverride = game::Dvar_RegisterString("pl_characterOverride", "None", game::DVAR_ARCHIVE, "");
+			pl_muteZombies = game::Dvar_RegisterBool("pl_muteZombies", false, game::DVAR_ARCHIVE, "");
+			pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
 
 			// player voice lines
 			sound_monitor::listen_prefix("vox_plr_", on_player_vox);

@@ -48,7 +48,7 @@ Everything is OFF by default, except for the following anticheat features:
 - Toggle for Excavator alarms on Moon.
 
 # Trackers
-- Ability to enable ALL of Plutonium's native trackers.
+- Ability to toggle ALL of Plutonium's native trackers.
 - Drops grabbed on the current round.
 - Claymores on the map counter.
 
@@ -56,7 +56,7 @@ Everything is OFF by default, except for the following anticheat features:
 - Contains an introduction to demo recording in Zombies.
 
 ### Recording
-- Toggle for automatic demo recording.
+- Toggle for automatic demo recording. It is highly recommended to enable this.
 - Button to open the folder that contains the demo files.
 - Controls to start and stop recording a demo manually.
 

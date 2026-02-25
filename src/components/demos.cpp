@@ -94,12 +94,11 @@ namespace demos
 			static auto* text_tut = new settings::Text(
 				"A demo allows you to have the game record itself, so if you ever lose gameplay, then you have a backup.\n\n"
 
-				"Demos will not take up much space on their own, but will add up eventually.\n"
-				"However, a full game to reset is only a few gigabytes of storage.\n"
+				"Demo files will not take up much space on their own, a full game to reset is only a few gigabytes.\n"
 				"You'll want to save the demo file for your game somewhere safe.\n\n"
 
 				"To play back a demo, go to the main menu, open the console and type \"demo [file name]\", then press Enter.\n"
-				"Example: \"demo my_cool_demo.dm_7\"",
+				"Example: \"demo my_first_demo\"",
 				{
 					1.0f,
 					200.0f / 255.0f,
@@ -118,7 +117,7 @@ namespace demos
 			// auto record
 			{
 				static auto* auto_record = new settings::Toggle(
-					"Record Automatically",
+					"Record Automatically (Recommended)",
 
 					"Will automatically record demos.",
 

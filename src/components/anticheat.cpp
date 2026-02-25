@@ -44,9 +44,9 @@ namespace anticheat
 		{
 #ifndef CT5_DEBUG
 			const auto version = game::get_pluto_version();
-			if (version > MIN_PLUTO_VER)
+			if (version < MIN_PLUTO_VER)
 			{
-				SHOW_ERROR("CT5 only supports the latest Plutonium version.");
+				SHOW_ERROR("CT5 only supports the Plutonium r5246 or above.");
 				ExitProcess(0);
 			}
 #endif

@@ -32,7 +32,7 @@ Everything is OFF by default, except for the following anticheat features:
 - Toggle for the polling rate fix in Plutonium.
 
 ### Controller
-- Toggle for native aim assist, when enabled this will disable the dual input functionality.
+- Toggle for native aim assist, when disabled this will restore the dual input functionality.
 - Toggle for native rumble/vibration.
 
 ### Characters
@@ -40,7 +40,7 @@ Everything is OFF by default, except for the following anticheat features:
 - Can also select which character you want to play with.
 
 ### FPS
-- Toggle for the native FPS counter
+- Toggle for the native FPS counter.
 - Ability to adjust your Max FPS, hard capped at 20-250.
 
 ### Sound

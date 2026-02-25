@@ -94,8 +94,6 @@ All timers in the plugin are highly customizable, and are inside of the game as 
 - Trap Timers that displays all traps that have been hit.
 
 # Troubleshooting
-- Launch the game with fullscreen disabled, this can cause the config window to freeze the game, also your game can crash from it (vanilla issue).
-
 - The plugin's menu will not work with the `raw_input` dvar being set to 1, until a fix is found, we recommend setting it to 0 temporarily.
 
 - Make sure you have the latest DirectX version installed.

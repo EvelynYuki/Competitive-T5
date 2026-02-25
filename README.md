@@ -1,59 +1,97 @@
+# [DOWNLOAD (r516)](https://gitlab.com/-/project/69669518/uploads/0aa7aa19761a8ced520c11b2b46eeecd/ct5.dll)
+
 # Competitive-T5
 
 A plugin for Plutonium T5 that adds competitive zombies features.
 
-# [Download 1.5](https://gitlab.com/-/project/69669518/uploads/c46ef702f916212e7c8b672b2ab697c3/ct5.dll)
-
-# VERSIONS BEFORE 1.5 ARE NOT VERIFIABLE VIA THE FLASH, PLEASE UPDATE!
-
 # Installing
 1. Download the `ct5.dll` file from the download button above.
-2. Navigate to the `%LocalAppData%/Plutonium` folder, create a folder called `plugins`
+2. Navigate to the `%LocalAppData%/Plutonium` folder, create a folder called `plugins` there.
 3. Put `ct5.dll` in the newly created plugins folder.
 	- If you still have the old `t5-mod.dll`, delete it.
-4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Non-LAN mode.
-5. Type `ct5` in the in-game console and press Enter to configure the plugin's features.
+4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Online mode.
+5. Load into a Zombies map, you can not access the options from the Main Menu, as this is meant for Zombies only.
+6. Type `ct5` in the in-game console and press Enter to configure the plugin's features.
+7. You can also press `F9` at any point while unpaused to quickly open the plugin options.
 
-## Features
+# Features
+Everything is OFF by default, except for the following anticheat features:
+- Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` as those are required for ALL runs.
+- Automatically executes `flashScriptHashes 1` at the end of a round every 5th hour since the game started, as that is necessary to detect memory writing.
 
-### General
-- Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` to prevent cheating.
-- Automatically flashes every 5 hours at the end of rounds to prevent cheating.
-- Toggle for an automatic game timer.
-- Toggle for an automatic round timer, has an option to pause at the end of rounds.
-- Toggle for fixed backspeed.
-- Toggle for knife lunge.
-- Toggle for Mule Kick, will be forced to "enabled" in co-op by Plutonium.
-- Toggle for forcing your character to Dempsey/JFK/Sarah every time.
-- Toggle for character voicelines.
-- Toggle for zombie screams.
-- Toggle for excavator alarms on Moon.
-- Options to adjust the HUD safe area, like on console.
-- Toggle for menu blur drawing.
-- FOV and View Model FOV sliders.
-- Button to fix broken sound.
+# General
+- Toggle for setting fixed backspeed.
+- Toggle for knife lunge, can also be achieved by connecting a controller (vanilla feature).
+- Mule Kick perk toggle, will be turned on in Co-Op by the Plutonium client.
+- Toggle for native No Border option in Plutonium.
 - Button to fix the 25 day black screen.
+- Button to fix various sound bugs by restarting the sound system.
 
-### In-Game Trackers
-- In-Game FPS Counter - Toggle for the `cg_drawFPS` command.
-- Black Screen Tracker - Draw remaining time til the 25d black screen.
-- Reset Tracker - Draw the current reset time estimate.
-- Box Error Tracker - Draw the box error tracker.
-- Claymores/Betties Tracker - Draw the current amount of claymores.
-- G_Spawn Tracker - Draw the entity count for the G_Spawn error.
-- Drops Tracker - Draw amount of drops picked up on the current round.
-- Velocity Tracker - Draw the current and max velocity values.
+### Mouse
+- Toggle for raw mouse input.
+- Toggle for the polling rate fix in Plutonium.
 
-## Is this allowed?
-Yes, it is literally almost every tool the community has used for the last 10 years combined into one to make life easier.
+### Controller
+- Toggle for native aim assist, when disabled this will restore the dual input functionality.
+- Toggle for native rumble/vibration.
 
-## Troubleshooting
-- Launch the game with fullscreen disabled, this can cause the config window to freeze the game, also your game can crash from it (vanilla issue).
+### Characters
+- Ability to mute character voicelines.
+- Can also select which character you want to play with.
 
-- The `raw_input` dvar being set to `1` is known to cause issues with interacting with the plugin's config window, we recommend setting that to `0` temporarily.
+### FPS
+- Toggle for the native FPS counter.
+- Ability to adjust your Max FPS, hard capped at 20-250.
 
+### Sound
+- Toggle for all Zombie screams.
+- Toggle for Excavator alarms on Moon.
+
+# Trackers
+- Ability to toggle ALL of Plutonium's native trackers.
+- Drops grabbed on the current round.
+- Claymores on the map counter.
+
+# Demos
+- Contains an introduction to demo recording in Zombies.
+
+### Recording
+- Toggle for automatic demo recording. It is highly recommended to enable this.
+- Button to open the folder that contains the demo files.
+- Controls to start and stop recording a demo manually.
+
+### Watching
+- Toggle for pausing the current demo you're watching.
+- Options for skipping ahead in the current demo you're watching.
+
+# Game UI
+- Toggle for the pause menu blur.
+- Toggle for most of the HUD, mainly for screenshots.
+- Adjust the HUD safe area, very similar to Xbox 360.
+
+### FOV
+- Base FOV
+- Base FOV Scale
+- View Model FOV
+
+### Debug Info
+- Toggle for the labels on FPS and Plutonium trackers.
+- Options to move the debug info around.
+
+### Misc Colors
+The following colors can be changed in the **Game UI** section:
+- All player colors on the scoreboard.
+- Color of the reload warning.
+- Color of the low ammo warning.
+- Color of the no ammo warning.
+
+# Timers
+All timers in the plugin are highly customizable, and are inside of the game as well.
+
+- Game Timer (still hooked to entities, in the future will be changed to when the player can move).
+- Round Timer, will pause at the end of rounds.
+- Pack a Punch timer (COTD only, displays how long the machine has left on the map for).
+- Trap Timers that displays all traps that have been hit.
+
+# Troubleshooting
 - Make sure you have the latest DirectX version installed.
-
-## Credits
-- [lveez](https://github.com/lveez) - Box Error Tracker
-- [Nukem9](https://github.com/Nukem9/) - LinkerMod

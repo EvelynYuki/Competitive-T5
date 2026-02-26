@@ -325,6 +325,7 @@ namespace game
 		DVAR_SOURCE_EXTERNAL = 0x1,
 		DVAR_SOURCE_SCRIPT = 0x2,
 		DVAR_SOURCE_DEVGUI = 0x3,
+		DVAR_SOURCE_CT5 = 0x67,
 	};
 
 	union DvarValue

@@ -16,7 +16,7 @@ namespace dvars
 			const auto is_fov = dvar == game::cg_fov || dvar == game::cg_fovScale;
 
 			// ziplines and other stuff set the fov
-			if (is_fov && source == game::DVAR_SOURCE_SCRIPT)
+			if (is_fov && source != game::DVAR_SOURCE_CT5)
 			{
 				return;
 			}
@@ -31,7 +31,6 @@ namespace dvars
 		void on_startup() override
 		{
 			dvar_set_variant_hook.create(game::Dvar_SetVariant, dvar_set_variant_stub);
-
 			dvar_sync::init();
 		}
 

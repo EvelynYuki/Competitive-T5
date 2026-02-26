@@ -221,9 +221,13 @@ namespace game_ui
 
 		void apply_fov()
 		{
-			game::Dvar_SetFloatByName("cg_fov",			pl_fov->current.value);
-			game::Dvar_SetFloatByName("cg_fovScale",	pl_fovScale->current.value);
-			game::Dvar_SetFloatByName("cg_fov_default", pl_viewModelFov->current.value);
+			const auto fov = std::to_string(pl_fov->current.value);
+			const auto fov_scale = std::to_string(pl_fovScale->current.value);
+			const auto view_model_fov = std::to_string(pl_viewModelFov->current.value);
+
+			game::Dvar_SetFromStringByNameFromSource("cg_fov",			fov.c_str(),				game::DVAR_SOURCE_CT5, 0);
+			game::Dvar_SetFromStringByNameFromSource("cg_fovScale",		fov_scale.c_str(),			game::DVAR_SOURCE_CT5, 0);
+			game::Dvar_SetFromStringByNameFromSource("cg_fov_default",	view_model_fov.c_str(),		game::DVAR_SOURCE_CT5, 0);
 		}
 	}
 

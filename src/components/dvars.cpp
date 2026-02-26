@@ -14,9 +14,10 @@ namespace dvars
 		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
 		{
 			const auto is_fov = dvar == game::cg_fov || dvar == game::cg_fovScale;
+			const auto invalid_source = source != game::DVAR_SOURCE_EXTERNAL && source != game::DVAR_SOURCE_CT5;
 
-			// ziplines and other stuff set the fov
-			if (is_fov && source != game::DVAR_SOURCE_CT5)
+			// prevent ziplines and other stuff setting the fov
+			if (is_fov && invalid_source)
 			{
 				return;
 			}

@@ -34,7 +34,7 @@ namespace game
 	bool is_paused();
 	bool is_coop();
 	bool is_multiplayer();
-	bool is_zombies_map();
+	bool in_zombies_map();
 	bool is_strat_tester();
 
 	bool org_cmp(const vec3_t& a, const vec3_t& b);

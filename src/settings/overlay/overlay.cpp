@@ -43,7 +43,7 @@ namespace overlay
 				return;
 			}
 
-			constexpr auto* text = "To access CT5, you must be in a map.";
+			constexpr auto* text = "To access CT5, you must be in a Zombies map.";
 			constexpr auto scale = 1.0f;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
@@ -51,8 +51,8 @@ namespace overlay
 
 		void toggle_overlay()
 		{
-			// they have to be paused
-			if (!game::get_dvar_bool("cl_ingame"))
+			// have to be in a zombies map
+			if (!game::in_zombies_map())
 			{
 				show_warning = true;
 				warning_timer.start();

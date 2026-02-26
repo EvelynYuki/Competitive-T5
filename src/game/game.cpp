@@ -71,10 +71,11 @@ namespace game
 		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
 	}
 
-	bool is_zombies_map()
+	bool in_zombies_map()
 	{
 		const auto map_name = get_dvar_string("mapname");
-		return utils::string::starts_with(map_name, "zombie_");
+		const auto ingame = game::is_ingame();
+		return utils::string::starts_with(map_name, "zombie_") && ingame;
 	}
 
 	bool is_strat_tester()

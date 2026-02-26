@@ -3,6 +3,7 @@
 #include "round_timer.hpp"
 
 #include "renderer.hpp"
+#include "threader.hpp"
 #include "settings/settings.hpp"
 
 #include <utils/timer.hpp>
@@ -234,7 +235,7 @@ namespace round_timer
 		void on_startup() override
 		{
 			renderer::add(draw_round_timer);
-			renderer::add(watch_for_pauses);
+			threader::add(watch_for_pauses);
 		}
 
 		void on_game_shutdown() override

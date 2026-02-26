@@ -3,6 +3,7 @@
 #include "trap_timers.hpp"
 
 #include "renderer.hpp"
+#include "threader.hpp"
 #include "sound_monitor.hpp"
 
 namespace trap_timers
@@ -411,7 +412,7 @@ namespace trap_timers
 			};
 
 			renderer::add(draw_trap_timers);
-			renderer::add(watch_for_pauses);
+			threader::add(watch_for_pauses);
 
 			// actually process these when played
 			sound_monitor::listen("zmb_firetrap_start", process_trap_start);

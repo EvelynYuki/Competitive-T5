@@ -55,6 +55,7 @@ namespace game
 	WEAK symbol<void __cdecl(const char*)> Com_ShowError{ 0x4C9B60 };
 	WEAK symbol<int> Com_FrameTime{ 0x2481764 };
 	WEAK symbol<int __cdecl(int clientNum)> Com_LocalClient_GetControllerIndex{ 0x4F3C70 };
+	WEAK symbol<void()> Com_Frame_Try_Block_Function{ 0x82C850 };
 
 	// Sys
 	WEAK symbol<void* __cdecl(int)> Sys_GetValue{ 0x67D4F0 };

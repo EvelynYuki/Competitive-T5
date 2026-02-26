@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #include "dvar_sync.hpp"
+#include "threader.hpp"
 
 namespace dvar_sync
 {
@@ -8,23 +9,17 @@ namespace dvar_sync
 
 	namespace
 	{
-		scheduler::evaluation sync_dvars()
+		void sync_dvars()
 		{
 			for (auto& entry : sync_entries)
 			{
 				entry.apply();
 			}
-
-			return scheduler::reschedule;
 		}
 	}
 
 	void init()
 	{
-		plugin::get()->get_interface()->scheduler()->every(
-			sync_dvars,
-			50,
-			scheduler::thread::game
-		);
+		threader::add(sync_dvars);
 	}
 }

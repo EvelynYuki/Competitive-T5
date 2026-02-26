@@ -3,6 +3,7 @@
 #include "pap_timer.hpp"
 
 #include "renderer.hpp"
+#include "threader.hpp"
 #include "sound_monitor.hpp"
 
 #include <utils/timer.hpp>
@@ -274,7 +275,7 @@ namespace pap_timer
 		void on_startup() override
 		{
 			renderer::add(draw_pap_timer);
-			renderer::add(watch_for_pauses);
+			threader::add(watch_for_pauses);
 			sound_monitor::listen("zmb_pap_lightning_1", on_lighthouse_freakout);
 		}
 

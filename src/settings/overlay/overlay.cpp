@@ -4,6 +4,7 @@
 #include "overlay.hpp"
 
 #include "components/renderer.hpp"
+#include "components/threader.hpp"
 
 #include <utils/string.hpp>
 #include <utils/timer.hpp>
@@ -42,7 +43,7 @@ namespace overlay
 				return;
 			}
 
-			constexpr auto* text = "To access CT5, you must be in a Zombies map.";
+			constexpr auto* text = "To access CT5, you must be in a map.";
 			constexpr auto scale = 1.0f;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
@@ -50,8 +51,8 @@ namespace overlay
 
 		void toggle_overlay()
 		{
-			// have to be in a map
-			if (!game::is_zombies_map())
+			// they have to be paused
+			if (!game::get_dvar_bool("cl_ingame"))
 			{
 				show_warning = true;
 				warning_timer.start();
@@ -128,6 +129,16 @@ namespace overlay
 
 	void draw_overlay()
 	{
+		// if not paused, hide the overlay
+		// this prevents some deadlock issues
+		if (!game::is_paused())
+		{
+			show_overlay = false;
+			set_overlay_pos = false;
+			ImGui::GetIO().MouseDrawCursor = false;
+			return;
+		}
+
 		const int window_width = *game::WindowWidth;
 		const int window_height = *game::WindowHeight;
 
@@ -254,13 +265,8 @@ namespace overlay
 		);
 
 		// opening menu via F9 key
-		plugin::get()->get_interface()->scheduler()->every(
-			check_toggle_key,
-			25,
-			scheduler::thread::game
-		);
-
 		renderer::add(draw_warning);
+		threader::add(check_toggle_key);
 
 		// in-game console command
 		Cmd_AddCommand(ct5, toggle_overlay);

@@ -51,11 +51,9 @@ namespace game
 		return dvar->current.value;
 	}
 
-	int get_pluto_version()
+	bool is_ingame()
 	{
-		const auto shortver = game::get_dvar_string("shortversion");
-		const auto version = shortver.substr(1);
-		return std::stoi(version);
+		return Dvar_GetBool("cl_ingame");
 	}
 
 	bool is_paused()
@@ -98,6 +96,13 @@ namespace game
 			&& a.g == b.g
 			&& a.b == b.b
 			&& a.a == b.a;
+	}
+
+	int get_pluto_version()
+	{
+		const auto shortver = game::get_dvar_string("shortversion");
+		const auto version = shortver.substr(1);
+		return std::stoi(version);
 	}
 
 	std::filesystem::path get_pluto_path()

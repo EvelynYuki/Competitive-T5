@@ -361,7 +361,7 @@ namespace trap_timers
 
 		// color
 		{
-			timers_color = new settings::Color("Color", "", "pl_ttColor");
+			timers_color = new settings::Color("Active Color", "", "pl_ttColor");
 			settings::register_setting(timers_color, category);
 		}
 

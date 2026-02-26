@@ -139,13 +139,13 @@ namespace overlay
 			return;
 		}
 
-		const int window_width = *game::WindowWidth;
-		const int window_height = *game::WindowHeight;
+		const auto window_width = *game::WindowWidth;
+		const auto window_height = *game::WindowHeight;
 
 		// calculate size relative to the window
-		constexpr float size = 0.75f;
-		const float overlay_width = window_width * size;
-		const float overlay_height = window_height * size;
+		constexpr auto size = 0.75f;
+		const auto overlay_width = window_width * size;
+		const auto overlay_height = window_height * size;
 
 		// center position
 		const auto center_pos = ImVec2(
@@ -264,9 +264,8 @@ namespace overlay
 			scheduler::thread::game
 		);
 
-		// opening menu via F9 key
 		renderer::add(draw_warning);
-		threader::add(check_toggle_key);
+		threader::add(check_toggle_key); // F9 bind
 
 		// in-game console command
 		Cmd_AddCommand(ct5, toggle_overlay);

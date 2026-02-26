@@ -238,6 +238,12 @@ namespace round_timer
 			threader::add(watch_for_pauses);
 		}
 
+		void on_game_init() override
+		{
+			timer.reset();
+			timer.stop();
+		}
+
 		void on_game_shutdown() override
 		{
 			timer.reset();

@@ -49,13 +49,23 @@ namespace overlay
 			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
 		}
 
+		void show_warning_text()
+		{
+			if (show_warning)
+			{
+				return;
+			}
+
+			show_warning = true;
+			warning_timer.start();
+		}
+
 		void toggle_overlay()
 		{
 			// have to be in a zombies map
 			if (!game::in_zombies_map())
 			{
-				show_warning = true;
-				warning_timer.start();
+				show_warning_text();
 				return;
 			}
 

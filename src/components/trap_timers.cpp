@@ -160,6 +160,12 @@ namespace trap_timers
 
 			update_trap_timers();
 
+			const auto draw = draw_timers->get();
+			if (!draw)
+			{
+				return;
+			}
+
 			// attempt to get the font
 			auto* font = settings::get_font(timers_font->get());
 			if (!font)

@@ -1,4 +1,4 @@
-# [DOWNLOAD (r526)](https://gitlab.com/-/project/69669518/uploads/a426974dee032047e9f567bc6ab7f099/ct5.dll)
+# [DOWNLOAD (r530)](https://gitlab.com/-/project/69669518/uploads/79a84346ab8385d32782d6662de86ea1/ct5.dll)
 
 # Competitive-T5
 

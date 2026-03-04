@@ -1,24 +1,79 @@
 #include <std_include.hpp>
 
 #include "dvar_sync.hpp"
+#include "threader.hpp"
 
 #include <utils/string.hpp>
 #include <utils/hook.hpp>
+#include <utils/timer.hpp>
 
 namespace dvars
 {
 	utils::hook::detour dvar_set_variant_hook;
 
+	static utils::timer::Timer warning_timer;
+	bool show_warning = false;
+	constexpr auto warning_time = 5s;
+
 	namespace
 	{
+		void show_warning_text()
+		{
+			if (show_warning)
+			{
+				return;
+			}
+
+			show_warning = true;
+			warning_timer.start();
+		}
+
+		void draw_warning()
+		{
+			const auto timer_up = warning_timer.elapsed() > warning_time;
+			if (timer_up)
+			{
+				warning_timer.stop();
+				warning_timer.reset();
+				show_warning = false;
+			}
+
+			if (!show_warning)
+			{
+				return;
+			}
+
+			auto* font = game::rendering::bigFont;
+			if (!font)
+			{
+				return;
+			}
+
+			constexpr auto* text = "Wait a few seconds before enabling cheats.";
+			constexpr auto scale = 1.0f;
+			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
+		}
+
 		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
 		{
+			const auto is_cheats = std::strcmp(dvar->name, "sv_cheats") == 0;
 			const auto is_fov = dvar == game::cg_fov || dvar == game::cg_fovScale;
 			const auto invalid_source = source != game::DVAR_SOURCE_EXTERNAL && source != game::DVAR_SOURCE_CT5;
 
 			// prevent ziplines and other stuff setting the fov
 			if (is_fov && invalid_source)
 			{
+				return;
+			}
+
+			// prevent false positives for sv_cheats
+			const auto save_time = 5000;
+			const auto level_ms = (static_cast<int64_t>(*game::G_LevelTime) * 500000LL) / 10000;
+			const auto not_time_yet = level_ms < save_time;
+			if (is_cheats && not_time_yet)
+			{
+				show_warning_text();
 				return;
 			}
 

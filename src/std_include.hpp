@@ -4,6 +4,7 @@
 #define WIN32_LEAN_AND_MEAN
 
 #define MIN_PLUTO_VER 5246
+
 //#define CT5_DEBUG
 //#define SOUND_DEBUG
 

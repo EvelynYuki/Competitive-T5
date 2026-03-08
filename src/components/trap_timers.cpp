@@ -137,6 +137,7 @@ namespace trap_timers
 					it = active_trap_timers.erase(it);
 					continue;
 				}
+
 				++it;
 			}
 		}
@@ -399,6 +400,7 @@ namespace trap_timers
 
 				// ascension
 				{ { 147, 1904, -161 },	"zmb_firetrap_start",	"Mule Trap",		40s, 60s },
+				{ { -185, -86, -133 },	"zmb_firetrap_start",	"Stam Trap",		40s, 60s },
 
 				// verruckt
 				{ { 380, 491, 226 },	"zmb_elec_start",		"Bar Trap",			25s, 25s },

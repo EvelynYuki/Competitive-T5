@@ -17,6 +17,25 @@ function cstrquote(value)
     return result
 end
 
+function get_pluto_revision()
+    local url = "https://cdn.plutoniummod.com/updater/prod/info.json"
+
+    local proc = io.popen('curl -fsSL "' .. url .. '"', "r")
+    if not proc then
+        return nil
+    end
+
+    local body = proc:read("*a")
+    proc:close()
+
+    if not body then
+        return nil
+    end
+
+    local rev = string.match(body, '"revision"%s*:%s*(%d+)')
+    return rev
+end
+
 dependencies = {
     basePath = "deps"
 }
@@ -140,7 +159,7 @@ newaction {
             local proc = assert(io.popen("git rev-list --count HEAD", "r"))
             local revNumber = assert(proc:read('*a')):gsub("%s+", "")
 
-            print ("Update " .. oldVersion .. " -> " .. gitDescribeOutputQuoted)
+            print("Update " .. oldVersion .. " -> " .. gitDescribeOutputQuoted)
 
             -- write version header
             local versionHeader = assert(io.open(wks.location .. "/src/version.hpp", "w"))
@@ -153,6 +172,15 @@ newaction {
             versionHeader:write("#define GIT_BRANCH " .. cstrquote(branchName) .. "\n")
             versionHeader:write("#define GIT_REVISION " .. revNumber .. "\n")
             versionHeader:write("#define GIT_REVISION_STR \"r" .. revNumber .. "\"\n")
+
+            local plutoRevision = get_pluto_revision()
+            if plutoRevision == nil then
+                print("Failed to fetch Plutonium revision, falling back to last known revision")
+                plutoRevision = 5260
+            else
+                print("Latest Plutonium revision: " .. plutoRevision)
+            end
+            versionHeader:write("#define MIN_PLUTO_VER " .. plutoRevision .. "\n")
 
             versionHeader:close()
         end

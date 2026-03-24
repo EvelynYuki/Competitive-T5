@@ -6,6 +6,7 @@
 namespace game_ui
 {
 	static game::dvar_s* pl_pauseMenuBlur;
+	static game::dvar_s* pl_alwaysShowAmmo;
 	static game::dvar_s* pl_debugInfoX;
 	static game::dvar_s* pl_debugInfoY;
 
@@ -42,6 +43,21 @@ namespace game_ui
 					return blur ? true : (is_frontend ? false : !game::is_paused());
 				}
 			);
+
+			// ammo counter fades
+			{
+				dvar_sync::register_sync<float>("hud_fade_ammodisplay", []
+					{
+						return pl_alwaysShowAmmo && pl_alwaysShowAmmo->current.enabled ? 0.0f : 8.0f;
+					}
+				);
+
+				dvar_sync::register_sync<float>("hud_fade_offhand", []
+					{
+						return pl_alwaysShowAmmo && pl_alwaysShowAmmo->current.enabled ? 0.0f : 8.0f;
+					}
+				);
+			}
 
 			// cg_debugInfoCornerOffset
 			dvar_sync::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
@@ -245,6 +261,17 @@ namespace game_ui
 				"pl_pauseMenuBlur"
 			);
 			settings::register_setting(pause_blur, game_ui);
+		}
+
+		// constantly showing ammo
+		{
+			static auto* always_show_ammo = new settings::Toggle(
+				"Always Show Ammo",
+				"After 8 seconds of not switching weapons, your ammo will fade away.\n"
+				"This option allows you to turn that off.",
+				"pl_alwaysShowAmmo"
+			);
+			settings::register_setting(always_show_ammo, game_ui);
 		}
 
 		// hud
@@ -522,6 +549,7 @@ namespace game_ui
 		void on_startup() override
 		{
 			pl_pauseMenuBlur = game::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::DVAR_ARCHIVE, "");
+			pl_alwaysShowAmmo = game::Dvar_RegisterBool("pl_alwaysShowAmmo", false, game::DVAR_ARCHIVE, "");
 
 			pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
 			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");

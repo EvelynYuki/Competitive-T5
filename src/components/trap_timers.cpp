@@ -21,14 +21,12 @@ namespace trap_timers
 	static settings::Color* timers_color;
 	static settings::Color* cooldown_color;
 
-	static std::vector<trap_timer_t> known_trap_data;
-	static std::vector<active_trap_timer_t> active_trap_timers;
-	static std::vector<game::vec3_t> pending_traps;
-	static bool trap_scheduled = false;
+	static std::vector<trap_timer> known_trap_data;
+	static std::vector<active_trap_timer> active_trap_timers;
 
 	namespace
 	{
-		bool timer_exists(const std::string& name)
+		bool is_timer_active(const std::string& name)
 		{
 			return std::ranges::any_of(active_trap_timers, [&](const auto& timer)
 			{
@@ -36,14 +34,19 @@ namespace trap_timers
 			});
 		}
 
-		void start_timer(trap_timer_t trap)
+		void start_timer(const trap_timer& trap)
 		{
-			if (timer_exists(trap.name))
+			if (is_timer_active(trap.name))
 			{
+#ifdef CT5_DEBUG
+				plugin::get()->get_interface()->logging()->warn(
+					std::format("Trap timer for '{}' is already active, skipping...", trap.name)
+				);
+#endif
 				return;
 			}
 
-			active_trap_timer_t t{};
+			active_trap_timer t{};
 			t.name = trap.name;
 			t.active_time = trap.active_time;
 			t.cooldown_time = trap.cooldown_time;
@@ -62,41 +65,43 @@ namespace trap_timers
 #endif
 		}
 
-		void process_pending_traps()
+		void process_pending_trap(const game::vec3_t& pending)
 		{
-			for (const auto& pending : pending_traps)
+			for (const auto& trap : known_trap_data)
 			{
-				for (const auto& trap : known_trap_data)
+#ifdef CT5_DEBUG
+				const auto& trap_name = trap.name;
+				const auto trap_origin = std::format("({}, {}, {})", trap.org.x, trap.org.y, trap.org.z);
+				const auto pending_origin = std::format("({}, {}, {})", pending.x, pending.y, pending.z);
+				plugin::get()->get_interface()->logging()->warn(
+					std::format("Known trap '{}' is located at {}", trap_name, trap_origin)
+				);
+				plugin::get()->get_interface()->logging()->warn(
+					std::format("Ours is located at {}", pending_origin)
+				);
+#endif
+
+				// the location needs to match exactly for the trap names
+				if (game::org_cmp(pending, trap.org))
 				{
-					// the location needs to match exactly for the trap names
-					if (game::org_cmp(pending, trap.org))
-					{
-						start_timer(trap);
-					}
+#ifdef CT5_DEBUG
+					plugin::get()->get_interface()->logging()->warn(
+						std::format("Processing trap sound alias for trap '{}', located at {}", trap_name, trap_origin)
+					);
+#endif
+					start_timer(trap);
 				}
 			}
-
-			// clear these, people will be hitting traps hundreds of times
-			pending_traps.clear();
-			trap_scheduled = false;
 		}
 
 		bool process_trap_start(game::SndStartAliasInfo* info)
 		{
-			// the origin being actually processed
-			const auto p_org = game::vec3_t{
+			const auto origin = game::vec3_t{
 				info->org[0],
 				info->org[1],
 				info->org[2]
 			};
-			pending_traps.emplace_back(p_org);
-
-			// i would like to not have duplicates
-			if (!trap_scheduled)
-			{
-				trap_scheduled = true;
-				plugin::get()->get_interface()->scheduler()->once(&process_pending_traps, scheduler::thread::game);
-			}
+			process_pending_trap(origin);
 
 			return false;
 		}
@@ -431,15 +436,11 @@ namespace trap_timers
 		void on_game_init() override
 		{
 			active_trap_timers.clear();
-			pending_traps.clear();
-			trap_scheduled = false;
 		}
 
 		void on_game_shutdown() override
 		{
 			active_trap_timers.clear();
-			pending_traps.clear();
-			trap_scheduled = false;
 		}
 	};
 }

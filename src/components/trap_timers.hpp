@@ -4,7 +4,7 @@
 
 namespace trap_timers
 {
-	struct active_trap_timer_t
+	struct active_trap_timer
 	{
 		std::string name;
 
@@ -15,7 +15,7 @@ namespace trap_timers
 		utils::timer::Timer timer;
 	};
 
-	struct trap_timer_t
+	struct trap_timer
 	{
 		game::vec3_t org;
 		std::string sound_alias;

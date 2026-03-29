@@ -220,6 +220,7 @@ namespace game
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 	WEAK symbol<const char*> g_load{ 0xC7934C };
 	WEAK symbol<scrVarPub_t[2]> gScrVarPub{ 0x32C8680 };
+	WEAK symbol<HWND> hwnd{ 0x27706BC };
 
 	// Font registering
 	WEAK symbol<Font_s* __cdecl(const char*, int)> R_RegisterFont_FastFile{ 0x6D30B0 };

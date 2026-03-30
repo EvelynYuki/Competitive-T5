@@ -64,6 +64,11 @@ namespace overlay
 
 		void toggle_overlay()
 		{
+			if (!overlay::handler::initialized)
+			{
+				return;
+			}
+
 			// have to be in a zombies map
 			if (!game::in_zombies_map())
 			{

@@ -52,6 +52,19 @@ namespace anticheat
 			}
 #endif
 
+#ifndef DEBUG
+			const auto plugins_path = game::get_pluto_path() / "plugins";
+			const auto plugins_list = utils::io::list_files(plugins_path);
+			const auto plugin_count = plugins_list.size();
+
+			if (plugin_count > 1)
+			{
+				const auto msg = std::format("CT5 must be the only plugin loaded. Remove any other plugins and try again.");
+				game::show_error(msg);
+				ExitProcess(0);
+			}
+#endif
+
 			set_pluto_dvars();
 			reset_timer();
 		}

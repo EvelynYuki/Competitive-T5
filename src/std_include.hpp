@@ -61,5 +61,6 @@ using namespace std::chrono_literals;
 #include <game/rendering.hpp>
 #include <loader/component_loader.hpp>
 #include <settings/settings.hpp>
+#include <utils/io.hpp>
 #include <version.hpp>
 #include <plugin.hpp>

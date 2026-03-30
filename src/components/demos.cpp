@@ -6,7 +6,6 @@
 #include "demos.hpp"
 
 #include <utils/hook.hpp>
-#include <utils/io.hpp>
 
 namespace demos
 {

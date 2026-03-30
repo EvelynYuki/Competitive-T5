@@ -2,7 +2,6 @@
 
 #include <utils/finally.hpp>
 #include <utils/hook.hpp>
-#include <utils/io.hpp>
 
 namespace plugin
 {

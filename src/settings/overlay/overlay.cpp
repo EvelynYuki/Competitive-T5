@@ -14,7 +14,6 @@
 namespace overlay
 {
 	bool show_overlay = false;
-	bool last_show_state = false;
 	bool set_overlay_pos = false;
 	bool key_pressed = false;
 
@@ -66,32 +65,37 @@ namespace overlay
 		{
 			if (!overlay::handler::initialized)
 			{
+				LOG_ERROR("[overlay::toggle_overlay] Not ready yet!");
 				return;
 			}
 
 			// have to be in a zombies map
+#ifndef DEBUG
 			if (!game::in_zombies_map())
 			{
 				show_warning_text();
+				LOG_ERROR("To access CT5, you must be in a Zombies map.");
 				return;
 			}
+#endif
 
-			// toggle overlay rendering
 			show_overlay = !show_overlay;
 
-			// when enabling the overlay, make the game not want the mouse
-			if (show_overlay)
+			if (!show_overlay)
 			{
-				ImGui::GetIO().MouseDrawCursor = true;
-			}
-			else
-			{
-				ImGui::GetIO().MouseDrawCursor = false;
+				LOG_INFO("[overlay::toggle_overlay] Saving options to the config");
 				set_overlay_pos = false;
+				game::Cbuf_AddText(0, "writeconfig config.cfg");
 			}
 
+#ifndef DEBUG
+			const auto pause = !game::is_paused();
+#else
+			const auto pause = !game::is_paused() && game::in_zombies_map();
+#endif
+
 			// auto pause to prevent ending a game
-			if (show_overlay && !game::is_paused())
+			if (show_overlay && pause)
 			{
 				game::Cbuf_AddText(0, "pause");
 			}
@@ -99,23 +103,6 @@ namespace overlay
 
 		scheduler::evaluation check_toggle_key()
 		{
-			// prevent toggling overlay too early
-			if (!overlay::handler::initialized)
-			{
-				return scheduler::reschedule;
-			}
-
-			// are we closing? write to the config then
-			if (last_show_state != show_overlay)
-			{
-				last_show_state = show_overlay;
-
-				if (!show_overlay)
-				{
-					game::Cbuf_AddText(0, "writeconfig config.cfg");
-				}
-			}
-
 			if (!key_pressed && GetAsyncKeyState(VK_F9) & 1)
 			{
 				toggle_overlay();
@@ -131,14 +118,17 @@ namespace overlay
 
 		scheduler::evaluation init_safe()
 		{
-			if (game::Dvar_GetInt("introscreen") == 0)
+			const auto introscreen = game::Dvar_GetInt("introscreen");
+			if (introscreen == 0)
 			{
 				return scheduler::evaluation::reschedule;
 			}
 
+			LOG_INFO("[overlay::init_safe] introscreen is {}, initializing", introscreen);
 			MH_Initialize();
 			overlay::handler::init();
 			MH_EnableHook(MH_ALL_HOOKS);
+			LOG_INFO("[overlay::init_safe] initialized");
 
 			return scheduler::evaluation::remove;
 		}
@@ -153,6 +143,7 @@ namespace overlay
 			show_overlay = false;
 			set_overlay_pos = false;
 			ImGui::GetIO().MouseDrawCursor = false;
+			LOG_INFO("[overlay::draw_overlay] waiting for the game to pause");
 			return;
 		}
 
@@ -204,12 +195,7 @@ namespace overlay
 						// but only if the setting has a dvar attached to it
 						if (setting->has_dvar() && !setting->get_dvar())
 						{
-#ifdef DEBUG
-							plugin::get()->get_interface()->logging()->error(std::format(
-								"setting '{}' has invalid dvar!",
-								setting->get_name()
-							));
-#endif
+							LOG_ERROR("[overlay::draw_overlay] Setting '{}' has an invalid dvar!", setting->get_name());
 							continue;
 						}
 

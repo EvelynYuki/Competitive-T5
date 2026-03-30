@@ -61,12 +61,7 @@ namespace demos
 		void open_demos_folder()
 		{
 			const auto demos_path = game::get_pluto_path() / "storage" / "t5" / "demos";
-
-#ifdef DEBUG
-			plugin::get()->get_interface()->logging()->warn(std::format(
-				"Demos path: {}", demos_path.string()
-			));
-#endif
+			LOG_INFO("Opening demos folder: {}", demos_path.string());
 
 			// they might not have a demo yet
 			if (!utils::io::directory_exists(demos_path))

@@ -64,3 +64,7 @@ using namespace std::chrono_literals;
 #include <utils/io.hpp>
 #include <version.hpp>
 #include <plugin.hpp>
+
+#define LOG_INFO(fmt, ...)  plugin::get()->get_interface()->logging()->info(std::format(fmt, __VA_ARGS__))
+#define LOG_WARN(fmt, ...)  plugin::get()->get_interface()->logging()->warn(std::format(fmt, __VA_ARGS__))
+#define LOG_ERROR(fmt, ...) plugin::get()->get_interface()->logging()->error(std::format(fmt, __VA_ARGS__))

@@ -40,11 +40,7 @@ namespace trap_timers
 		{
 			if (is_timer_active(trap.name))
 			{
-#ifdef DEBUG
-				plugin::get()->get_interface()->logging()->warn(
-					std::format("Trap timer for '{}' is already active, skipping...", trap.name)
-				);
-#endif
+				LOG_WARN("Trap timer for '{}' is already active, skipping...", trap.name);
 				return;
 			}
 
@@ -59,12 +55,7 @@ namespace trap_timers
 			t.timer.start();
 
 			active_trap_timers.emplace_back(std::move(t));
-
-#ifdef DEBUG
-			plugin::get()->get_interface()->logging()->warn(
-				std::format("Started trap timer: {}", trap.name)
-			);
-#endif
+			LOG_INFO("Started trap timer: {}", trap.name);
 		}
 
 		void process_pending_trap(const game::vec3_t& pending)
@@ -75,21 +66,15 @@ namespace trap_timers
 				const auto& trap_name = trap.name;
 				const auto trap_origin = std::format("({}, {}, {})", trap.org.x, trap.org.y, trap.org.z);
 				const auto pending_origin = std::format("({}, {}, {})", pending.x, pending.y, pending.z);
-				plugin::get()->get_interface()->logging()->warn(
-					std::format("Known trap '{}' is located at {}", trap_name, trap_origin)
-				);
-				plugin::get()->get_interface()->logging()->warn(
-					std::format("Ours is located at {}", pending_origin)
-				);
+				LOG_WARN("Known trap '{}' is located at {}", trap_name, trap_origin);
+				LOG_WARN("Ours is located at {}", pending_origin);
 #endif
 
 				// the location needs to match exactly for the trap names
 				if (game::org_cmp(pending, trap.org))
 				{
 #ifdef DEBUG
-					plugin::get()->get_interface()->logging()->warn(
-						std::format("Processing trap sound alias for trap '{}', located at {}", trap_name, trap_origin)
-					);
+					LOG_WARN("Processing trap sound alias for trap '{}', located at {}", trap_name, trap_origin);
 #endif
 					start_timer(trap);
 				}

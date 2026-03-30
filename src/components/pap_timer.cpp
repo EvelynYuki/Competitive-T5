@@ -30,7 +30,6 @@ namespace pap_timer
 	{
 		void start_timer()
 		{
-			// reset it
 			timer.stop();
 			timer.reset();
 
@@ -41,10 +40,6 @@ namespace pap_timer
 			timer.set_countdown(true);
 			timer.set_remaining(time);
 			timer.start();
-
-#ifdef DEBUG
-			plugin::get()->get_interface()->logging()->warn("Started PAP timer");
-#endif
 		}
 
 		bool on_lighthouse_freakout([[maybe_unused]] game::SndStartAliasInfo* info)

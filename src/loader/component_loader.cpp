@@ -84,7 +84,7 @@ namespace component_loader
 				for (const auto& component : get_components())
 				{
 #ifdef DEBUG
-					plugin::get()->get_interface()->logging()->info(std::format("starting component \"{}\"", component->get_name()));
+					LOG_INFO("starting component \"{}\"", component->get_name());
 #endif
 
 					component->on_startup();

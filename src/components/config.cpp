@@ -101,8 +101,7 @@ namespace config
 				static int count = 0;
 				static auto* button = new settings::Button("Button", "", []() -> void
 				{
-					const auto msg = std::format("count: {}", ++count);
-					plugin::get()->get_interface()->logging()->info(msg);
+					LOG_INFO("count: {}", ++count);
 				});
 				settings::register_setting(button, debug_category);
 			}

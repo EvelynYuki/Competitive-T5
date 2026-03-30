@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "sound_monitor.hpp"
 
 #include <utils/string.hpp>
@@ -113,3 +115,5 @@ namespace sound_monitor
 }
 
 REGISTER_COMPONENT(sound_monitor::component)
+
+#endif

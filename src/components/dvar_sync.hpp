@@ -1,5 +1,7 @@
 #pragma once
 
+#ifndef CT5_LITE
+
 namespace dvar_sync
 {
 	struct sync_entry_t
@@ -99,3 +101,5 @@ namespace dvar_sync
 
 	void init();
 }
+
+#endif

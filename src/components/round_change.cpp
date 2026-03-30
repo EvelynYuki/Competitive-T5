@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "sound_monitor.hpp"
 
 namespace round_change
@@ -81,3 +83,5 @@ namespace round_change
 }
 
 REGISTER_COMPONENT(round_change::component)
+
+#endif

@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "round_timer.hpp"
 
 #include "renderer.hpp"
@@ -264,3 +266,5 @@ namespace round_timer
 }
 
 REGISTER_COMPONENT(round_timer::component)
+
+#endif

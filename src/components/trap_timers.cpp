@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "trap_timers.hpp"
 
 #include "renderer.hpp"
@@ -446,3 +448,5 @@ namespace trap_timers
 }
 
 REGISTER_COMPONENT(trap_timers::component)
+
+#endif

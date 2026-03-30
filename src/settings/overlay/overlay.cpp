@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "handler.hpp"
 #include "overlay.hpp"
 
@@ -294,3 +296,5 @@ namespace overlay
 }
 
 REGISTER_COMPONENT(overlay::component)
+
+#endif

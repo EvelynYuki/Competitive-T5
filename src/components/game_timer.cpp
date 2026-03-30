@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "game_timer.hpp"
 #include "renderer.hpp"
 #include "settings/settings.hpp"
@@ -259,3 +261,5 @@ namespace game_timer
 }
 
 REGISTER_COMPONENT(game_timer::component)
+
+#endif

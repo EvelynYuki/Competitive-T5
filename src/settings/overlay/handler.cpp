@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "handler.hpp"
 #include "overlay.hpp"
 #include "font.hpp"
@@ -497,3 +499,5 @@ namespace overlay::handler
 		init_hooks();
 	}
 }
+
+#endif

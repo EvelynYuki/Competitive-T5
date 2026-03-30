@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "renderer.hpp"
 
 namespace watermark
@@ -19,6 +21,7 @@ namespace watermark
 #else
 			constexpr auto* text = "CT5 (DEBUG BUILD - DO NOT PLAY REAL GAMES WITH THIS)";
 #endif
+
 			constexpr float scale = 0.85f;
 
 			constexpr float x = 5.0f;
@@ -40,3 +43,5 @@ namespace watermark
 }
 
 REGISTER_COMPONENT(watermark::component)
+
+#endif

@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#ifndef CT5_LITE
+
 #include "renderer.hpp"
 #include "trackers.hpp"
 #include "sound_monitor.hpp"
@@ -321,3 +323,5 @@ namespace trackers
 }
 
 REGISTER_COMPONENT(trackers::component)
+
+#endif

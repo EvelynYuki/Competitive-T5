@@ -61,7 +61,7 @@ namespace demos
 		{
 			const auto demos_path = game::get_pluto_path() / "storage" / "t5" / "demos";
 
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 			plugin::get()->get_interface()->logging()->warn(std::format(
 				"Demos path: {}", demos_path.string()
 			));

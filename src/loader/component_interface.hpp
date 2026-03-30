@@ -25,7 +25,7 @@ struct component_interface
 		return component_priority::normal;
 	}
 
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 	virtual std::string get_name() const
 	{
 		const std::string name = typeid(*this).name();

@@ -56,7 +56,6 @@ using namespace plutonium::sdk::interfaces;
 using namespace plutonium::sdk::types;
 using namespace std::chrono_literals;
 
-#include <debug_flags.hpp>
 #include <game/structs.hpp>
 #include <game/game.hpp>
 #include <game/rendering.hpp>

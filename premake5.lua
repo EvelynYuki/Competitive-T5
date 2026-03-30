@@ -195,7 +195,7 @@ workspace "competitive-t5"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
 
-    configurations { "Release" }
+    configurations { "Debug", "Sound Debug", "Release" }
     language "C++"
     cppdialect "C++20"
     architecture "x86"
@@ -209,9 +209,19 @@ workspace "competitive-t5"
     filter "configurations:Release"
         optimize "Size"
         buildoptions { "/GL" }
-        linkoptions { "/LTCG" }
+        linkoptions { "/LTCG", "/DYNAMICBASE:NO", "/BASE:0x7FF00000" }
         defines { "NDEBUG" }
         runtime "Release"
+    filter {}
+
+    filter "configurations:Debug"
+        optimize "Debug"
+        defines { "DEBUG", "_DEBUG" }
+    filter {}
+
+    filter "configurations:Sound Debug"
+        optimize "Debug"
+        defines { "SOUND_DEBUG" }
     filter {}
 
 project "plugin"
@@ -226,13 +236,12 @@ project "plugin"
     includedirs { "./src", "%{prj.location}/src" }
     resincludedirs { "$(ProjectDir)src" }
 
-    linkoptions { "/DYNAMICBASE:NO", "/BASE:0x7FF00000" }
     prebuildcommands {"pushd %{_MAIN_SCRIPT_DIR}", "premake5 generate-buildinfo", "popd"}
 
     dependencies.imports()
 
     postbuildcommands {
-        'move /Y "$(ProjectDir)\\bin\\Release\\ct5.dll" "%LocalAppData%\\Plutonium\\plugins"'
+        'move /Y "$(ProjectDir)\\%{cfg.buildtarget.abspath}" "%LocalAppData%\\Plutonium\\plugins"'
     }
 
 group "Dependencies"

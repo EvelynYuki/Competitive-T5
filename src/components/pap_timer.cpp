@@ -40,7 +40,7 @@ namespace pap_timer
 			timer.set_remaining(time);
 			timer.start();
 
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 			plugin::get()->get_interface()->logging()->warn("Started PAP timer");
 #endif
 		}

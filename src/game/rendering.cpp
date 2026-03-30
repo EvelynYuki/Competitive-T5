@@ -2,6 +2,8 @@
 
 #include "rendering.hpp"
 
+#include <utils/string.hpp>
+
 #define RAINBOW_SPEED 0.15f
 
 namespace game::rendering
@@ -91,9 +93,7 @@ namespace game::rendering
 
 	const char* label(const char* label, const char* text)
 	{
-		char buffer[512];
-		snprintf(buffer, sizeof(buffer), "%s: %s", label, text);
-		return buffer;
+		return utils::string::va("%s: %s", label, text);
 	}
 
 	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation)

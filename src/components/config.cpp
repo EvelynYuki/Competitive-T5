@@ -21,7 +21,7 @@ namespace config
 
 	namespace
 	{
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 		void register_debug_settings()
 		{
 			static auto* debug_category = new settings::Category("Debug");
@@ -137,7 +137,7 @@ namespace config
 			pap_timer::register_settings();
 
 			// debugging options always come last
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 			register_debug_settings();
 #endif
 

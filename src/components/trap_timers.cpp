@@ -38,7 +38,7 @@ namespace trap_timers
 		{
 			if (is_timer_active(trap.name))
 			{
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 				plugin::get()->get_interface()->logging()->warn(
 					std::format("Trap timer for '{}' is already active, skipping...", trap.name)
 				);
@@ -58,7 +58,7 @@ namespace trap_timers
 
 			active_trap_timers.emplace_back(std::move(t));
 
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 			plugin::get()->get_interface()->logging()->warn(
 				std::format("Started trap timer: {}", trap.name)
 			);
@@ -69,7 +69,7 @@ namespace trap_timers
 		{
 			for (const auto& trap : known_trap_data)
 			{
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 				const auto& trap_name = trap.name;
 				const auto trap_origin = std::format("({}, {}, {})", trap.org.x, trap.org.y, trap.org.z);
 				const auto pending_origin = std::format("({}, {}, {})", pending.x, pending.y, pending.z);
@@ -84,7 +84,7 @@ namespace trap_timers
 				// the location needs to match exactly for the trap names
 				if (game::org_cmp(pending, trap.org))
 				{
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 					plugin::get()->get_interface()->logging()->warn(
 						std::format("Processing trap sound alias for trap '{}', located at {}", trap_name, trap_origin)
 					);

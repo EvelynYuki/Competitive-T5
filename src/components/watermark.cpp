@@ -14,7 +14,7 @@ namespace watermark
 				return;
 			}
 
-#ifndef CT5_DEBUG
+#ifndef DEBUG
 			constexpr auto* text = "CT5";
 #else
 			constexpr auto* text = "CT5 (DEBUG BUILD - DO NOT PLAY REAL GAMES WITH THIS)";

@@ -15,7 +15,7 @@ namespace settings
 			throw std::exception("Category name can not be empty.");
 		}
 
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 		const auto register_msg = std::format("Registering category \"{}\"", category->get_name());
 		plugin::get()->get_interface()->logging()->info(register_msg);
 #endif
@@ -30,7 +30,7 @@ namespace settings
 			throw std::exception("Setting name can not be empty.");
 		}
 
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 		const auto register_msg = std::format(
 			"Registering setting \"{}\" into category \"{}\"",
 			setting->get_name(),

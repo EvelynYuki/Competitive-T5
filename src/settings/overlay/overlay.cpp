@@ -197,7 +197,7 @@ namespace overlay
 						// but only if the setting has a dvar attached to it
 						if (setting->has_dvar() && !setting->get_dvar())
 						{
-#ifdef CT5_DEBUG
+#ifdef DEBUG
 							plugin::get()->get_interface()->logging()->error(std::format(
 								"setting '{}' has invalid dvar!",
 								setting->get_name()

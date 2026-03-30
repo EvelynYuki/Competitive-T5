@@ -42,7 +42,7 @@ namespace anticheat
 	public:
 		void on_startup() override
 		{
-#ifndef CT5_DEBUG
+#ifndef DEBUG
 			const auto version = game::get_pluto_version();
 			if (version < MIN_PLUTO_VER)
 			{

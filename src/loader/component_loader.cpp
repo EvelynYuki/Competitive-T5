@@ -65,7 +65,7 @@ namespace component_loader
 			}
 			catch (const std::exception& e)
 			{
-				SHOW_ERROR(e.what());
+				game::show_error(e.what());
 				return false;
 			}
 
@@ -92,7 +92,7 @@ namespace component_loader
 			}
 			catch (const std::exception& e)
 			{
-				SHOW_ERROR(e.what());
+				game::show_error(e.what());
 				return false;
 			}
 
@@ -115,7 +115,7 @@ namespace component_loader
 			}
 			catch (const std::exception& e)
 			{
-				SHOW_ERROR(e.what());
+				game::show_error(e.what());
 			}
 		};
 
@@ -133,7 +133,7 @@ namespace component_loader
 		}
 		catch (const std::exception& e)
 		{
-			SHOW_ERROR(e.what());
+			game::show_error(e.what());
 		}
 	}
 
@@ -148,7 +148,7 @@ namespace component_loader
 		}
 		catch (const std::exception& e)
 		{
-			SHOW_ERROR(e.what());
+			game::show_error(e.what());
 		}
 	}
 
@@ -163,7 +163,7 @@ namespace component_loader
 		}
 		catch (const std::exception& e)
 		{
-			SHOW_ERROR(e.what());
+			game::show_error(e.what());
 		}
 	}
 
@@ -178,7 +178,7 @@ namespace component_loader
 		}
 		catch (const std::exception& e)
 		{
-			SHOW_ERROR(e.what());
+			game::show_error(e.what());
 		}
 	}
 }

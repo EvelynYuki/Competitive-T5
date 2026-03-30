@@ -1,4 +1,8 @@
 # [DOWNLOAD (r536)](https://gitlab.com/-/project/69669518/uploads/ac78b97fa9cd8eb9f45919340a9a6155/ct5.dll)
+This is the main version with all features compiled into it.
+
+# [DOWNLOAD LITE](https://gitlab.com/-/project/69669518/uploads/4429857a0ef8c01bf354d749158cb169/ct5-lite.dll)
+This version of the plugin is for those who don't want to modify as much about the game. Everything was stripped out during compile time, except for the anticheat features, such as flashing the hashes mid-game at the end of rounds, as those are absolutely necessary. This version will not need to receive updates.
 
 # Competitive-T5
 
@@ -8,7 +12,6 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 1. Download the `ct5.dll` file from the download button above.
 2. Navigate to the `%LocalAppData%/Plutonium` folder, create a folder called `plugins` there.
 3. Put `ct5.dll` in the newly created plugins folder.
-	- If you still have the old `t5-mod.dll`, delete it.
 4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Online mode.
 5. Load into a Zombies map, you can not access the options from the Main Menu, as this is meant for Zombies only.
 6. Type `ct5` in the in-game console and press Enter to configure the plugin's features.
@@ -18,7 +21,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 Everything is OFF by default, except for the following anticheat features:
 - Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` as those are required for ALL runs.
 - Automatically executes `flashScriptHashes 1` at the end of a round every 5th hour since the game started, as that is necessary to detect memory writing.
-- New versions of the plugin will automatically make sure you're on the latest version of Plutonium. This is required to ensure integrity of the game.
+- The plugin will automatically make sure you're on the latest version of Plutonium at the time of release. This is required to ensure integrity of the game.
 
 # General
 - Toggle for setting fixed backspeed.

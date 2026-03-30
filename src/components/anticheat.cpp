@@ -47,7 +47,7 @@ namespace anticheat
 			if (version < MIN_PLUTO_VER)
 			{
 				const auto msg = std::format("This version of CT5 only supports Plutonium r{} or higher.", MIN_PLUTO_VER);
-				SHOW_ERROR(msg.c_str());
+				game::show_error(msg);
 				ExitProcess(0);
 			}
 #endif

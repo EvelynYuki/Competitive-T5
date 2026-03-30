@@ -99,6 +99,11 @@ namespace game
 			&& a.a == b.a;
 	}
 
+	void show_error(const std::string& message)
+	{
+		MessageBoxA(nullptr, message.c_str(), "Competitive T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+	}
+
 	int get_pluto_version()
 	{
 		const auto shortver = game::get_dvar_string("shortversion");

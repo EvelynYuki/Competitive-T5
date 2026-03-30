@@ -195,7 +195,7 @@ workspace "competitive-t5"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
 
-    configurations { "Debug", "Sound Debug", "Release" }
+    configurations { "Debug", "Sound Debug", "Release", "Release (Lite)" }
     language "C++"
     cppdialect "C++20"
     architecture "x86"
@@ -209,8 +209,14 @@ workspace "competitive-t5"
     filter "configurations:Release"
         optimize "Size"
         buildoptions { "/GL" }
-        linkoptions { "/LTCG", "/DYNAMICBASE:NO", "/BASE:0x7FF00000" }
         defines { "NDEBUG" }
+        runtime "Release"
+    filter {}
+
+    filter "configurations:Release (Lite)"
+        optimize "Size"
+        buildoptions { "/GL" }
+        defines { "NDEBUG", "CT5_LITE" }
         runtime "Release"
     filter {}
 
@@ -229,6 +235,22 @@ project "plugin"
     language "C++"
     targetname "ct5"
 
+    filter "configurations:Release (Lite)"
+        targetname "ct5-lite"
+    filter {}
+
+    filter "configurations:Release or configurations:Release (Lite)"
+        linkoptions {
+            "/LTCG",
+            "/DYNAMICBASE:NO",
+            "/BASE:0x7FF00000",
+            "/FIXED",
+            "/Brepro",
+            "/INCREMENTAL:NO",
+            "/PDBALTPATH:%_PDB%"
+        }
+    filter {}
+
     pchheader "std_include.hpp"
     pchsource "src/std_include.cpp"
 
@@ -236,12 +258,12 @@ project "plugin"
     includedirs { "./src", "%{prj.location}/src" }
     resincludedirs { "$(ProjectDir)src" }
 
-    prebuildcommands {"pushd %{_MAIN_SCRIPT_DIR}", "premake5 generate-buildinfo", "popd"}
+    prebuildcommands { "pushd %{_MAIN_SCRIPT_DIR}", "premake5 generate-buildinfo", "popd" }
 
     dependencies.imports()
 
     postbuildcommands {
-        'move /Y "$(ProjectDir)\\%{cfg.buildtarget.abspath}" "%LocalAppData%\\Plutonium\\plugins"'
+        'cmd /C move /Y "%{cfg.buildtarget.directory}/%{cfg.buildtarget.basename}%{cfg.buildtarget.extension}" "%LOCALAPPDATA%\\Plutonium\\plugins"'
     }
 
 group "Dependencies"

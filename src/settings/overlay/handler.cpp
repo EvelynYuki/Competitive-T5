@@ -6,6 +6,9 @@
 #include "overlay.hpp"
 #include "font.hpp"
 
+#include <utils/finally.hpp>
+#include <utils/memory.hpp>
+
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace overlay::handler
@@ -151,127 +154,111 @@ namespace overlay::handler
 			initialized = false;
 		}
 
-		bool destroy_dx_window()
-		{
-			DestroyWindow(dx_hwnd);
-			UnregisterClass(dx_window_class.lpszClassName, dx_window_class.hInstance);
-
-			if (dx_hwnd)
-			{
-				return FALSE;
-			}
-
-			return TRUE;
-		}
-
-		bool create_dx_window()
-		{
-			dx_window_class.cbSize = sizeof(WNDCLASSEX);
-			dx_window_class.style = CS_HREDRAW | CS_VREDRAW;
-			dx_window_class.lpfnWndProc = DefWindowProc;
-			dx_window_class.cbClsExtra = 0;
-			dx_window_class.cbWndExtra = 0;
-			dx_window_class.hInstance = GetModuleHandle(nullptr);
-			dx_window_class.hIcon = nullptr;
-			dx_window_class.hCursor = nullptr;
-			dx_window_class.hbrBackground = nullptr;
-			dx_window_class.lpszMenuName = nullptr;
-			dx_window_class.lpszClassName = "MJ";
-			dx_window_class.hIconSm = nullptr;
-
-			RegisterClassEx(&dx_window_class);
-			dx_hwnd = CreateWindow(
-				dx_window_class.lpszClassName, "DirectX9 Window",
-				WS_OVERLAPPEDWINDOW, 0, 0, 100, 100, NULL,
-				NULL, dx_window_class.hInstance, NULL
-			);
-
-			if (!dx_hwnd)
-			{
-				return FALSE;
-			}
-
-			return TRUE;
-		}
-
 		bool init_dx()
 		{
-			if (!create_dx_window())
+			WNDCLASSEX wc{};
+			wc.cbSize = sizeof(wc);
+			wc.style = CS_CLASSDC;
+			wc.lpfnWndProc = DefWindowProc;
+			wc.hInstance = GetModuleHandle(nullptr);
+			wc.lpszClassName = "overlay_temp_dx";
+
+			if (!RegisterClassEx(&wc))
 			{
-				return FALSE;
+				return false;
 			}
 
-			const HMODULE d3d9_dll = GetModuleHandle("d3d9.dll");
+			HWND temp_hwnd = CreateWindow(wc.lpszClassName, "overlay_temp_dx", WS_OVERLAPPEDWINDOW,
+				0, 0, 100, 100, nullptr, nullptr, wc.hInstance, nullptr);
+			if (!temp_hwnd)
+			{
+				UnregisterClass(wc.lpszClassName, wc.hInstance);
+				return false;
+			}
+
+			const auto cleanup_window = utils::finally([&]
+				{
+					if (temp_hwnd)
+					{
+						DestroyWindow(temp_hwnd);
+					}
+
+					UnregisterClass(wc.lpszClassName, wc.hInstance);
+				});
+
+			HMODULE d3d9_dll = GetModuleHandleA("d3d9.dll");
 			if (!d3d9_dll)
 			{
-				destroy_dx_window();
-				return FALSE;
+				return false;
 			}
 
-			void* Direct3DCreate9 = GetProcAddress(d3d9_dll, "Direct3DCreate9");
-			if (!Direct3DCreate9)
+			auto Direct3DCreate9_func = reinterpret_cast<LPDIRECT3D9(__stdcall*)(UINT)>(GetProcAddress(d3d9_dll, "Direct3DCreate9"));
+			if (!Direct3DCreate9_func)
 			{
-				destroy_dx_window();
-				return FALSE;
+				return false;
 			}
 
-			LPDIRECT3D9 Direct3D9 = static_cast<LPDIRECT3D9(__stdcall*)(uint32_t)>(Direct3DCreate9)(D3D_SDK_VERSION);
-			if (!Direct3D9)
+			LPDIRECT3D9 d3d9 = Direct3DCreate9_func(D3D_SDK_VERSION);
+			if (!d3d9)
 			{
-				destroy_dx_window();
-				return FALSE;
+				return false;
 			}
 
-			D3DDISPLAYMODE DisplayMode;
-			if (Direct3D9->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &DisplayMode) < 0)
+			const auto cleanup_d3d9 = utils::finally([&]
+				{
+					if (d3d9)
+					{
+						d3d9->Release();
+						d3d9 = nullptr;
+					}
+				});
+
+			D3DDISPLAYMODE dm{};
+			if (d3d9->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &dm) < 0)
 			{
-				destroy_dx_window();
-				return FALSE;
+				return false;
 			}
 
-			D3DPRESENT_PARAMETERS Params;
-			Params.BackBufferWidth = 0;
-			Params.BackBufferHeight = 0;
-			Params.BackBufferFormat = DisplayMode.Format;
-			Params.BackBufferCount = 0;
-			Params.MultiSampleType = D3DMULTISAMPLE_NONE;
-			Params.MultiSampleQuality = NULL;
-			Params.SwapEffect = D3DSWAPEFFECT_DISCARD;
-			Params.hDeviceWindow = dx_hwnd;
-			Params.Windowed = 1;
-			Params.EnableAutoDepthStencil = 0;
-			Params.AutoDepthStencilFormat = D3DFMT_UNKNOWN;
-			Params.Flags = NULL;
-			Params.FullScreen_RefreshRateInHz = 0;
-			Params.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+			D3DPRESENT_PARAMETERS params{};
+			params.BackBufferWidth = 0;
+			params.BackBufferHeight = 0;
+			params.BackBufferFormat = dm.Format;
+			params.SwapEffect = D3DSWAPEFFECT_DISCARD;
+			params.hDeviceWindow = temp_hwnd;
+			params.Windowed = TRUE;
+			params.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
 
-			LPDIRECT3DDEVICE9 Device;
-			if (Direct3D9->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, dx_hwnd,
+			LPDIRECT3DDEVICE9 temp_device = nullptr;
+			if (d3d9->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, temp_hwnd,
 				D3DCREATE_SOFTWARE_VERTEXPROCESSING | D3DCREATE_DISABLE_DRIVER_MANAGEMENT,
-				&Params, &Device) < 0)
+				&params, &temp_device) < 0)
 			{
-				Direct3D9->Release();
-				destroy_dx_window();
-				return FALSE;
+				return false;
 			}
 
-			hook_table = static_cast<unsigned int*>(calloc(119, sizeof(unsigned int)));
+			const auto cleanup_temp_device = utils::finally([&]
+				{
+					if (temp_device)
+					{
+						temp_device->Release();
+						temp_device = nullptr;
+					}
+				});
+
+			// pretty sure this is whats causing it, no idea though
+			if (utils::memory::is_bad_read_ptr(temp_device))
+			{
+				return false;
+			}
+
+			hook_table = utils::memory::allocate_array<unsigned int>(119);
 			if (!hook_table)
 			{
-				return FALSE;
+				return false;
 			}
 
-			memcpy(hook_table, *reinterpret_cast<unsigned int**>(Device), 119 * sizeof(unsigned int));
-			MH_Initialize();
-
-			Direct3D9->Release();
-			Direct3D9 = nullptr;
-
-			Device->Release();
-			Device = nullptr;
-
-			destroy_dx_window();
-			return TRUE;
+			std::memcpy(hook_table, *reinterpret_cast<unsigned int**>(temp_device), 119 * sizeof(unsigned int));
+			return true;
 		}
 
 		bool create_window_hook(const uint16_t index, void** original, void* function)
@@ -459,8 +446,7 @@ namespace overlay::handler
 			}
 			catch (const std::exception& ex)
 			{
-				const auto msg = std::format("overlay error: {}", ex.what());
-				plugin::get()->get_interface()->logging()->error(msg);
+				LOG_ERROR("overlay error: {}", ex.what());
 			}
 
 			return end_scene_hook(pDevice);

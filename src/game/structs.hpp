@@ -43,74 +43,6 @@ namespace game
 		CON_BUILTIN_CHANNEL_COUNT = 0x22,
 	};
 
-	// ScrVariable
-	constexpr int VAR_MAX = 65533;
-	constexpr int SCR_VAR_GLOB_ADDY = 0x32C8580;
-
-	enum class VarStat : __int32
-	{
-		FREE = 0x00,
-		MOVABLE = 0x20,
-		HEAD = 0x40
-	};
-
-	enum class VarType : __int32
-	{
-		UNDEFINED = 0x00,
-		BEGIN_REF = 0x01,
-		POINTER = 0x01,
-		STRING = 0x02,
-		ISTRING = 0x03,
-		VECTOR = 0x04,
-		END_REF = 0x05,
-		FLOAT = 0x05,
-		INTEGER = 0x06,
-		CODEPOS = 0x07,
-		PRECODEPOS = 0x08,
-		FUNCTION = 0x09,
-		STACK = 0x0A,
-		ANIMATION = 0x0B,
-		DEV_CODEPOS = 0x0C,
-		INCLUDE_CODEPOS = 0x0D,
-		THREAD = 0x0E,
-		NOTIFY_THREAD = 0x0F,
-		TIME_THREAD = 0x10,
-		CHLD_THREAD = 0x11,
-		OBJECT = 0x12,
-		DEAD_ENTITY = 0x13,
-		ENTITY = 0x14,
-		ARRAY = 0x15,
-		DEAD_THREAD = 0x16,
-		COUNT = 0x17,
-		THREAD_LIST = 0x18,
-		ENDON_LIST = 0x19
-	};
-
-	enum scriptInstance_t
-	{
-		SCRIPTINSTANCE_SERVER = 0x0,
-		SCRIPTINSTANCE_CLIENT = 0x1,
-		SCRIPT_INSTANCE_MAX = 0x2,
-	};
-
-	union VariableUnion
-	{
-		int intValue;
-		float floatValue;
-		unsigned int stringValue;
-		const float* vectorValue;
-		const char* codePosValue;
-		unsigned int pointerValue;
-		struct VariableStackBuffer* stackValue;
-		unsigned int entityOffset;
-	};
-
-	struct VariableValue
-	{
-		VariableUnion u;
-		int type;
-	};
-
 	enum snd_asset_format : __int32
 	{
 		SND_ASSET_FORMAT_PCMS16 = 0x0,
@@ -465,6 +397,70 @@ namespace game
 		HU_ALLOCATION_SCHEME scheme;
 		unsigned int flags;
 		const char* name;
+		int type;
+	};
+
+	enum scriptInstance_t
+	{
+		SCRIPTINSTANCE_SERVER = 0x0,
+		SCRIPTINSTANCE_CLIENT = 0x1,
+		SCRIPT_INSTANCE_MAX = 0x2,
+	};
+
+	enum class VarStat : __int32
+	{
+		FREE = 0x00,
+		MOVABLE = 0x20,
+		HEAD = 0x40
+	};
+
+	enum class VarType : __int32
+	{
+		UNDEFINED = 0x00,
+		BEGIN_REF = 0x01,
+		POINTER = 0x01,
+		STRING = 0x02,
+		ISTRING = 0x03,
+		VECTOR = 0x04,
+		END_REF = 0x05,
+		FLOAT = 0x05,
+		INTEGER = 0x06,
+		CODEPOS = 0x07,
+		PRECODEPOS = 0x08,
+		FUNCTION = 0x09,
+		STACK = 0x0A,
+		ANIMATION = 0x0B,
+		DEV_CODEPOS = 0x0C,
+		INCLUDE_CODEPOS = 0x0D,
+		THREAD = 0x0E,
+		NOTIFY_THREAD = 0x0F,
+		TIME_THREAD = 0x10,
+		CHLD_THREAD = 0x11,
+		OBJECT = 0x12,
+		DEAD_ENTITY = 0x13,
+		ENTITY = 0x14,
+		ARRAY = 0x15,
+		DEAD_THREAD = 0x16,
+		COUNT = 0x17,
+		THREAD_LIST = 0x18,
+		ENDON_LIST = 0x19
+	};
+
+	union VariableUnion
+	{
+		int intValue;
+		float floatValue;
+		unsigned int stringValue;
+		const float* vectorValue;
+		const char* codePosValue;
+		unsigned int pointerValue;
+		struct VariableStackBuffer* stackValue;
+		unsigned int entityOffset;
+	};
+
+	struct VariableValue
+	{
+		VariableUnion u;
 		int type;
 	};
 

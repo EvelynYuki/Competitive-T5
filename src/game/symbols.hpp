@@ -36,6 +36,7 @@ namespace game
 
 	// misc
 	WEAK symbol<HWND> hwnd{ 0x27706BC };
+	WEAK symbol<char*> zombieDevNames{ 0xB77360 };
 	WEAK symbol<int> G_LevelTime{ 0x1A79870 };
 	WEAK symbol<int> G_CurrentEntities{ 0x29A5608 };
 	WEAK symbol<int> G_EntitiesAllocated{ 0x1C0314C };
@@ -131,6 +132,7 @@ namespace game
 		scriptInstance_t inst)> Scr_SetString{ 0x406BD0 };
 	WEAK symbol<void __cdecl(scriptInstance_t inst, int clientNum, int entnum, int classnum,
 		unsigned int stringValue, unsigned int paramcount)> Scr_NotifyNum_Internal{ 0x41D270 };
+	WEAK symbol<void __cdecl()> Scr_SetZombieName{ 0x8060E0 };
 
 	// ScrVariable
 	//constexpr int VAR_MAX = 65533;

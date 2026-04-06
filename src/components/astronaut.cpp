@@ -129,6 +129,12 @@ namespace astronaut
 					continue;
 				}
 
+				// it actually allows for 31, but 30 just looks better
+				if (line.size() > MAX_NAME_LENGTH)
+				{
+					line.resize(MAX_NAME_LENGTH);
+				}
+
 				custom_names.push_back(line);
 			}
 

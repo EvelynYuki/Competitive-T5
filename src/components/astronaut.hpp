@@ -4,6 +4,7 @@
 
 namespace astronaut
 {
+	constexpr size_t MAX_NAME_LENGTH = 30;
 	constexpr size_t ENTITY_SIZE = 844;
 	constexpr uintptr_t ENTITY_BASE = 0x1A796F8;
 
@@ -17,7 +18,7 @@ namespace astronaut
 	struct ai_t
 	{
 		std::byte pad0[80];
-		char name[64];
+		char name[32];
 	};
 }
 

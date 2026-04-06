@@ -141,7 +141,7 @@ namespace astronaut
 			LOG_INFO("Loaded {} custom astronaut names", custom_names.size());
 		}
 
-#ifdef DEBUG
+#ifdef ASTRO_DEBUG
 		void print_original_names()
 		{
 			const auto max_names = 40; // crashes past this
@@ -162,6 +162,10 @@ namespace astronaut
 	public:
 		void on_startup() override
 		{
+#ifdef ASTRO_DEBUG
+			print_original_names();
+#endif
+
 			scr_set_zombie_name_hook.create(game::Scr_SetZombieName, scr_set_zombie_name_stub);
 
 			load_custom_names();

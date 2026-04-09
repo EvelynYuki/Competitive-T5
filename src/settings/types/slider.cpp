@@ -18,7 +18,6 @@ namespace settings
 	void Slider::draw_ui_component()
 	{
 		const auto& name = this->get_name();
-		const auto& description = this->get_description();
 		const auto* dvar = this->get_dvar();
 		auto value = this->get();
 
@@ -26,13 +25,7 @@ namespace settings
 		const auto min = dvar->limits.integer.min;
 		const auto max = dvar->limits.integer.max;
 
-		// label
 		ImGui::Text(name.c_str());
-		if (!description.empty() && ImGui::IsItemHovered())
-		{
-			ImGui::SetTooltip(description.c_str());
-		}
-
 		ImGui::PushItemWidth(COMPONENT_WIDTH);
 
 		// slider input
@@ -48,7 +41,6 @@ namespace settings
 		changed |= ImGui::InputInt(input_id.c_str(), &value, this->step_, this->step_fast_);
 		ImGui::PopItemWidth();
 
-		// handle the change
 		if (changed)
 		{
 			value = std::clamp(value, min, max);

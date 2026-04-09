@@ -93,7 +93,6 @@ namespace dvars
 		void on_startup() override
 		{
 			dvar_set_variant_hook.create(game::Dvar_SetVariant, dvar_set_variant_stub);
-
 			renderer::add(draw_warning);
 
 #ifndef CT5_LITE

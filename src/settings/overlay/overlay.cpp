@@ -215,7 +215,10 @@ namespace overlay
 							}
 
 							ImGui::TableNextColumn();
+
+							ImGui::BeginGroup();
 							setting->draw_ui_component();
+							ImGui::EndGroup();
 						}
 						else
 						{
@@ -226,7 +229,9 @@ namespace overlay
 								table_open = false;
 							}
 
+							ImGui::BeginGroup();
 							setting->draw_ui_component();
+							ImGui::EndGroup();
 						}
 
 						// do the description after rendering, but only if we have one

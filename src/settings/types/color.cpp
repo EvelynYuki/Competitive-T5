@@ -34,15 +34,13 @@ namespace settings
 
 	void Color::draw_ui_component()
 	{
+		const auto id = "##_" + this->get_id() + "_color";
 		const auto& name = this->get_name();
 		auto value = this->get();
 
-		ImGui::Spacing();
 		ImGui::Text(name.c_str());
 
 		float color[4] = { value.r, value.g, value.b, value.a };
-		const auto id = "##_" + this->get_id() + "_color";
-
 		if (ImGui::ColorEdit4(id.c_str(), color))
 		{
 			game::color_t next = { color[0], color[1], color[2], color[3] };

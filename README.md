@@ -98,5 +98,22 @@ All timers in the plugin are highly customizable, and are inside of the game as 
 - Pack a Punch timer (COTD only, displays how long the machine has left on the map for).
 - Trap Timers that displays all traps that have been hit.
 
+# Astronaut Name
+You can change the astronaut's name on Moon to any list of names that you want:
+
+1. Start the game with the plugin.
+2. Navigate to `%LocalAppData%/Plutonium/storage/t5` and you will see a file called `astronaut-names.txt`, open it.
+3. By default, the file is blank. The plugin reads this file line by line, meaning each line is a new name that the astronaut can have, there is a cap of 30 characters per name.
+	- If you wish to just have one name, put it on the first line of the file and remove the other ones.
+4. Once you are done, save the file and load up Moon, you will see one of your names the next time the astronaut spawns.
+5. Additionally, if you want to change it mid-game, edit your names file and save it, then open the console and type `reloadAstroNames` and press Enter. The next time that the astronaut spawns, it will use the updated list.
+
+An example list of names:
+```
+Name 1
+Name 2
+Name 3
+```
+
 # Troubleshooting
 - Make sure you have the latest DirectX version installed.

@@ -17,7 +17,7 @@ namespace dvars
 	namespace
 	{
 		utils::timer::Timer warning_timer;
-		constexpr auto warning_time = 5s;
+		constexpr auto warning_time = 3s;
 		bool show_warning = false;
 
 		void show_warning_text()
@@ -52,7 +52,7 @@ namespace dvars
 				return;
 			}
 
-			constexpr auto* text = "Wait a few seconds before enabling cheats.";
+			constexpr auto* text = "Can't enable cheats yet, wait a second.";
 			constexpr auto scale = 1.0f;
 			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
@@ -74,7 +74,7 @@ namespace dvars
 #endif
 
 			// prevent false positives for sv_cheats
-			const auto save_time = 5000;
+			const auto save_time = 7000;
 			const auto level_ms = (static_cast<int64_t>(*game::G_LevelTime) * 500000LL) / 10000;
 			const auto not_time_yet = level_ms < save_time;
 			if (is_cheats && not_time_yet && value.enabled)

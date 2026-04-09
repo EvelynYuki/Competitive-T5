@@ -1,9 +1,10 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "dvar_sync.hpp"
-#include "threader.hpp"
+#endif
+
+#include "renderer.hpp"
 
 #include <utils/string.hpp>
 #include <utils/hook.hpp>
@@ -13,12 +14,12 @@ namespace dvars
 {
 	utils::hook::detour dvar_set_variant_hook;
 
-	static utils::timer::Timer warning_timer;
-	bool show_warning = false;
-	constexpr auto warning_time = 5s;
-
 	namespace
 	{
+		utils::timer::Timer warning_timer;
+		constexpr auto warning_time = 5s;
+		bool show_warning = false;
+
 		void show_warning_text()
 		{
 			if (show_warning)
@@ -60,6 +61,8 @@ namespace dvars
 		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
 		{
 			const auto is_cheats = std::strcmp(dvar->name, "sv_cheats") == 0;
+
+#ifndef CT5_LITE
 			const auto is_fov = dvar == game::cg_fov || dvar == game::cg_fovScale;
 			const auto invalid_source = source != game::DVAR_SOURCE_EXTERNAL && source != game::DVAR_SOURCE_CT5;
 
@@ -68,6 +71,7 @@ namespace dvars
 			{
 				return;
 			}
+#endif
 
 			// prevent false positives for sv_cheats
 			const auto save_time = 5000;
@@ -89,7 +93,12 @@ namespace dvars
 		void on_startup() override
 		{
 			dvar_set_variant_hook.create(game::Dvar_SetVariant, dvar_set_variant_stub);
+
+			renderer::add(draw_warning);
+
+#ifndef CT5_LITE
 			dvar_sync::init();
+#endif
 		}
 
 		component_priority priority() const override
@@ -100,5 +109,3 @@ namespace dvars
 }
 
 REGISTER_COMPONENT(dvars::component)
-
-#endif

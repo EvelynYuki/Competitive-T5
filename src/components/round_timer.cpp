@@ -13,6 +13,8 @@
 namespace round_timer
 {
 	bool initalized = false;
+	int restart_id = 0;
+	int last_restart_id = 0;
 
 	static settings::Toggle* draw_timer;
 	static settings::Toggle* draw_millis;
@@ -242,6 +244,7 @@ namespace round_timer
 
 		void on_game_init() override
 		{
+			++restart_id;
 			timer.reset();
 			timer.stop();
 		}
@@ -254,6 +257,12 @@ namespace round_timer
 
 		void on_round_start() override
 		{
+			if (restart_id > 0 && restart_id != last_restart_id)
+			{
+				last_restart_id = restart_id;
+				return;
+			}
+
 			timer.reset();
 			timer.start();
 		}

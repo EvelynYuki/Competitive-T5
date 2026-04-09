@@ -147,7 +147,7 @@ namespace trackers
 		// disclaimer
 		{
 			static auto* info = new settings::Text(
-				"Disclaimer: The claymores counter will not work for offhost players.",
+				"Disclaimer: Some trackers will not work for offhost players.",
 				{
 					1.0f,
 					200.0f / 255.0f,
@@ -313,6 +313,21 @@ namespace trackers
 		{
 			static auto* ct5_trackers_sep = new settings::Separator("CT5 Tracker Options");
 			settings::register_setting(ct5_trackers_sep, trackers);
+
+			// disclaimer
+			{
+				static auto* info = new settings::Text(
+					"The option \"Draw Labels\" below will only apply to the CT5 trackers.\n"
+					"If you wish to toggle them off for Plutonium's trackers, look for \"Debug Info Labels\" under the \"Game UI\" tab.",
+					{
+						1.0f,
+						200.0f / 255.0f,
+						55.0f / 255.0f,
+						0.85f
+					}
+				);
+				settings::register_setting(info, trackers);
+			}
 
 			{
 				static auto* ct5_labels = new settings::Toggle(

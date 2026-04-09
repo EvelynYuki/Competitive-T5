@@ -323,7 +323,6 @@ namespace game
 		dvar_s* hashNext;
 	};
 
-	// text and screen drawing stuff
 	struct ScreenPlacement
 	{
 		float scaleVirtualToReal[2];
@@ -343,7 +342,6 @@ namespace game
 		float subScreen[2];
 	};
 
-	// fonts
 	struct Font_s
 	{
 		const char* fontName;
@@ -364,7 +362,6 @@ namespace game
 		ALIGN_MIDDLE = 0xC
 	};
 
-	// commands
 	struct cmd_function_s
 	{
 		cmd_function_s* next;

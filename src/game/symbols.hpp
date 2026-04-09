@@ -134,10 +134,6 @@ namespace game
 		unsigned int stringValue, unsigned int paramcount)> Scr_NotifyNum_Internal{ 0x41D270 };
 	WEAK symbol<void __cdecl()> Scr_SetZombieName{ 0x8060E0 };
 
-	// ScrVariable
-	//constexpr int VAR_MAX = 65533;
-	//constexpr int SCR_VAR_GLOB_ADDY = 0x32C8580;
-
 	// cbuf
 	WEAK symbol<void __cdecl(int)> Cbuf_Lock{ 0x5FEA60 };
 	WEAK symbol<void __cdecl(int)> Cbuf_Unlock{ 0x56D400 };

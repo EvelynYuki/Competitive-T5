@@ -71,14 +71,14 @@ namespace game::rendering
 
 	void setup_fonts()
 	{
-		smallDevFont	= game::R_RegisterFont("fonts/smallDevFont", 1);
-		bigDevFont		= game::R_RegisterFont("fonts/bigDevFont",	 1);
-		consoleFont		= game::R_RegisterFont("fonts/consoleFont",	 1);
-		bigFont			= game::R_RegisterFont("fonts/bigFont",		 1);
-		smallFont		= game::R_RegisterFont("fonts/smallFont",	 1);
-		boldFont		= game::R_RegisterFont("fonts/boldFont",	 1);
-		normalFont		= game::R_RegisterFont("fonts/normalFont",	 1);
-		extraBigFont	= game::R_RegisterFont("fonts/extraBigFont", 1);
+		smallDevFont	= R_RegisterFont("fonts/smallDevFont",	1);
+		bigDevFont		= R_RegisterFont("fonts/bigDevFont",	1);
+		consoleFont		= R_RegisterFont("fonts/consoleFont",	1);
+		bigFont			= R_RegisterFont("fonts/bigFont",		1);
+		smallFont		= R_RegisterFont("fonts/smallFont",		1);
+		boldFont		= R_RegisterFont("fonts/boldFont",		1);
+		normalFont		= R_RegisterFont("fonts/normalFont",	1);
+		extraBigFont	= R_RegisterFont("fonts/extraBigFont",	1);
 	}
 
 	int R_TextHeight(const Font_s* font)
@@ -102,10 +102,10 @@ namespace game::rendering
 
 		if (centered)
 		{
-			const auto screen_width = static_cast<float>(*game::WindowWidth);
-			const auto screen_height = static_cast<float>(*game::WindowHeight);
+			const auto screen_width = static_cast<float>(*WindowWidth);
+			const auto screen_height = static_cast<float>(*WindowHeight);
 
-			const auto text_width = game::R_TextWidth(text, 0, font) * scale;
+			const auto text_width = R_TextWidth(text, 0, font) * scale;
 			const auto text_height = R_TextHeight(font) * scale;
 
 			const auto centered_x = (screen_width - text_width) / 2.0f + x;
@@ -124,6 +124,19 @@ namespace game::rendering
 		}
 
 		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, 0);
+	}
+
+	float debug_line(const char* text, float y)
+	{
+		const auto scale = 0.75f;
+		const auto line_spacing = 13.0f * scale;
+		const float color[4] = { 1.0f, 1.0f, 1.0f, 0.9f };
+		auto* scr_place_full = reinterpret_cast<ScreenPlacement*>(0xC78E18);
+
+		// base the x off the screen placement and tracker x offset
+		const float x = scr_place_full->virtualViewableMax[0] - scr_place_full->virtualViewableMin[0] + get_dvar_float("pl_trackersOffsetX");
+		CG_DrawDevString(scr_place_full, x, y, scale, scale, text, color, 6, smallDevFont);
+		return line_spacing;
 	}
 
 	rgba_sector_t get_rainbow_color(float alpha)

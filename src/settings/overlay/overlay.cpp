@@ -136,6 +136,7 @@ namespace overlay
 
 	void draw_overlay()
 	{
+#ifndef DEBUG
 		// if not paused, hide the overlay
 		// this prevents some deadlock issues
 		if (!game::is_paused())
@@ -146,6 +147,7 @@ namespace overlay
 			LOG_INFO("[overlay::draw_overlay] waiting for the game to pause");
 			return;
 		}
+#endif
 
 		const auto window_width = *game::WindowWidth;
 		const auto window_height = *game::WindowHeight;

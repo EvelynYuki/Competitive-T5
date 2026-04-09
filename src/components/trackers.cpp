@@ -7,6 +7,7 @@
 #include "sound_monitor.hpp"
 
 #include <utils/hook.hpp>
+#include <utils/string.hpp>
 
 namespace trackers
 {
@@ -16,6 +17,7 @@ namespace trackers
 	static game::dvar_s* pl_drawLabels;
 	static game::dvar_s* pl_dropsGrabbed;
 	static game::dvar_s* pl_drawClaymores;
+	static game::dvar_s* pl_drawHitsRemaining;
 
 	namespace
 	{
@@ -54,17 +56,41 @@ namespace trackers
 			return claymores;
 		}
 
-		float debug_text(const char* text, float y)
+		int get_free_variables()
 		{
-			constexpr float scale = 0.75f;
-			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.90f };
-			game::ScreenPlacement* scr_place_full = reinterpret_cast<game::ScreenPlacement*>(0xC78E18);
+			const auto base_address = *reinterpret_cast<DWORD*>(0x32C8580);
+			int free_variables = 0;
 
-			// base the x off the screen placement and debug corner offset
-			const float x = scr_place_full->virtualViewableMax[0] - scr_place_full->virtualViewableMin[0]
-				+ game::get_dvar_float("pl_trackersOffsetX");
+			if (base_address)
+			{
+				const auto offset = 0x60000;
+				const auto max_vars = 65533;
+				auto entry_address = base_address + offset + 0x18;
 
-			return game::CG_DrawDevString(scr_place_full, x, y, scale, scale, text, color, 6, game::rendering::smallDevFont) * scale;
+				for (int i = 0; i < max_vars; ++i)
+				{
+					const auto variable_value_w = *reinterpret_cast<unsigned int*>(entry_address);
+					const auto variable_value_w_lsb = variable_value_w & 0xff;
+					const auto status = static_cast<game::VarStat>(variable_value_w_lsb & 0x60);
+
+					// make sure its actually free
+					if (status == game::VarStat::FREE)
+					{
+						++free_variables;
+					}
+
+					// the next var
+					entry_address += 0x10;
+				}
+			}
+
+			return free_variables;
+		}
+
+		int get_hits_remaining()
+		{
+			const auto free_vars = get_free_variables();
+			return static_cast<int>(free_vars / 9.25);
 		}
 
 		void draw_trackers()
@@ -74,23 +100,34 @@ namespace trackers
 
 			if (game::get_dvar_bool("pl_dropsGrabbed"))
 			{
-				const auto text = show_labels
+				const auto* text = show_labels
 					? current_drops == 1
-					? std::format("{} drop grabbed", current_drops)
-					: std::format("{} drops grabbed", current_drops)
-					: std::format("{}", current_drops);
-				y += debug_text(text.c_str(), y);
+					? utils::string::va("%i drop grabbed", current_drops)
+					: utils::string::va("%i drops grabbed", current_drops)
+					: utils::string::va("%i", current_drops);
+				y += game::rendering::debug_line(text, y);
 			}
 
 			if (game::get_dvar_bool("pl_drawClaymores"))
 			{
 				const auto clays = get_claymore_count();
-				const auto text = show_labels
+				const auto* text = show_labels
 					? clays == 1
-					? std::format("{} claymore", clays)
-					: std::format("{} claymores", clays)
-					: std::format("{}", clays);
-				y += debug_text(text.c_str(), y);
+					? utils::string::va("%i claymore", clays)
+					: utils::string::va("%i claymores", clays)
+					: utils::string::va("%i", clays);
+				y += game::rendering::debug_line(text, y);
+			}
+
+			if (game::get_dvar_bool("pl_drawHitsRemaining"))
+			{
+				const auto hits = get_hits_remaining();
+				const auto* text = show_labels
+					? hits == 1
+					? utils::string::va("%i hit left", hits)
+					: utils::string::va("%i hits left", hits)
+					: utils::string::va("%i", hits);
+				y += game::rendering::debug_line(text, y);
 			}
 		}
 
@@ -260,6 +297,17 @@ namespace trackers
 
 				settings::register_setting(claymores, trackers);
 			}
+
+			// hits remaining estimate
+			{
+				static auto* hits_remaining = new settings::Toggle(
+					"Box Hits Remaining",
+					"Displays the amount of box hits that are left in your game.",
+					"pl_drawHitsRemaining"
+				);
+
+				settings::register_setting(hits_remaining, trackers);
+			}
 		}
 
 		{
@@ -301,6 +349,7 @@ namespace trackers
 			pl_drawLabels = game::Dvar_RegisterBool("pl_drawLabels", true, game::DVAR_ARCHIVE, "");
 			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
 			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
+			pl_drawHitsRemaining = game::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::DVAR_ARCHIVE, "");
 
 			sound_monitor::listen("zmb_powerup_grabbed", on_drop_grabbed);
 		}

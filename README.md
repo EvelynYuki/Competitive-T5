@@ -1,4 +1,4 @@
-# [DOWNLOAD (r536)](https://gitlab.com/-/project/69669518/uploads/ac78b97fa9cd8eb9f45919340a9a6155/ct5.dll)
+# [DOWNLOAD (r565)](https://gitlab.com/-/project/69669518/uploads/c7345b67995dada1ad5cf09912ede4bc/ct5.dll)
 This is the main version with all features compiled into it.
 
 # [DOWNLOAD LITE](https://gitlab.com/-/project/69669518/uploads/356df634702c378f18d15db0c4be6936/ct5-lite.dll)
@@ -21,6 +21,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 Everything is OFF by default, except for the following anticheat features:
 - Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` as those are required for ALL runs.
 - Automatically executes `flashScriptHashes 1` at the end of a round every 5th hour since the game started, as that is necessary to detect memory writing.
+- Prevents you from enabling `sv_cheats` too quickly, as that can cause false positives of the `*` text appearing.
 - The plugin will automatically make sure you're on the latest version of Plutonium at the time of release. This is required to ensure integrity of the game.
 
 # General

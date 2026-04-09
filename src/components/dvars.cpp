@@ -77,7 +77,7 @@ namespace dvars
 			const auto save_time = 5000;
 			const auto level_ms = (static_cast<int64_t>(*game::G_LevelTime) * 500000LL) / 10000;
 			const auto not_time_yet = level_ms < save_time;
-			if (is_cheats && not_time_yet)
+			if (is_cheats && not_time_yet && value.enabled)
 			{
 				show_warning_text();
 				return;

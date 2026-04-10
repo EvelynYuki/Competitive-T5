@@ -6,6 +6,7 @@
 
 #include <utils/memory.hpp>
 #include <utils/hook.hpp>
+#include <utils/string.hpp>
 
 namespace astronaut
 {
@@ -109,27 +110,19 @@ namespace astronaut
 				return;
 			}
 
-			// clear the custom list before reloading them
+			// clear before reloading
 			custom_names.clear();
 
-			auto file_data = utils::io::read_file(names_file);
-			std::stringstream stream(file_data);
-			std::string line{};
+			const auto content = utils::io::read_file(names_file);
+			auto lines = utils::string::split(content, '\r');
 
-			// go line by line for each name
-			while (std::getline(stream, line))
+			for (auto& line : lines)
 			{
-				if (!line.empty() && line.back() == '\r')
-				{
-					line.pop_back();
-				}
-
 				if (line.empty())
 				{
 					continue;
 				}
 
-				// it actually allows for 31, but 30 just looks better
 				if (line.size() > MAX_NAME_LENGTH)
 				{
 					line.resize(MAX_NAME_LENGTH);

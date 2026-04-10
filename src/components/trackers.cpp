@@ -100,33 +100,33 @@ namespace trackers
 
 			if (game::get_dvar_bool("pl_dropsGrabbed"))
 			{
-				const auto* text = show_labels
+				const auto text = show_labels
 					? current_drops == 1
-					? utils::string::va("%i drop grabbed", current_drops)
-					: utils::string::va("%i drops grabbed", current_drops)
-					: utils::string::va("%i", current_drops);
+					? std::format("{} drop grabbed", current_drops)
+					: std::format("{} drops grabbed", current_drops)
+					: std::format("{}", current_drops);
 				y += game::rendering::debug_line(text, y);
 			}
 
 			if (game::get_dvar_bool("pl_drawClaymores"))
 			{
 				const auto clays = get_claymore_count();
-				const auto* text = show_labels
+				const auto text = show_labels
 					? clays == 1
-					? utils::string::va("%i claymore", clays)
-					: utils::string::va("%i claymores", clays)
-					: utils::string::va("%i", clays);
+					? std::format("{} claymore", clays)
+					: std::format("{} claymores", clays)
+					: std::format("{}", clays);
 				y += game::rendering::debug_line(text, y);
 			}
 
 			if (game::get_dvar_bool("pl_drawHitsRemaining"))
 			{
 				const auto hits = get_hits_remaining();
-				const auto* text = show_labels
+				const auto text = show_labels
 					? hits == 1
-					? utils::string::va("%i hit left", hits)
-					: utils::string::va("%i hits left", hits)
-					: utils::string::va("%i", hits);
+					? std::format("{} hit left", hits)
+					: std::format("{} hits left", hits)
+					: std::format("{}", hits);
 				y += game::rendering::debug_line(text, y);
 			}
 		}

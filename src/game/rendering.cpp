@@ -126,7 +126,7 @@ namespace game::rendering
 		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, 0);
 	}
 
-	float debug_line(const char* text, float y)
+	float debug_line(const std::string& text, float y)
 	{
 		const auto scale = 0.75f;
 		const auto line_spacing = 13.0f * scale;
@@ -134,8 +134,9 @@ namespace game::rendering
 		auto* scr_place_full = reinterpret_cast<ScreenPlacement*>(0xC78E18);
 
 		// base the x off the screen placement and tracker x offset
-		const float x = scr_place_full->virtualViewableMax[0] - scr_place_full->virtualViewableMin[0] + get_dvar_float("pl_trackersOffsetX");
-		CG_DrawDevString(scr_place_full, x, y, scale, scale, text, color, 6, smallDevFont);
+		const float x = scr_place_full->virtualViewableMax[0] - scr_place_full->virtualViewableMin[0]
+			+ get_dvar_float("pl_trackersOffsetX");
+		CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
 		return line_spacing;
 	}
 

@@ -63,7 +63,7 @@ namespace dvars
 			const auto is_cheats = std::strcmp(dvar->name, "sv_cheats") == 0;
 
 #ifndef CT5_LITE
-			const auto is_fov = dvar == game::cg_fov || dvar == game::cg_fovScale;
+			const auto is_fov = std::strcmp(dvar->name, "cg_fov") == 0;
 			const auto invalid_source = source != game::DVAR_SOURCE_EXTERNAL && source != game::DVAR_SOURCE_CT5;
 
 			// prevent ziplines and other stuff setting the fov

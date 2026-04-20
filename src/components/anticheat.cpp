@@ -50,9 +50,7 @@ namespace anticheat
 				game::show_error(msg);
 				ExitProcess(0);
 			}
-#endif
 
-#ifndef DEBUG
 			const auto plugins_path = game::get_pluto_path() / "plugins";
 			const auto plugins_list = utils::io::list_files(plugins_path);
 			const auto plugin_count = plugins_list.size();

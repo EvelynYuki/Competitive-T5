@@ -26,5 +26,9 @@ namespace settings
 	private:
 		int step_;
 		int step_fast_;
+
+	public:
+		int min_ = -1;
+		int max_ = -1;
 	};
 }

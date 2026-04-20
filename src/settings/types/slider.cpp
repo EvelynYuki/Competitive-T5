@@ -11,6 +11,7 @@ namespace settings
 
 	void Slider::set(int value)
 	{
+		value = std::clamp(value, this->min_, this->max_);
 		const auto* dvar = this->get_dvar();
 		game::Dvar_SetInt(dvar, value);
 	}
@@ -22,8 +23,10 @@ namespace settings
 		auto value = this->get();
 
 		// do not change the min/max values
-		const auto min = dvar->limits.integer.min;
-		const auto max = dvar->limits.integer.max;
+		const auto s_min = this->min_;
+		const auto s_max = this->max_;
+		const auto min = s_min > 0 ? s_min : dvar->limits.integer.min;
+		const auto max = s_max > 0 ? s_max : dvar->limits.integer.max;
 
 		ImGui::Text(name.c_str());
 		ImGui::PushItemWidth(COMPONENT_WIDTH);

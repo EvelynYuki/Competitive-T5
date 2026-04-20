@@ -330,10 +330,6 @@ namespace general
 
 			// max fps
 			{
-				// unlegit values are outside these bounds
-				game::com_maxfps->limits.integer.min = 20;
-				game::com_maxfps->limits.integer.max = 250;
-
 				static auto* max_fps = new settings::Slider(
 					"Max FPS",
 
@@ -342,6 +338,11 @@ namespace general
 
 					"com_maxfps"
 				);
+
+				// unlegit values are outside these bounds
+				max_fps->min_ = 20;
+				max_fps->max_ = 250;
+
 				settings::register_setting(max_fps, general);
 			}
 		}

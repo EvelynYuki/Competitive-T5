@@ -14,17 +14,15 @@ namespace overlay::handler
 	bool initialized = false;
 	bool raw_input = false;
 
+	// winapi
+	HWND window = nullptr;
+	WNDPROC orig_win_proc = nullptr;
+
+	// directx
+	IDirect3DDevice9* device = nullptr;
+
 	namespace
 	{
-		// winapi
-		HWND window = nullptr;
-		WNDCLASSEX window_class = {};
-		WNDPROC orig_win_proc = nullptr;
-
-		// directx
-		LPDIRECT3DDEVICE9 device = nullptr;
-		LPDIRECT3D9 d3d9 = nullptr;
-
 		bool handle_raw_input(HWND hwnd, LPARAM lParam) noexcept
 		{
 			// data
@@ -88,12 +86,12 @@ namespace overlay::handler
 
 		LRESULT APIENTRY wnd_proc(const HWND hwnd, const UINT uMsg, const WPARAM wParam, const LPARAM lParam)
 		{
-			if (open)
+			if (overlay::open)
 			{
 				// close the menu when they tab out, looks cleaner
 				if (uMsg == WM_ACTIVATEAPP && wParam == FALSE)
 				{
-					open = false;
+					overlay::open = false;
 					set_overlay_pos = false;
 					ImGui::GetIO().MouseDrawCursor = false;
 					ReleaseCapture(); // give the mouse back to the game
@@ -109,154 +107,34 @@ namespace overlay::handler
 				{
 					return TRUE;
 				}
+
+				// handle keyboard input
+				switch (uMsg)
+				{
+				case WM_KEYDOWN:
+				case WM_KEYUP:
+				case WM_SYSKEYDOWN:
+				case WM_SYSKEYUP:
+				case WM_CHAR:
+				case WM_SYSCHAR:
+					return TRUE;
+				}
 			}
 
 			return CallWindowProc(orig_win_proc, hwnd, uMsg, wParam, lParam);
 		}
 
-		bool setup_window_class(const char* name)
+		bool set_device()
 		{
-			// populate window class
-			window_class.cbSize = sizeof(WNDCLASSEX);
-			window_class.style = CS_HREDRAW | CS_VREDRAW;
-			window_class.lpfnWndProc = DefWindowProc;
-			window_class.cbClsExtra = 0;
-			window_class.cbWndExtra = 0;
-			window_class.hInstance = GetModuleHandle(NULL);
-			window_class.hIcon = NULL;
-			window_class.hIconSm = NULL;
-			window_class.hCursor = NULL;
-			window_class.hbrBackground = NULL;
-			window_class.lpszMenuName = NULL;
-			window_class.lpszClassName = name;
-
-			// register
-			if (!RegisterClassEx(&window_class))
-			{
-				return false;
-			}
-
-			return true;
-		}
-
-		/*void destroy_window_class()
-		{
-			UnregisterClass(window_class.lpszClassName, window_class.hInstance);
-		}*/
-
-		bool setup_window(const char* name)
-		{
-			window = CreateWindow(
-				window_class.lpszClassName,
-				name,
-				WS_OVERLAPPEDWINDOW,
-				0,
-				0,
-				100,
-				100,
-				0,
-				0,
-				window_class.hInstance,
-				0
-			);
-
-			if (!window)
-			{
-				return false;
-			}
-
-			return true;
-		}
-
-		/*void destroy_window()
-		{
-			if (window)
-			{
-				DestroyWindow(window);
-			}
-		}*/
-
-		bool setup_directx()
-		{
-			const auto handle = GetModuleHandle("d3d9.dll");
-			if (!handle)
-			{
-				return false;
-			}
-
-			using CreateFn = LPDIRECT3D9(__stdcall*)(UINT);
-			const auto create = reinterpret_cast<CreateFn>(GetProcAddress(
-				handle,
-				"Direct3DCreate9"
-			));
-			if (!create)
-			{
-				return false;
-			}
-
-			d3d9 = create(D3D_SDK_VERSION);
-			if (!d3d9)
-			{
-				return false;
-			}
-
-			D3DPRESENT_PARAMETERS params = {};
-			params.BackBufferWidth = 0;
-			params.BackBufferHeight = 0;
-			params.BackBufferFormat = D3DFMT_UNKNOWN;
-			params.BackBufferCount = 0;
-			params.MultiSampleType = D3DMULTISAMPLE_NONE;
-			params.MultiSampleQuality = NULL;
-			params.SwapEffect = D3DSWAPEFFECT_DISCARD;
-			params.hDeviceWindow = window;
-			params.Windowed = 1;
-			params.Flags = NULL;
-			params.FullScreen_RefreshRateInHz = 0;
-			params.PresentationInterval = 0;
-
-			HRESULT hwResult = d3d9->CreateDevice(
-				D3DADAPTER_DEFAULT,
-				D3DDEVTYPE_HAL,
-				window,
-				D3DCREATE_HARDWARE_VERTEXPROCESSING,
-				&params,
-				&device
-			);
-			if (FAILED(hwResult))
-			{
-				HRESULT swResult = d3d9->CreateDevice(
-					D3DADAPTER_DEFAULT,
-					D3DDEVTYPE_HAL,
-					window,
-					D3DCREATE_SOFTWARE_VERTEXPROCESSING,
-					&params,
-					&device
-				);
-				if (FAILED(swResult))
-				{
-					// hopefully we can get something out of this
-					// it seems to be where people crash at
-					const auto error = std::format(
-						"CreateDevice failed: 0x{:08X}",
-						static_cast<unsigned long>(swResult)
-					);
-					game::show_error(error);
-				}
-
-				return false;
-			}
-
+			device = game::dx_device;
 			hooks::hook_table = *reinterpret_cast<void***>(device);
-			return true;
-		}
 
-		void destroy_directx()
-		{
-			if (device)
+			if (!device)
 			{
-				device->Release();
-				device = NULL;
+				return false;
 			}
+
+			return true;
 		}
 	}
 
@@ -300,32 +178,31 @@ namespace overlay::handler
 	{
 		raw_input = game::get_dvar_bool("raw_input");
 
-		if (!setup_window_class("ct5WindowClass"))
+		if (!set_device())
 		{
-			throw std::runtime_error("Failed to create window class.");
-		}
-
-		if (!setup_window("CT5 Window"))
-		{
-			throw std::runtime_error("Failed to create window.");
-		}
-
-		if (!setup_directx())
-		{
-			throw std::runtime_error("Failed to create device.");
+			throw std::runtime_error("Failed to set device.");
 		}
 
 		hooks::init();
 	}
 
+	void reinit_device()
+	{
+		shutdown();
+		if (!set_device()) return;
+		hooks::init();
+	}
+
 	void shutdown()
 	{
+		SetWindowLongPtr(window, GWLP_WNDPROC,
+			reinterpret_cast<LONG_PTR>(orig_win_proc));
+
 		ImGui_ImplDX9_Shutdown();
 		ImGui_ImplWin32_Shutdown();
 		ImGui::DestroyContext();
 
-		SetWindowLongPtr(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(orig_win_proc));
-		destroy_directx();
+		initialized = false;
 	}
 }
 

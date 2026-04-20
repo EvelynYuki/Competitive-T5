@@ -22,10 +22,11 @@ namespace overlay::hooks
 		{
 			assert(index >= 0 && original != NULL && function != NULL);
 
-			if (
-				const auto target = reinterpret_cast<void*>(hook_table[index]);
-				MH_CreateHook(target, function, original) != MH_OK || MH_EnableHook(target) != MH_OK
-			)
+			const auto target = reinterpret_cast<void*>(hook_table[index]);
+			const auto create = MH_CreateHook(target, function, original) == MH_OK;
+			const auto enable = MH_EnableHook(target) == MH_OK;
+
+			if (!create || !enable)
 			{
 				return false;
 			}
@@ -38,6 +39,13 @@ namespace overlay::hooks
 			if (!handler::initialized)
 			{
 				handler::setup_menu(pDevice);
+			}
+
+			// device can get lost when someone loads a mod
+			if (pDevice != handler::device)
+			{
+				handler::reinit_device();
+				return end_scene_hook(pDevice);
 			}
 
 			if (overlay::open)
@@ -59,24 +67,19 @@ namespace overlay::hooks
 
 	void init()
 	{
-		const auto end_scene = create_window_hook(
-			42,
-			reinterpret_cast<void**>(&end_scene_hook),
-			end_scene_stub
-		);
-		if (!end_scene)
+		if (!hook_table)
 		{
-			throw std::runtime_error("Couldn't hook EndScene()");
+			throw std::runtime_error("Hook table not set.");
 		}
 
-		const auto reset = create_window_hook(
-			16,
-			reinterpret_cast<void**>(&reset_hook),
-			reset_stub
-		);
-		if (!reset)
+		if (!create_window_hook(42, reinterpret_cast<void**>(&end_scene_hook), end_scene_stub))
 		{
-			throw std::runtime_error("Couldn't hook Reset()");
+			throw std::runtime_error("Couldn't hook EndScene.");
+		}
+
+		if (!create_window_hook(16, reinterpret_cast<void**>(&reset_hook), reset_stub))
+		{
+			throw std::runtime_error("Couldn't hook Reset.");
 		}
 	}
 }

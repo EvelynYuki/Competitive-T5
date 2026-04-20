@@ -48,7 +48,6 @@ namespace anticheat
 			{
 				const auto msg = std::format("This version of CT5 only supports Plutonium r{} or higher.", MIN_PLUTO_VER);
 				game::show_error(msg);
-				ExitProcess(0);
 			}
 
 			const auto plugins_path = game::get_pluto_path() / "plugins";
@@ -59,7 +58,6 @@ namespace anticheat
 			{
 				const auto msg = std::format("CT5 must be the only plugin loaded. Remove any other plugins and try again.");
 				game::show_error(msg);
-				ExitProcess(0);
 			}
 #endif
 

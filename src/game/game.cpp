@@ -102,6 +102,7 @@ namespace game
 	void show_error(const std::string& message)
 	{
 		MessageBoxA(nullptr, message.c_str(), "Competitive T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+		ExitProcess(0);
 	}
 
 	int get_free_variables()

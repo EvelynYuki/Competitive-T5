@@ -39,7 +39,6 @@ namespace plugin
 			catch (std::exception& e)
 			{
 				game::show_error(e.what());
-				ExitProcess(0);
 			}
 		}
 	}

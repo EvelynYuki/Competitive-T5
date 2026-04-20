@@ -65,10 +65,10 @@ namespace overlay
 		{
 			// have to be in a zombies map
 #ifndef DEBUG
-			if (!game::in_zombies_map())
+			if (game::get_dvar_string("mapname") == "frontend")
 			{
 				show_warning_text();
-				LOG_ERROR("To access CT5, you must be in a Zombies map.");
+				LOG_ERROR("To access CT5, you must not be in the main menu.");
 				return;
 			}
 #endif

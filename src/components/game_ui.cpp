@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "game_ui.hpp"
 #include "dvar_sync.hpp"
 
@@ -595,5 +594,4 @@ namespace game_ui
 }
 
 REGISTER_COMPONENT(game_ui::component)
-
 #endif

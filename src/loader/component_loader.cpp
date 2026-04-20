@@ -83,10 +83,7 @@ namespace component_loader
 			{
 				for (const auto& component : get_components())
 				{
-#ifdef DEBUG
-					LOG_INFO("starting component \"{}\"", component->get_name());
-#endif
-
+					LOG_INFO("initializing component \"{}\"", component->get_name());
 					component->on_startup();
 				}
 			}

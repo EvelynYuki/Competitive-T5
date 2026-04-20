@@ -1,7 +1,6 @@
 #pragma once
 
 #ifndef CT5_LITE
-
 namespace astronaut
 {
 	constexpr size_t MAX_NAME_LENGTH = 30;
@@ -21,5 +20,4 @@ namespace astronaut
 		char name[32];
 	};
 }
-
 #endif

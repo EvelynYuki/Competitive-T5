@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "astronaut.hpp"
 
 #include <utils/memory.hpp>
@@ -168,5 +167,4 @@ namespace astronaut
 }
 
 REGISTER_COMPONENT(astronaut::component)
-
 #endif

@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "pap_timer.hpp"
 
 #include "renderer.hpp"
@@ -285,5 +284,4 @@ namespace pap_timer
 }
 
 REGISTER_COMPONENT(pap_timer::component)
-
 #endif

@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "renderer.hpp"
 
 namespace watermark
@@ -43,5 +42,4 @@ namespace watermark
 }
 
 REGISTER_COMPONENT(watermark::component)
-
 #endif

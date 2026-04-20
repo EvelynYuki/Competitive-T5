@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "general.hpp"
 #include "dvar_sync.hpp"
 #include "characters.hpp"
@@ -410,5 +409,4 @@ namespace general
 }
 
 REGISTER_COMPONENT(general::component)
-
 #endif

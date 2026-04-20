@@ -4,39 +4,30 @@
 
 #include "handler.hpp"
 #include "overlay.hpp"
-#include "font.hpp"
-
-#include <utils/finally.hpp>
-#include <utils/memory.hpp>
+#include "hooks.hpp"
+#include "style.hpp"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace overlay::handler
 {
 	bool initialized = false;
-	bool raw_input_enabled = false;
+	bool raw_input = false;
 
 	namespace
 	{
-		typedef HRESULT(APIENTRY* EndScene)(IDirect3DDevice9*);
-		EndScene end_scene_hook = nullptr;
+		// winapi
+		HWND window = nullptr;
+		WNDCLASSEX window_class = {};
+		WNDPROC orig_win_proc = nullptr;
 
-		typedef HRESULT(APIENTRY* Reset)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
-		Reset reset_hook = nullptr;
+		// directx
+		LPDIRECT3DDEVICE9 device = nullptr;
+		LPDIRECT3D9 d3d9 = nullptr;
 
-		static IDirect3DDevice9* last_device = nullptr;
-
-		WNDCLASSEX dx_window_class;
-		HWND dx_hwnd;
-		WNDPROC o_wnd_proc{};
-		unsigned int* hook_table;
-
-		// track overlay visibility across frames so we can restore capture/focus when closed
-		static bool overlay_was_visible = false;
-
-		LRESULT APIENTRY WndProc(const HWND hwnd, const UINT uMsg, const WPARAM wParam, const LPARAM lParam)
+		LRESULT APIENTRY wnd_proc(const HWND hwnd, const UINT uMsg, const WPARAM wParam, const LPARAM lParam)
 		{
-			if (show_overlay)
+			if (open)
 			{
 				// prevent potential mouse input deadlock
 				switch (uMsg)
@@ -64,7 +55,7 @@ namespace overlay::handler
 				const ImGuiIO& io = ImGui::GetIO();
 
 				// gotta handle raw input explicitly
-				if (raw_input_enabled && uMsg == WM_INPUT)
+				if (raw_input && uMsg == WM_INPUT)
 				{
 					if (io.WantCaptureMouse || io.WantCaptureKeyboard)
 					{
@@ -135,354 +126,211 @@ namespace overlay::handler
 				}
 			}
 
-			return CallWindowProc(o_wnd_proc, hwnd, uMsg, wParam, lParam);
+			return CallWindowProc(orig_win_proc, hwnd, uMsg, wParam, lParam);
 		}
 
-		void shutdown_imgui()
+		bool setup_window_class(const char* name)
 		{
-			if (!initialized)
+			// populate window class
+			window_class.cbSize = sizeof(WNDCLASSEX);
+			window_class.style = CS_HREDRAW | CS_VREDRAW;
+			window_class.lpfnWndProc = DefWindowProc;
+			window_class.cbClsExtra = 0;
+			window_class.cbWndExtra = 0;
+			window_class.hInstance = GetModuleHandle(NULL);
+			window_class.hIcon = NULL;
+			window_class.hIconSm = NULL;
+			window_class.hCursor = NULL;
+			window_class.hbrBackground = NULL;
+			window_class.lpszMenuName = NULL;
+			window_class.lpszClassName = name;
+
+			// register
+			if (!RegisterClassEx(&window_class))
 			{
-				return;
+				return false;
 			}
 
-			SetWindowLongPtr(*game::hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(o_wnd_proc));
-
-			ImGui_ImplDX9_Shutdown();
-			ImGui_ImplWin32_Shutdown();
-			ImGui::DestroyContext();
-
-			initialized = false;
+			return true;
 		}
 
-		bool init_dx()
+		/*void destroy_window_class()
 		{
-			WNDCLASSEX wc{};
-			wc.cbSize = sizeof(wc);
-			wc.style = CS_CLASSDC;
-			wc.lpfnWndProc = DefWindowProc;
-			wc.hInstance = GetModuleHandle(nullptr);
-			wc.lpszClassName = "overlay_temp_dx";
+			UnregisterClass(window_class.lpszClassName, window_class.hInstance);
+		}*/
 
-			if (!RegisterClassEx(&wc))
+		bool setup_window(const char* name)
+		{
+			window = CreateWindow(
+				window_class.lpszClassName,
+				name,
+				WS_OVERLAPPEDWINDOW,
+				0,
+				0,
+				100,
+				100,
+				0,
+				0,
+				window_class.hInstance,
+				0
+			);
+
+			if (!window)
 			{
 				return false;
 			}
 
-			HWND temp_hwnd = CreateWindow(wc.lpszClassName, "overlay_temp_dx", WS_OVERLAPPEDWINDOW,
-				0, 0, 100, 100, nullptr, nullptr, wc.hInstance, nullptr);
-			if (!temp_hwnd)
+			return true;
+		}
+
+		/*void destroy_window()
+		{
+			if (window)
 			{
-				UnregisterClass(wc.lpszClassName, wc.hInstance);
-				return false;
+				DestroyWindow(window);
 			}
+		}*/
 
-			const auto cleanup_window = utils::finally([&]
-				{
-					if (temp_hwnd)
-					{
-						DestroyWindow(temp_hwnd);
-					}
-
-					UnregisterClass(wc.lpszClassName, wc.hInstance);
-				});
-
-			HMODULE d3d9_dll = GetModuleHandleA("d3d9.dll");
-			if (!d3d9_dll)
+		bool setup_directx()
+		{
+			const auto handle = GetModuleHandle("d3d9.dll");
+			if (!handle)
 			{
 				return false;
 			}
 
-			auto Direct3DCreate9_func = reinterpret_cast<LPDIRECT3D9(__stdcall*)(UINT)>(GetProcAddress(d3d9_dll, "Direct3DCreate9"));
-			if (!Direct3DCreate9_func)
+			using CreateFn = LPDIRECT3D9(__stdcall*)(UINT);
+			const auto create = reinterpret_cast<CreateFn>(GetProcAddress(
+				handle,
+				"Direct3DCreate9"
+			));
+			if (!create)
 			{
 				return false;
 			}
 
-			LPDIRECT3D9 d3d9 = Direct3DCreate9_func(D3D_SDK_VERSION);
+			d3d9 = create(D3D_SDK_VERSION);
 			if (!d3d9)
 			{
 				return false;
 			}
 
-			const auto cleanup_d3d9 = utils::finally([&]
-				{
-					if (d3d9)
-					{
-						d3d9->Release();
-						d3d9 = nullptr;
-					}
-				});
-
-			D3DDISPLAYMODE dm{};
-			if (d3d9->GetAdapterDisplayMode(D3DADAPTER_DEFAULT, &dm) < 0)
-			{
-				return false;
-			}
-
-			D3DPRESENT_PARAMETERS params{};
+			D3DPRESENT_PARAMETERS params = {};
 			params.BackBufferWidth = 0;
 			params.BackBufferHeight = 0;
-			params.BackBufferFormat = dm.Format;
+			params.BackBufferFormat = D3DFMT_UNKNOWN;
+			params.BackBufferCount = 0;
+			params.MultiSampleType = D3DMULTISAMPLE_NONE;
+			params.MultiSampleQuality = NULL;
 			params.SwapEffect = D3DSWAPEFFECT_DISCARD;
-			params.hDeviceWindow = temp_hwnd;
-			params.Windowed = TRUE;
-			params.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
+			params.hDeviceWindow = window;
+			params.Windowed = 1;
+			params.Flags = NULL;
+			params.FullScreen_RefreshRateInHz = 0;
+			params.PresentationInterval = 0;
 
-			LPDIRECT3DDEVICE9 temp_device = nullptr;
-			if (d3d9->CreateDevice(D3DADAPTER_DEFAULT, D3DDEVTYPE_HAL, temp_hwnd,
-				D3DCREATE_SOFTWARE_VERTEXPROCESSING | D3DCREATE_DISABLE_DRIVER_MANAGEMENT,
-				&params, &temp_device) < 0)
+			auto deviceFlags = D3DCREATE_SOFTWARE_VERTEXPROCESSING | D3DCREATE_DISABLE_DRIVER_MANAGEMENT;
+			HRESULT result = d3d9->CreateDevice(
+				D3DADAPTER_DEFAULT,
+				D3DDEVTYPE_HAL,
+				window,
+				deviceFlags,
+				&params,
+				&device
+			);
+			if (FAILED(result))
 			{
-				return false;
-			}
-
-			const auto cleanup_temp_device = utils::finally([&]
-				{
-					if (temp_device)
-					{
-						temp_device->Release();
-						temp_device = nullptr;
-					}
-				});
-
-			// pretty sure this is whats causing it, no idea though
-			if (utils::memory::is_bad_read_ptr(temp_device))
-			{
-				return false;
-			}
-
-			hook_table = utils::memory::allocate_array<unsigned int>(119);
-			if (!hook_table)
-			{
-				return false;
-			}
-
-			std::memcpy(hook_table, *reinterpret_cast<unsigned int**>(temp_device), 119 * sizeof(unsigned int));
-			return true;
-		}
-
-		bool create_window_hook(const uint16_t index, void** original, void* function)
-		{
-			assert(index >= 0 && original != NULL && function != NULL);
-
-			if (const auto target = reinterpret_cast<void*>(hook_table[index]);
-				MH_CreateHook(target, function, original) != MH_OK || MH_EnableHook(target) != MH_OK)
-			{
-				return false;
-			}
-
-			return true;
-		}
-
-		void set_style()
-		{
-			ImGuiStyle& style = ImGui::GetStyle();
-			ImVec4* colors = style.Colors;
-
-			const auto cursor_scale = style.MouseCursorScale;
-			style.ScaleAllSizes(1.75f);
-			style.MouseCursorScale = cursor_scale; // reset it back, cursor is affected by ScaleAllSizes
-
-			// dark gray shades
-			constexpr float alpha = 0.80f;
-			constexpr auto bg_dark = ImVec4(0.05f, 0.05f, 0.05f, alpha);
-			constexpr auto bg_medium = ImVec4(0.15f, 0.15f, 0.15f, alpha);
-			constexpr auto bg_light = ImVec4(0.25f, 0.25f, 0.25f, alpha);
-			constexpr auto accent = ImVec4(0.30f, 0.30f, 0.30f, alpha);
-			constexpr auto white = ImVec4(1.00f, 1.00f, 1.00f, alpha);
-			constexpr auto mid_white = ImVec4(0.55f, 0.55f, 0.55f, alpha);
-			constexpr auto semi_white = ImVec4(0.85f, 0.85f, 0.85f, alpha);
-			constexpr auto bg_darker = ImVec4(0.05f, 0.05f, 0.05f, alpha);
-
-			// windows
-			colors[ImGuiCol_WindowBg] = bg_dark;
-			colors[ImGuiCol_ChildBg] = bg_dark;
-			colors[ImGuiCol_PopupBg] = bg_medium;
-			colors[ImGuiCol_Border] = bg_light;
-
-			// title bars
-			colors[ImGuiCol_TitleBg] = bg_dark;
-			colors[ImGuiCol_TitleBgActive] = bg_medium;
-			colors[ImGuiCol_TitleBgCollapsed] = bg_dark;
-
-			// tabs
-			colors[ImGuiCol_Tab] = bg_medium;
-			colors[ImGuiCol_TabHovered] = bg_light;
-			colors[ImGuiCol_TabActive] = accent;
-			colors[ImGuiCol_TabUnfocused] = bg_medium;
-			colors[ImGuiCol_TabUnfocusedActive] = accent;
-
-			// buttons
-			colors[ImGuiCol_Button] = bg_medium;
-			colors[ImGuiCol_ButtonHovered] = bg_light;
-			colors[ImGuiCol_ButtonActive] = accent;
-
-			// frames (e.g. checkbox backgrounds, sliders)
-			colors[ImGuiCol_FrameBg] = bg_medium;
-			colors[ImGuiCol_FrameBgHovered] = bg_light;
-			colors[ImGuiCol_FrameBgActive] = accent;
-
-			// collapsing sections
-			colors[ImGuiCol_Header] = bg_medium;
-			colors[ImGuiCol_HeaderHovered] = bg_light;
-			colors[ImGuiCol_HeaderActive] = accent;
-
-			// scrollbar
-			colors[ImGuiCol_ScrollbarBg] = bg_dark;
-			colors[ImGuiCol_ScrollbarGrab] = bg_medium;
-			colors[ImGuiCol_ScrollbarGrabHovered] = bg_light;
-			colors[ImGuiCol_ScrollbarGrabActive] = accent;
-
-			// text
-			colors[ImGuiCol_Text] = white;
-			colors[ImGuiCol_TextDisabled] = semi_white;
-
-			// checkbox checks
-			colors[ImGuiCol_CheckMark] = white;
-			colors[ImGuiCol_SliderGrab] = mid_white;
-			colors[ImGuiCol_SliderGrabActive] = semi_white;
-
-			// round the window
-			constexpr float rounding = 3;
-			style.WindowRounding = rounding;
-			style.FrameRounding = rounding;
-			style.GrabRounding = rounding;
-			style.TabRounding = rounding;
-			style.ScrollbarRounding = rounding;
-		}
-
-		void init_imgui(IDirect3DDevice9* pDevice)
-		{
-			if (!initialized)
-			{
-				ImGui::CreateContext();
-				ImGui::GetIO().WantCaptureMouse || ImGui::GetIO().WantTextInput || ImGui::GetIO().WantCaptureKeyboard;
-
-				ImGuiIO& io = ImGui::GetIO(); (void)io;
-				io.IniFilename = nullptr;
-				io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-				io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
-
-				// change the font
-				io.Fonts->Clear();
-				io.Fonts->AddFontFromMemoryCompressedBase85TTF(
-					roboto_medium_compressed_data_base85,
-					20.0f
+				// hopefully we can get something out of this
+				// it seems to be where people crash at
+				const auto error = std::format(
+					"CreateDevice failed: 0x{:08X}",
+					static_cast<unsigned long>(result)
 				);
-
-				ImGui_ImplWin32_Init(*game::hwnd);
-				ImGui_ImplDX9_Init(pDevice);
-				ImGui_ImplDX9_CreateDeviceObjects();
-
-				// change default colors
-				set_style();
-
-				o_wnd_proc = reinterpret_cast<WNDPROC>(SetWindowLongPtr(*game::hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(WndProc)));
-				initialized = true;
+				game::show_error(error);
+				return false;
 			}
+
+			hooks::hook_table = *reinterpret_cast<unsigned int**>(device);
+			return true;
 		}
 
-		void start_overlay(IDirect3DDevice9* pDevice)
+		void destroy_directx()
 		{
-			// device recreation
-			if (pDevice != last_device)
+			if (device)
 			{
-				shutdown_imgui();
-				last_device = pDevice;
+				device->Release();
+				device = NULL;
 			}
-
-			// more potential mouse deadlock preventions
-			if (overlay::show_overlay && !overlay_was_visible)
-			{
-				overlay_was_visible = true;
-				if (*game::hwnd)
-				{
-					SetForegroundWindow(*game::hwnd);
-					SetFocus(*game::hwnd);
-				}
-			}
-			else if (!overlay::show_overlay && overlay_was_visible)
-			{
-				overlay_was_visible = false;
-				ReleaseCapture();
-				if (*game::hwnd)
-				{
-					SetForegroundWindow(*game::hwnd);
-					SetFocus(*game::hwnd);
-				}
-			}
-
-			if (*game::hwnd)
-			{
-				init_imgui(pDevice);
-			}
-
-			if (!initialized)
-			{
-				return;
-			}
-
-			ImGui_ImplDX9_NewFrame();
-			ImGui_ImplWin32_NewFrame();
-			ImGui::NewFrame();
-
-			ImGui::GetIO().MouseDrawCursor = overlay::show_overlay;
-
-			if (overlay::show_overlay)
-			{
-				overlay::draw_overlay();
-			}
-
-			ImGui::EndFrame();
-			ImGui::Render();
-			ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
 		}
+	}
 
-		HRESULT APIENTRY end_scene_stub(IDirect3DDevice9* pDevice)
-		{
-			try
-			{
-				start_overlay(pDevice);
-			}
-			catch (const std::exception& ex)
-			{
-				LOG_ERROR("overlay error: {}", ex.what());
-			}
+	void setup_menu(IDirect3DDevice9* pDevice)
+	{
+		auto params = D3DDEVICE_CREATION_PARAMETERS{};
+		pDevice->GetCreationParameters(&params);
 
-			return end_scene_hook(pDevice);
-		}
+		window = params.hFocusWindow;
+		orig_win_proc = reinterpret_cast<WNDPROC>(
+			SetWindowLongPtr(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(wnd_proc))
+		);
 
-		// fixes the resize black screen
-		HRESULT APIENTRY reset_stub(IDirect3DDevice9* pDevice, D3DPRESENT_PARAMETERS* pPresentationParameters)
-		{
-			ImGui_ImplDX9_InvalidateDeviceObjects();
-			const HRESULT hr = reset_hook(pDevice, pPresentationParameters);
+		ImGui::CreateContext();
+		style::apply();
 
-			if (SUCCEEDED(hr))
-			{
-				ImGui_ImplDX9_CreateDeviceObjects();
-			}
+		ImGui_ImplWin32_Init(window);
+		ImGui_ImplDX9_Init(pDevice);
 
-			return hr;
-		}
+		initialized = true;
+	}
 
-		bool init_hooks()
-		{
-			if (init_dx())
-			{
-				create_window_hook(42, reinterpret_cast<void**>(&end_scene_hook), end_scene_stub);
-				create_window_hook(16, reinterpret_cast<void**>(&reset_hook), reset_stub);
-				return TRUE;
-			}
+	void draw_menu()
+	{
+		// force cursor on
+		ImGuiIO& io = ImGui::GetIO();
+		io.MouseDrawCursor = overlay::open;
 
-			return FALSE;
-		}
+		ImGui_ImplDX9_NewFrame();
+		ImGui_ImplWin32_NewFrame();
+		ImGui::NewFrame();
+
+		overlay::render();
+
+		ImGui::EndFrame();
+		ImGui::Render();
+		ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
 	}
 
 	void init()
 	{
-		raw_input_enabled = game::get_dvar_bool("raw_input");
-		init_hooks();
+		raw_input = game::get_dvar_bool("raw_input");
+
+		if (!setup_window_class("ct5WindowClass"))
+		{
+			throw std::runtime_error("Failed to create window class.");
+		}
+
+		if (!setup_window("CT5 Window"))
+		{
+			throw std::runtime_error("Failed to create window.");
+		}
+
+		if (!setup_directx())
+		{
+			throw std::runtime_error("Failed to create device.");
+		}
+
+		hooks::init();
+	}
+
+	void shutdown()
+	{
+		ImGui_ImplDX9_Shutdown();
+		ImGui_ImplWin32_Shutdown();
+		ImGui::DestroyContext();
+
+		SetWindowLongPtr(*game::hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(orig_win_proc));
+
+		destroy_directx();
 	}
 }
 

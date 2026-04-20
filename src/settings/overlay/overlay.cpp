@@ -13,7 +13,7 @@
 
 namespace overlay
 {
-	bool show_overlay = false;
+	bool open = false;
 	bool set_overlay_pos = false;
 	bool key_pressed = false;
 
@@ -63,12 +63,6 @@ namespace overlay
 
 		void toggle_overlay()
 		{
-			if (!overlay::handler::initialized)
-			{
-				LOG_ERROR("[overlay::toggle_overlay] Not ready yet!");
-				return;
-			}
-
 			// have to be in a zombies map
 #ifndef DEBUG
 			if (!game::in_zombies_map())
@@ -79,11 +73,10 @@ namespace overlay
 			}
 #endif
 
-			show_overlay = !show_overlay;
+			open = !open;
 
-			if (!show_overlay)
+			if (!open)
 			{
-				LOG_INFO("[overlay::toggle_overlay] Saving options to the config");
 				set_overlay_pos = false;
 				game::Cbuf_AddText(0, "writeconfig config.cfg");
 			}
@@ -95,7 +88,7 @@ namespace overlay
 #endif
 
 			// auto pause to prevent ending a game
-			if (show_overlay && pause)
+			if (open && pause)
 			{
 				game::Cbuf_AddText(0, "pause");
 			}
@@ -115,36 +108,18 @@ namespace overlay
 
 			return scheduler::reschedule;
 		}
-
-		scheduler::evaluation init_safe()
-		{
-			const auto introscreen = game::Dvar_GetInt("introscreen");
-			if (introscreen == 0)
-			{
-				return scheduler::evaluation::reschedule;
-			}
-
-			LOG_INFO("[overlay::init_safe] introscreen is {}, initializing", introscreen);
-			MH_Initialize();
-			overlay::handler::init();
-			MH_EnableHook(MH_ALL_HOOKS);
-			LOG_INFO("[overlay::init_safe] initialized");
-
-			return scheduler::evaluation::remove;
-		}
 	}
 
-	void draw_overlay()
+	void render()
 	{
 #ifndef DEBUG
 		// if not paused, hide the overlay
 		// this prevents some deadlock issues
 		if (!game::is_paused())
 		{
-			show_overlay = false;
+			open = false;
 			set_overlay_pos = false;
 			ImGui::GetIO().MouseDrawCursor = false;
-			LOG_INFO("[overlay::draw_overlay] waiting for the game to pause");
 			return;
 		}
 #endif
@@ -175,7 +150,7 @@ namespace overlay
 
 		// title bar
 		constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
-		ImGui::Begin("Competitive T5 " GIT_REVISION_STR, &show_overlay, window_flags);
+		ImGui::Begin("Competitive T5 " GIT_REVISION_STR, &open, window_flags);
 
 		if (ImGui::BeginTabBar("MainTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
 		{
@@ -256,7 +231,7 @@ namespace overlay
 
 		// closed from title close button
 		// give the game control back
-		if (!show_overlay)
+		if (!open)
 		{
 			set_overlay_pos = false;
 		}
@@ -266,19 +241,27 @@ namespace overlay
 
 	void init()
 	{
-		// wait til the main menu loads
-		// should give vanilla/plutonium time to setup
-		plugin::get()->get_interface()->scheduler()->every(
-			init_safe,
-			25,
-			scheduler::thread::game
-		);
+		try
+		{
+			MH_Initialize();
+			handler::init();
+			MH_EnableHook(MH_ALL_HOOKS);
+		}
+		catch (const std::exception& e)
+		{
+			game::show_error(e.what());
+		}
 
 		renderer::add(draw_warning);
 		threader::add(check_toggle_key); // F9 bind
 
 		// in-game console command
 		Cmd_AddCommand(ct5, toggle_overlay);
+	}
+
+	void shutdown()
+	{
+		handler::shutdown();
 	}
 
 	class component final : public component_interface

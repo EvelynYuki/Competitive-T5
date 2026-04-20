@@ -2,8 +2,9 @@
 
 namespace overlay
 {
-	extern bool show_overlay;
+	extern bool open;
 
-	void draw_overlay();
+	void render();
 	void init();
+	void shutdown();
 }

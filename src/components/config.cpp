@@ -109,7 +109,7 @@ namespace config
 
 		void in_mouse_event_stub(int mstate)
 		{
-			if (overlay::show_overlay)
+			if (overlay::open)
 			{
 				return;
 			}
@@ -141,6 +141,11 @@ namespace config
 
 			// be sure to init the overlay after settings
 			overlay::init();
+		}
+
+		void on_shutdown() override
+		{
+			overlay::shutdown();
 		}
 	};
 }

@@ -2,6 +2,19 @@
 
 namespace game
 {
+#ifndef __cplusplus
+#define ASSERT_STRUCT_SIZE(structure, size) static_assert(sizeof(structure) == size, "sizeof(" #structure ") != " #size);
+#define ASSERT_STRUCT_OFFSET(structure, member, offset) static_assert(offsetof(structure, member) == offset, "offsetof(" #structure ", " #member ") != " #offset);
+#else
+#define ASSERT_STRUCT_SIZE(structure, size)
+#define ASSERT_STRUCT_OFFSET(structure, member, offset)
+#endif
+
+#define VARIABLELIST_CHILD_SIZE 0x10000
+#define VARIABLELIST_CHILD_BEGIN 0x6000
+
+#define MAX_VARIABLES 65533
+
 	enum ConsoleChannel : __int32
 	{
 		CON_CHANNEL_DONT_FILTER = 0x0,
@@ -215,22 +228,22 @@ namespace game
 
 	enum dvarFlag_t : int32_t
 	{
-		DVAR_NOFLAG = 0,	   // 0x0000
-		DVAR_ARCHIVE = 1 << 0,  // 0x0001
-		DVAR_USERINFO = 1 << 1,  // 0x0002
-		DVAR_SERVERINFO = 1 << 2,  // 0x0004
-		DVAR_SYSTEMINFO = 1 << 3,  // 0x0008
-		DVAR_INIT = 1 << 4,  // 0x0010
-		DVAR_LATCH = 1 << 5,  // 0x0020
-		DVAR_ROM = 1 << 6,  // 0x0040
-		DVAR_CHEAT = 1 << 7,  // 0x0080
-		DVAR_DEVELOPER = 1 << 8,  // 0x0100
-		DVAR_SAVED = 1 << 9,  // 0x0200
-		DVAR_NORESTART = 1 << 10, // 0x0400
-		DVAR_CHANGEABLE_RESET = 1 << 12, // 0x1000
-		DVAR_EXTERNAL = 1 << 14, // 0x4000
-		DVAR_AUTOEXEC = 1 << 15, // 0x8000
-		DVAR_UNRESTRICTED = 1 << 16  // 0x10000
+		DVAR_NOFLAG = 0,
+		DVAR_ARCHIVE = 1 << 0,
+		DVAR_USERINFO = 1 << 1,
+		DVAR_SERVERINFO = 1 << 2,
+		DVAR_SYSTEMINFO = 1 << 3,
+		DVAR_INIT = 1 << 4,
+		DVAR_LATCH = 1 << 5,
+		DVAR_ROM = 1 << 6,
+		DVAR_CHEAT = 1 << 7,
+		DVAR_DEVELOPER = 1 << 8,
+		DVAR_SAVED = 1 << 9,
+		DVAR_NORESTART = 1 << 10,
+		DVAR_CHANGEABLE_RESET = 1 << 12,
+		DVAR_EXTERNAL = 1 << 14,
+		DVAR_AUTOEXEC = 1 << 15,
+		DVAR_UNRESTRICTED = 1 << 16
 	};
 
 	enum dvarType_t : __int32
@@ -397,6 +410,35 @@ namespace game
 		int type;
 	};
 
+	struct scrVarPub_t
+	{
+		const char* fieldBuffer;
+		unsigned __int16 canonicalStrCount;
+		bool developer;
+		bool developer_script;
+		bool evaluate;
+		const char* error_message;
+		int error_index;
+		unsigned int time;
+		unsigned int timeArrayId;
+		unsigned int pauseArrayId;
+		unsigned int levelId;
+		unsigned int gameId;
+		unsigned int animId;
+		unsigned int freeEntList;
+		unsigned int tempVariable;
+		bool bInited;
+		unsigned __int16 savecount;
+		unsigned int checksum;
+		unsigned int entId;
+		unsigned int entFieldName;
+		HunkUser* programHunkUser;
+		const char* programBuffer;
+		const char* endScriptBuffer;
+		unsigned __int16* saveIdMap;
+		unsigned __int16* saveIdMapRev;
+	};
+
 	enum scriptInstance_t
 	{
 		SCRIPTINSTANCE_SERVER = 0x0,
@@ -461,32 +503,92 @@ namespace game
 		int type;
 	};
 
-	struct scrVarPub_t
+	union ObjectInfo_u
 	{
-		const char* fieldBuffer;
-		unsigned __int16 canonicalStrCount;
-		bool developer;
-		bool developer_script;
-		bool evaluate;
-		const char* error_message;
-		int error_index;
-		unsigned int time;
-		unsigned int timeArrayId;
-		unsigned int pauseArrayId;
-		unsigned int levelId;
-		unsigned int gameId;
-		unsigned int animId;
-		unsigned int freeEntList;
-		unsigned int tempVariable;
-		bool bInited;
-		unsigned __int16 savecount;
-		unsigned int checksum;
-		unsigned int entId;
-		unsigned int entFieldName;
-		HunkUser* programHunkUser;
-		const char* programBuffer;
-		const char* endScriptBuffer;
-		unsigned __int16* saveIdMap;
-		unsigned __int16* saveIdMapRev;
+		unsigned __int16 entnum;
+		unsigned __int16 size;
+		unsigned __int16 nextEntId;
+		unsigned __int16 self;
 	};
+
+	ASSERT_STRUCT_SIZE(ObjectInfo_u, 0x2);
+
+	struct __declspec(align(2)) ObjectInfo
+	{
+		unsigned __int16 refCount;
+		ObjectInfo_u u;
+	};
+	ASSERT_STRUCT_SIZE(ObjectInfo, 0x4);
+	ASSERT_STRUCT_OFFSET(ObjectInfo, refCount, 0x0);
+	ASSERT_STRUCT_OFFSET(ObjectInfo, u, 0x2);
+
+	union VariableValueInternal_u
+	{
+		unsigned __int16 next;
+		VariableUnion u;
+		ObjectInfo o;
+	};
+	ASSERT_STRUCT_SIZE(VariableValueInternal_u, 0x4);
+
+	struct VariableValueInternal_w_bits
+	{
+		unsigned int type : 5;
+		unsigned int status : 2;
+		unsigned int unk1 : 1;
+		unsigned int name : 24;
+	};
+
+	union VariableValueInternal_w
+	{
+		unsigned int status;
+		unsigned int type;
+		unsigned int name;
+		unsigned int classnum;
+		unsigned int notifyName;
+		unsigned int waitTime;
+		unsigned int parentLocalId;
+		VariableValueInternal_w_bits bits;
+	};
+	ASSERT_STRUCT_SIZE(VariableValueInternal_w, 0x4);
+
+	union VariableValueInternal_v
+	{
+		unsigned __int16 next;
+		unsigned __int16 index;
+	};
+	ASSERT_STRUCT_SIZE(VariableValueInternal_v, 0x2);
+
+	union Variable_u
+	{
+		unsigned __int16 prev;
+		unsigned __int16 prevSibling;
+	};
+	ASSERT_STRUCT_SIZE(Variable_u, 0x2);
+
+	struct __declspec(align(2)) Variable
+	{
+		unsigned __int16 id;
+		Variable_u u;
+	};
+	ASSERT_STRUCT_SIZE(Variable, 0x4);
+	ASSERT_STRUCT_OFFSET(Variable, id, 0x0);
+	ASSERT_STRUCT_OFFSET(Variable, u, 0x2);
+
+	struct VariableValueInternal
+	{
+		Variable hash;
+		VariableValueInternal_u u;
+		VariableValueInternal_w w;
+		VariableValueInternal_v v;
+		unsigned __int16 nextSibling;
+	};
+	ASSERT_STRUCT_SIZE(VariableValueInternal, 0x10)
+
+	struct scrVarGlob_t
+	{
+		VariableValueInternal parentVariables[VARIABLELIST_CHILD_BEGIN];
+		VariableValueInternal childVariables[VARIABLELIST_CHILD_SIZE];
+	};
+	ASSERT_STRUCT_SIZE(scrVarGlob_t, 0x160000)
+	ASSERT_STRUCT_OFFSET(scrVarGlob_t, childVariables, 0x60000)
 }

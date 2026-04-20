@@ -12,6 +12,7 @@
 namespace trackers
 {
 	static int current_drops;
+	static int current_free_vars;
 	utils::hook::detour debug_info_hook;
 
 	static game::dvar_s* pl_drawLabels;
@@ -32,6 +33,7 @@ namespace trackers
 			current_drops = 0;
 		}
 
+		// TODO: make this not shit to look at
 		int get_claymore_count()
 		{
 			int current_ent = 0x1A7981C;
@@ -56,41 +58,10 @@ namespace trackers
 			return claymores;
 		}
 
-		int get_free_variables()
-		{
-			const auto base_address = *reinterpret_cast<DWORD*>(0x32C8580);
-			int free_variables = 0;
-
-			if (base_address)
-			{
-				const auto offset = 0x60000;
-				const auto max_vars = 65533;
-				auto entry_address = base_address + offset + 0x18;
-
-				for (int i = 0; i < max_vars; ++i)
-				{
-					const auto variable_value_w = *reinterpret_cast<unsigned int*>(entry_address);
-					const auto variable_value_w_lsb = variable_value_w & 0xff;
-					const auto status = static_cast<game::VarStat>(variable_value_w_lsb & 0x60);
-
-					// make sure its actually free
-					if (status == game::VarStat::FREE)
-					{
-						++free_variables;
-					}
-
-					// the next var
-					entry_address += 0x10;
-				}
-			}
-
-			return free_variables;
-		}
-
 		int get_hits_remaining()
 		{
-			const auto free_vars = get_free_variables();
-			return static_cast<int>(free_vars / 9.25);
+			current_free_vars = game::get_free_variables();
+			return static_cast<int>(current_free_vars / 9.25);
 		}
 
 		void draw_trackers()

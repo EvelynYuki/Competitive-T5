@@ -104,6 +104,34 @@ namespace game
 		MessageBoxA(nullptr, message.c_str(), "Competitive T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
 	}
 
+	int get_free_variables()
+	{
+		if (!gScrVarGlob)
+		{
+			return 0;
+		}
+
+		const auto glob = *gScrVarGlob;
+		if (!glob)
+		{
+			return 0;
+		}
+
+		int free = 0;
+		for (int i = 0; i < MAX_VARIABLES; ++i)
+		{
+			const auto variable = glob->childVariables[i];
+			const auto status = static_cast<VarStat>(variable.w.bits.status);
+
+			if (status == VarStat::FREE)
+			{
+				++free;
+			}
+		}
+
+		return free;
+	}
+
 	int get_pluto_version()
 	{
 		const auto shortver = game::get_dvar_string("shortversion");

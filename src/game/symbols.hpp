@@ -133,6 +133,7 @@ namespace game
 	WEAK symbol<void __cdecl(scriptInstance_t inst, int clientNum, int entnum, int classnum,
 		unsigned int stringValue, unsigned int paramcount)> Scr_NotifyNum_Internal{ 0x41D270 };
 	WEAK symbol<void __cdecl()> Scr_SetZombieName{ 0x8060E0 };
+	WEAK symbol<scrVarGlob_t*> gScrVarGlob{ 0x32C8580 };
 
 	// cbuf
 	WEAK symbol<void __cdecl(int)> Cbuf_Lock{ 0x5FEA60 };

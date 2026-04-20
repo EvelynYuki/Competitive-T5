@@ -39,7 +39,9 @@ namespace trap_timers
 		{
 			if (is_timer_active(trap.name))
 			{
+#ifdef DEBUG
 				LOG_WARN("Trap timer for '{}' is already active, skipping...", trap.name);
+#endif
 				return;
 			}
 
@@ -54,7 +56,10 @@ namespace trap_timers
 			t.timer.start();
 
 			active_trap_timers.emplace_back(std::move(t));
+
+#ifdef DEBUG
 			LOG_INFO("Started trap timer: {}", trap.name);
+#endif
 		}
 
 		void process_pending_trap(const game::vec3_t& pending)

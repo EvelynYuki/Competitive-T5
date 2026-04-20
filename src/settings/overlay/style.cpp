@@ -13,7 +13,6 @@ namespace overlay::style
 		{
 			io.IniFilename = nullptr;
 			io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-			io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
 		}
 
 		void load_fonts(ImGuiIO& io)

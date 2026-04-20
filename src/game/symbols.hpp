@@ -4,6 +4,11 @@
 
 namespace game
 {
+	WEAK symbol<vidConfig_t> vidConfig{ 0x03966148 };
+	WEAK symbol<DxGlobals> dx{ 0x03963440 };
+
+	static IDirect3DDevice9*& dx_device = *(IDirect3DDevice9**)0x03963448;
+
 	// dvars
 	WEAK symbol<dvar_s> com_maxfps{ 0x2481760 };
 	WEAK symbol<dvar_s> zombietron{ 0x247FDE8 };

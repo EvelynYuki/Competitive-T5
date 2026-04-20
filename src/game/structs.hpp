@@ -591,4 +591,47 @@ namespace game
 	};
 	ASSERT_STRUCT_SIZE(scrVarGlob_t, 0x160000)
 	ASSERT_STRUCT_OFFSET(scrVarGlob_t, childVariables, 0x60000)
+
+	struct __declspec(align(4)) vidConfig_t
+	{
+		unsigned int sceneWidth;
+		unsigned int sceneHeight;
+		unsigned int displayWidth;
+		unsigned int displayHeight;
+		unsigned __int16 outputDisplayWidth;
+		unsigned __int16 outputDisplayHeight;
+		unsigned int displayFrequency;
+		bool isToolMode;
+		int isFullscreen;
+		float aspectRatioWindow;
+		float aspectRatioScenePixel;
+		float aspectRatioDisplayPixel;
+		unsigned int maxTextureSize;
+		unsigned int maxTextureMaps;
+		bool deviceSupportsGamma;
+	};
+
+	struct DxGlobals
+	{
+		HINSTANCE__* hinst;
+		IDirect3D9* d3d9;
+		IDirect3DDevice9* device;
+		unsigned int adapterIndex;
+		unsigned int vendorId;
+		bool adapterNativeIsValid;
+		int adapterNativeWidth;
+		int adapterNativeHeight;
+		int adapterFullscreenWidth;
+		int adapterFullscreenHeight;
+		bool supportsSceneNullRenderTarget;
+		bool supportsIntZ;
+		bool nvInitialized;
+		bool nvStereoActivated;
+		void* nvStereoHandle;
+		void* nvDepthBufferHandle;
+		void* nvFloatZBufferHandle;
+		bool resizeWindow;
+
+		// ...
+	};
 }

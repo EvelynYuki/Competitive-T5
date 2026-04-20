@@ -91,11 +91,6 @@ namespace game::rendering
 		return font->pixelHeight;
 	}
 
-	const char* label(const char* label, const char* text)
-	{
-		return utils::string::va("%s: %s", label, text);
-	}
-
 	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation)
 	{
 		const int max_chars = std::strlen(text);
@@ -134,8 +129,10 @@ namespace game::rendering
 		auto* scr_place_full = reinterpret_cast<ScreenPlacement*>(0xC78E18);
 
 		// base the x off the screen placement and tracker x offset
-		const float x = scr_place_full->virtualViewableMax[0] - scr_place_full->virtualViewableMin[0]
+		const float x = scr_place_full->virtualViewableMax[0]
+			- scr_place_full->virtualViewableMin[0]
 			+ get_dvar_float("pl_trackersOffsetX");
+
 		CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
 		return line_spacing;
 	}

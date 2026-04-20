@@ -69,6 +69,9 @@ namespace anticheat
 
 		void on_game_init() override
 		{
+			// avoids false positives with fast_restart and cheat state
+			game::Dvar_SetBoolByName("sv_cheats", false);
+
 			set_pluto_dvars();
 			reset_timer();
 		}

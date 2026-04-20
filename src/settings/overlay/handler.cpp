@@ -214,28 +214,39 @@ namespace overlay::handler
 			params.FullScreen_RefreshRateInHz = 0;
 			params.PresentationInterval = 0;
 
-			auto deviceFlags = D3DCREATE_SOFTWARE_VERTEXPROCESSING | D3DCREATE_DISABLE_DRIVER_MANAGEMENT;
-			HRESULT result = d3d9->CreateDevice(
+			HRESULT hwResult = d3d9->CreateDevice(
 				D3DADAPTER_DEFAULT,
 				D3DDEVTYPE_HAL,
 				window,
-				deviceFlags,
+				D3DCREATE_HARDWARE_VERTEXPROCESSING,
 				&params,
 				&device
 			);
-			if (FAILED(result))
+			if (FAILED(hwResult))
 			{
-				// hopefully we can get something out of this
-				// it seems to be where people crash at
-				const auto error = std::format(
-					"CreateDevice failed: 0x{:08X}",
-					static_cast<unsigned long>(result)
+				HRESULT swResult = d3d9->CreateDevice(
+					D3DADAPTER_DEFAULT,
+					D3DDEVTYPE_HAL,
+					window,
+					D3DCREATE_SOFTWARE_VERTEXPROCESSING,
+					&params,
+					&device
 				);
-				game::show_error(error);
+				if (FAILED(swResult))
+				{
+					// hopefully we can get something out of this
+					// it seems to be where people crash at
+					const auto error = std::format(
+						"CreateDevice failed: 0x{:08X}",
+						static_cast<unsigned long>(swResult)
+					);
+					game::show_error(error);
+				}
+
 				return false;
 			}
 
-			hooks::hook_table = *reinterpret_cast<unsigned int**>(device);
+			hooks::hook_table = *reinterpret_cast<void***>(device);
 			return true;
 		}
 

@@ -14,7 +14,7 @@ namespace overlay::hooks
 	typedef HRESULT(APIENTRY* Reset)(IDirect3DDevice9*, D3DPRESENT_PARAMETERS*);
 	Reset reset_hook = nullptr;
 
-	unsigned int* hook_table;
+	void** hook_table;
 
 	namespace
 	{

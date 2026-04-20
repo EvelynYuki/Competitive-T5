@@ -2,7 +2,7 @@
 
 namespace overlay::hooks
 {
-	extern unsigned int* hook_table;
+	extern void** hook_table;
 
 	void init();
 	void shutdown();

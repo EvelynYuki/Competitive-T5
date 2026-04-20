@@ -313,7 +313,7 @@ namespace overlay::handler
 		ImGui_ImplWin32_Shutdown();
 		ImGui::DestroyContext();
 
-		SetWindowLongPtr(*game::hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(orig_win_proc));
+		SetWindowLongPtr(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(orig_win_proc));
 		destroy_directx();
 	}
 }

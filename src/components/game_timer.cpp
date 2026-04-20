@@ -26,31 +26,54 @@ namespace game_timer
 	{
 		std::string get_formatted_time(bool with_ms)
 		{
-			const int64_t total_ms = (static_cast<int64_t>(*game::G_LevelTime) * 500000LL) / 10000;
+			const int level_time = *game::G_LevelTime;
 
-			const int64_t secs = total_ms / 1000;
+			const auto time = static_cast<int64_t>(level_time) * 500000LL;
+			const auto total_ms = time / 10000;
+
+			const auto secs = total_ms / 1000;
 			const int hours = static_cast<int>(secs / 3600);
 			const int minutes = static_cast<int>((secs % 3600) / 60);
 			const int seconds = static_cast<int>(secs % 60);
 			const int millis = static_cast<int>(total_ms % 1000) / 10; // 2 digits
 
+			static char buffer[128];
+
 			if (hours > 0)
 			{
-				return with_ms
-					? utils::string::va("%d:%02d:%02d.%02d", hours, minutes, seconds, millis)
-					: utils::string::va("%d:%02d:%02d", hours, minutes, seconds);
+				if (with_ms)
+				{
+					sprintf_s(buffer, "%d:%02d:%02d.%02d", hours, minutes, seconds, millis);
+				}
+				else
+				{
+					sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
+				}
 			}
-
-			if (minutes > 0)
+			else if (minutes > 0)
 			{
-				return with_ms
-					? utils::string::va("%d:%02d.%02d", minutes, seconds, millis)
-					: utils::string::va("%d:%02d", minutes, seconds);
+				if (with_ms)
+				{
+					sprintf_s(buffer, "%d:%02d.%02d", minutes, seconds, millis);
+				}
+				else
+				{
+					sprintf_s(buffer, "%d:%02d", minutes, seconds);
+				}
+			}
+			else
+			{
+				if (with_ms)
+				{
+					sprintf_s(buffer, "0:%02d.%02d", seconds, millis);
+				}
+				else
+				{
+					sprintf_s(buffer, "0:%02d", seconds);
+				}
 			}
 
-			return with_ms
-				? utils::string::va("0:%02d.%02d", seconds, millis)
-				: utils::string::va("0:%02d", seconds);
+			return buffer;
 		}
 
 		void apply_alignment(float total_width, float& x)

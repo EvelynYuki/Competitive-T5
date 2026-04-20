@@ -560,7 +560,7 @@ namespace game_ui
 			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
 
 			pl_trackersOffsetX = game::Dvar_RegisterFloat("pl_trackersOffsetX", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
-			pl_trackersOffsetY = game::Dvar_RegisterFloat("pl_trackersOffsetY", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
+			pl_trackersOffsetY = game::Dvar_RegisterFloat("pl_trackersOffsetY", 20.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
 
 			pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 0.209f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
 			pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");

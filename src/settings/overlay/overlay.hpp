@@ -6,5 +6,4 @@ namespace overlay
 
 	void render();
 	void init();
-	void shutdown();
 }

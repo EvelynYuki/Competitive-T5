@@ -142,11 +142,6 @@ namespace config
 			// be sure to init the overlay after settings
 			overlay::init();
 		}
-
-		void on_shutdown() override
-		{
-			overlay::shutdown();
-		}
 	};
 }
 

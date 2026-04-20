@@ -259,11 +259,6 @@ namespace overlay
 		Cmd_AddCommand(ct5, toggle_overlay);
 	}
 
-	void shutdown()
-	{
-		handler::shutdown();
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -272,6 +267,11 @@ namespace overlay
 			warning_timer.stop();
 			warning_timer.reset();
 			show_warning = false;
+		}
+
+		void on_shutdown() override
+		{
+			handler::shutdown();
 		}
 	};
 }

@@ -1,7 +1,7 @@
 # [DOWNLOAD (r570)](https://gitlab.com/-/project/69669518/uploads/734fc4dc7fe92edc288574c4901117a4/ct5.dll)
 This is the main version with all features compiled into it.
 
-# [DOWNLOAD LITE](https://gitlab.com/-/project/69669518/uploads/356df634702c378f18d15db0c4be6936/ct5-lite.dll)
+# [DOWNLOAD LITE](https://gitlab.com/-/project/69669518/uploads/58e50728e5016c1728225b0f760ff22c/ct5-lite.dll)
 This version of the plugin is for those who don't want to modify as much about the game. Everything was stripped out during compile time, except for the anticheat features, such as flashing the hashes mid-game at the end of rounds, as those are absolutely necessary.
 
 # Competitive-T5

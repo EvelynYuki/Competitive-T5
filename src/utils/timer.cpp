@@ -142,6 +142,14 @@ namespace utils::timer
 		reset();
 	}
 
+	void Timer::set_elapsed(std::chrono::milliseconds ms)
+	{
+		accumulated_ = ms;
+		start_point_ = std::chrono::steady_clock::now();
+		running_ = true;
+		paused_ = false;
+	}
+
 	std::chrono::milliseconds Timer::remaining() const
 	{
 		if (!countdown_)

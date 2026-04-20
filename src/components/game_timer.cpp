@@ -6,6 +6,7 @@
 #include "settings/settings.hpp"
 
 #include <utils/string.hpp>
+#include <utils/timer.hpp>
 
 namespace game_timer
 {
@@ -21,60 +22,10 @@ namespace game_timer
 	static settings::PreciseSlider* timer_y;
 	static settings::Color* timer_color;
 
+	static utils::timer::Timer timer;
+
 	namespace
 	{
-		std::string get_formatted_time(bool with_ms)
-		{
-			const int level_time = *game::G_LevelTime;
-
-			const auto time = static_cast<int64_t>(level_time) * 500000LL;
-			const auto total_ms = time / 10000;
-
-			const auto secs = total_ms / 1000;
-			const int hours = static_cast<int>(secs / 3600);
-			const int minutes = static_cast<int>((secs % 3600) / 60);
-			const int seconds = static_cast<int>(secs % 60);
-			const int millis = static_cast<int>(total_ms % 1000) / 10; // 2 digits
-
-			static char buffer[128];
-
-			if (hours > 0)
-			{
-				if (with_ms)
-				{
-					sprintf_s(buffer, "%d:%02d:%02d.%02d", hours, minutes, seconds, millis);
-				}
-				else
-				{
-					sprintf_s(buffer, "%d:%02d:%02d", hours, minutes, seconds);
-				}
-			}
-			else if (minutes > 0)
-			{
-				if (with_ms)
-				{
-					sprintf_s(buffer, "%d:%02d.%02d", minutes, seconds, millis);
-				}
-				else
-				{
-					sprintf_s(buffer, "%d:%02d", minutes, seconds);
-				}
-			}
-			else
-			{
-				if (with_ms)
-				{
-					sprintf_s(buffer, "0:%02d.%02d", seconds, millis);
-				}
-				else
-				{
-					sprintf_s(buffer, "0:%02d", seconds);
-				}
-			}
-
-			return buffer;
-		}
-
 		void apply_alignment(float total_width, float& x)
 		{
 			const auto alignment = timer_alignment->get();
@@ -125,7 +76,14 @@ namespace game_timer
 			}
 
 			// format the time
-			const auto game_time = get_formatted_time(draw_ms);
+			const int level_time = *game::G_LevelTime;
+			const auto time = static_cast<int64_t>(level_time) * 500000LL;
+			const auto total_ms = time / 10000;
+
+			// feed into timer
+			timer.set_elapsed(std::chrono::milliseconds(total_ms));
+			const auto game_time = timer.format(timer.elapsed(), draw_ms);
+
 			const auto len = std::strlen(game_time.c_str());
 			const auto non_ms_width = static_cast<float>(game::R_TextWidth(game_time.c_str(), len, font));
 			const auto total_width = non_ms_width * scale;

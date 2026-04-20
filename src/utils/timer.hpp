@@ -18,6 +18,7 @@ namespace utils::timer
 
 		void set_countdown(bool enabled);
 		void set_remaining(std::chrono::milliseconds time);
+		void set_elapsed(std::chrono::milliseconds ms);
 
 		bool is_paused() const;
 		bool is_countdown() const;

@@ -37,7 +37,7 @@ function get_pluto_revision()
 end
 
 dependencies = {
-    basePath = "deps"
+    basePath = "../deps"
 }
 
 function dependencies.load()

@@ -1,8 +1,9 @@
-# [DOWNLOAD (r603)](https://gitlab.com/-/project/69669518/uploads/e80bec03e3c87fd2caa096e59c50667e/ct5.dll)
-This is the main version with all features compiled into it.
+# DOWNLOADS
+## [FULL (r603)](https://gitlab.com/-/project/69669518/uploads/e80bec03e3c87fd2caa096e59c50667e/ct5.dll)
+Main version with all features compiled into it.
 
-# [DOWNLOAD LITE](https://gitlab.com/-/project/69669518/uploads/58e50728e5016c1728225b0f760ff22c/ct5-lite.dll)
-This version of the plugin is for those who don't want to modify as much about the game. Everything was stripped out during compile time, except for the anticheat features, such as flashing the hashes mid-game at the end of rounds, as those are absolutely necessary.
+## [LITE](https://gitlab.com/-/project/69669518/uploads/58e50728e5016c1728225b0f760ff22c/ct5-lite.dll)
+This version of the plugin is for those who don't want to modify as much about the game. Everything is stripped out during compile time, except for the anticheat features, such as flashing the hashes mid-game at the end of rounds, as those are absolutely necessary.
 
 # Competitive-T5
 A plugin for Plutonium T5 that adds competitive zombies features.

@@ -11,7 +11,14 @@ namespace settings
 
 	void Slider::set(int value)
 	{
-		value = std::clamp(value, this->min_, this->max_);
+		const auto min = this->min_;
+		const auto max = this->max_;
+
+		if (min > 0 && max > 0)
+		{
+			value = std::clamp(value, min, max);
+		}
+
 		const auto* dvar = this->get_dvar();
 		game::Dvar_SetInt(dvar, value);
 	}

@@ -1,11 +1,10 @@
-# [DOWNLOAD (r595)](https://gitlab.com/-/project/69669518/uploads/bf86aaa246bd69ac7d3c23026b8cf3df/ct5.dll)
+# [DOWNLOAD (r603)](https://gitlab.com/-/project/69669518/uploads/e80bec03e3c87fd2caa096e59c50667e/ct5.dll)
 This is the main version with all features compiled into it.
 
 # [DOWNLOAD LITE](https://gitlab.com/-/project/69669518/uploads/58e50728e5016c1728225b0f760ff22c/ct5-lite.dll)
 This version of the plugin is for those who don't want to modify as much about the game. Everything was stripped out during compile time, except for the anticheat features, such as flashing the hashes mid-game at the end of rounds, as those are absolutely necessary.
 
 # Competitive-T5
-
 A plugin for Plutonium T5 that adds competitive zombies features.
 
 # Installing
@@ -13,9 +12,7 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 2. Navigate to the `%LocalAppData%/Plutonium` folder, create a folder called `plugins` there.
 3. Put `ct5.dll` in the newly created plugins folder.
 4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Online mode.
-5. Load into a Zombies map, you can not access the options from the Main Menu, as this is meant for Zombies only.
-6. Type `ct5` in the in-game console and press Enter to configure the plugin's features.
-7. You can also press `F9` at any point while unpaused to quickly open the plugin options.
+5. To open the plugin's menu, press `F9` or type `ct5` in the in-game console and press Enter.
 
 # Features
 Everything is OFF by default, except for the following anticheat features:
@@ -114,6 +111,3 @@ Name 1
 Name 2
 Name 3
 ```
-
-# Troubleshooting
-- Make sure you have the latest DirectX version installed.

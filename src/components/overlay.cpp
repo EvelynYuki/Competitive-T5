@@ -2,11 +2,10 @@
 
 #ifndef CT5_LITE
 
-#include "handler.hpp"
+#include "settings/overlay/handler.hpp"
 #include "overlay.hpp"
-
-#include "components/renderer.hpp"
-#include "components/threader.hpp"
+#include "renderer.hpp"
+#include "threader.hpp"
 
 #include <utils/hook.hpp>
 
@@ -183,8 +182,6 @@ namespace overlay
 
 	void init()
 	{
-		in_frame_hook.create(game::IN_Frame, in_frame_stub);
-
 		try
 		{
 			MH_Initialize();
@@ -204,6 +201,11 @@ namespace overlay
 	class component final : public component_interface
 	{
 	public:
+		void on_startup() override
+		{
+			in_frame_hook.create(game::IN_Frame, in_frame_stub);
+		}
+
 		void on_shutdown() override
 		{
 			handler::shutdown();

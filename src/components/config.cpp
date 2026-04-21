@@ -9,8 +9,7 @@
 #include "round_timer.hpp"
 #include "trap_timers.hpp"
 #include "pap_timer.hpp"
-
-#include "settings/overlay/overlay.hpp"
+#include "overlay.hpp"
 
 #include <utils/hook.hpp>
 

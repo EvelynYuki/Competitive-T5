@@ -2,8 +2,8 @@
 
 #ifndef CT5_LITE
 
+#include "components/overlay.hpp"
 #include "handler.hpp"
-#include "overlay.hpp"
 #include "hooks.hpp"
 #include "style.hpp"
 

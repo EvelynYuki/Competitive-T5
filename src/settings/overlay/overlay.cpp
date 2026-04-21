@@ -8,70 +8,16 @@
 #include "components/renderer.hpp"
 #include "components/threader.hpp"
 
-#include <utils/string.hpp>
-#include <utils/timer.hpp>
-
 namespace overlay
 {
 	bool open = false;
 	bool set_overlay_pos = false;
 	bool key_pressed = false;
 
-	static utils::timer::Timer warning_timer;
-	bool show_warning = false;
-	constexpr auto warning_time = 5s;
-
 	namespace
 	{
-		void draw_warning()
-		{
-			const auto timer_up = warning_timer.elapsed() > warning_time;
-			if (timer_up)
-			{
-				warning_timer.stop();
-				warning_timer.reset();
-				show_warning = false;
-			}
-
-			if (!show_warning)
-			{
-				return;
-			}
-
-			auto* font = game::rendering::bigFont;
-			if (!font)
-			{
-				return;
-			}
-
-			constexpr auto* text = "To access CT5, you must be in a map.";
-			constexpr auto scale = 1.0f;
-			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-			game::rendering::text(text, font, 0.0f, -35.0f, scale, color, true, true);
-		}
-
-		void show_warning_text()
-		{
-			if (show_warning)
-			{
-				return;
-			}
-
-			show_warning = true;
-			warning_timer.start();
-		}
-
 		void toggle_overlay()
 		{
-#ifndef DEBUG
-			if (game::get_dvar_string("mapname") == "frontend")
-			{
-				show_warning_text();
-				LOG_ERROR("To access CT5, you must not be in the main menu.");
-				return;
-			}
-#endif
-
 			open = !open;
 
 			if (!open)
@@ -80,13 +26,8 @@ namespace overlay
 				game::Cbuf_AddText(0, "writeconfig config.cfg");
 			}
 
-#ifndef DEBUG
-			const auto pause = !game::is_paused();
-#else
-			const auto pause = !game::is_paused() && game::in_zombies_map();
-#endif
-
 			// auto pause to prevent ending a game
+			const auto pause = !game::is_paused() && !game::in_main_menu();
 			if (open && pause)
 			{
 				game::Cbuf_AddText(0, "pause");
@@ -251,23 +192,14 @@ namespace overlay
 			game::show_error(e.what());
 		}
 
-		renderer::add(draw_warning);
-		threader::add(check_toggle_key); // F9 bind
-
-		// in-game console command
+		// toggles
+		threader::add(check_toggle_key);
 		Cmd_AddCommand(ct5, toggle_overlay);
 	}
 
 	class component final : public component_interface
 	{
 	public:
-		void on_game_shutdown() override
-		{
-			warning_timer.stop();
-			warning_timer.reset();
-			show_warning = false;
-		}
-
 		void on_shutdown() override
 		{
 			handler::shutdown();

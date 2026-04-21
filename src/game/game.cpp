@@ -73,12 +73,18 @@ namespace game
 
 	bool in_zombies_map()
 	{
-		const auto map_name = get_dvar_string("mapname");
+		const auto mapname = get_dvar_string("mapname");
 		const auto ingame = game::is_ingame();
-		return utils::string::starts_with(map_name, "zombie_") && ingame;
+		return utils::string::starts_with(mapname, "zombie_") && ingame;
 	}
 
-	bool is_strat_tester()
+	bool in_main_menu()
+	{
+		const auto mapname = get_dvar_string("mapname");
+		return mapname == "frontend";
+	}
+
+	bool in_strat_tester()
 	{
 		const auto fs_game = game::get_dvar_string("fs_game");
 		return fs_game == "mods/Strat Tester";
@@ -103,6 +109,13 @@ namespace game
 	{
 		MessageBoxA(nullptr, message.c_str(), "Competitive T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
 		ExitProcess(0);
+	}
+
+	void set_mouse_control(const bool state)
+	{
+		Dvar_SetBoolByName("in_mouse", state);
+		*s_wmv_mouseInitialized = state;
+		*s_wmv_mouseActive = state;
 	}
 
 	int get_free_variables()

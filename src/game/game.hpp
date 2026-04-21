@@ -34,12 +34,15 @@ namespace game
 	bool is_paused();
 	bool is_coop();
 	bool is_multiplayer();
+
 	bool in_zombies_map();
-	bool is_strat_tester();
+	bool in_main_menu();
+	bool in_strat_tester();
 
 	bool org_cmp(const vec3_t& a, const vec3_t& b);
 	bool compare_colors(color_t a, color_t b);
 	void show_error(const std::string& message);
+	void set_mouse_control(const bool state);
 
 	int get_free_variables();
 	int get_pluto_version();

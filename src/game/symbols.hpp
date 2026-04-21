@@ -4,10 +4,12 @@
 
 namespace game
 {
-	WEAK symbol<vidConfig_t> vidConfig{ 0x03966148 };
-	WEAK symbol<DxGlobals> dx{ 0x03963440 };
+	static IDirect3DDevice9*& dx_device = *(IDirect3DDevice9**)0x3963448;
+	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
+	WEAK symbol<DxGlobals> dx{ 0x3963440 };
 
-	static IDirect3DDevice9*& dx_device = *(IDirect3DDevice9**)0x03963448;
+	WEAK symbol<bool> s_wmv_mouseInitialized{ 0x276C0C1 };
+	WEAK symbol<bool> s_wmv_mouseActive{ 0x276C0C0 };
 
 	// dvars
 	WEAK symbol<dvar_s> com_maxfps{ 0x2481760 };

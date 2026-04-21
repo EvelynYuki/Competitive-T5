@@ -13,7 +13,7 @@ namespace anticheat
 		{
 			const auto* cg_drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
 			const auto* cg_flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
-			const auto disable = game::is_strat_tester();
+			const auto disable = game::in_strat_tester();
 
 			if (!cg_drawIdentifier || !cg_flashScriptHashes)
 			{

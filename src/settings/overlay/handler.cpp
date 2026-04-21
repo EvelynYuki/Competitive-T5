@@ -7,6 +7,8 @@
 #include "hooks.hpp"
 #include "style.hpp"
 
+#include <utils/hook.hpp>
+
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace overlay::handler
@@ -94,7 +96,7 @@ namespace overlay::handler
 					overlay::open = false;
 					set_overlay_pos = false;
 					ImGui::GetIO().MouseDrawCursor = false;
-					ReleaseCapture(); // give the mouse back to the game
+					ReleaseCapture();
 				}
 
 				if (ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam))
@@ -162,6 +164,9 @@ namespace overlay::handler
 		// force cursor on
 		ImGuiIO& io = ImGui::GetIO();
 		io.MouseDrawCursor = overlay::open;
+
+		// disable ingame cursor
+		game::set_mouse_control(!open);
 
 		ImGui_ImplDX9_NewFrame();
 		ImGui_ImplWin32_NewFrame();

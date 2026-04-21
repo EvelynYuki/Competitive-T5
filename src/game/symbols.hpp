@@ -4,7 +4,7 @@
 
 namespace game
 {
-	static IDirect3DDevice9*& dx_device = *(IDirect3DDevice9**)0x3963448;
+	WEAK symbol<IDirect3DDevice9*> dx_device{ 0x3963448 };
 	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
 	WEAK symbol<DxGlobals> dx{ 0x3963440 };
 

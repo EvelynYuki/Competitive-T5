@@ -110,15 +110,20 @@ namespace overlay::handler
 					return TRUE;
 				}
 
-				// handle keyboard input
+				// stuff to deny the game
 				switch (uMsg)
 				{
+				// keyboard input
 				case WM_KEYDOWN:
 				case WM_KEYUP:
 				case WM_SYSKEYDOWN:
 				case WM_SYSKEYUP:
 				case WM_CHAR:
 				case WM_SYSCHAR:
+
+				// mouse scrolling
+				case WM_MOUSEWHEEL:
+				case WM_MOUSEHWHEEL:
 					return TRUE;
 				}
 			}

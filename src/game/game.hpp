@@ -42,7 +42,6 @@ namespace game
 	bool org_cmp(const vec3_t& a, const vec3_t& b);
 	bool compare_colors(color_t a, color_t b);
 	void show_error(const std::string& message);
-	void set_mouse_control(const bool state);
 
 	int get_free_variables();
 	int get_pluto_version();

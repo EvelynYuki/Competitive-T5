@@ -8,9 +8,6 @@ namespace game
 	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
 	WEAK symbol<DxGlobals> dx{ 0x3963440 };
 
-	WEAK symbol<bool> s_wmv_mouseInitialized{ 0x276C0C1 };
-	WEAK symbol<bool> s_wmv_mouseActive{ 0x276C0C0 };
-
 	// dvars
 	WEAK symbol<dvar_s> com_maxfps{ 0x2481760 };
 	WEAK symbol<dvar_s> zombietron{ 0x247FDE8 };
@@ -91,6 +88,7 @@ namespace game
 		scriptInstance_t inst)> SL_GetString_{ 0x463130 };
 
 	// in
+	WEAK symbol<void()> IN_Frame{ 0x58C520 };
 	WEAK symbol<void(int)> IN_MouseEvent{ 0x5C24A0 };
 
 	// ui

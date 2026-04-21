@@ -165,9 +165,6 @@ namespace overlay::handler
 		ImGuiIO& io = ImGui::GetIO();
 		io.MouseDrawCursor = overlay::open;
 
-		// disable ingame cursor
-		game::set_mouse_control(!open);
-
 		ImGui_ImplDX9_NewFrame();
 		ImGui_ImplWin32_NewFrame();
 		ImGui::NewFrame();

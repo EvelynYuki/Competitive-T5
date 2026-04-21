@@ -8,14 +8,28 @@
 #include "components/renderer.hpp"
 #include "components/threader.hpp"
 
+#include <utils/hook.hpp>
+
 namespace overlay
 {
 	bool open = false;
 	bool set_overlay_pos = false;
 	bool key_pressed = false;
 
+	utils::hook::detour in_frame_hook;
+
 	namespace
 	{
+		void in_frame_stub()
+		{
+			if (open)
+			{
+				return;
+			}
+
+			in_frame_hook.invoke<void>();
+		}
+
 		void toggle_overlay()
 		{
 			open = !open;
@@ -52,18 +66,6 @@ namespace overlay
 
 	void render()
 	{
-#ifndef DEBUG
-		// if not paused, hide the overlay
-		// this prevents some deadlock issues
-		if (!game::is_paused())
-		{
-			open = false;
-			set_overlay_pos = false;
-			ImGui::GetIO().MouseDrawCursor = false;
-			return;
-		}
-#endif
-
 		const auto window_width = *game::WindowWidth;
 		const auto window_height = *game::WindowHeight;
 
@@ -181,6 +183,8 @@ namespace overlay
 
 	void init()
 	{
+		in_frame_hook.create(game::IN_Frame, in_frame_stub);
+
 		try
 		{
 			MH_Initialize();

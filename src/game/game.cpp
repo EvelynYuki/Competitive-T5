@@ -111,13 +111,6 @@ namespace game
 		ExitProcess(0);
 	}
 
-	void set_mouse_control(const bool state)
-	{
-		Dvar_SetBoolByName("in_mouse", state);
-		*s_wmv_mouseInitialized = state;
-		*s_wmv_mouseActive = state;
-	}
-
 	int get_free_variables()
 	{
 		if (!gScrVarGlob)

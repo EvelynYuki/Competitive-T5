@@ -79,9 +79,10 @@ namespace game_timer
 			const int level_time = *game::G_LevelTime;
 			const auto time = static_cast<int64_t>(level_time) * 500000LL;
 			const auto total_ms = time / 10000;
+			const auto elapsed = static_cast<std::chrono::milliseconds>(total_ms);
 
 			// feed into timer
-			timer.set_elapsed(std::chrono::milliseconds(total_ms));
+			timer.set_elapsed(elapsed);
 			const auto game_time = timer.format(timer.elapsed(), draw_ms);
 
 			const auto len = std::strlen(game_time.c_str());

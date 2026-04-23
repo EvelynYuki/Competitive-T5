@@ -4,10 +4,6 @@
 
 namespace game
 {
-	WEAK symbol<IDirect3DDevice9*> dx_device{ 0x3963448 };
-	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
-	WEAK symbol<DxGlobals> dx{ 0x3963440 };
-
 	// dvars
 	WEAK symbol<dvar_s> com_maxfps{ 0x2481760 };
 	WEAK symbol<dvar_s> zombietron{ 0x247FDE8 };
@@ -50,6 +46,11 @@ namespace game
 	WEAK symbol<int> WindowWidth{ 0x39660E0 };
 	WEAK symbol<int> WindowHeight{ 0x39660E4 };
 	WEAK symbol<const char*> G_WindowTitle{ 0x9D839C };
+
+	WEAK symbol<IDirect3DDevice9*> dx_device{ 0x3963448 };
+	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
+	WEAK symbol<DxGlobals> dx{ 0x3963440 };
+	WEAK symbol<float> aimValue{ 0x2911E24 };
 
 	// g
 	WEAK symbol<float> G_AspectRatio{ 0x2EE752C };

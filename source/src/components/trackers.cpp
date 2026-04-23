@@ -18,6 +18,7 @@ namespace trackers
 	static game::dvar_s* pl_dropsGrabbed;
 	static game::dvar_s* pl_drawClaymores;
 	static game::dvar_s* pl_drawHitsRemaining;
+	static game::dvar_s* pl_drawAimValue;
 
 	namespace
 	{
@@ -98,6 +99,24 @@ namespace trackers
 					: std::format("{} hits left", hits)
 					: std::format("{}", hits);
 				y += game::rendering::debug_line(text, y);
+			}
+
+			if (game::get_dvar_bool("pl_drawAimValue"))
+			{
+				const auto value = *game::aimValue;
+				const auto text = show_labels
+					? std::format("{:.2f} aim value", value)
+					: std::format("{:.2f}", value);
+				y += game::rendering::debug_line(text, y);
+
+				// tell what direction to turn
+				const auto turn_threshold = 200000;
+				const auto recommended_action =
+					value < -turn_threshold ? "turn left" :
+					value >  turn_threshold ? "turn right" :
+					"";
+
+				y += game::rendering::debug_line(recommended_action, y);
 			}
 		}
 
@@ -278,6 +297,31 @@ namespace trackers
 
 				settings::register_setting(hits_remaining, trackers);
 			}
+
+			// "aim value"
+			{
+				static auto* aim_value = new settings::Toggle(
+					"Aim Value",
+					"If the aim value reaches a certain amount, you will be unable to turn.\n"
+					"The tracker will tell you when to turn. You want it as close to 0 as possible.\n"
+					"You can also reset it back to 0 by clicking the \"Reset Aim Value\".",
+					"pl_drawAimValue"
+				);
+				settings::register_setting(aim_value, trackers);
+			}
+
+			// aim value reset
+			{
+				static auto* reset_aim_value = new settings::Button(
+					"Reset Aim Value",
+					"When you click this, you will be turned around, so be careful when unpausing.",
+					[]() -> void
+					{
+						*game::aimValue = 0.0f;
+					}
+				);
+				settings::register_setting(reset_aim_value, trackers);
+			}
 		}
 
 		{
@@ -330,13 +374,13 @@ namespace trackers
 		void on_startup() override
 		{
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
+			sound_monitor::listen("zmb_powerup_grabbed", on_drop_grabbed);
 
 			pl_drawLabels = game::Dvar_RegisterBool("pl_drawLabels", true, game::DVAR_ARCHIVE, "");
 			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
 			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
 			pl_drawHitsRemaining = game::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::DVAR_ARCHIVE, "");
-
-			sound_monitor::listen("zmb_powerup_grabbed", on_drop_grabbed);
+			pl_drawAimValue = game::Dvar_RegisterBool("pl_drawAimValue", false, game::DVAR_ARCHIVE, "");
 		}
 
 		void on_round_start() override

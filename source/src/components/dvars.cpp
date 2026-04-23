@@ -1,29 +1,21 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-#include "dvar_sync.hpp"
-#include "renderer.hpp"
-
-#include <utils/hook.hpp>
+#include "dvars.hpp"
+#include "threader.hpp"
 
 namespace dvars
 {
-	utils::hook::detour dvar_set_variant_hook;
+	std::vector<sync_entry_t> sync_entries;
 
 	namespace
 	{
-		// prevent ziplines and other stuff setting the fov
-		void dvar_set_variant_stub(game::dvar_s* dvar, game::DvarValue value, game::DvarSetSource source)
+		void sync_dvars()
 		{
-			const auto is_fov = std::strcmp(dvar->name, "cg_fov") == 0;
-			const auto invalid_source = source != game::DVAR_SOURCE_EXTERNAL && source != game::DVAR_SOURCE_CT5;
-
-			if (is_fov && invalid_source)
+			for (auto& entry : sync_entries)
 			{
-				return;
+				entry.apply();
 			}
-
-			dvar_set_variant_hook.invoke(dvar, value, source);
 		}
 	}
 
@@ -32,7 +24,7 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			dvar_sync::init();
+			threader::add(sync_dvars);
 		}
 
 		component_priority priority() const override

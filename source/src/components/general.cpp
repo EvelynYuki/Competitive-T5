@@ -2,7 +2,7 @@
 
 #ifndef CT5_LITE
 #include "general.hpp"
-#include "dvar_sync.hpp"
+#include "dvars.hpp"
 #include "characters.hpp"
 #include "sound_monitor.hpp"
 
@@ -39,13 +39,13 @@ namespace general
 		{
 			// fixed backspeed
 			{
-				dvar_sync::register_sync<float>("player_backSpeedScale", []
+				dvars::register_sync<float>("player_backSpeedScale", []
 					{
 						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.7f;
 					}
 				);
 
-				dvar_sync::register_sync<float>("player_strafeSpeedScale", []
+				dvars::register_sync<float>("player_strafeSpeedScale", []
 					{
 						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.8f;
 					}
@@ -54,13 +54,13 @@ namespace general
 
 			// r_noborder
 			{
-				dvar_sync::register_sync<int>("vid_xpos", []
+				dvars::register_sync<int>("vid_xpos", []
 					{
 						return 0;
 					}
 				);
 
-				dvar_sync::register_sync<int>("vid_ypos", []
+				dvars::register_sync<int>("vid_ypos", []
 					{
 						return 0;
 					}
@@ -68,21 +68,21 @@ namespace general
 			}
 
 			// knife lunge
-			dvar_sync::register_sync<bool>("aim_automelee_enabled", []
+			dvars::register_sync<bool>("aim_automelee_enabled", []
 				{
 					return pl_enableKnifeLunge->current.enabled;
 				}
 			);
 
 			// mule kick
-			dvar_sync::register_sync<bool>("scr_zm_extra_perk_all", []
+			dvars::register_sync<bool>("scr_zm_extra_perk_all", []
 				{
 					return pl_enableMuleKick->current.enabled;
 				}
 			);
 
 			// cg_drawFPS
-			dvar_sync::register_sync<int>("cg_drawFPS", []
+			dvars::register_sync<int>("cg_drawFPS", []
 				{
 					return pl_drawFPS->current.enabled ? 1 : 0;
 				}
@@ -90,13 +90,13 @@ namespace general
 
 			// coops timeout
 			{
-				dvar_sync::register_sync<int>("sv_timeout", []
+				dvars::register_sync<int>("sv_timeout", []
 					{
 						return pl_maxTimeouts->current.enabled ? 1800 : 30;
 					}
 				);
 
-				dvar_sync::register_sync<float>("cl_timeout", []
+				dvars::register_sync<float>("cl_timeout", []
 					{
 						return pl_maxTimeouts->current.enabled ? 3600.0f : 30.0f;
 					}

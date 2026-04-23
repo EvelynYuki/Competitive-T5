@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-
 #include "settings/overlay/handler.hpp"
 #include "overlay.hpp"
 #include "renderer.hpp"

@@ -2,7 +2,7 @@
 
 #ifndef CT5_LITE
 #include "game_ui.hpp"
-#include "dvar_sync.hpp"
+#include "dvars.hpp"
 
 namespace game_ui
 {
@@ -37,7 +37,7 @@ namespace game_ui
 	{
 		void register_syncs()
 		{
-			dvar_sync::register_sync<bool>("cg_drawpaused", []
+			dvars::register_sync<bool>("cg_drawpaused", []
 				{
 					const bool is_frontend = game::get_dvar_string("mapname") == "frontend";
 					const bool blur = pl_pauseMenuBlur && pl_pauseMenuBlur->current.enabled;
@@ -47,13 +47,13 @@ namespace game_ui
 
 			// ammo counter fades
 			{
-				dvar_sync::register_sync<float>("hud_fade_ammodisplay", []
+				dvars::register_sync<float>("hud_fade_ammodisplay", []
 					{
 						return pl_alwaysShowAmmo && pl_alwaysShowAmmo->current.enabled ? 0.0f : 8.0f;
 					}
 				);
 
-				dvar_sync::register_sync<float>("hud_fade_offhand", []
+				dvars::register_sync<float>("hud_fade_offhand", []
 					{
 						return pl_alwaysShowAmmo && pl_alwaysShowAmmo->current.enabled ? 0.0f : 8.0f;
 					}
@@ -61,7 +61,7 @@ namespace game_ui
 			}
 
 			// cg_debugInfoCornerOffset
-			dvar_sync::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
+			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
 				{
 					const auto x = game::get_dvar_float("pl_debugInfoX");
 					const auto y = game::get_dvar_float("pl_debugInfoY");
@@ -71,7 +71,7 @@ namespace game_ui
 
 			// scoreboard
 			{
-				dvar_sync::register_sync<game::color_t>("cg_ScoresColor_Zombie", []
+				dvars::register_sync<game::color_t>("cg_ScoresColor_Zombie", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_scoreBgColor, color);
@@ -85,7 +85,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("cg_ScoresColor_Gamertag_0", []
+				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_0", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_scorePlayer0_Color, color);
@@ -99,7 +99,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("cg_ScoresColor_Gamertag_1", []
+				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_1", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_scorePlayer1_Color, color);
@@ -113,7 +113,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("cg_ScoresColor_Gamertag_2", []
+				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_2", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_scorePlayer2_Color, color);
@@ -127,7 +127,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("cg_ScoresColor_Gamertag_3", []
+				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_3", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_scorePlayer3_Color, color);
@@ -144,7 +144,7 @@ namespace game_ui
 
 			// reload warning
 			{
-				dvar_sync::register_sync<game::color_t>("lowAmmoWarningColor1", []
+				dvars::register_sync<game::color_t>("lowAmmoWarningColor1", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_reloadWarningColor1, color);
@@ -158,7 +158,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("lowAmmoWarningColor2", []
+				dvars::register_sync<game::color_t>("lowAmmoWarningColor2", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_reloadWarningColor2, color);
@@ -175,7 +175,7 @@ namespace game_ui
 
 			// low ammo warning
 			{
-				dvar_sync::register_sync<game::color_t>("lowAmmoWarningNoReloadColor1", []
+				dvars::register_sync<game::color_t>("lowAmmoWarningNoReloadColor1", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor1, color);
@@ -189,7 +189,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("lowAmmoWarningNoReloadColor2", []
+				dvars::register_sync<game::color_t>("lowAmmoWarningNoReloadColor2", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor2, color);
@@ -206,7 +206,7 @@ namespace game_ui
 
 			// no ammo warning
 			{
-				dvar_sync::register_sync<game::color_t>("lowAmmoWarningNoAmmoColor1", []
+				dvars::register_sync<game::color_t>("lowAmmoWarningNoAmmoColor1", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_noAmmoWarningColor1, color);
@@ -220,7 +220,7 @@ namespace game_ui
 					}
 				);
 
-				dvar_sync::register_sync<game::color_t>("lowAmmoWarningNoAmmoColor2", []
+				dvars::register_sync<game::color_t>("lowAmmoWarningNoAmmoColor2", []
 					{
 						float color[4]{};
 						game::Dvar_GetUnpackedColor(pl_noAmmoWarningColor2, color);

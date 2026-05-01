@@ -203,7 +203,8 @@ namespace characters
 		int g_modelindex_stub(const char* model_name)
 		{
 			// filter out irrelevant model names
-			if (!is_character_viewmodel(model_name))
+			const auto is_pentagon = game::get_dvar_string("mapname") == "zombie_pentagon";
+			if (is_pentagon || !is_character_viewmodel(model_name))
 			{
 				return g_modelindex_hook.invoke<int>(model_name);
 			}

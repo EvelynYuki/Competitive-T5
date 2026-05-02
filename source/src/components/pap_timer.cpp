@@ -5,7 +5,7 @@
 
 #include "renderer.hpp"
 #include "threader.hpp"
-#include "sound_monitor.hpp"
+#include "sounds.hpp"
 
 #include <utils/timer.hpp>
 
@@ -272,7 +272,7 @@ namespace pap_timer
 		{
 			renderer::add(draw_pap_timer);
 			threader::add(watch_for_pauses);
-			sound_monitor::listen("zmb_pap_lightning_1", on_lighthouse_freakout);
+			sounds::listen("zmb_pap_lightning_1", on_lighthouse_freakout);
 		}
 
 		void on_game_shutdown() override

@@ -5,7 +5,7 @@
 
 #include "renderer.hpp"
 #include "threader.hpp"
-#include "sound_monitor.hpp"
+#include "sounds.hpp"
 
 namespace trap_timers
 {
@@ -419,9 +419,9 @@ namespace trap_timers
 			threader::add(watch_for_pauses);
 
 			// actually process these when played
-			sound_monitor::listen("zmb_firetrap_start", process_trap_start);
-			sound_monitor::listen("zmb_elec_start",		process_trap_start);
-			sound_monitor::listen("motor_start_right",	process_trap_start);
+			sounds::listen("zmb_firetrap_start", process_trap_start);
+			sounds::listen("zmb_elec_start",		process_trap_start);
+			sounds::listen("motor_start_right",	process_trap_start);
 		}
 
 		void on_game_init() override

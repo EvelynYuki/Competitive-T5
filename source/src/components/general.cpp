@@ -4,7 +4,7 @@
 #include "general.hpp"
 #include "dvars.hpp"
 #include "characters.hpp"
-#include "sound_monitor.hpp"
+#include "sounds.hpp"
 
 namespace general
 {
@@ -391,18 +391,18 @@ namespace general
 			pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
 
 			// player voice lines
-			sound_monitor::listen_prefix("vox_plr_", on_player_vox);
+			sounds::listen_prefix("vox_plr_", on_player_vox);
 
 			// zombie voice lines
-			sound_monitor::listen("zmb_zombie_astronaut_loop", on_zombie_scream);
-			sound_monitor::listen("zmb_director_light_hit", on_zombie_scream);
-			sound_monitor::listen_prefix("zmb_vocals_", on_zombie_scream);
-			sound_monitor::listen_prefix("vox_director_", on_zombie_scream);
-			sound_monitor::listen_prefix("vox_romero_", on_zombie_scream);
+			sounds::listen("zmb_zombie_astronaut_loop", on_zombie_scream);
+			sounds::listen("zmb_director_light_hit", on_zombie_scream);
+			sounds::listen_prefix("zmb_vocals_", on_zombie_scream);
+			sounds::listen_prefix("vox_director_", on_zombie_scream);
+			sounds::listen_prefix("vox_romero_", on_zombie_scream);
 
 			// excavator alarms
-			sound_monitor::listen("evt_zone_alarm", on_excavator_alarm);
-			sound_monitor::listen("evt_digger_rattles_random", on_excavator_alarm);
+			sounds::listen("evt_zone_alarm", on_excavator_alarm);
+			sounds::listen("evt_digger_rattles_random", on_excavator_alarm);
 
 			register_syncs();
 		}

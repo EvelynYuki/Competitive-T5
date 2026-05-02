@@ -1,7 +1,7 @@
 #pragma once
 
 #ifndef CT5_LITE
-namespace sound_monitor
+namespace sounds
 {
 	using callback_t = std::function<bool(game::SndStartAliasInfo*)>;
 	void listen(const std::string& sound_name, callback_t callback);

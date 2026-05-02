@@ -8,17 +8,17 @@
 
 namespace notifies
 {
+	static std::unordered_map<std::string, std::vector<callback_t>> listeners_;
+	utils::hook::detour vm_notify_hook;
+
 	namespace
 	{
-		static std::unordered_map<std::string, std::vector<callback_t>> notify_listeners;
-		utils::hook::detour vm_notify_hook;
-
 		void process_notify(const char* notify_name)
 		{
 			const std::string name = notify_name;
-			const auto it = notify_listeners.find(name);
+			const auto it = listeners_.find(name);
 
-			if (it == notify_listeners.end())
+			if (it == listeners_.end())
 			{
 				return;
 			}
@@ -71,7 +71,7 @@ namespace notifies
 
 	void listen(const std::string& sound_name, callback_t callback)
 	{
-		notify_listeners[sound_name].emplace_back(std::move(callback));
+		listeners_[sound_name].emplace_back(std::move(callback));
 	}
 
 	class component final : public component_interface

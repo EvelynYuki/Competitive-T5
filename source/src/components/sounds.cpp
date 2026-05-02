@@ -1,19 +1,20 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
-#include "sound_monitor.hpp"
+#include "sounds.hpp"
 
 #include <utils/string.hpp>
 #include <utils/hook.hpp>
 
-namespace sound_monitor
+namespace sounds
 {
+	static std::unordered_map<std::string, std::vector<callback_t>> listeners_;
+	static std::vector<std::pair<std::string, callback_t>> prefix_listeners_;
+
+	utils::hook::detour sd_start_alias_hook;
+
 	namespace
 	{
-		static std::unordered_map<std::string, std::vector<callback_t>> sound_listeners;
-		static std::vector<std::pair<std::string, callback_t>> sound_prefix_listeners;
-		utils::hook::detour sd_start_alias_hook;
-
 #ifdef SOUND_DEBUG
 		void print_sound_info(game::SndStartAliasInfo* info)
 		{
@@ -45,8 +46,8 @@ namespace sound_monitor
 			}
 
 			const std::string name = sound_alias;
-			const auto it = sound_listeners.find(name);
-			if (it != sound_listeners.end())
+			const auto it = listeners_.find(name);
+			if (it != listeners_.end())
 			{
 				for (const auto& callback : it->second)
 				{
@@ -61,7 +62,7 @@ namespace sound_monitor
 				}
 			}
 
-			for (const auto& [prefix, callback] : sound_prefix_listeners)
+			for (const auto& [prefix, callback] : prefix_listeners_)
 			{
 				if (name.starts_with(prefix))
 				{
@@ -95,12 +96,12 @@ namespace sound_monitor
 
 	void listen(const std::string& sound_name, callback_t callback)
 	{
-		sound_listeners[sound_name].emplace_back(std::move(callback));
+		listeners_[sound_name].emplace_back(std::move(callback));
 	}
 
 	void listen_prefix(const std::string& prefix, callback_t callback)
 	{
-		sound_prefix_listeners.emplace_back(prefix, std::move(callback));
+		prefix_listeners_.emplace_back(prefix, std::move(callback));
 	}
 
 	class component final : public component_interface
@@ -113,5 +114,5 @@ namespace sound_monitor
 	};
 }
 
-REGISTER_COMPONENT(sound_monitor::component)
+REGISTER_COMPONENT(sounds::component)
 #endif

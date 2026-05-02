@@ -2,7 +2,7 @@
 
 #include "notifies.hpp"
 
-namespace round_change
+namespace rounds
 {
 	int round_number = 1;
 
@@ -134,4 +134,4 @@ namespace round_change
 	};
 }
 
-REGISTER_COMPONENT(round_change::component)
+REGISTER_COMPONENT(rounds::component)

@@ -3,16 +3,14 @@
 #ifndef CT5_LITE
 #include "renderer.hpp"
 #include "trackers.hpp"
-#include "sound_monitor.hpp"
+#include "notifies.hpp"
 
 #include <utils/hook.hpp>
 #include <utils/string.hpp>
 
 namespace trackers
 {
-	static int current_drops;
-	static int current_free_vars;
-	utils::hook::detour debug_info_hook;
+	static int powerups_grabbed;
 
 	static game::dvar_s* pl_drawLabels;
 	static game::dvar_s* pl_dropsGrabbed;
@@ -20,17 +18,13 @@ namespace trackers
 	static game::dvar_s* pl_drawHitsRemaining;
 	static game::dvar_s* pl_drawAimValue;
 
+	utils::hook::detour debug_info_hook;
+
 	namespace
 	{
-		bool on_drop_grabbed([[maybe_unused]] game::SndStartAliasInfo* info)
-		{
-			current_drops++;
-			return false;
-		}
-
 		void reset_counters()
 		{
-			current_drops = 0;
+			powerups_grabbed = 0;
 		}
 
 		// TODO: make this not shit to look at
@@ -60,8 +54,8 @@ namespace trackers
 
 		int get_hits_remaining()
 		{
-			current_free_vars = game::get_free_variables();
-			return static_cast<int>(current_free_vars / 9.25);
+			const auto variables = game::get_free_variables();
+			return static_cast<int>(variables / 9.25);
 		}
 
 		void draw_trackers()
@@ -72,10 +66,10 @@ namespace trackers
 			if (game::get_dvar_bool("pl_dropsGrabbed"))
 			{
 				const auto text = show_labels
-					? current_drops == 1
-					? std::format("{} drop grabbed", current_drops)
-					: std::format("{} drops grabbed", current_drops)
-					: std::format("{}", current_drops);
+					? powerups_grabbed == 1
+					? std::format("{} drop grabbed", powerups_grabbed)
+					: std::format("{} drops grabbed", powerups_grabbed)
+					: std::format("{}", powerups_grabbed);
 				y += game::rendering::debug_line(text, y);
 			}
 
@@ -374,7 +368,12 @@ namespace trackers
 		void on_startup() override
 		{
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
-			sound_monitor::listen("zmb_powerup_grabbed", on_drop_grabbed);
+
+			// notify listener for powerup grab
+			notifies::listen("powerup_grabbed", []()
+			{
+				powerups_grabbed++;
+			});
 
 			pl_drawLabels = game::Dvar_RegisterBool("pl_drawLabels", true, game::DVAR_ARCHIVE, "");
 			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");

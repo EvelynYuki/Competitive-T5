@@ -1,53 +1,102 @@
 #include <std_include.hpp>
 
-#include "sound_monitor.hpp"
+#include "notifies.hpp"
 
 namespace round_change
 {
 	int round_number = 1;
 
+	namespace moon
+	{
+		bool at_nml = false;
+		bool skip_round_start = true;
+		bool skip_round_end = true;
+
+		void reset()
+		{
+			at_nml = false;
+			skip_round_start = true;
+			skip_round_end = true;
+		}
+	}
+
+	namespace cotd
+	{
+		bool director_attacked = false;
+
+		void reset()
+		{
+			director_attacked = false;
+		}
+	}
+
 	namespace
 	{
-		bool on_round_start_snd(game::SndStartAliasInfo* info)
+		bool is_moon()
 		{
-			auto start_delay = 0;
-			const auto* alias = info->alias->name;
-			const auto is_dogs = std::strcmp(alias, "mus_zombie_dog_start") == 0;
-			const auto is_monkeys = std::strcmp(alias, "zmb_ape_intro_sonicboom_fnt") == 0;
-			const auto is_first_round = round_number == 1;
+			const auto mapname = game::get_dvar_string("mapname");
+			return mapname == "zombie_moon";
+		}
 
-			// each one has a different starting time
-			if (is_first_round)
+		bool is_cotd()
+		{
+			const auto mapname = game::get_dvar_string("mapname");
+			return mapname == "zombie_coast";
+		}
+
+		void round_start()
+		{
+			// cotd
+			if (is_cotd() && !cotd::director_attacked)
 			{
-				start_delay = 7300;
+				return;
 			}
-			else if (is_dogs)
+
+			// moon
+			if (is_moon() &&
+				(moon::at_nml ||
+					(moon::skip_round_start && (moon::skip_round_start = false, round_number > 1))))
 			{
-				start_delay = 0;
-			}
-			else if (is_monkeys)
-			{
-				start_delay = 1500;
-			}
-			else
-			{
-				start_delay = 2500;
+				return;
 			}
 
 			round_number++;
-			plugin::get()->get_interface()->scheduler()->delay(
-				component_loader::on_round_start,
-				start_delay,
-				scheduler::thread::game
-			);
-
-			return false;
+			component_loader::on_round_start();
 		}
 
-		bool on_round_end_snd([[maybe_unused]] game::SndStartAliasInfo* info)
+		void round_end()
 		{
+			// moon
+			if (is_moon() &&
+				(moon::at_nml ||
+					(moon::skip_round_end && (moon::skip_round_end = false, true))))
+			{
+				return;
+			}
+
 			component_loader::on_round_end();
-			return false;
+		}
+
+		void enter_nml()
+		{
+			if (!is_moon())
+			{
+				return;
+			}
+
+			moon::at_nml = true;
+		}
+
+		void leave_nml()
+		{
+			if (!is_moon())
+			{
+				return;
+			}
+
+			moon::at_nml = false;
+			moon::skip_round_start = true;
+			moon::skip_round_end = true;
 		}
 	}
 
@@ -56,21 +105,26 @@ namespace round_change
 	public:
 		void on_startup() override
 		{
-			// round starts
-			sound_monitor::listen("mus_zombie_round_start",			on_round_start_snd);
-			sound_monitor::listen("mus_zombie_dog_start",			on_round_start_snd);
-			sound_monitor::listen("zmb_ape_intro_sonicboom_fnt",	on_round_start_snd);
+			notifies::listen("start_of_round", round_start);
+			notifies::listen("end_of_round", round_end);
 
-			// round end sounds
-			sound_monitor::listen("mus_zombie_round_over",			on_round_end_snd);
-			sound_monitor::listen("mus_zombie_dog_end",				on_round_end_snd);
-			sound_monitor::listen("zmb_vox_pentann_thiefend_bad",	on_round_end_snd);
-			sound_monitor::listen("zmb_vox_pentann_thiefend_good",	on_round_end_snd);
+			notifies::listen("director_spawn_zombies", []()
+			{
+				printf("director_attacked\n");
+				cotd::director_attacked = true;
+				round_start();
+			});
+
+			// moon specifics
+			notifies::listen("enter_nml", enter_nml);
+			notifies::listen("track_nml_time", leave_nml);
 		}
 
 		void on_game_init() override
 		{
 			round_number = 1;
+			moon::reset();
+			cotd::reset();
 		}
 
 		void on_game_shutdown() override

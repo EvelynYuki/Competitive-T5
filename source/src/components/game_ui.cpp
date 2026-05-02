@@ -320,8 +320,7 @@ namespace game_ui
 			{
 				static auto* apply = new settings::Button("Apply Safe Area", "", []() -> void
 				{
-					const auto* cmd = "vid_restart";
-					game::Cbuf_AddText(0, cmd);
+					game::Cbuf_AddText(0, "vid_restart\n");
 				});
 				settings::register_setting(apply, game_ui);
 			}

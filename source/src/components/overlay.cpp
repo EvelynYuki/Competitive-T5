@@ -35,14 +35,14 @@ namespace overlay
 			if (!open)
 			{
 				set_overlay_pos = false;
-				game::Cbuf_AddText(0, "writeconfig config.cfg");
+				game::Cbuf_AddText(0, "writeconfig config.cfg\n");
 			}
 
 			// auto pause to prevent ending a game
 			const auto pause = !game::is_paused() && !game::in_main_menu();
 			if (open && pause)
 			{
-				game::Cbuf_AddText(0, "pause");
+				game::Cbuf_AddText(0, "pause\n");
 			}
 		}
 

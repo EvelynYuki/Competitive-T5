@@ -47,8 +47,6 @@
 #pragma comment(lib, "minhook.lib")
 #pragma comment(lib, "Shell32.lib")
 
-#include <curl/curl.h>
-
 // plugin
 #include <plutonium_sdk.hpp>
 

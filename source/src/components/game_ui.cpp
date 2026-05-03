@@ -39,7 +39,7 @@ namespace game_ui
 		{
 			dvars::register_sync<bool>("cg_drawpaused", []
 				{
-					const bool is_frontend = game::get_dvar_string("mapname") == "frontend";
+					const bool is_frontend = game::get_map_name() == "frontend";
 					const bool blur = pl_pauseMenuBlur && pl_pauseMenuBlur->current.enabled;
 					return blur ? true : (is_frontend ? false : !game::is_paused());
 				}

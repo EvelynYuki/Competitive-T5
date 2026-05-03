@@ -111,7 +111,7 @@ namespace characters
 		const character_data_t* get_character_data()
 		{
 			const auto override_name = game::get_dvar_string("pl_characterOverride");
-			const auto map = game::get_dvar_string("mapname");
+			const auto map_name = game::get_map_name();
 
 			// the character group is how we find the data for each one
 			const character_group_t* group = nullptr;
@@ -144,7 +144,7 @@ namespace characters
 					}
 
 					// character is not on the current map
-					if (!is_character_valid_on_map(c, map))
+					if (!is_character_valid_on_map(c, map_name))
 					{
 						continue;
 					}
@@ -203,7 +203,7 @@ namespace characters
 		int g_modelindex_stub(const char* model_name)
 		{
 			// filter out irrelevant model names
-			const auto is_pentagon = game::get_dvar_string("mapname") == "zombie_pentagon";
+			const auto is_pentagon = game::get_map_name() == "zombie_pentagon";
 			if (is_pentagon || !is_character_viewmodel(model_name))
 			{
 				return g_modelindex_hook.invoke<int>(model_name);

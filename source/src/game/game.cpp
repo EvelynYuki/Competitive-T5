@@ -71,16 +71,21 @@ namespace game
 		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
 	}
 
+	std::string get_map_name()
+	{
+		return get_dvar_string("mapname");
+	}
+
 	bool in_zombies_map()
 	{
-		const auto mapname = get_dvar_string("mapname");
+		const auto mapname = get_map_name();
 		const auto ingame = game::is_ingame();
 		return utils::string::starts_with(mapname, "zombie_") && ingame;
 	}
 
 	bool in_main_menu()
 	{
-		const auto mapname = get_dvar_string("mapname");
+		const auto mapname = get_map_name();
 		return mapname == "frontend";
 	}
 

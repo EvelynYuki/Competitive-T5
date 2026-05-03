@@ -35,6 +35,8 @@ namespace game
 	bool is_coop();
 	bool is_multiplayer();
 
+	std::string get_map_name();
+
 	bool in_zombies_map();
 	bool in_main_menu();
 	bool in_strat_tester();

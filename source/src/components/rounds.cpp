@@ -34,13 +34,13 @@ namespace rounds
 	{
 		bool is_moon()
 		{
-			const auto mapname = game::get_dvar_string("mapname");
+			const auto mapname = game::get_map_name();
 			return mapname == "zombie_moon";
 		}
 
 		bool is_cotd()
 		{
-			const auto mapname = game::get_dvar_string("mapname");
+			const auto mapname = game::get_map_name();
 			return mapname == "zombie_coast";
 		}
 

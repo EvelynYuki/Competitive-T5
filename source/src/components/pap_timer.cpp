@@ -44,7 +44,7 @@ namespace pap_timer
 		bool on_lighthouse_freakout([[maybe_unused]] game::SndStartAliasInfo* info)
 		{
 			// only start this on cotd
-			if (game::get_dvar_string("mapname") != "zombie_coast")
+			if (game::get_map_name() != "zombie_coast")
 			{
 				return false;
 			}

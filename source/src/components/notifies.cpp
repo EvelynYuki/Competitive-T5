@@ -2,10 +2,6 @@
 
 #include "notifies.hpp"
 
-#include <utils/hook.hpp>
-
-#define NOTIFY_DEBUG
-
 namespace notifies
 {
 	static std::unordered_map<std::string, std::vector<callback_t>> listeners_;

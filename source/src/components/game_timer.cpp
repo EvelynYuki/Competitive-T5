@@ -5,7 +5,6 @@
 #include "renderer.hpp"
 #include "settings/settings.hpp"
 
-#include <utils/string.hpp>
 #include <utils/timer.hpp>
 
 namespace game_timer

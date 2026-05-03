@@ -3,10 +3,6 @@
 #ifndef CT5_LITE
 #include "astronaut.hpp"
 
-#include <utils/memory.hpp>
-#include <utils/hook.hpp>
-#include <utils/string.hpp>
-
 namespace astronaut
 {
 	static std::vector<std::string> default_names = {

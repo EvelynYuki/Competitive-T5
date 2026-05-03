@@ -3,8 +3,6 @@
 #ifndef CT5_LITE
 #include "threader.hpp"
 
-#include <utils/hook.hpp>
-
 namespace threader
 {
 	utils::hook::detour com_frame_try_block_function_hook;

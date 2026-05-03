@@ -59,11 +59,16 @@ using namespace std::chrono_literals;
 #include <game/structs.hpp>
 #include <game/game.hpp>
 #include <game/rendering.hpp>
-#include <loader/component_loader.hpp>
-#include <settings/settings.hpp>
+
 #include <utils/io.hpp>
+#include <utils/hook.hpp>
+#include <utils/string.hpp>
+
 #include <version.hpp>
 #include <plugin.hpp>
+
+#include <loader/component_loader.hpp>
+#include <settings/settings.hpp>
 
 #define LOG_INFO(fmt, ...)  plugin::get()->get_interface()->logging()->info(std::format(fmt, __VA_ARGS__))
 #define LOG_WARN(fmt, ...)  plugin::get()->get_interface()->logging()->warn(std::format(fmt, __VA_ARGS__))

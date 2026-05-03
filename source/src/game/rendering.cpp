@@ -2,8 +2,6 @@
 
 #include "rendering.hpp"
 
-#include <utils/string.hpp>
-
 #define RAINBOW_SPEED 0.15f
 
 namespace game::rendering

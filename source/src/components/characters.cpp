@@ -3,8 +3,6 @@
 #ifndef CT5_LITE
 #include "characters.hpp"
 
-#include <utils/hook.hpp>
-
 namespace characters
 {
 	const character_data_t* cached_character = nullptr;

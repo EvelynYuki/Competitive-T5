@@ -3,9 +3,6 @@
 #ifndef CT5_LITE
 #include "sounds.hpp"
 
-#include <utils/string.hpp>
-#include <utils/hook.hpp>
-
 namespace sounds
 {
 	static std::unordered_map<std::string, std::vector<callback_t>> listeners_;

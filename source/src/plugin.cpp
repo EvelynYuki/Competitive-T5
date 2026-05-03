@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include <utils/finally.hpp>
-#include <utils/hook.hpp>
 
 namespace plugin
 {

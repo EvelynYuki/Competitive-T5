@@ -2,8 +2,6 @@
 
 #include "settings.hpp"
 
-#include <utils/string.hpp>
-
 namespace settings
 {
 	static std::vector<Category*> categories_{};

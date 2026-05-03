@@ -5,9 +5,6 @@
 #include "trackers.hpp"
 #include "notifies.hpp"
 
-#include <utils/hook.hpp>
-#include <utils/string.hpp>
-
 namespace trackers
 {
 	static int powerups_grabbed;

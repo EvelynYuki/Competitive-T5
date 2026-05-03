@@ -3,8 +3,6 @@
 #ifndef CT5_LITE
 #include "renderer.hpp"
 
-#include <utils/hook.hpp>
-
 namespace renderer
 {
 	utils::hook::detour r_end_frame_hook;

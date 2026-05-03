@@ -4,8 +4,6 @@
 #include "renderer.hpp"
 #include "demos.hpp"
 
-#include <utils/hook.hpp>
-
 namespace demos
 {
 	static game::dvar_s* pl_jumpHours;

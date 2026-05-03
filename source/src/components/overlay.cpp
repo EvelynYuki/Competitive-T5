@@ -6,8 +6,6 @@
 #include "renderer.hpp"
 #include "threader.hpp"
 
-#include <utils/hook.hpp>
-
 namespace overlay
 {
 	bool open = false;

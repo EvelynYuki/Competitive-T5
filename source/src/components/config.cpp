@@ -11,8 +11,6 @@
 #include "pap_timer.hpp"
 #include "overlay.hpp"
 
-#include <utils/hook.hpp>
-
 namespace config
 {
 	utils::hook::detour in_mouse_event_hook;

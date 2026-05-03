@@ -1,14 +1,14 @@
 #include <std_include.hpp>
 
+#include "rounds.hpp"
+#include "notifies.hpp"
+
 #include <utils/timer.hpp>
 
 namespace anticheat
 {
 	namespace
 	{
-		constexpr auto FLASH_INTERVAL = 5h;
-		utils::timer::Timer timer;
-
 		void set_pluto_dvars()
 		{
 			const auto* cg_drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
@@ -29,11 +29,38 @@ namespace anticheat
 			game::Cbuf_AddText(0, "flashScriptHashes 1\n");
 		}
 
-		void reset_timer()
+		bool should_flash_hashes()
 		{
-			timer.stop();
-			timer.reset();
-			timer.start();
+			const auto round = rounds::round_number;
+			return (round > 20 && round % 10 == 8);
+		}
+
+		void check_plugin_count()
+		{
+			const auto plugins_path = game::get_pluto_path() / "plugins";
+			const auto plugins_list = utils::io::list_files(plugins_path);
+			const auto plugin_count = plugins_list.size();
+
+			if (plugin_count > 1)
+			{
+				game::show_error(
+					"CT5 must be the only plugin loaded.\n"
+					"Remove any other plugins and try again."
+				);
+			}
+		}
+
+		void check_pluto_version()
+		{
+			const auto version = game::get_pluto_version();
+			if (version < MIN_PLUTO_VER)
+			{
+				const auto msg = std::format(
+					"CT5 only supports Plutonium r{} or higher.",
+					MIN_PLUTO_VER
+				);
+				game::show_error(msg);
+			}
 		}
 	}
 
@@ -42,44 +69,26 @@ namespace anticheat
 	public:
 		void on_startup() override
 		{
-#ifndef DEBUG
-			const auto version = game::get_pluto_version();
-			if (version < MIN_PLUTO_VER)
-			{
-				const auto msg = std::format("This version of CT5 only supports Plutonium r{} or higher.", MIN_PLUTO_VER);
-				game::show_error(msg);
-			}
-
-			const auto plugins_path = game::get_pluto_path() / "plugins";
-			const auto plugins_list = utils::io::list_files(plugins_path);
-			const auto plugin_count = plugins_list.size();
-
-			if (plugin_count > 1)
-			{
-				const auto msg = std::format("CT5 must be the only plugin loaded. Remove any other plugins and try again.");
-				game::show_error(msg);
-			}
-#endif
-
+			check_pluto_version();
+			check_plugin_count();
 			set_pluto_dvars();
-			reset_timer();
+
+			// flash at the end of a game
+			notifies::listen("end_game", flash_hashes);
 		}
 
 		void on_game_init() override
 		{
 			// avoids false positives with fast_restart and cheat state
 			game::Dvar_SetBoolByName("sv_cheats", false);
-
 			set_pluto_dvars();
-			reset_timer();
 		}
 
 		void on_round_end() override
 		{
-			if (timer.elapsed() >= FLASH_INTERVAL)
+			if (should_flash_hashes())
 			{
 				flash_hashes();
-				reset_timer();
 			}
 		}
 	};

@@ -9,25 +9,29 @@ namespace watermark
 	{
 		void draw_watermark()
 		{
+			// only draw while we're paused
+			if (!game::is_paused())
+			{
+				return;
+			}
+
 			game::Font_s* font = game::rendering::smallFont;
 			if (!font)
 			{
 				return;
 			}
 
-#ifndef DEBUG
-			constexpr auto* text = "CT5";
-#else
-			constexpr auto* text = "CT5 (DEBUG BUILD - DO NOT PLAY REAL GAMES WITH THIS)";
-#endif
+			constexpr float color[4] = { 0.8f, 0.8f, 0.8f, 0.2f };
+			constexpr auto* text = "CT5 " GIT_REVISION_STR;
+			constexpr auto scale = 0.8f;
 
-			constexpr float scale = 0.85f;
+			const auto max_chars = std::strlen(text);
+			const auto width = game::R_TextWidth(text, max_chars, font) * scale;
+			const auto height = font->pixelHeight * scale;
+			const auto x = (*game::WindowWidth - width) - 10.0f;
+			const auto y = height + 30.0f;
 
-			constexpr float x = 5.0f;
-			const auto y = (font->pixelHeight + 3.0f) * scale;
-			constexpr float color[4] = { 1.0f, 1.0f, 1.0f, 0.3f };
-
-			game::rendering::text(text, font, x, y, scale, color, true);
+			game::rendering::text(text, font, x, y, scale, color, false, 0.0f, 3);
 		}
 	}
 

@@ -47,7 +47,7 @@ namespace rounds
 		void round_start()
 		{
 			// cotd
-			if (is_cotd() && !cotd::director_attacked)
+			if (is_cotd() && !cotd::director_attacked && !game::in_strat_tester())
 			{
 				return;
 			}

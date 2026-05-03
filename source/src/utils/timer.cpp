@@ -10,6 +10,7 @@ namespace utils::timer
 		this->running_ = true;
 		this->accumulated_ = std::chrono::milliseconds::zero();
 		this->start_point_ = std::chrono::steady_clock::now();
+		this->last_now_ = this->start_point_;
 	}
 
 	void Timer::pause()
@@ -43,6 +44,7 @@ namespace utils::timer
 	{
 		this->accumulated_ = std::chrono::milliseconds::zero();
 		this->start_point_ = std::chrono::steady_clock::now();
+		this->last_now_ = this->start_point_;
 	}
 
 	void Timer::stop()
@@ -65,13 +67,24 @@ namespace utils::timer
 
 	std::chrono::milliseconds Timer::elapsed() const
 	{
-		auto total = this->accumulated_;
+		auto now = std::chrono::steady_clock::now();
+		auto time_since = now - this->last_now_;
+		auto effective_now = now;
+
+		// hibernation causes a huge jump in time
+		if (time_since > 5s)
+		{
+			effective_now = this->last_now_;
+			this->start_point_ += (now - effective_now);
+		}
+		this->last_now_ = now;
 
 		// only increment the total if we're not paused
 		// this should solve that issue we were getting with the round timer
+		auto total = this->accumulated_;
 		if (this->running_ && !this->paused_)
 		{
-			total += std::chrono::steady_clock::now() - this->start_point_;
+			total += effective_now - this->start_point_;
 		}
 
 		return std::chrono::duration_cast<std::chrono::milliseconds>(total);
@@ -128,37 +141,38 @@ namespace utils::timer
 
 	void Timer::set_countdown(bool enabled)
 	{
-		countdown_ = enabled;
+		this->countdown_ = enabled;
 	}
 
 	bool Timer::is_countdown() const
 	{
-		return countdown_;
+		return this->countdown_;
 	}
 
 	void Timer::set_remaining(std::chrono::milliseconds time)
 	{
-		remaining_ = time;
+		this->remaining_ = time;
 		reset();
 	}
 
 	void Timer::set_elapsed(std::chrono::milliseconds ms)
 	{
-		accumulated_ = ms;
-		start_point_ = std::chrono::steady_clock::now();
-		running_ = true;
-		paused_ = false;
+		this->accumulated_ = ms;
+		this->start_point_ = std::chrono::steady_clock::now();
+		this->last_now_ = this->start_point_;
+		this->running_ = true;
+		this->paused_ = false;
 	}
 
 	std::chrono::milliseconds Timer::remaining() const
 	{
-		if (!countdown_)
+		if (!this->countdown_)
 		{
 			return 0ms;
 		}
 
 		const auto elapsed_time = elapsed();
-		const auto remaining = remaining_ - elapsed_time;
+		const auto remaining = this->remaining_ - elapsed_time;
 		return std::max(remaining, 0ms);
 	}
 }

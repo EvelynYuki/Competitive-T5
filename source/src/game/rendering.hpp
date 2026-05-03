@@ -23,7 +23,7 @@ namespace game::rendering
 
 	void setup_fonts();
 	int R_TextHeight(const Font_s* font);
-	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered = false, float rotation = 0.0f);
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered = false, float rotation = 0.0f, int style = 0);
 	float debug_line(const std::string& text, float y);
 
 	rgba_sector_t get_rainbow_color(const float alpha = 1.0f);

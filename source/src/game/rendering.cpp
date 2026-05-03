@@ -89,7 +89,7 @@ namespace game::rendering
 		return font->pixelHeight;
 	}
 
-	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation)
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation, int style)
 	{
 		const int max_chars = std::strlen(text);
 
@@ -113,10 +113,10 @@ namespace game::rendering
 			const float base_shadow_offset = 1.0f;
 			const float shadow_offset = base_shadow_offset * scale;
 			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.3f };
-			R_AddCmdDrawText(text, max_chars, font, x + shadow_offset, y + shadow_offset, scale, scale, rotation, shadow_color, 0);
+			R_AddCmdDrawText(text, max_chars, font, x + shadow_offset, y + shadow_offset, scale, scale, rotation, shadow_color, style);
 		}
 
-		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, 0);
+		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, style);
 	}
 
 	float debug_line(const std::string& text, float y)

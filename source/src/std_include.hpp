@@ -1,20 +1,6 @@
 #pragma once
 
-// windows libs
 #define WIN32_LEAN_AND_MEAN
-
-// directx
-#include <d3dx9.h>
-#pragma comment(lib, "d3dx9.lib")
-
-// libs
-#include <imgui.h>
-#include <backends/imgui_impl_win32.h>
-#include <backends/imgui_impl_dx9.h>
-
-#include <MinHook.h>
-#pragma comment(lib, "minhook.lib")
-#pragma comment(lib, "Shell32.lib")
 
 #include <cassert>
 #include <windows.h>
@@ -48,6 +34,20 @@
 #include <variant>
 #include <TlHelp32.h>
 #include <lmcons.h>
+
+// plugin libraries
+#include <d3dx9.h>
+#pragma comment(lib, "d3dx9.lib")
+
+#include <imgui.h>
+#include <backends/imgui_impl_win32.h>
+#include <backends/imgui_impl_dx9.h>
+
+#include <MinHook.h>
+#pragma comment(lib, "minhook.lib")
+#pragma comment(lib, "Shell32.lib")
+
+#include <curl/curl.h>
 
 // plugin
 #include <plutonium_sdk.hpp>

@@ -1,5 +1,7 @@
+#include <std_include.hpp>
+
 #include "http.hpp"
-#include <curl/curl.h>
+
 #include "finally.hpp"
 
 #pragma comment(lib, "ws2_32.lib")

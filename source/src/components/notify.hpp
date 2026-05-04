@@ -3,5 +3,5 @@
 namespace notify
 {
 	using callback_t = std::function<void()>;
-	void listen(const std::string& sound_name, callback_t callback);
+	void on(const std::string& sound_name, callback_t callback);
 }

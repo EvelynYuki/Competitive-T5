@@ -74,7 +74,7 @@ namespace anticheat
 			set_pluto_dvars();
 
 			// flash at the end of a game
-			notify::listen("end_game", flash_hashes);
+			notify::on("end_game", flash_hashes);
 		}
 
 		void on_game_init() override

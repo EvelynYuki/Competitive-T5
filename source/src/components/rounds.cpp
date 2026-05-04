@@ -151,10 +151,10 @@ namespace rounds
 	public:
 		void on_startup() override
 		{
-			notify::listen("start_of_round", round_start);
-			notify::listen("end_of_round", round_end);
+			notify::on("start_of_round", round_start);
+			notify::on("end_of_round", round_end);
 
-			notify::listen("director_spawn_zombies", []()
+			notify::on("director_spawn_zombies", []()
 			{
 				// this notify is sent every time a player
 				// attacks george, so don't set it again
@@ -168,8 +168,8 @@ namespace rounds
 			});
 
 			// moon specifics
-			notify::listen("enter_nml", enter_nml);
-			notify::listen("track_nml_time", leave_nml);
+			notify::on("enter_nml", enter_nml);
+			notify::on("track_nml_time", leave_nml);
 		}
 
 		void on_game_init() override

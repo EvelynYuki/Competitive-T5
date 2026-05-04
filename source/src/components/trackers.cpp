@@ -367,7 +367,7 @@ namespace trackers
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
 
 			// notify listener for powerup grab
-			notify::listen("powerup_grabbed", []()
+			notify::on("powerup_grabbed", []()
 			{
 				powerups_grabbed++;
 			});

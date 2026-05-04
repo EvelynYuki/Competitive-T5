@@ -310,7 +310,7 @@ namespace general
 					"Max FPS",
 
 					"Allows you to cap your FPS to a specific value.\n"
-					"NOTE: This slider is capped at 20 and 250, as anything outside of those bounds are not legitimate.",
+					"NOTE: This slider is capped at legitimate bounds.",
 
 					"com_maxfps"
 				);

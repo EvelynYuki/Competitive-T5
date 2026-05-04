@@ -31,8 +31,19 @@ namespace anticheat
 
 		bool should_flash_hashes()
 		{
+			static std::unordered_set<int> sr_rounds =
+			{
+				28,
+				48,
+				68,
+				98
+			};
+
 			const auto round = rounds::round_number;
-			return (round > 20 && round % 10 == 8);
+			const auto late_round = round > 100 && round % 10 == 8;
+			const auto sr_round = sr_rounds.contains(round);
+
+			return sr_round || late_round;
 		}
 
 		void check_plugin_count()

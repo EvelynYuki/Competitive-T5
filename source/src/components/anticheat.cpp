@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include "rounds.hpp"
-#include "notifies.hpp"
+#include "notify.hpp"
 
 #include <utils/timer.hpp>
 
@@ -74,7 +74,7 @@ namespace anticheat
 			set_pluto_dvars();
 
 			// flash at the end of a game
-			notifies::listen("end_game", flash_hashes);
+			notify::listen("end_game", flash_hashes);
 		}
 
 		void on_game_init() override

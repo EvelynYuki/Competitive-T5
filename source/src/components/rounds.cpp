@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #include "rounds.hpp"
-#include "notifies.hpp"
+#include "notify.hpp"
 
 namespace rounds
 {
@@ -106,10 +106,10 @@ namespace rounds
 	public:
 		void on_startup() override
 		{
-			notifies::listen("start_of_round", round_start);
-			notifies::listen("end_of_round", round_end);
+			notify::listen("start_of_round", round_start);
+			notify::listen("end_of_round", round_end);
 
-			notifies::listen("director_spawn_zombies", []()
+			notify::listen("director_spawn_zombies", []()
 			{
 				// this notify is sent every time a player
 				// attacks george, so don't set it again
@@ -123,8 +123,8 @@ namespace rounds
 			});
 
 			// moon specifics
-			notifies::listen("enter_nml", enter_nml);
-			notifies::listen("track_nml_time", leave_nml);
+			notify::listen("enter_nml", enter_nml);
+			notify::listen("track_nml_time", leave_nml);
 		}
 
 		void on_game_init() override

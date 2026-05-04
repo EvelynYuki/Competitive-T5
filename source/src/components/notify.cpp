@@ -1,8 +1,8 @@
 #include <std_include.hpp>
 
-#include "notifies.hpp"
+#include "notify.hpp"
 
-namespace notifies
+namespace notify
 {
 	static std::unordered_map<std::string, std::vector<callback_t>> listeners_;
 	utils::hook::detour vm_notify_hook;
@@ -81,4 +81,4 @@ namespace notifies
 	};
 }
 
-REGISTER_COMPONENT(notifies::component)
+REGISTER_COMPONENT(notify::component)

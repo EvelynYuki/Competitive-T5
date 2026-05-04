@@ -3,7 +3,7 @@
 #ifndef CT5_LITE
 #include "renderer.hpp"
 #include "trackers.hpp"
-#include "notifies.hpp"
+#include "notify.hpp"
 
 namespace trackers
 {
@@ -367,7 +367,7 @@ namespace trackers
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
 
 			// notify listener for powerup grab
-			notifies::listen("powerup_grabbed", []()
+			notify::listen("powerup_grabbed", []()
 			{
 				powerups_grabbed++;
 			});

@@ -7,8 +7,6 @@
 
 namespace trackers
 {
-	static int powerups_grabbed;
-
 	static game::dvar_s* pl_drawLabels;
 	static game::dvar_s* pl_dropsGrabbed;
 	static game::dvar_s* pl_drawClaymores;
@@ -16,6 +14,8 @@ namespace trackers
 	static game::dvar_s* pl_drawAimValue;
 
 	utils::hook::detour debug_info_hook;
+
+	static int powerups_grabbed;
 
 	namespace
 	{
@@ -156,7 +156,6 @@ namespace trackers
 
 					"cg_drawReset"
 				);
-
 				settings::register_setting(draw_reset, trackers);
 			}
 
@@ -173,7 +172,6 @@ namespace trackers
 
 					"cg_drawMemUsage"
 				);
-
 				settings::register_setting(draw_mem_usage, trackers);
 			}
 
@@ -188,7 +186,6 @@ namespace trackers
 
 					"cg_drawAnimInfo"
 				);
-
 				settings::register_setting(draw_anim_usage, trackers);
 			}
 
@@ -207,7 +204,6 @@ namespace trackers
 
 					"cg_drawEntityUsage"
 				);
-
 				settings::register_setting(draw_ent_usage, trackers);
 			}
 
@@ -230,7 +226,6 @@ namespace trackers
 
 					"cg_drawScriptUsage"
 				);
-
 				settings::register_setting(draw_script_usage, trackers);
 			}
 
@@ -246,7 +241,6 @@ namespace trackers
 
 					"cg_drawStringUsage"
 				);
-
 				settings::register_setting(draw_string_usage, trackers);
 			}
 		}
@@ -263,7 +257,6 @@ namespace trackers
 					"This will display the amount of drops that have been grabbed on the current round.",
 					"pl_dropsGrabbed"
 				);
-
 				settings::register_setting(drops_grabbed, trackers);
 			}
 
@@ -274,7 +267,6 @@ namespace trackers
 					"This will display the amount of claymores that are on the map.",
 					"pl_drawClaymores"
 				);
-
 				settings::register_setting(claymores, trackers);
 			}
 
@@ -285,7 +277,6 @@ namespace trackers
 					"Displays the amount of box hits that are left in your game.",
 					"pl_drawHitsRemaining"
 				);
-
 				settings::register_setting(hits_remaining, trackers);
 			}
 
@@ -306,8 +297,7 @@ namespace trackers
 				static auto* reset_aim_value = new settings::Button(
 					"Reset Aim Value",
 					"When you click this, you will be turned around, so be careful when unpausing.",
-					[]()
-					{
+					[] {
 						*game::aimValue = 0.0f;
 					}
 				);
@@ -367,7 +357,7 @@ namespace trackers
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
 
 			// notify listener for powerup grab
-			notify::on("powerup_grabbed", []()
+			notify::on("powerup_grabbed", []
 			{
 				powerups_grabbed++;
 			});

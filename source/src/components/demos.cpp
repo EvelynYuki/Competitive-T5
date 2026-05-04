@@ -111,9 +111,7 @@ namespace demos
 			{
 				static auto* auto_record = new settings::Toggle(
 					"Record Automatically (Recommended)",
-
 					"Will automatically record demos.",
-
 					"cl_autodemorecord"
 				);
 
@@ -127,7 +125,6 @@ namespace demos
 					"",
 					open_demos_folder
 				);
-
 				settings::register_setting(demos_folder, demos);
 			}
 
@@ -138,7 +135,6 @@ namespace demos
 					"Starts recording a new demo.",
 					start_recording
 				);
-
 				settings::register_setting(start_rec, demos);
 			}
 
@@ -149,7 +145,6 @@ namespace demos
 					"Stops recording the current demo.",
 					stop_recording
 				);
-
 				settings::register_setting(stop_rec, demos);
 			}
 		}
@@ -166,7 +161,6 @@ namespace demos
 					"Will pause the current demo you are watching.",
 					"cl_pauseDemo"
 				);
-
 				settings::register_setting(pause, demos);
 			}
 
@@ -179,7 +173,6 @@ namespace demos
 						"",
 						"pl_jumpHours"
 					);
-
 					settings::register_setting(hours, demos);
 				}
 
@@ -190,7 +183,6 @@ namespace demos
 						"",
 						"pl_jumpMinutes"
 					);
-
 					settings::register_setting(minutes, demos);
 				}
 
@@ -201,7 +193,6 @@ namespace demos
 						"",
 						"pl_jumpSeconds"
 					);
-
 					settings::register_setting(seconds, demos);
 				}
 
@@ -212,7 +203,6 @@ namespace demos
 						"Will jump ahead in the current demo you are watching, based on the time you set above.",
 						skip_in_demo
 					);
-
 					settings::register_setting(jump, demos);
 				}
 			}

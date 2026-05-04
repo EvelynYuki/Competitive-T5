@@ -51,7 +51,7 @@ namespace plugin
 	{
 		this->interface_ = interface_ptr;
 
-		this->interface_->callbacks()->on_after_dvar_init([]()
+		this->interface_->callbacks()->on_after_dvar_init([]
 		{
 			get()->get_interface()->scheduler()->once(init);
 		});

@@ -37,7 +37,8 @@ namespace dvars
 			float color[4]{};
 			game::Dvar_GetUnpackedColor(dvar, color);
 
-			const auto final_color = game::color_t{
+			const auto final_color = game::color_t
+			{
 				color[0],
 				color[1],
 				color[2],

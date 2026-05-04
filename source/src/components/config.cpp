@@ -81,7 +81,6 @@ namespace config
 					game::DVAR_NOFLAG,
 					""
 				);
-
 				static auto* color = new settings::Color("Color", "", "pl_colorTest");
 				settings::register_setting(color, debug_category);
 			}
@@ -95,7 +94,7 @@ namespace config
 			// button
 			{
 				static int count = 0;
-				static auto* button = new settings::Button("Button", "", []()
+				static auto* button = new settings::Button("Button", "", []
 				{
 					LOG_INFO("count: {}", ++count);
 				});

@@ -39,60 +39,52 @@ namespace general
 			// fixed backspeed
 			{
 				dvars::register_sync<float>("player_backSpeedScale", []
-					{
-						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.7f;
-					}
-				);
+				{
+					return pl_fixedBackspeed->current.enabled ? 1.0f : 0.7f;
+				});
 
 				dvars::register_sync<float>("player_strafeSpeedScale", []
-					{
-						return pl_fixedBackspeed->current.enabled ? 1.0f : 0.8f;
-					}
-				);
+				{
+					return pl_fixedBackspeed->current.enabled ? 1.0f : 0.8f;
+				});
 			}
 
 			// r_noborder
 			{
 				dvars::register_sync<int>("vid_xpos", []
-					{
-						return 0;
-					}
-				);
+				{
+					return 0;
+				});
 
 				dvars::register_sync<int>("vid_ypos", []
-					{
-						return 0;
-					}
-				);
+				{
+					return 0;
+				});
 			}
 
 			// knife lunge
 			dvars::register_sync<bool>("aim_automelee_enabled", []
-				{
-					return pl_enableKnifeLunge->current.enabled;
-				}
-			);
+			{
+				return pl_enableKnifeLunge->current.enabled;
+			});
 
 			// cg_drawFPS
 			dvars::register_sync<int>("cg_drawFPS", []
-				{
-					return pl_drawFPS->current.enabled ? 1 : 0;
-				}
-			);
+			{
+				return pl_drawFPS->current.enabled ? 1 : 0;
+			});
 
 			// coops timeout
 			{
 				dvars::register_sync<int>("sv_timeout", []
-					{
-						return pl_maxTimeouts->current.enabled ? 1800 : 30;
-					}
-				);
+				{
+					return pl_maxTimeouts->current.enabled ? 1800 : 30;
+				});
 
 				dvars::register_sync<float>("cl_timeout", []
-					{
-						return pl_maxTimeouts->current.enabled ? 3600.0f : 30.0f;
-					}
-				);
+				{
+					return pl_maxTimeouts->current.enabled ? 3600.0f : 30.0f;
+				});
 			}
 		}
 	}
@@ -113,7 +105,6 @@ namespace general
 
 				"pl_fixedBackspeed"
 			);
-
 			settings::register_setting(fixed_backspeed, general);
 		}
 
@@ -127,7 +118,6 @@ namespace general
 
 				"pl_enableKnifeLunge"
 			);
-
 			settings::register_setting(knife_lunge, general);
 		}
 
@@ -142,7 +132,6 @@ namespace general
 
 				"scr_zm_extra_perk_all"
 			);
-
 			settings::register_setting(mule_kick, general);
 		}
 
@@ -156,7 +145,6 @@ namespace general
 
 				"r_noborder"
 			);
-
 			settings::register_setting(no_border, general);
 		}
 
@@ -181,8 +169,7 @@ namespace general
 				"This button will allow you to fix a bug that occurs after 25 days,\n"
 				"where the map fade-in overlays on top of the game.\n\n"
 				"NOTE: You must click the button AFTER the black screen kicks in.",
-				[]()
-				{
+				[] {
 					game::command::execute("fade 0 0 0 0 0");
 				},
 				250.0f
@@ -195,8 +182,7 @@ namespace general
 			static auto* sound_button = new settings::Button(
 				"Restart Sound System",
 				"Sometimes you can lose all game sound, this button serves as a way to fix it.",
-				[]()
-				{
+				[] {
 					game::command::execute("snd_restart_soft");
 				},
 				250.0f
@@ -219,7 +205,6 @@ namespace general
 
 					"fix_mouse_lag"
 				);
-
 				settings::register_setting(fix_mouse_lag, general);
 			}
 
@@ -234,7 +219,6 @@ namespace general
 
 					"raw_input"
 				);
-
 				settings::register_setting(raw_input, general);
 			}
 		}

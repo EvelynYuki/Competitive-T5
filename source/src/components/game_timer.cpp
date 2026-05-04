@@ -170,7 +170,6 @@ namespace game_timer
 		{
 			timer_font = new settings::Choice(
 				"Font", "",
-
 				{
 					"Debug (Large)",
 					"Debug (Small)",
@@ -181,7 +180,6 @@ namespace game_timer
 					"Normal",
 					"Small"
 				},
-
 				"pl_gtFont"
 			);
 			settings::register_setting(timer_font, game_timer);
@@ -191,13 +189,11 @@ namespace game_timer
 		{
 			timer_alignment = new settings::Choice(
 				"Alignment", "",
-
 				{
 					"Left",
 					"Center",
 					"Right"
 				},
-
 				"pl_gtAlignment"
 			);
 			settings::register_setting(timer_alignment, game_timer);

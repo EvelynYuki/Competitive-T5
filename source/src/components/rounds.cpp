@@ -154,7 +154,7 @@ namespace rounds
 			notify::on("start_of_round", round_start);
 			notify::on("end_of_round", round_end);
 
-			notify::on("director_spawn_zombies", []()
+			notify::on("director_spawn_zombies", []
 			{
 				// this notify is sent every time a player
 				// attacks george, so don't set it again

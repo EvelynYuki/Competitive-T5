@@ -74,7 +74,7 @@ namespace updater
 		{
 			renderer::add(draw_update_text);
 
-			update_check_thread = utils::thread::create_named_thread("CT5 Updater", []()
+			update_check_thread = utils::thread::create_named_thread("CT5 Updater", []
 			{
 				try
 				{

@@ -36,21 +36,28 @@ namespace overlay::hooks
 
 		HRESULT APIENTRY end_scene_stub(IDirect3DDevice9* pDevice)
 		{
-			if (!handler::initialized)
+			try
 			{
-				handler::setup_menu(pDevice);
-			}
+				if (!handler::initialized)
+				{
+					handler::setup_menu(pDevice);
+				}
 
-			// device can get lost when someone loads a mod
-			if (pDevice != handler::device)
-			{
-				handler::reinit_device();
-				return end_scene_hook(pDevice);
-			}
+				// device can get lost when someone loads a mod
+				if (pDevice != handler::device)
+				{
+					handler::reinit_device();
+					return end_scene_hook(pDevice);
+				}
 
-			if (overlay::open)
+				if (overlay::open)
+				{
+					handler::draw_menu();
+				}
+			}
+			catch (const std::exception& e)
 			{
-				handler::draw_menu();
+				LOG_ERROR("EndScene error: {}", e.what());
 			}
 
 			return end_scene_hook(pDevice);

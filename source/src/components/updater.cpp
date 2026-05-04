@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
+#include "watermark.hpp"
 #include "renderer.hpp"
 
 #include <utils/http.hpp>
@@ -25,7 +26,7 @@ namespace updater
 			}
 
 			// so we don't annoy people
-			if (!game::is_paused() && !game::in_main_menu())
+			if (!watermark::should_draw())
 			{
 				return;
 			}

@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
+#include "watermark.hpp"
 #include "renderer.hpp"
 
 namespace watermark
@@ -10,7 +11,7 @@ namespace watermark
 		void draw_watermark()
 		{
 			// so we don't annoy people
-			if (!game::is_paused() && !game::in_main_menu())
+			if (!should_draw())
 			{
 				return;
 			}
@@ -33,6 +34,12 @@ namespace watermark
 
 			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, 3);
 		}
+	}
+
+	bool should_draw()
+	{
+		const auto paused_or_frontend = game::is_paused() || game::in_main_menu();
+		return paused_or_frontend && game::is_ingame();
 	}
 
 	class component final : public component_interface

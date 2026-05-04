@@ -3,7 +3,6 @@
 #ifndef CT5_LITE
 #include "game_timer.hpp"
 #include "renderer.hpp"
-#include "settings/settings.hpp"
 
 #include <utils/timer.hpp>
 

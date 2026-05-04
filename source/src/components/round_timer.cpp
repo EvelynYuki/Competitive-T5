@@ -5,7 +5,6 @@
 
 #include "renderer.hpp"
 #include "threader.hpp"
-#include "settings/settings.hpp"
 
 #include <utils/timer.hpp>
 

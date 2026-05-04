@@ -9,7 +9,7 @@ namespace watermark
 	{
 		void draw_watermark()
 		{
-			// only draw while we're paused
+			// so we don't annoy people
 			if (!game::is_paused())
 			{
 				return;

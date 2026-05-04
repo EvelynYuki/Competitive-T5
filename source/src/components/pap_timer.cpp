@@ -173,11 +173,11 @@ namespace pap_timer
 
 		const auto x = static_cast<float>(*game::WindowWidth);
 		static game::dvar_s* pl_ptX =
-			game::Dvar_RegisterFloat("pl_ptX", 12.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ptX", 10.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
 
 		const auto y = static_cast<float>(*game::WindowHeight);
 		static game::dvar_s* pl_ptY =
-			game::Dvar_RegisterFloat("pl_ptY", 165.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ptY", 148.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("PAP Timer (COTD)");

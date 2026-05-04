@@ -95,7 +95,7 @@ namespace config
 			// button
 			{
 				static int count = 0;
-				static auto* button = new settings::Button("Button", "", []() -> void
+				static auto* button = new settings::Button("Button", "", []()
 				{
 					LOG_INFO("count: {}", ++count);
 				});

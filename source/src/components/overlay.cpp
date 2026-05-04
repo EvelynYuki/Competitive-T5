@@ -33,14 +33,14 @@ namespace overlay
 			if (!open)
 			{
 				set_overlay_pos = false;
-				game::Cbuf_AddText(0, "writeconfig config.cfg\n");
+				game::command::execute("writeconfig config.cfg");
 			}
 
 			// auto pause to prevent ending a game
 			const auto pause = !game::is_paused() && !game::in_main_menu();
 			if (open && pause)
 			{
-				game::Cbuf_AddText(0, "pause\n");
+				game::command::execute("pause");
 			}
 		}
 
@@ -192,7 +192,7 @@ namespace overlay
 
 		// toggles
 		threader::add(check_toggle_key);
-		Cmd_AddCommand(ct5, toggle_overlay);
+		game::command::add("ct5", toggle_overlay);
 	}
 
 	class component final : public component_interface

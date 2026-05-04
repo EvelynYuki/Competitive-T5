@@ -19,12 +19,12 @@ namespace demos
 	{
 		void start_recording()
 		{
-			game::Cbuf_AddText(0, "record\n");
+			game::command::execute("record");
 		}
 
 		void stop_recording()
 		{
-			game::Cbuf_AddText(0, "stoprecord\n");
+			game::command::execute("stoprecord");
 		}
 
 		constexpr long long to_milliseconds(int hours, int minutes, int seconds)

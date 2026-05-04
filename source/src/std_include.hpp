@@ -50,12 +50,15 @@
 #include <winhttp.h>
 #pragma comment(lib, "winhttp.lib")
 
-// plugin
+// need to interact with all of these everywhere
 #include <plutonium_sdk.hpp>
 
 using namespace plutonium::sdk::interfaces;
 using namespace plutonium::sdk::types;
 using namespace std::chrono_literals;
+
+#include <version.hpp>
+#include <plugin.hpp>
 
 #include <game/structs.hpp>
 #include <game/game.hpp>
@@ -65,11 +68,10 @@ using namespace std::chrono_literals;
 #include <utils/hook.hpp>
 #include <utils/string.hpp>
 
-#include <version.hpp>
-#include <plugin.hpp>
-
 #include <loader/component_loader.hpp>
 #include <settings/settings.hpp>
+
+#include "game/command.hpp"
 
 #define LOG_INFO(fmt, ...)  plugin::get()->get_interface()->logging()->info(std::format(fmt, __VA_ARGS__))
 #define LOG_WARN(fmt, ...)  plugin::get()->get_interface()->logging()->warn(std::format(fmt, __VA_ARGS__))

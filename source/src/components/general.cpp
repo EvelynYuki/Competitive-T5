@@ -189,9 +189,9 @@ namespace general
 				"This button will allow you to fix a bug that occurs after 25 days,\n"
 				"where the map fade-in overlays on top of the game.\n\n"
 				"NOTE: You must click the button AFTER the black screen kicks in.",
-				[]() -> void
+				[]()
 				{
-					game::Cbuf_AddText(0, "fade 0 0 0 0 0\n");
+					game::command::execute("fade 0 0 0 0 0");
 				},
 				250.0f
 			);
@@ -203,9 +203,9 @@ namespace general
 			static auto* sound_button = new settings::Button(
 				"Restart Sound System",
 				"Sometimes you can lose all game sound, this button serves as a way to fix it.",
-				[]() -> void
+				[]()
 				{
-					game::Cbuf_AddText(0, "snd_restart_soft\n");
+					game::command::execute("snd_restart_soft");
 				},
 				250.0f
 			);

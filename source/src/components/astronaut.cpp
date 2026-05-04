@@ -157,7 +157,7 @@ namespace astronaut
 			scr_set_zombie_name_hook.create(game::Scr_SetZombieName, scr_set_zombie_name_stub);
 
 			load_custom_names();
-			Cmd_AddCommand(reloadAstroNames, load_custom_names);
+			game::command::add("reloadAstroNames", load_custom_names);
 		}
 	};
 }

@@ -318,9 +318,9 @@ namespace game_ui
 
 			// apply
 			{
-				static auto* apply = new settings::Button("Apply Safe Area", "", []() -> void
+				static auto* apply = new settings::Button("Apply Safe Area", "", []()
 				{
-					game::Cbuf_AddText(0, "vid_restart\n");
+					game::command::execute("vid_restart");
 				});
 				settings::register_setting(apply, game_ui);
 			}

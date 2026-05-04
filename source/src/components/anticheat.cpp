@@ -26,7 +26,8 @@ namespace anticheat
 
 		void flash_hashes()
 		{
-			game::Cbuf_AddText(0, "flashScriptHashes 1\n");
+			// pluto automatically executes "1" by default
+			game::command::execute("flashScriptHashes");
 		}
 
 		bool should_flash_hashes()
@@ -92,6 +93,7 @@ namespace anticheat
 		{
 			// avoids false positives with fast_restart and cheat state
 			game::Dvar_SetBoolByName("sv_cheats", false);
+
 			set_pluto_dvars();
 		}
 

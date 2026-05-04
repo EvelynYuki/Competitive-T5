@@ -306,7 +306,7 @@ namespace trackers
 				static auto* reset_aim_value = new settings::Button(
 					"Reset Aim Value",
 					"When you click this, you will be turned around, so be careful when unpausing.",
-					[]() -> void
+					[]()
 					{
 						*game::aimValue = 0.0f;
 					}

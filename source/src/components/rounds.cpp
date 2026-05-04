@@ -10,14 +10,16 @@ namespace rounds
 	namespace moon
 	{
 		bool at_nml = false;
-		bool skip_round_start = true;
-		bool skip_round_end = true;
+		bool initial_nml_leave = false;
+		bool skip_teleport_start = false;
+		bool skip_teleport_end = false;
 
 		void reset()
 		{
 			at_nml = false;
-			skip_round_start = true;
-			skip_round_end = true;
+			initial_nml_leave = false;
+			skip_teleport_start = false;
+			skip_teleport_end = false;
 		}
 	}
 
@@ -54,10 +56,10 @@ namespace rounds
 			}
 
 			// moon
-			if (is_moon() &&
-				(moon::at_nml ||
-					(moon::skip_round_start && (moon::skip_round_start = false, round_number > 1))))
+			if (is_moon() && (moon::at_nml || moon::skip_teleport_start))
 			{
+				LOG_WARN("Skipped round start");
+				moon::skip_teleport_start = false;
 				return;
 			}
 
@@ -68,10 +70,10 @@ namespace rounds
 		void round_end()
 		{
 			// moon
-			if (is_moon() &&
-				(moon::at_nml ||
-					(moon::skip_round_end && (moon::skip_round_end = false, true))))
+			if (is_moon() && (moon::at_nml || moon::skip_teleport_end))
 			{
+				LOG_WARN("Skipped round end");
+				moon::skip_teleport_end = false;
 				return;
 			}
 
@@ -85,7 +87,24 @@ namespace rounds
 				return;
 			}
 
-			moon::at_nml = true;
+			LOG_WARN("enter_nml");
+
+			if (!moon::initial_nml_leave)
+			{
+				moon::at_nml = true;
+				LOG_WARN("Set at_nml to 1 (should only do this once here)");
+			}
+			else
+			{
+				moon::at_nml = !moon::at_nml;
+				LOG_WARN("Inverted at_nml to {}", moon::at_nml);
+
+				if (!moon::at_nml)
+				{
+					moon::skip_teleport_start = true;
+					moon::skip_teleport_end = true;
+				}
+			}
 		}
 
 		void leave_nml()
@@ -95,9 +114,16 @@ namespace rounds
 				return;
 			}
 
+			LOG_WARN("leave_nml");
+
+			if (moon::initial_nml_leave)
+			{
+				return;
+			}
+
+			LOG_WARN("Setting at_nml to 0");
 			moon::at_nml = false;
-			moon::skip_round_start = true;
-			moon::skip_round_end = true;
+			moon::initial_nml_leave = true;
 		}
 	}
 
@@ -130,13 +156,22 @@ namespace rounds
 		void on_game_init() override
 		{
 			round_number = 1;
+
 			moon::reset();
 			cotd::reset();
+
+			if (is_moon())
+			{
+				moon::at_nml = true;
+			}
 		}
 
 		void on_game_shutdown() override
 		{
 			round_number = 1;
+
+			moon::reset();
+			cotd::reset();
 		}
 	};
 }

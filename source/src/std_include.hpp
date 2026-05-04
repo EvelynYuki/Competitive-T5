@@ -47,6 +47,9 @@
 #pragma comment(lib, "minhook.lib")
 #pragma comment(lib, "Shell32.lib")
 
+#include <winhttp.h>
+#pragma comment(lib, "winhttp.lib")
+
 // plugin
 #include <plutonium_sdk.hpp>
 

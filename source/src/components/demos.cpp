@@ -214,9 +214,13 @@ namespace demos
 	public:
 		void on_startup() override
 		{
-			pl_jumpHours = game::Dvar_RegisterInt("pl_jumpHours", 0, 0, 12, game::DVAR_ARCHIVE, "");
-			pl_jumpMinutes = game::Dvar_RegisterInt("pl_jumpMinutes", 0, 0, 60, game::DVAR_ARCHIVE, "");
-			pl_jumpSeconds = game::Dvar_RegisterInt("pl_jumpSeconds", 0, 0, 60, game::DVAR_ARCHIVE, "");
+			const auto max_hours = 12;
+			const auto max_minutes = 60;
+			const auto max_seconds = 60;
+
+			pl_jumpHours = game::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::DVAR_ARCHIVE, "");
+			pl_jumpMinutes = game::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::DVAR_ARCHIVE, "");
+			pl_jumpSeconds = game::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::DVAR_ARCHIVE, "");
 		}
 	};
 }

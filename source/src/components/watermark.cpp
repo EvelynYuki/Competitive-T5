@@ -10,7 +10,7 @@ namespace watermark
 		void draw_watermark()
 		{
 			// so we don't annoy people
-			if (!game::is_paused())
+			if (!game::is_paused() && !game::in_main_menu())
 			{
 				return;
 			}

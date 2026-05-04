@@ -111,7 +111,13 @@ namespace rounds
 
 			notifies::listen("director_spawn_zombies", []()
 			{
-				printf("director_attacked\n");
+				// this notify is sent every time a player
+				// attacks george, so don't set it again
+				if (cotd::director_attacked)
+				{
+					return;
+				}
+
 				cotd::director_attacked = true;
 				round_start();
 			});

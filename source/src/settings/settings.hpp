@@ -19,17 +19,17 @@ namespace settings
 
 		std::string get_name() const
 		{
-			return name_;
+			return this->name_;
 		}
 
 		std::string get_id() const
 		{
-			return id_;
+			return this->id_;
 		}
 
 		std::string get_description() const
 		{
-			return description_;
+			return this->description_;
 		}
 
 		game::dvar_s* get_dvar() const
@@ -39,7 +39,12 @@ namespace settings
 
 		bool has_dvar() const
 		{
-			return has_dvar_;
+			return this->has_dvar_;
+		}
+
+		bool is_filterable() const
+		{
+			return this->filterable_;
 		}
 
 		virtual void draw_ui_component() {}
@@ -59,6 +64,7 @@ namespace settings
 
 	protected:
 		bool has_dvar_ = true;
+		bool filterable_ = true;
 		layout_type layout_;
 
 	private:
@@ -81,7 +87,7 @@ namespace settings
 	public:
 		std::string get_name() const
 		{
-			return name_;
+			return this->name_;
 		}
 
 		std::vector<Setting*> get_settings()

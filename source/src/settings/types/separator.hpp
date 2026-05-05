@@ -9,6 +9,7 @@ namespace settings
 			: Setting(name, "", nullptr)
 		{
 			this->has_dvar_ = false;
+			this->filterable_ = false;
 		}
 
 		void draw_ui_component() override;

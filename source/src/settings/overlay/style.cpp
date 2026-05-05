@@ -41,8 +41,9 @@ namespace overlay::style
 			// windows
 			colors[ImGuiCol_WindowBg] = bg_dark;
 			colors[ImGuiCol_ChildBg] = bg_dark;
-			colors[ImGuiCol_PopupBg] = bg_medium;
+			colors[ImGuiCol_PopupBg] = bg_dark;
 			colors[ImGuiCol_Border] = bg_light;
+			colors[ImGuiCol_ModalWindowDimBg] = ImVec4(0.05f, 0.05f, 0.05f, 0.35f);
 
 			// title bars
 			colors[ImGuiCol_TitleBg] = bg_dark;

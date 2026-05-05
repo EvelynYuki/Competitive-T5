@@ -1,6 +1,7 @@
 #include <std_include.hpp>
 
 #ifndef CT5_LITE
+#include "updater.hpp"
 #include "watermark.hpp"
 #include "renderer.hpp"
 
@@ -38,7 +39,7 @@ namespace updater
 			}
 
 			constexpr float color[4] = { 0.8f, 0.8f, 0.0f, 0.5f };
-			constexpr auto* text = "A plugin update is available!";
+			constexpr auto* text = "A new plugin update is available!\nOpen the CT5 menu to download.";
 			constexpr auto scale = 0.8f;
 
 			const auto max_chars = std::strlen(text);

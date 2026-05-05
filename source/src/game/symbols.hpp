@@ -173,6 +173,8 @@ namespace game
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName, const char* string, DvarSetSource source,
 		unsigned int flags)> Dvar_SetFromStringByNameFromSource{ 0x426820 };
 
+
+	WEAK symbol<void __cdecl(dvar_s*, DvarSetSource)> Dvar_Reset{ 0x51D1C0 };
 	WEAK symbol<dvar_s* __cdecl(const char* dvarName)> Dvar_FindVar{ 0x5AE810 };
 	WEAK symbol<void __cdecl(const dvar_s* dvar_, unsigned int flags)> Dvar_AddFlags{ 0x43D730 };
 	WEAK symbol<void __cdecl(dvar_s* dvar, DvarValue value, DvarSetSource source)> Dvar_SetVariant{ 0x861DE0 };

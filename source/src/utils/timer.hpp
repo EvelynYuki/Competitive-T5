@@ -39,10 +39,10 @@ namespace utils::timer
 		bool paused_;
 		bool countdown_;
 
-		mutable std::chrono::steady_clock::time_point start_point_;
-		std::chrono::steady_clock::duration accumulated_;
-		std::chrono::milliseconds remaining_;
-
 		mutable std::chrono::steady_clock::time_point last_now_;
+		mutable std::chrono::steady_clock::duration accumulated_;
+
+		std::chrono::steady_clock::time_point start_point_;
+		std::chrono::milliseconds remaining_;
 	};
 }

@@ -77,13 +77,6 @@ namespace utils::http
 				throw_last_error("WinHttpOpen failed");
 			}
 
-			WinHttpSetTimeouts(
-				session.get(),
-				10000,
-				15000,
-				15000,
-				30000
-			);
 			return session;
 		}
 

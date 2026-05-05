@@ -25,14 +25,14 @@ namespace config
 
 			// toggle
 			{
-				static auto* pl_toggleTest = game::Dvar_RegisterBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
+				game::Dvar_RegisterBool("pl_toggleTest", true, game::DVAR_NOFLAG, "");
 				static auto* toggle = new settings::Toggle("Toggle", "", "pl_toggleTest");
 				settings::register_setting(toggle, debug_category);
 			}
 
 			// choice
 			{
-				static auto* pl_choiceTest = game::Dvar_RegisterString("pl_choiceTest", "Option 1", game::DVAR_NOFLAG, "");
+				game::Dvar_RegisterString("pl_choiceTest", "Option 1", game::DVAR_NOFLAG, "");
 				static auto* choice = new settings::Choice(
 					"Choice",
 					"",
@@ -44,7 +44,7 @@ namespace config
 
 			// slider
 			{
-				static auto* pl_sliderTest = game::Dvar_RegisterInt(
+				game::Dvar_RegisterInt(
 					"pl_sliderTest",
 					1,
 					0,
@@ -58,7 +58,7 @@ namespace config
 
 			// precise slider
 			{
-				static auto* pl_preciseSliderTest = game::Dvar_RegisterFloat(
+				game::Dvar_RegisterFloat(
 					"pl_preciseSliderTest",
 					0.5f,
 					0.0f,
@@ -72,7 +72,7 @@ namespace config
 
 			// color
 			{
-				static auto* pl_colorTest = game::Dvar_RegisterColor(
+				game::Dvar_RegisterColor(
 					"pl_colorTest",
 					1.0f,
 					1.0f,

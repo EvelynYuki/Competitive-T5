@@ -138,30 +138,18 @@ namespace game_timer
 
 	void register_settings()
 	{
-		static game::dvar_s* pl_drawGt =
-			game::Dvar_RegisterBool("pl_drawGt", false, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtMilliseconds =
-			game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtShadow =
-			game::Dvar_RegisterBool("pl_gtShadow", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtTimingMethod =
-			game::Dvar_RegisterString("pl_gtTimingMethod", "Level Time", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtFont =
-			game::Dvar_RegisterString("pl_gtFont", "Large", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtAlignment =
-			game::Dvar_RegisterString("pl_gtAlignment", "Left", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtScale =
-			game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_gtColor =
-			game::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-
-		const auto x = static_cast<float>(*game::WindowWidth);
-		static game::dvar_s* pl_gtX =
-			game::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
-
-		const auto y = static_cast<float>(*game::WindowHeight);
-		static game::dvar_s* pl_gtY =
-			game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_drawGt", false, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_gtShadow", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_gtTimingMethod", "Level Time", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_gtFont", "Large", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_gtAlignment", "Left", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f,
+				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f,
+			static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* game_timer = new settings::Category("Game Timer");
@@ -217,16 +205,8 @@ namespace game_timer
 		{
 			timer_font = new settings::Choice(
 				"Font", "",
-				{
-					"Debug (Large)",
-					"Debug (Small)",
-					"Console",
-					"Extra Large",
-					"Large",
-					"Bold",
-					"Normal",
-					"Small"
-				},
+				{ "Debug (Large)", "Debug (Small)", "Console",
+					"Extra Large", "Large", "Bold", "Normal", "Small" },
 				"pl_gtFont"
 			);
 			settings::register_setting(timer_font, game_timer);

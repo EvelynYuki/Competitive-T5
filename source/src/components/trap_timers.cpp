@@ -202,33 +202,19 @@ namespace trap_timers
 
 	void register_settings()
 	{
-		static game::dvar_s* pl_drawTt =
-			game::Dvar_RegisterBool("pl_drawTt", false, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttMilliseconds =
-			game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttShadow =
-			game::Dvar_RegisterBool("pl_ttShadow", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttFont =
-			game::Dvar_RegisterString("pl_ttFont", "Normal", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttAlignment =
-			game::Dvar_RegisterString("pl_ttAlignment", "Left", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttScale =
-			game::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttColor =
-			game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ttCooldownColor =
-			game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-
-		const auto x = static_cast<float>(*game::WindowWidth);
-		static game::dvar_s* pl_ttX =
-			game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
-
-		const auto y = static_cast<float>(*game::WindowHeight);
-		static game::dvar_s* pl_ttY =
-			game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
-
-		static game::dvar_s* pl_ttSpacing =
-			game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_drawTt", false, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_ttShadow", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_ttFont", "Normal", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_ttAlignment", "Left", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f,
+			static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f,
+			static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("Trap Timers");
@@ -256,18 +242,8 @@ namespace trap_timers
 		{
 			timers_font = new settings::Choice(
 				"Font", "",
-
-				{
-					"Debug (Large)",
-					"Debug (Small)",
-					"Console",
-					"Extra Large",
-					"Large",
-					"Bold",
-					"Normal",
-					"Small"
-				},
-
+				{ "Debug (Large)", "Debug (Small)", "Console",
+					"Extra Large", "Large", "Bold", "Normal", "Small" },
 				"pl_ttFont"
 			);
 			settings::register_setting(timers_font, category);
@@ -277,12 +253,7 @@ namespace trap_timers
 		{
 			timers_alignment = new settings::Choice(
 				"Alignment", "",
-
-				{
-					"Left",
-					"Right"
-				},
-
+				{ "Left", "Right" },
 				"pl_ttAlignment"
 			);
 			settings::register_setting(timers_alignment, category);

@@ -6,10 +6,6 @@
 
 namespace demos
 {
-	static game::dvar_s* pl_jumpHours;
-	static game::dvar_s* pl_jumpMinutes;
-	static game::dvar_s* pl_jumpSeconds;
-
 	constexpr long long SEC_PER_HOUR = 3600;
 	constexpr long long SEC_PER_MIN = 60;
 	constexpr long long MS_PER_SEC = 1000;
@@ -218,9 +214,9 @@ namespace demos
 			const auto max_minutes = 60;
 			const auto max_seconds = 60;
 
-			pl_jumpHours = game::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::DVAR_ARCHIVE, "");
-			pl_jumpMinutes = game::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::DVAR_ARCHIVE, "");
-			pl_jumpSeconds = game::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::DVAR_ARCHIVE, "");
 		}
 	};
 }

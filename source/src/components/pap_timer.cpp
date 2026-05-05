@@ -155,28 +155,17 @@ namespace pap_timer
 
 	void register_settings()
 	{
-		static game::dvar_s* pl_drawPt =
-			game::Dvar_RegisterBool("pl_drawPt", false, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ptMilliseconds =
-			game::Dvar_RegisterBool("pl_ptMilliseconds", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ptShadow =
-			game::Dvar_RegisterBool("pl_ptShadow", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ptFont =
-			game::Dvar_RegisterString("pl_ptFont", "Large", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ptAlignment =
-			game::Dvar_RegisterString("pl_ptAlignment", "Left", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ptScale =
-			game::Dvar_RegisterFloat("pl_ptScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_ptColor =
-			game::Dvar_RegisterColor("pl_ptColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-
-		const auto x = static_cast<float>(*game::WindowWidth);
-		static game::dvar_s* pl_ptX =
-			game::Dvar_RegisterFloat("pl_ptX", 10.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
-
-		const auto y = static_cast<float>(*game::WindowHeight);
-		static game::dvar_s* pl_ptY =
-			game::Dvar_RegisterFloat("pl_ptY", 148.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_drawPt", false, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_ptMilliseconds", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_ptShadow", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_ptFont", "Large", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_ptAlignment", "Left", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ptScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterColor("pl_ptColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ptX", 10.0f, 0.0f,
+			static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_ptY", 148.0f, 0.0f,
+				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("PAP Timer (COTD)");
@@ -204,18 +193,8 @@ namespace pap_timer
 		{
 			timer_font = new settings::Choice(
 				"Font", "",
-
-				{
-					"Debug (Large)",
-					"Debug (Small)",
-					"Console",
-					"Extra Large",
-					"Large",
-					"Bold",
-					"Normal",
-					"Small"
-				},
-
+				{ "Debug (Large)", "Debug (Small)", "Console",
+					"Extra Large", "Large", "Bold", "Normal", "Small" },
 				"pl_ptFont"
 			);
 			settings::register_setting(timer_font, category);

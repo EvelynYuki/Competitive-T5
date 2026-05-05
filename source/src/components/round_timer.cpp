@@ -119,28 +119,17 @@ namespace round_timer
 
 	void register_settings()
 	{
-		static game::dvar_s* pl_drawRt =
-			game::Dvar_RegisterBool("pl_drawRt", false, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtMilliseconds =
-			game::Dvar_RegisterBool("pl_rtMilliseconds", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtShadow =
-			game::Dvar_RegisterBool("pl_rtShadow", true, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtFont =
-			game::Dvar_RegisterString("pl_rtFont", "Large", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtAlignment =
-			game::Dvar_RegisterString("pl_rtAlignment", "Left", game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtScale =
-			game::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		static game::dvar_s* pl_rtColor =
-			game::Dvar_RegisterColor("pl_rtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-
-		const auto x = static_cast<float>(*game::WindowWidth);
-		static game::dvar_s* pl_rtX =
-			game::Dvar_RegisterFloat("pl_rtX", 10.0f, 0.0f, x, game::DVAR_ARCHIVE, "");
-
-		const auto y = static_cast<float>(*game::WindowHeight);
-		static game::dvar_s* pl_rtY =
-			game::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_drawRt", false, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_rtMilliseconds", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterBool("pl_rtShadow", true, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_rtFont", "Large", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterString("pl_rtAlignment", "Left", game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterColor("pl_rtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_rtX", 10.0f, 0.0f,
+				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+		game::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f,
+			static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
 
 		// category
 		static auto* category = new settings::Category("Round Timer");
@@ -168,18 +157,8 @@ namespace round_timer
 		{
 			timer_font = new settings::Choice(
 				"Font", "",
-
-				{
-					"Debug (Large)",
-					"Debug (Small)",
-					"Console",
-					"Extra Large",
-					"Large",
-					"Bold",
-					"Normal",
-					"Small"
-				},
-
+				{ "Debug (Large)", "Debug (Small)", "Console",
+					"Extra Large", "Large", "Bold", "Normal", "Small" },
 				"pl_rtFont"
 			);
 			settings::register_setting(timer_font, category);

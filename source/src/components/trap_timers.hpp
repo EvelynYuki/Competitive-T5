@@ -5,25 +5,21 @@
 
 namespace trap_timers
 {
-	struct active_trap_timer
+	using timing = std::chrono::milliseconds;
+
+	struct map_timings
 	{
-		std::string name;
-
-		std::chrono::milliseconds active_time;
-		std::chrono::milliseconds cooldown_time;
-
-		bool cooldown_started = false;
-		utils::timer::Timer timer;
+		timing active_time;
+		timing cooldown_time;
 	};
 
 	struct trap_timer
 	{
-		game::vec3_t org;
-		std::string sound_alias;
-		std::string name;
+		timing active_time;
+		timing cooldown_time;
 
-		std::chrono::milliseconds active_time;
-		std::chrono::milliseconds cooldown_time;
+		bool cooldown_started = false;
+		utils::timer::Timer timer;
 	};
 
 	void register_settings();

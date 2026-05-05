@@ -5,7 +5,7 @@
 
 #include "renderer.hpp"
 #include "threader.hpp"
-#include "sounds.hpp"
+#include "notify.hpp"
 
 namespace trap_timers
 {
@@ -17,83 +17,68 @@ namespace trap_timers
 	static settings::PreciseSlider* timers_scale;
 	static settings::PreciseSlider* timers_x;
 	static settings::PreciseSlider* timers_y;
+	static settings::PreciseSlider* timer_spacing;
 	static settings::Color* timers_color;
 	static settings::Color* cooldown_color;
 
-	static std::vector<trap_timer> known_trap_data;
-	static std::vector<active_trap_timer> active_trap_timers;
+	static std::unordered_map<std::string, map_timings> map_timing_data;
+	static std::vector<trap_timer> active_trap_timers;
 	bool initialized = false;
 
 	namespace
 	{
-		bool is_timer_active(const std::string& name)
+		map_timings get_timings()
 		{
-			return std::ranges::any_of(active_trap_timers, [&](const auto& timer)
+			const auto mapname = game::get_map_name();
+
+			auto it = map_timing_data.find(mapname);
+			if (it != map_timing_data.end())
 			{
-				return timer.name == name;
-			});
+				return it->second;
+			}
+
+			return { 0s, 0s };
 		}
 
-		void start_timer(const trap_timer& trap)
+		void on_switch_activated()
 		{
-			if (is_timer_active(trap.name))
+			// timings are map based with notifies
+			const auto timings = get_timings();
+			if (timings.active_time == 0s
+				|| timings.cooldown_time == 0s)
 			{
-#ifdef DEBUG
-				LOG_WARN("Trap timer for '{}' is already active, skipping...", trap.name);
-#endif
 				return;
 			}
 
-			active_trap_timer t{};
-			t.name = trap.name;
-			t.active_time = trap.active_time;
-			t.cooldown_time = trap.cooldown_time;
+			trap_timer t{};
+			t.active_time = timings.active_time;
+			t.cooldown_time = timings.cooldown_time;
 
-			const auto total_time = trap.active_time + trap.cooldown_time;
+			const auto total_time = t.active_time + t.cooldown_time;
 			t.timer.set_countdown(true);
 			t.timer.set_remaining(total_time);
 			t.timer.start();
 
 			active_trap_timers.emplace_back(std::move(t));
-
-#ifdef DEBUG
-			LOG_INFO("Started trap timer: {}", trap.name);
-#endif
 		}
 
-		void process_pending_trap(const game::vec3_t& pending)
+		void on_lever_down()
 		{
-			for (const auto& trap : known_trap_data)
+			if (game::get_map_name() != "zombie_cod5_sumpf")
 			{
-#ifdef DEBUG
-				const auto& trap_name = trap.name;
-				const auto trap_origin = std::format("({}, {}, {})", trap.org.x, trap.org.y, trap.org.z);
-				const auto pending_origin = std::format("({}, {}, {})", pending.x, pending.y, pending.z);
-				LOG_WARN("Known trap '{}' is located at {}", trap_name, trap_origin);
-				LOG_WARN("Ours is located at {}", pending_origin);
-#endif
-
-				// the location needs to match exactly for the trap names
-				if (game::org_cmp(pending, trap.org))
-				{
-#ifdef DEBUG
-					LOG_WARN("Processing trap sound alias for trap '{}', located at {}", trap_name, trap_origin);
-#endif
-					start_timer(trap);
-				}
+				return;
 			}
-		}
 
-		bool process_trap_start(game::SndStartAliasInfo* info)
-		{
-			const auto origin = game::vec3_t{
-				info->org[0],
-				info->org[1],
-				info->org[2]
-			};
-			process_pending_trap(origin);
+			trap_timer t{};
+			t.active_time = 30s;
+			t.cooldown_time = 45s;
 
-			return false;
+			const auto total_time = t.active_time + t.cooldown_time;
+			t.timer.set_countdown(true);
+			t.timer.set_remaining(total_time);
+			t.timer.start();
+
+			active_trap_timers.emplace_back(std::move(t));
 		}
 
 		void watch_for_pauses()
@@ -140,7 +125,6 @@ namespace trap_timers
 		void apply_alignment(float total_width, float& x)
 		{
 			const auto alignment = timers_alignment->get();
-
 			if (std::strcmp(alignment, "Right") == 0)
 			{
 				x -= total_width;
@@ -162,22 +146,17 @@ namespace trap_timers
 				return;
 			}
 
-			// attempt to get the font
 			auto* font = settings::get_font(timers_font->get());
 			if (!font)
 			{
 				return;
 			}
 
-			const float x = timers_x->get();
-			float y = timers_y->get();
+			const auto x = timers_x->get();
+			auto y = timers_y->get();
 
-			const float scale = timers_scale->get();
-			const float label_height = font->pixelHeight * scale;
-			const float time_height = font->pixelHeight * scale;
-
-			const float label_time_gap = 6.0f * scale;
-			const float timer_padding = 12.0f * scale;
+			const auto scale = timers_scale->get();
+			const auto time_height = font->pixelHeight;
 
 			const auto shadow = draw_shadow->get();
 			const auto show_ms = draw_millis->get();
@@ -196,50 +175,27 @@ namespace trap_timers
 					std::memcpy(color, final_cdc, sizeof(color));
 				}
 
-				const auto* name = t.name.c_str();
 				const auto time_str = t.timer.format(remaining, show_ms);
 				const auto* time = time_str.c_str();
 
-				// name
-				{
-					const auto name_len = std::strlen(name);
-					const auto name_width = static_cast<float>(game::R_TextWidth(name, name_len, font));
+				const auto time_len = std::strlen(time);
+				const auto time_width = game::R_TextWidth(time, time_len, font);
 
-					auto name_x = x;
-					apply_alignment(name_width * scale, name_x);
+				auto time_x = x;
+				apply_alignment(time_width * scale, time_x);
 
-					game::rendering::text(
-						name,
-						font,
-						name_x,
-						y,
-						scale,
-						color,
-						shadow
-					);
-				}
+				game::rendering::text(
+					time,
+					font,
+					time_x,
+					y,
+					scale,
+					color,
+					shadow
+				);
 
-				// time
-				{
-					const auto time_len = std::strlen(time);
-					const auto time_width = static_cast<float>(game::R_TextWidth(time, time_len, font));
-
-					auto time_x = x;
-					const float time_y = y + label_height + label_time_gap;
-					apply_alignment(time_width * scale, time_x);
-
-					game::rendering::text(
-						time,
-						font,
-						time_x,
-						time_y,
-						scale,
-						color,
-						shadow
-					);
-				}
-
-				y += label_height + label_time_gap + time_height + timer_padding;
+				const auto spacing = timer_spacing->get();
+				y += (time_height + spacing) * scale;
 			}
 		}
 	}
@@ -271,23 +227,12 @@ namespace trap_timers
 		static game::dvar_s* pl_ttY =
 			game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f, y, game::DVAR_ARCHIVE, "");
 
+		static game::dvar_s* pl_ttSpacing =
+			game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
+
 		// category
 		static auto* category = new settings::Category("Trap Timers");
 		settings::register_category(category);
-
-		// disclaimer
-		{
-			static auto* info = new settings::Text(
-				"Disclaimer: On certain maps this might not work correctly.",
-				{
-					1.0f,
-					200.0f / 255.0f,
-					55.0f / 255.0f,
-					0.85f
-				}
-			);
-			settings::register_setting(info, category);
-		}
 
 		// toggle
 		{
@@ -361,6 +306,12 @@ namespace trap_timers
 			settings::register_setting(timers_y, category);
 		}
 
+		// spacing
+		{
+			timer_spacing = new settings::PreciseSlider("Spacing", "", "pl_ttSpacing");
+			settings::register_setting(timer_spacing, category);
+		}
+
 		// color
 		{
 			timers_color = new settings::Color("Active Color", "", "pl_ttColor");
@@ -381,46 +332,39 @@ namespace trap_timers
 	public:
 		void on_startup() override
 		{
-			known_trap_data =
+			map_timing_data =
 			{
-				// kino
-				{ { -970, -577, 73 },	"zmb_firetrap_start",	"Fire Trap",		40s, 60s },
-				{ { -63, -352, 46 },	"zmb_elec_start",		"Theater Trap",		40s, 60s },
-				{ { 998, 1604, -9 },	"zmb_elec_start",		"Dressing Trap",	40s, 60s },
-				{ { 964, -768, 327 },	"zmb_elec_start",		"Mule Trap",		40s, 60s },
-
-				// five
-				{ { -782, 3048, 24 },	"zmb_elec_start",		"QR Trap",			40s, 60s },
-				{ { -628, 2122, 24 },	"zmb_elec_start",		"MPL Trap",			40s, 60s },
-
-				// ascension
-				{ { 147, 1904, -161 },	"zmb_firetrap_start",	"Mule Trap",		40s, 60s },
-				{ { -185, -86, -133 },	"zmb_firetrap_start",	"Stam Trap",		40s, 60s },
-
-				// verruckt
-				{ { 380, 491, 226 },	"zmb_elec_start",		"Bar Trap",			25s, 25s },
-				{ { 856, -343, 226 },	"zmb_elec_start",		"DT Trap",			25s, 25s },
-
-				// snn
-				{ { 11266, 3332, -656 },	"zmb_elec_start",		"Doctors Quarters Trap",	25s, 90s },
-				{ { 12238, -1024, -640 },	"zmb_elec_start",		"Storage Trap",				25s, 90s },
-				{ { 8007, -1053, -688 },	"zmb_elec_start",		"Comm Room Trap",			25s, 90s },
-				{ { 8254, 3054, -664 },		"zmb_elec_start",		"Fishing Hut Trap",			25s, 90s },
-				{ { 9560, 1360, -576 },		"motor_start_right",	"Flogger",					30s, 45s },
-
-				// der riese
-				{ { -853, -376, 67 },	"zmb_elec_start",		"Thompson Trap",	25s, 25s },
-				{ { 378, -1251, 62 },	"zmb_elec_start",		"Power Trap",		25s, 25s },
-				{ { 728, 324, 65 },		"zmb_elec_start",		"Trench Trap",		25s, 25s },
+				{
+					"zombie_theater",
+					{ 40s, 60s }
+				},
+				{
+					"zombie_pentagon",
+					{ 40s, 60s }
+				},
+				{
+					"zombie_cosmodrome",
+					{ 40s, 60s }
+				},
+				{
+					"zombie_cod5_asylum",
+					{ 25s, 25s }
+				},
+				{
+					"zombie_cod5_sumpf",
+					{ 25s, 90s }
+				},
+				{
+					"zombie_cod5_factory",
+					{ 25s, 25s }
+				},
 			};
 
 			renderer::add(draw_trap_timers);
 			threader::add(watch_for_pauses);
 
-			// actually process these when played
-			sounds::listen("zmb_firetrap_start", process_trap_start);
-			sounds::listen("zmb_elec_start",		process_trap_start);
-			sounds::listen("motor_start_right",	process_trap_start);
+			notify::on("switch_activated", on_switch_activated);
+			notify::on("leverDown", on_lever_down);
 		}
 
 		void on_game_init() override

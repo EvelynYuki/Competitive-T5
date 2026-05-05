@@ -283,25 +283,21 @@ namespace game_timer
 
 			notify::on("lander_grounded", []
 			{
-				const auto using_control = !std::strcmp(timing_method->get(), "Player Control");
 				const auto on_ascension = game::get_map_name() == "zombie_cosmodrome";
-				if (on_ascension && using_control && !started_from_lander)
+				if (on_ascension && !started_from_lander)
 				{
 					started_from_lander = true;
-					control_timer.reset();
 					control_timer.start();
 				}
 			});
 
 			notify::on("fade_in_complete", []
 			{
-				const auto using_control = !std::strcmp(timing_method->get(), "Player Control");
 				const auto on_ascension = game::get_map_name() == "zombie_cosmodrome";
 
 				// don't start on ascension from this notify, we'll go off the lander
-				if (using_control && !on_ascension)
+				if (!on_ascension)
 				{
-					control_timer.reset();
 					control_timer.start();
 				}
 			});

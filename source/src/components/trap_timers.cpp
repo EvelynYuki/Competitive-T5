@@ -9,8 +9,6 @@
 
 namespace trap_timers
 {
-	bool initalized = false;
-
 	static settings::Toggle* draw_timers;
 	static settings::Toggle* draw_millis;
 	static settings::Toggle* draw_shadow;
@@ -24,6 +22,7 @@ namespace trap_timers
 
 	static std::vector<trap_timer> known_trap_data;
 	static std::vector<active_trap_timer> active_trap_timers;
+	bool initialized = false;
 
 	namespace
 	{
@@ -150,7 +149,7 @@ namespace trap_timers
 
 		void draw_trap_timers()
 		{
-			if (!initalized)
+			if (!initialized)
 			{
 				return;
 			}
@@ -374,7 +373,7 @@ namespace trap_timers
 			settings::register_setting(cooldown_color, category);
 		}
 
-		initalized = true;
+		initialized = true;
 	}
 
 	class component final : public component_interface

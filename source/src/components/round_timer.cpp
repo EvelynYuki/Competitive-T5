@@ -10,8 +10,6 @@
 
 namespace round_timer
 {
-	bool initalized = false;
-
 	static settings::Toggle* draw_timer;
 	static settings::Toggle* draw_millis;
 	static settings::Toggle* draw_shadow;
@@ -23,6 +21,7 @@ namespace round_timer
 	static settings::Color* timer_color;
 
 	static utils::timer::Timer timer;
+	bool initialized = false;
 
 	namespace
 	{
@@ -61,7 +60,7 @@ namespace round_timer
 
 		void draw_round_timer()
 		{
-			if (!initalized)
+			if (!initialized)
 			{
 				return;
 			}
@@ -226,7 +225,7 @@ namespace round_timer
 			settings::register_setting(timer_color, category);
 		}
 
-		initalized = true;
+		initialized = true;
 	}
 
 	class component final : public component_interface

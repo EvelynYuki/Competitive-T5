@@ -168,8 +168,19 @@ namespace pap_timer
 				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
 
 		// category
-		static auto* category = new settings::Category("PAP Timer (COTD)");
+		static auto* category = new settings::Category("PAP Timer");
 		settings::register_category(category);
+
+		static auto* info = new settings::Text(
+			"Note: This timer will only work on Call of The Dead.",
+			{
+				1.0f,
+				200.0f / 255.0f,
+				55.0f / 255.0f,
+				0.85f
+			}
+		);
+		settings::register_setting(info, category);
 
 		// toggle
 		{

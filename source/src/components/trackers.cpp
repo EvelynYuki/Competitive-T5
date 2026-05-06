@@ -374,12 +374,12 @@ namespace trackers
 			reset_counters();
 		}
 
-		void on_game_init()
+		void on_game_init() override
 		{
 			reset_counters();
 		}
 
-		void on_game_shutdown()
+		void on_game_shutdown() override
 		{
 			reset_counters();
 		}

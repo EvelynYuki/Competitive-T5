@@ -3,8 +3,6 @@
 #include "rounds.hpp"
 #include "notify.hpp"
 
-#include <utils/timer.hpp>
-
 namespace anticheat
 {
 	namespace

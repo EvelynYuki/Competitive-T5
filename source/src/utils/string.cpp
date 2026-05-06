@@ -235,11 +235,6 @@ namespace utils::string
 		ltrim(rtrim(str));
 	}
 
-	bool compare(const char* a, const char* b)
-	{
-		return std::strcmp(a, b) == 0;
-	}
-
 	void copy(char* dest, const size_t max_size, const char* src)
 	{
 		if (!max_size)
@@ -262,5 +257,26 @@ namespace utils::string
 				break;
 			}
 		}
+	}
+
+	bool compare(const char* a, const char* b)
+	{
+		return std::strcmp(a, b) == 0;
+	}
+
+	bool contains(const std::string& haystack, const char* needle)
+	{
+		if (!needle || !needle[0])
+		{
+			return true;
+		}
+
+		std::string h = haystack;
+		std::string n = needle;
+
+		std::transform(h.begin(), h.end(), h.begin(), ::tolower);
+		std::transform(n.begin(), n.end(), n.begin(), ::tolower);
+
+		return h.find(n) != std::string::npos;
 	}
 }

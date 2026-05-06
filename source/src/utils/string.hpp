@@ -107,6 +107,8 @@ namespace utils::string
 
 	bool compare(const char* a, const char* b);
 
+	bool contains(const std::string& haystack, const char* needle);
+
 	template <size_t Size>
 	void copy(char (&dest)[Size], const char* src)
 	{

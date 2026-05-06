@@ -65,7 +65,7 @@ namespace overlay
 			return scheduler::reschedule;
 		}
 
-		bool matches_search(const std::string& haystack, const char* needle)
+		bool contains(const std::string& haystack, const char* needle)
 		{
 			if (!needle || !needle[0])
 			{
@@ -101,8 +101,8 @@ namespace overlay
 				const auto& name = s->get_name();
 				const auto& desc = s->get_description();
 
-				return matches_search(name, search_buffer) ||
-					matches_search(desc, search_buffer);
+				return utils::string::contains(name, search_buffer) ||
+					utils::string::contains(desc, search_buffer);
 			}
 
 			return true;

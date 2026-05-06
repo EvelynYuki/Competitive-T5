@@ -89,7 +89,7 @@ namespace game::rendering
 		return font->pixelHeight;
 	}
 
-	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation, int style)
+	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered, float rotation, text_style_t style)
 	{
 		const int max_chars = std::strlen(text);
 

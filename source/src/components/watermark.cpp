@@ -32,7 +32,7 @@ namespace watermark
 			const auto x = (*game::WindowWidth - width) - 10.0f;
 			const auto y = height + 30.0f;
 
-			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, 3);
+			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, game::rendering::TEXT_STYLE_SHADOW_NORMAL);
 		}
 	}
 

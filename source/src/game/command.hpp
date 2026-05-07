@@ -15,6 +15,7 @@ namespace game::command
 	void execute(std::string text);
 	void execute(const cmd_builder& builder);
 
-	// TODO: params? just in case they're needed
 	void add(const char* name, void(*callback)());
+
+	std::vector<std::string> args();
 }

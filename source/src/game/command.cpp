@@ -55,4 +55,27 @@ namespace game::command
 		cmd_function_s* allocation = utils::memory::allocate<cmd_function_s>();
 		Cmd_AddCommandInternal(name, callback, allocation);
 	}
+
+	std::vector<std::string> args()
+	{
+		std::vector<std::string> args{};
+		const auto count = game::Cmd_Argc();
+
+		// arg 0 is always the command's name
+		// but i will never care about that
+		if (count <= 1)
+		{
+			return {};
+		}
+
+		args.reserve(count - 1);
+
+		for (auto i = 1; i < count; i++)
+		{
+			const auto* arg = game::Cmd_Argv(i);
+			args.emplace_back(arg);
+		}
+
+		return args;
+	}
 }

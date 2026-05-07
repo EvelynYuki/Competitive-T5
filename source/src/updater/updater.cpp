@@ -120,7 +120,7 @@ namespace updater
 			if (plugin_count > 1)
 			{
 				game::show_error(
-					"CT5 must be the only plugin loaded.\n"
+					"Competitive-T5 must be the only plugin loaded.\n"
 					"Remove all other plugins and try again."
 				);
 			}
@@ -132,7 +132,7 @@ namespace updater
 		remove_old_file();
 		check_plugin_count();
 
-		update_check_thread = utils::thread::create_named_thread("CT5 Updater", []
+		update_check_thread = utils::thread::create_named_thread("Plugin Updater", []
 		{
 			try
 			{

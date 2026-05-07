@@ -280,7 +280,7 @@ namespace trackers
 
 			// plugin
 			{
-				static auto* ct5_sep = new settings::Separator("CT5 Trackers");
+				static auto* ct5_sep = new settings::Separator("Plugin Trackers");
 				settings::register_setting(ct5_sep, trackers);
 
 				// drops grabbed counter
@@ -339,13 +339,13 @@ namespace trackers
 			}
 
 			{
-				static auto* ct5_trackers_sep = new settings::Separator("CT5 Tracker Options");
+				static auto* ct5_trackers_sep = new settings::Separator("Plugin Tracker Options");
 				settings::register_setting(ct5_trackers_sep, trackers);
 
 				// disclaimer
 				{
 					static auto* info = new settings::Text(
-						"The option \"Draw Labels\" below will only apply to the CT5 trackers.\n"
+						"The option \"Draw Labels\" below will only apply to the plugin's trackers.\n"
 						"If you wish to toggle them off for Plutonium's trackers, look for \"Debug Info Labels\" under the \"Game UI\" tab.",
 						{
 							1.0f,

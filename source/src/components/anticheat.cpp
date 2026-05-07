@@ -41,8 +41,10 @@ namespace components::anticheat
 			const auto round = rounds::round_number;
 			const auto late_round = round > 100 && round % 10 == 8;
 			const auto sr_round = sr_rounds.contains(round);
+			const auto coast_sr_round = game::get_map_name() == "zombie_coast"
+				&& (round == 78 || round == 88);
 
-			return sr_round || late_round;
+			return sr_round || late_round || coast_sr_round;
 		}
 
 		void check_pluto_version()

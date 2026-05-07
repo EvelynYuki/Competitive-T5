@@ -53,7 +53,7 @@ namespace updater
 
 			if (!doc.IsArray())
 			{
-				return { false, "" };
+				return { false, "", "" };
 			}
 
 			for (const auto& element : doc.GetArray())
@@ -84,15 +84,17 @@ namespace updater
 
 				if (!utils::string::compare(revision, GIT_REVISION_STR))
 				{
-					return { true, url };
+					return { true, url, revision };
 				}
 			}
 
-			return { false, "" };
+			return { false, "", "" };
 		}
 
 		void check_for_updates()
 		{
+			LOG_INFO("Checking for updates...");
+
 			const auto cache_str = utils::http::get_cache_buster();
 			const auto cache_buster = std::wstring(cache_str.begin(), cache_str.end());
 			const auto file = UPDATE_FILE + cache_buster;
@@ -102,12 +104,16 @@ namespace updater
 
 			if (result.outdated)
 			{
+				LOG_INFO("Outdated revision ({}), latest is {}", GIT_REVISION_STR, result.remote_revision);
 				update_plugin_file(result.url);
 
-				game::show_error(
-					"A new plugin update has been downloaded.\n"
-					"Restart the game to apply it."
-				);
+				LOG_INFO("Updated plugin file, restarting Plutonium.");
+				utils::nt::relaunch_self();
+				exit(0);
+			}
+			else
+			{
+				LOG_INFO("No updates found.");
 			}
 		}
 
@@ -131,25 +137,6 @@ namespace updater
 	{
 		remove_old_file();
 		check_plugin_count();
-
-		update_thread = utils::thread::create_named_thread("Plugin Updater", []
-		{
-			try
-			{
-				check_for_updates();
-			}
-			catch (const std::exception& e)
-			{
-				LOG_ERROR("Failed to check for updates: {}", e.what());
-			}
-		});
-	}
-
-	void on_shutdown()
-	{
-		if (update_thread.joinable())
-		{
-			update_thread.join();
-		}
+		check_for_updates();
 	}
 }

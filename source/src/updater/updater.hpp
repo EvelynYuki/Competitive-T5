@@ -6,8 +6,8 @@ namespace updater
 	{
 		bool outdated;
 		std::string url;
+		std::string remote_revision;
 	};
 
 	void on_startup();
-	void on_shutdown();
 }

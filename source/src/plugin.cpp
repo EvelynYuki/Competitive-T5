@@ -68,10 +68,6 @@ namespace plugin
 	void plugin::on_shutdown()
 	{
 		component_loader::on_shutdown();
-
-#ifndef DEBUG
-		updater::on_shutdown();
-#endif
 	}
 
 	plutonium::sdk::iinterface* plugin::get_interface()

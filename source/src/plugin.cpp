@@ -55,7 +55,9 @@ namespace plugin
 	{
 		this->interface_ = interface_ptr;
 
+#ifndef DEBUG
 		updater::on_startup();
+#endif
 
 		this->interface_->callbacks()->on_after_dvar_init([]
 		{
@@ -66,7 +68,10 @@ namespace plugin
 	void plugin::on_shutdown()
 	{
 		component_loader::on_shutdown();
+
+#ifndef DEBUG
 		updater::on_shutdown();
+#endif
 	}
 
 	plutonium::sdk::iinterface* plugin::get_interface()

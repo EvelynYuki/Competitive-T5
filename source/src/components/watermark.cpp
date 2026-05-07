@@ -1,12 +1,17 @@
 #include <std_include.hpp>
 
-#include "watermark.hpp"
 #include "renderer.hpp"
 
 namespace watermark
 {
 	namespace
 	{
+		bool should_draw()
+		{
+			const auto paused_or_frontend = game::is_paused() || game::in_main_menu();
+			return paused_or_frontend && game::is_ingame();
+		}
+
 		void draw_watermark()
 		{
 			// so we don't annoy people
@@ -33,12 +38,6 @@ namespace watermark
 
 			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, game::rendering::TEXT_STYLE_SHADOW_NORMAL);
 		}
-	}
-
-	bool should_draw()
-	{
-		const auto paused_or_frontend = game::is_paused() || game::in_main_menu();
-		return paused_or_frontend && game::is_ingame();
 	}
 
 	class component final : public component_interface

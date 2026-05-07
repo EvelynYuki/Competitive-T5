@@ -2,6 +2,7 @@
 
 #include "nt.hpp"
 #include "string.hpp"
+#include "flags.hpp"
 
 namespace utils::nt
 {
@@ -299,22 +300,33 @@ namespace utils::nt
 
 	void relaunch_self()
 	{
-		const auto self = utils::nt::library::get_by_address(relaunch_self);
+		// the current dir is set to the game folder by pluto
+		char game_folder[MAX_PATH];
+		GetCurrentDirectoryA(sizeof(game_folder), game_folder);
 
-		STARTUPINFOA startup_info;
-		PROCESS_INFORMATION process_info;
+		// have to rebuild the command line args
+		const library self{};
+		const auto self_path = self.get_path().string();
+		const auto pluto_path = game::get_pluto_path().string();
+		const auto player_name = flags::get_arg("+name");
+		const auto args = std::format(
+			"\"{}\" t5sp \"{}\" -lan +name \"{}\"",
+			self_path, game_folder, player_name);
+
+		std::vector<char> command_line(args.begin(), args.end());
+		command_line.push_back(L'\0');
+
+		// start up another plutonium instance
+		STARTUPINFOA startup_info{};
+		PROCESS_INFORMATION process_info{};
 
 		ZeroMemory(&startup_info, sizeof(startup_info));
 		ZeroMemory(&process_info, sizeof(process_info));
 		startup_info.cb = sizeof(startup_info);
 
-		char current_dir[MAX_PATH];
-		GetCurrentDirectoryA(sizeof(current_dir), current_dir);
-		auto* const command_line = GetCommandLineA();
-
-		CreateProcessA(self.get_path().generic_string().data(), command_line, nullptr, nullptr, false, NULL, nullptr,
-		               current_dir,
-		               &startup_info, &process_info);
+		CreateProcessA(self_path.c_str(), command_line.data(), nullptr, nullptr, false, CREATE_NEW_CONSOLE, nullptr,
+			pluto_path.c_str(),
+			&startup_info, &process_info);
 
 		if (process_info.hThread && process_info.hThread != INVALID_HANDLE_VALUE) CloseHandle(process_info.hThread);
 		if (process_info.hProcess && process_info.hProcess != INVALID_HANDLE_VALUE) CloseHandle(process_info.hProcess);

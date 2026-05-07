@@ -6,5 +6,4 @@ namespace overlay
 	extern bool set_overlay_pos;
 
 	void render();
-	void init();
 }

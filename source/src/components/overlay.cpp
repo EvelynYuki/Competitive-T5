@@ -15,6 +15,7 @@ namespace overlay
 	bool key_pressed = false;
 
 	utils::hook::detour in_frame_hook;
+	utils::hook::detour in_mouse_event_hook;
 
 	static char search_buffer[512] = "";
 	static settings::Category* current_category = nullptr;
@@ -29,6 +30,16 @@ namespace overlay
 			}
 
 			in_frame_hook.invoke<void>();
+		}
+
+		void in_mouse_event_stub(int mState)
+		{
+			if (open)
+			{
+				return;
+			}
+
+			in_mouse_event_hook.invoke(mState);
 		}
 
 		void toggle_overlay()
@@ -62,22 +73,6 @@ namespace overlay
 			}
 
 			return scheduler::reschedule;
-		}
-
-		bool contains(const std::string& haystack, const char* needle)
-		{
-			if (!needle || !needle[0])
-			{
-				return true;
-			}
-
-			std::string h = haystack;
-			std::string n = needle;
-
-			std::transform(h.begin(), h.end(), h.begin(), ::tolower);
-			std::transform(n.begin(), n.end(), n.begin(), ::tolower);
-
-			return h.find(n) != std::string::npos;
 		}
 
 		bool should_draw_setting(const settings::Setting* s)
@@ -320,35 +315,36 @@ namespace overlay
 		ImGui::PopStyleVar(2);
 	}
 
-	void init()
-	{
-		try
-		{
-			MH_Initialize();
-			handler::init();
-			MH_EnableHook(MH_ALL_HOOKS);
-		}
-		catch (const std::exception& e)
-		{
-			game::show_error(e.what());
-		}
-
-		// toggles
-		threader::add(check_toggle_key);
-		game::command::add("ct5", toggle_overlay);
-	}
-
 	class component final : public component_interface
 	{
 	public:
 		void on_startup() override
 		{
 			in_frame_hook.create(game::IN_Frame, in_frame_stub);
+			in_mouse_event_hook.create(game::IN_MouseEvent, in_mouse_event_stub);
 		}
 
 		void on_shutdown() override
 		{
 			handler::shutdown();
+		}
+
+		void on_post_startup() override
+		{
+			try
+			{
+				MH_Initialize();
+				handler::init();
+				MH_EnableHook(MH_ALL_HOOKS);
+			}
+			catch (const std::exception& e)
+			{
+				game::show_error(e.what());
+			}
+
+			// toggles
+			threader::add(check_toggle_key);
+			game::command::add("ct5", toggle_overlay);
 		}
 	};
 }

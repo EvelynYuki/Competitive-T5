@@ -6,8 +6,6 @@
 #include "threader.hpp"
 #include "updater.hpp"
 
-#define UPDATE_URL "https://gitlab.com/EvelynYuki/Competitive-T5"
-
 namespace overlay
 {
 	bool open = false;
@@ -109,25 +107,10 @@ namespace overlay
 				// far left
 				ImGui::TableNextColumn();
 				{
-					const char* gitlab_text = updater::update_available
-						? "Download Update"
-						: "Open Gitlab Page";
-
-					if (updater::update_available)
-					{
-						const auto color = IM_COL32(255, 215, 35, 255);
-						ImGui::PushStyleColor(ImGuiCol_Text, color);
-					}
-
-					if (ImGui::Button(gitlab_text, ImVec2(175.0f, 30.0f)))
+					if (ImGui::Button("Open Gitlab Page", ImVec2(175.0f, 30.0f)))
 					{
 						auto* ctx = ImGui::GetCurrentContext();
-						ImGui::GetPlatformIO().Platform_OpenInShellFn(ctx, UPDATE_URL);
-					}
-
-					if (updater::update_available)
-					{
-						ImGui::PopStyleColor();
+						ImGui::GetPlatformIO().Platform_OpenInShellFn(ctx, GITLAB_URL);
 					}
 
 					// allow them to reset the tab's settings

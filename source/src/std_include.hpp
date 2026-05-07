@@ -1,5 +1,7 @@
 #pragma once
 
+#define GITLAB_URL "https://gitlab.com/EvelynYuki/Competitive-T5"
+
 #define WIN32_LEAN_AND_MEAN
 
 #include <cassert>

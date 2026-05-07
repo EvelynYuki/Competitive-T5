@@ -1,8 +1,6 @@
 #include <std_include.hpp>
 
-#include "renderer.hpp"
-
-namespace demos
+namespace components::demos
 {
 	constexpr long long SEC_PER_HOUR = 3600;
 	constexpr long long SEC_PER_MIN = 60;
@@ -224,4 +222,4 @@ namespace demos
 	};
 }
 
-REGISTER_COMPONENT(demos::component)
+REGISTER_COMPONENT(components::demos::component)

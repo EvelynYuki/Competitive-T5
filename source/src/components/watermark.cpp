@@ -1,8 +1,8 @@
 #include <std_include.hpp>
 
-#include "renderer.hpp"
+#include "callbacks.hpp"
 
-namespace watermark
+namespace components::watermark
 {
 	namespace
 	{
@@ -45,9 +45,9 @@ namespace watermark
 	public:
 		void on_startup() override
 		{
-			renderer::add(draw_watermark);
+			callbacks::on_render(draw_watermark);
 		}
 	};
 }
 
-REGISTER_COMPONENT(watermark::component)
+REGISTER_COMPONENT(components::watermark::component)

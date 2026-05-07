@@ -1,6 +1,6 @@
 #pragma once
 
-namespace characters
+namespace components::characters
 {
 	struct character_data_t
 	{

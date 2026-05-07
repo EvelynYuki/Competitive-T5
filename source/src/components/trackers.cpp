@@ -1,9 +1,8 @@
 #include <std_include.hpp>
 
-#include "renderer.hpp"
-#include "notify.hpp"
+#include "callbacks.hpp"
 
-namespace trackers
+namespace components::trackers
 {
 	static game::dvar_s* pl_drawLabels;
 	static game::dvar_s* pl_dropsGrabbed;
@@ -125,7 +124,7 @@ namespace trackers
 			debug_info_hook.create(0x5BF0F0, debug_info_stub);
 
 			// notify listener for powerup grab
-			notify::on("powerup_grabbed", []
+			callbacks::on_gsc_notify("powerup_grabbed", []
 			{
 				powerups_grabbed++;
 			});
@@ -389,4 +388,4 @@ namespace trackers
 	};
 }
 
-REGISTER_COMPONENT(trackers::component)
+REGISTER_COMPONENT(components::trackers::component)

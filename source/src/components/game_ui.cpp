@@ -2,7 +2,7 @@
 
 #include "dvars.hpp"
 
-namespace game_ui
+namespace components::game_ui
 {
 	static game::dvar_s* pl_pauseMenuBlur;
 	static game::dvar_s* pl_alwaysShowAmmo;
@@ -586,4 +586,4 @@ namespace game_ui
 	};
 }
 
-REGISTER_COMPONENT(game_ui::component)
+REGISTER_COMPONENT(components::game_ui::component)

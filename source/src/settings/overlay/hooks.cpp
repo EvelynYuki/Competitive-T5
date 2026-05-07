@@ -48,7 +48,7 @@ namespace overlay::hooks
 					return end_scene_hook(pDevice);
 				}
 
-				if (overlay::open)
+				if (components::overlay::open)
 				{
 					handler::draw_menu();
 				}

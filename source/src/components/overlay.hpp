@@ -1,6 +1,6 @@
 #pragma once
 
-namespace overlay
+namespace components::overlay
 {
 	extern bool open;
 	extern bool set_overlay_pos;

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace rounds
+namespace components::rounds
 {
 	extern int round_number;
 }

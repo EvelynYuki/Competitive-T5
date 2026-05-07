@@ -1,6 +1,6 @@
 #pragma once
 
-namespace dvars
+namespace components::dvars
 {
 	struct sync_entry_t
 	{

@@ -1,11 +1,10 @@
 #include <std_include.hpp>
 
-#include "renderer.hpp"
-#include "threader.hpp"
+#include "callbacks.hpp"
 
 #include <utils/timer.hpp>
 
-namespace round_timer
+namespace components::round_timer
 {
 	static settings::Toggle* draw_timer;
 	static settings::Toggle* draw_millis;
@@ -119,8 +118,8 @@ namespace round_timer
 	public:
 		void on_startup() override
 		{
-			renderer::add(draw_round_timer);
-			threader::add(watch_for_pauses);
+			callbacks::on_render(draw_round_timer);
+			callbacks::on_frame(watch_for_pauses);
 		}
 
 		void on_game_init() override
@@ -243,4 +242,4 @@ namespace round_timer
 	};
 }
 
-REGISTER_COMPONENT(round_timer::component)
+REGISTER_COMPONENT(components::round_timer::component)

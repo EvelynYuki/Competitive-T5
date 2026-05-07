@@ -1,7 +1,0 @@
-#pragma once
-
-namespace notify
-{
-	using callback_t = std::function<void()>;
-	void on(const std::string& sound_name, callback_t callback);
-}

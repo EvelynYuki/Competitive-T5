@@ -1,12 +1,9 @@
 #include <std_include.hpp>
 
 #include "trap_timers.hpp"
+#include "callbacks.hpp"
 
-#include "renderer.hpp"
-#include "threader.hpp"
-#include "notify.hpp"
-
-namespace trap_timers
+namespace components::trap_timers
 {
 	static settings::Toggle* draw_timers;
 	static settings::Toggle* draw_millis;
@@ -232,11 +229,11 @@ namespace trap_timers
 				},
 			};
 
-			renderer::add(draw_trap_timers);
-			threader::add(watch_for_pauses);
+			callbacks::on_render(draw_trap_timers);
+			callbacks::on_frame(watch_for_pauses);
 
-			notify::on("switch_activated", on_switch_activated);
-			notify::on("leverDown", on_lever_down);
+			callbacks::on_gsc_notify("switch_activated", on_switch_activated);
+			callbacks::on_gsc_notify("leverDown", on_lever_down);
 		}
 
 		void on_game_init() override
@@ -354,4 +351,4 @@ namespace trap_timers
 	};
 }
 
-REGISTER_COMPONENT(trap_timers::component)
+REGISTER_COMPONENT(components::trap_timers::component)

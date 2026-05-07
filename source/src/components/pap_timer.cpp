@@ -1,12 +1,10 @@
 #include <std_include.hpp>
 
-#include "renderer.hpp"
-#include "threader.hpp"
-#include "sounds.hpp"
+#include "callbacks.hpp"
 
 #include <utils/timer.hpp>
 
-namespace pap_timer
+namespace components::pap_timer
 {
 	static settings::Toggle* draw_timer;
 	static settings::Toggle* draw_millis;
@@ -155,10 +153,9 @@ namespace pap_timer
 	public:
 		void on_startup() override
 		{
-			renderer::add(draw_pap_timer);
-			threader::add(watch_for_pauses);
-
-			sounds::listen("zmb_pap_lightning_1", on_lighthouse_freakout);
+			callbacks::on_render(draw_pap_timer);
+			callbacks::on_frame(watch_for_pauses);
+			callbacks::on_sound("zmb_pap_lightning_1", on_lighthouse_freakout);
 		}
 
 		void on_game_shutdown() override
@@ -275,4 +272,4 @@ namespace pap_timer
 	};
 }
 
-REGISTER_COMPONENT(pap_timer::component)
+REGISTER_COMPONENT(components::pap_timer::component)

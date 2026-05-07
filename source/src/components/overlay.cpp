@@ -1,11 +1,10 @@
 #include <std_include.hpp>
 
 #include "settings/overlay/handler.hpp"
+#include "callbacks.hpp"
 #include "overlay.hpp"
-#include "renderer.hpp"
-#include "threader.hpp"
 
-namespace overlay
+namespace components::overlay
 {
 	bool open = false;
 	bool set_overlay_pos = false;
@@ -308,7 +307,7 @@ namespace overlay
 
 		void on_shutdown() override
 		{
-			handler::shutdown();
+			::overlay::handler::shutdown();
 		}
 
 		void on_post_startup() override
@@ -316,7 +315,7 @@ namespace overlay
 			try
 			{
 				MH_Initialize();
-				handler::init();
+				::overlay::handler::init();
 				MH_EnableHook(MH_ALL_HOOKS);
 			}
 			catch (const std::exception& e)
@@ -325,10 +324,10 @@ namespace overlay
 			}
 
 			// toggles
-			threader::add(check_toggle_key);
+			callbacks::on_frame(check_toggle_key);
 			game::command::add("ct5", toggle_overlay);
 		}
 	};
 }
 
-REGISTER_COMPONENT(overlay::component)
+REGISTER_COMPONENT(components::overlay::component)

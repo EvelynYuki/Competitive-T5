@@ -1,7 +1,7 @@
 #include <std_include.hpp>
 
 #ifdef DEBUG
-namespace testing
+namespace components::testing
 {
 	namespace
 	{
@@ -28,5 +28,5 @@ namespace testing
 	};
 }
 
-REGISTER_COMPONENT(testing::component)
+REGISTER_COMPONENT(components::testing::component)
 #endif

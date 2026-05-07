@@ -1,6 +1,6 @@
 #pragma once
 
-namespace astronaut
+namespace components::astronaut
 {
 	constexpr size_t MAX_NAME_LENGTH = 30;
 	constexpr size_t ENTITY_SIZE = 844;

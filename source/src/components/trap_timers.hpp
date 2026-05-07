@@ -2,7 +2,7 @@
 
 #include <utils/timer.hpp>
 
-namespace trap_timers
+namespace components::trap_timers
 {
 	using timing = std::chrono::milliseconds;
 

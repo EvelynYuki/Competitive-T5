@@ -84,13 +84,13 @@ namespace overlay::handler
 
 		LRESULT APIENTRY wnd_proc(const HWND hwnd, const UINT uMsg, const WPARAM wParam, const LPARAM lParam)
 		{
-			if (overlay::open)
+			if (components::overlay::open)
 			{
 				// close the menu when they tab out, looks cleaner
 				if (uMsg == WM_ACTIVATEAPP && wParam == FALSE)
 				{
-					overlay::open = false;
-					set_overlay_pos = false;
+					components::overlay::open = false;
+					components::overlay::set_overlay_pos = false;
 					ImGui::GetIO().MouseDrawCursor = false;
 					ReleaseCapture();
 				}
@@ -164,13 +164,13 @@ namespace overlay::handler
 	{
 		// force cursor on
 		ImGuiIO& io = ImGui::GetIO();
-		io.MouseDrawCursor = overlay::open;
+		io.MouseDrawCursor = components::overlay::open;
 
 		ImGui_ImplDX9_NewFrame();
 		ImGui_ImplWin32_NewFrame();
 		ImGui::NewFrame();
 
-		overlay::render();
+		components::overlay::render();
 
 		ImGui::EndFrame();
 		ImGui::Render();

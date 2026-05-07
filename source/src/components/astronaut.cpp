@@ -2,7 +2,7 @@
 
 #include "astronaut.hpp"
 
-namespace astronaut
+namespace components::astronaut
 {
 	static std::vector<std::string> default_names = {
 		"PLivingstone",
@@ -142,4 +142,4 @@ namespace astronaut
 	};
 }
 
-REGISTER_COMPONENT(astronaut::component)
+REGISTER_COMPONENT(components::astronaut::component)

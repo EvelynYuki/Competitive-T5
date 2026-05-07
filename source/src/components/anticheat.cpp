@@ -1,9 +1,9 @@
 #include <std_include.hpp>
 
 #include "rounds.hpp"
-#include "notify.hpp"
+#include "callbacks.hpp"
 
-namespace anticheat
+namespace components::anticheat
 {
 	namespace
 	{
@@ -68,7 +68,7 @@ namespace anticheat
 			set_pluto_dvars();
 
 			// flash at the end of a game
-			notify::on("end_game", flash_hashes);
+			callbacks::on_gsc_notify("end_game", flash_hashes);
 		}
 
 		void on_game_init() override
@@ -94,4 +94,4 @@ namespace anticheat
 	};
 }
 
-REGISTER_COMPONENT(anticheat::component)
+REGISTER_COMPONENT(components::anticheat::component)

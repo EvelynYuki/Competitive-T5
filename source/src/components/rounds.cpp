@@ -1,9 +1,9 @@
 #include <std_include.hpp>
 
 #include "rounds.hpp"
-#include "notify.hpp"
+#include "callbacks.hpp"
 
-namespace rounds
+namespace components::rounds
 {
 	int round_number = 1;
 
@@ -151,10 +151,10 @@ namespace rounds
 	public:
 		void on_startup() override
 		{
-			notify::on("start_of_round", round_start);
-			notify::on("end_of_round", round_end);
+			callbacks::on_gsc_notify("start_of_round", round_start);
+			callbacks::on_gsc_notify("end_of_round", round_end);
 
-			notify::on("director_spawn_zombies", []
+			callbacks::on_gsc_notify("director_spawn_zombies", []
 			{
 				// this notify is sent every time a player
 				// attacks george, so don't set it again
@@ -168,8 +168,8 @@ namespace rounds
 			});
 
 			// moon specifics
-			notify::on("enter_nml", enter_nml);
-			notify::on("track_nml_time", leave_nml);
+			callbacks::on_gsc_notify("enter_nml", enter_nml);
+			callbacks::on_gsc_notify("track_nml_time", leave_nml);
 		}
 
 		void on_game_init() override
@@ -195,4 +195,4 @@ namespace rounds
 	};
 }
 
-REGISTER_COMPONENT(rounds::component)
+REGISTER_COMPONENT(components::rounds::component)

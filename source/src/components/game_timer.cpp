@@ -1,12 +1,10 @@
 #include <std_include.hpp>
 
-#include "renderer.hpp"
-#include "threader.hpp"
-#include "notify.hpp"
+#include "callbacks.hpp"
 
 #include <utils/timer.hpp>
 
-namespace game_timer
+namespace components::game_timer
 {
 	static settings::Toggle* draw_timer;
 	static settings::Toggle* draw_millis;
@@ -139,10 +137,10 @@ namespace game_timer
 	public:
 		void on_startup() override
 		{
-			renderer::add(draw_game_timer);
-			threader::add(watch_for_pauses);
+			callbacks::on_render(draw_game_timer);
+			callbacks::on_frame(watch_for_pauses);
 
-			notify::on("lander_grounded", []
+			callbacks::on_gsc_notify("lander_grounded", []
 			{
 				const auto on_ascension = game::get_map_name() == "zombie_cosmodrome";
 				if (on_ascension && !started_from_lander)
@@ -152,7 +150,7 @@ namespace game_timer
 				}
 			});
 
-			notify::on("fade_in_complete", []
+			callbacks::on_gsc_notify("fade_in_complete", []
 			{
 				const auto on_ascension = game::get_map_name() == "zombie_cosmodrome";
 
@@ -304,4 +302,4 @@ namespace game_timer
 	};
 }
 
-REGISTER_COMPONENT(game_timer::component)
+REGISTER_COMPONENT(components::game_timer::component)

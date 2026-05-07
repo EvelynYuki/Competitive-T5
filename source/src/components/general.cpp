@@ -1,10 +1,10 @@
 #include <std_include.hpp>
 
+#include "callbacks.hpp"
 #include "dvars.hpp"
 #include "characters.hpp"
-#include "sounds.hpp"
 
-namespace general
+namespace components::general
 {
 	static game::dvar_s* pl_fixedBackspeed;
 	static game::dvar_s* pl_enableKnifeLunge;
@@ -106,18 +106,18 @@ namespace general
 			pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
 
 			// player voice lines
-			sounds::listen_prefix("vox_plr_", on_player_vox);
+			callbacks::on_sound_prefix("vox_plr_", on_player_vox);
 
 			// zombie voice lines
-			sounds::listen("zmb_zombie_astronaut_loop", on_zombie_scream);
-			sounds::listen("zmb_director_light_hit", on_zombie_scream);
-			sounds::listen_prefix("zmb_vocals_", on_zombie_scream);
-			sounds::listen_prefix("vox_director_", on_zombie_scream);
-			sounds::listen_prefix("vox_romero_", on_zombie_scream);
+			callbacks::on_sound("zmb_zombie_astronaut_loop", on_zombie_scream);
+			callbacks::on_sound("zmb_director_light_hit", on_zombie_scream);
+			callbacks::on_sound_prefix("zmb_vocals_", on_zombie_scream);
+			callbacks::on_sound_prefix("vox_director_", on_zombie_scream);
+			callbacks::on_sound_prefix("vox_romero_", on_zombie_scream);
 
 			// excavator alarms
-			sounds::listen("evt_zone_alarm", on_excavator_alarm);
-			sounds::listen("evt_digger_rattles_random", on_excavator_alarm);
+			callbacks::on_sound("evt_zone_alarm", on_excavator_alarm);
+			callbacks::on_sound("evt_digger_rattles_random", on_excavator_alarm);
 
 			register_syncs();
 		}
@@ -389,4 +389,4 @@ namespace general
 	};
 }
 
-REGISTER_COMPONENT(general::component)
+REGISTER_COMPONENT(components::general::component)

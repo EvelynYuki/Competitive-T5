@@ -2,7 +2,7 @@
 
 #include "characters.hpp"
 
-namespace characters
+namespace components::characters
 {
 	const character_data_t* cached_character = nullptr;
 
@@ -257,4 +257,4 @@ namespace characters
 	};
 }
 
-REGISTER_COMPONENT(characters::component)
+REGISTER_COMPONENT(components::characters::component)

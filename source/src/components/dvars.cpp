@@ -1,9 +1,9 @@
 #include <std_include.hpp>
 
 #include "dvars.hpp"
-#include "threader.hpp"
+#include "callbacks.hpp"
 
-namespace dvars
+namespace components::dvars
 {
 	std::vector<sync_entry_t> sync_entries;
 
@@ -23,9 +23,9 @@ namespace dvars
 	public:
 		void on_startup() override
 		{
-			threader::add(sync_dvars);
+			callbacks::on_frame(sync_dvars);
 		}
 	};
 }
 
-REGISTER_COMPONENT(dvars::component)
+REGISTER_COMPONENT(components::dvars::component)

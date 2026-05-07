@@ -5,7 +5,7 @@
 
 namespace components::rounds
 {
-	int round_number = 1;
+	int round_number = 0;
 
 	namespace moon
 	{
@@ -174,7 +174,7 @@ namespace components::rounds
 
 		void on_game_init() override
 		{
-			round_number = 1;
+			round_number = 0;
 
 			moon::reset();
 			cotd::reset();
@@ -187,7 +187,7 @@ namespace components::rounds
 
 		void on_game_shutdown() override
 		{
-			round_number = 1;
+			round_number = 0;
 
 			moon::reset();
 			cotd::reset();

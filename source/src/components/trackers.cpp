@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include "renderer.hpp"
-#include "trackers.hpp"
 #include "notify.hpp"
 
 namespace trackers
@@ -118,236 +117,6 @@ namespace trackers
 		}
 	}
 
-	void register_settings()
-	{
-		static auto* trackers = new settings::Category("Trackers");
-		settings::register_category(trackers);
-
-		// disclaimer
-		{
-			static auto* info = new settings::Text(
-				"Disclaimer: Some trackers will not work for offhost players.",
-				{
-					1.0f,
-					200.0f / 255.0f,
-					55.0f / 255.0f,
-					0.85f
-				}
-			);
-			settings::register_setting(info, trackers);
-		}
-
-		// pluto
-		{
-			static auto* pluto_sep = new settings::Separator("Plutonium Trackers");
-			settings::register_setting(pluto_sep, trackers);
-
-			// reset
-			{
-				static auto* draw_reset = new settings::Toggle(
-					"Reset/Black Screen",
-
-					"Will display the following information:"
-					"\n- Current accumulated entities count"
-					"\n- Estimated time until reset occurs"
-					"\n- Time the server has been alive for"
-					"\n- Frame time, useful for the 25 day black screen",
-
-					"cg_drawReset"
-				);
-				settings::register_setting(draw_reset, trackers);
-			}
-
-			// hunk
-			{
-				static auto* draw_mem_usage = new settings::Toggle(
-					"Memory Usage (Hunk Error)",
-
-					"Will display the following information:"
-					"\n- Hunk high value"
-					"\n- Hunk low value"
-					"\n- Current MB in use"
-					"\n- Peak MB used by the game",
-
-					"cg_drawMemUsage"
-				);
-				settings::register_setting(draw_mem_usage, trackers);
-			}
-
-			// anims
-			{
-				static auto* draw_anim_usage = new settings::Toggle(
-					"Anim Usage",
-
-					"Will display the following information:"
-					"\n- g_xAnimInfo value"
-					"\n- g_xAnimInfo value peak",
-
-					"cg_drawAnimInfo"
-				);
-				settings::register_setting(draw_anim_usage, trackers);
-			}
-
-			// entities
-			{
-				static auto* draw_ent_usage = new settings::Toggle(
-					"Entity Usage (G_Spawn Error)",
-
-					"Will display the following information:"
-					"\n- Fake entities value"
-					"\n- Fake entities value peak"
-					"\n- Current entities count"
-					"\n- Current entities count peak"
-					"\n- Current entity handles value"
-					"\n- Entity handles value peak",
-
-					"cg_drawEntityUsage"
-				);
-				settings::register_setting(draw_ent_usage, trackers);
-			}
-
-			// variables
-			{
-				static auto* draw_script_usage = new settings::Toggle(
-					"Script Usage (Box Error)",
-
-					"Will display the following information:"
-					"\n- Current GSC parent variables"
-					"\n- GSC parent variables peak"
-					"\n- Current GSC child variables"
-					"\n- GSC child variables peak"
-					"\n- Current GSC threads count"
-					"\n- Current CSC parent variables"
-					"\n- CSC parent variables peak"
-					"\n- Current CSC child variables"
-					"\n- CSC child variables peak"
-					"\n- Current CSC threads count",
-
-					"cg_drawScriptUsage"
-				);
-				settings::register_setting(draw_script_usage, trackers);
-			}
-
-			// memtree
-			{
-				static auto* draw_string_usage = new settings::Slider(
-					"String Usage (Memtree Error)",
-
-					"Will display the following information:"
-					"\n- 0: Displays nothing"
-					"\n- 1: Displays peak client/server memtree values"
-					"\n- 2: Displays client/server memtree values, plus peak values",
-
-					"cg_drawStringUsage"
-				);
-				settings::register_setting(draw_string_usage, trackers);
-			}
-		}
-
-		// plugin
-		{
-			static auto* ct5_sep = new settings::Separator("CT5 Trackers");
-			settings::register_setting(ct5_sep, trackers);
-
-			// drops grabbed counter
-			{
-				static auto* drops_grabbed = new settings::Toggle(
-					"Drops Grabbed",
-					"This will display the amount of drops that have been grabbed on the current round.",
-					"pl_dropsGrabbed"
-				);
-				settings::register_setting(drops_grabbed, trackers);
-			}
-
-			// claymores counter
-			{
-				static auto* claymores = new settings::Toggle(
-					"Claymores Counter",
-					"This will display the amount of claymores that are on the map.",
-					"pl_drawClaymores"
-				);
-				settings::register_setting(claymores, trackers);
-			}
-
-			// hits remaining estimate
-			{
-				static auto* hits_remaining = new settings::Toggle(
-					"Box Hits Remaining",
-					"Displays the amount of box hits that are left in your game.",
-					"pl_drawHitsRemaining"
-				);
-				settings::register_setting(hits_remaining, trackers);
-			}
-
-			// "aim value"
-			{
-				static auto* aim_value = new settings::Toggle(
-					"Aim Value",
-					"If the aim value reaches a certain amount, you will be unable to turn.\n"
-					"The tracker will tell you when to turn. You want it as close to 0 as possible.\n"
-					"You can also reset it back to 0 by clicking the \"Reset Aim Value\".",
-					"pl_drawAimValue"
-				);
-				settings::register_setting(aim_value, trackers);
-			}
-
-			// aim value reset
-			{
-				static auto* reset_aim_value = new settings::Button(
-					"Reset Aim Value",
-					"When you click this, you will be turned around, so be careful when unpausing.",
-					[] {
-						*game::aimValue = 0.0f;
-					}
-				);
-				settings::register_setting(reset_aim_value, trackers);
-			}
-		}
-
-		{
-			static auto* ct5_trackers_sep = new settings::Separator("CT5 Tracker Options");
-			settings::register_setting(ct5_trackers_sep, trackers);
-
-			// disclaimer
-			{
-				static auto* info = new settings::Text(
-					"The option \"Draw Labels\" below will only apply to the CT5 trackers.\n"
-					"If you wish to toggle them off for Plutonium's trackers, look for \"Debug Info Labels\" under the \"Game UI\" tab.",
-					{
-						1.0f,
-						200.0f / 255.0f,
-						55.0f / 255.0f,
-						0.85f
-					}
-				);
-				settings::register_setting(info, trackers);
-			}
-
-			{
-				static auto* ct5_labels = new settings::Toggle(
-					"Draw Labels",
-					"",
-					"pl_drawLabels"
-				);
-				settings::register_setting(ct5_labels, trackers);
-
-				static auto* trackers_x_pos = new settings::PreciseSlider(
-					"X Offset",
-					"",
-					"pl_trackersOffsetX"
-				);
-				settings::register_setting(trackers_x_pos, trackers);
-
-				static auto* trackers_y_pos = new settings::PreciseSlider(
-					"Y Offset",
-					"",
-					"pl_trackersOffsetY"
-				);
-				settings::register_setting(trackers_y_pos, trackers);
-			}
-		}
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -381,6 +150,241 @@ namespace trackers
 		void on_game_shutdown() override
 		{
 			reset_counters();
+		}
+
+		void register_settings() override
+		{
+			static auto* trackers = new settings::Category("Trackers");
+			settings::register_category(trackers);
+
+			// disclaimer
+			{
+				static auto* info = new settings::Text(
+					"Disclaimer: Some trackers will not work for offhost players.",
+					{
+						1.0f,
+						200.0f / 255.0f,
+						55.0f / 255.0f,
+						0.85f
+					}
+				);
+				settings::register_setting(info, trackers);
+			}
+
+			// pluto
+			{
+				static auto* pluto_sep = new settings::Separator("Plutonium Trackers");
+				settings::register_setting(pluto_sep, trackers);
+
+				// reset
+				{
+					static auto* draw_reset = new settings::Toggle(
+						"Reset/Black Screen",
+
+						"Will display the following information:"
+						"\n- Current accumulated entities count"
+						"\n- Estimated time until reset occurs"
+						"\n- Time the server has been alive for"
+						"\n- Frame time, useful for the 25 day black screen",
+
+						"cg_drawReset"
+					);
+					settings::register_setting(draw_reset, trackers);
+				}
+
+				// hunk
+				{
+					static auto* draw_mem_usage = new settings::Toggle(
+						"Memory Usage (Hunk Error)",
+
+						"Will display the following information:"
+						"\n- Hunk high value"
+						"\n- Hunk low value"
+						"\n- Current MB in use"
+						"\n- Peak MB used by the game",
+
+						"cg_drawMemUsage"
+					);
+					settings::register_setting(draw_mem_usage, trackers);
+				}
+
+				// anims
+				{
+					static auto* draw_anim_usage = new settings::Toggle(
+						"Anim Usage",
+
+						"Will display the following information:"
+						"\n- g_xAnimInfo value"
+						"\n- g_xAnimInfo value peak",
+
+						"cg_drawAnimInfo"
+					);
+					settings::register_setting(draw_anim_usage, trackers);
+				}
+
+				// entities
+				{
+					static auto* draw_ent_usage = new settings::Toggle(
+						"Entity Usage (G_Spawn Error)",
+
+						"Will display the following information:"
+						"\n- Fake entities value"
+						"\n- Fake entities value peak"
+						"\n- Current entities count"
+						"\n- Current entities count peak"
+						"\n- Current entity handles value"
+						"\n- Entity handles value peak",
+
+						"cg_drawEntityUsage"
+					);
+					settings::register_setting(draw_ent_usage, trackers);
+				}
+
+				// variables
+				{
+					static auto* draw_script_usage = new settings::Toggle(
+						"Script Usage (Box Error)",
+
+						"Will display the following information:"
+						"\n- Current GSC parent variables"
+						"\n- GSC parent variables peak"
+						"\n- Current GSC child variables"
+						"\n- GSC child variables peak"
+						"\n- Current GSC threads count"
+						"\n- Current CSC parent variables"
+						"\n- CSC parent variables peak"
+						"\n- Current CSC child variables"
+						"\n- CSC child variables peak"
+						"\n- Current CSC threads count",
+
+						"cg_drawScriptUsage"
+					);
+					settings::register_setting(draw_script_usage, trackers);
+				}
+
+				// memtree
+				{
+					static auto* draw_string_usage = new settings::Slider(
+						"String Usage (Memtree Error)",
+
+						"Will display the following information:"
+						"\n- 0: Displays nothing"
+						"\n- 1: Displays peak client/server memtree values"
+						"\n- 2: Displays client/server memtree values, plus peak values",
+
+						"cg_drawStringUsage"
+					);
+					settings::register_setting(draw_string_usage, trackers);
+				}
+			}
+
+			// plugin
+			{
+				static auto* ct5_sep = new settings::Separator("CT5 Trackers");
+				settings::register_setting(ct5_sep, trackers);
+
+				// drops grabbed counter
+				{
+					static auto* drops_grabbed = new settings::Toggle(
+						"Drops Grabbed",
+						"This will display the amount of drops that have been grabbed on the current round.",
+						"pl_dropsGrabbed"
+					);
+					settings::register_setting(drops_grabbed, trackers);
+				}
+
+				// claymores counter
+				{
+					static auto* claymores = new settings::Toggle(
+						"Claymores Counter",
+						"This will display the amount of claymores that are on the map.",
+						"pl_drawClaymores"
+					);
+					settings::register_setting(claymores, trackers);
+				}
+
+				// hits remaining estimate
+				{
+					static auto* hits_remaining = new settings::Toggle(
+						"Box Hits Remaining",
+						"Displays the amount of box hits that are left in your game.",
+						"pl_drawHitsRemaining"
+					);
+					settings::register_setting(hits_remaining, trackers);
+				}
+
+				// "aim value"
+				{
+					static auto* aim_value = new settings::Toggle(
+						"Aim Value",
+						"If the aim value reaches a certain amount, you will be unable to turn.\n"
+						"The tracker will tell you when to turn. You want it as close to 0 as possible.\n"
+						"You can also reset it back to 0 by clicking the \"Reset Aim Value\".",
+						"pl_drawAimValue"
+					);
+					settings::register_setting(aim_value, trackers);
+				}
+
+				// aim value reset
+				{
+					static auto* reset_aim_value = new settings::Button(
+						"Reset Aim Value",
+						"When you click this, you will be turned around, so be careful when unpausing.",
+						[] {
+							*game::aimValue = 0.0f;
+						}
+					);
+					settings::register_setting(reset_aim_value, trackers);
+				}
+			}
+
+			{
+				static auto* ct5_trackers_sep = new settings::Separator("CT5 Tracker Options");
+				settings::register_setting(ct5_trackers_sep, trackers);
+
+				// disclaimer
+				{
+					static auto* info = new settings::Text(
+						"The option \"Draw Labels\" below will only apply to the CT5 trackers.\n"
+						"If you wish to toggle them off for Plutonium's trackers, look for \"Debug Info Labels\" under the \"Game UI\" tab.",
+						{
+							1.0f,
+							200.0f / 255.0f,
+							55.0f / 255.0f,
+							0.85f
+						}
+					);
+					settings::register_setting(info, trackers);
+				}
+
+				{
+					static auto* ct5_labels = new settings::Toggle(
+						"Draw Labels",
+						"",
+						"pl_drawLabels"
+					);
+					settings::register_setting(ct5_labels, trackers);
+
+					static auto* trackers_x_pos = new settings::PreciseSlider(
+						"X Offset",
+						"",
+						"pl_trackersOffsetX"
+					);
+					settings::register_setting(trackers_x_pos, trackers);
+
+					static auto* trackers_y_pos = new settings::PreciseSlider(
+						"Y Offset",
+						"",
+						"pl_trackersOffsetY"
+					);
+					settings::register_setting(trackers_y_pos, trackers);
+				}
+			}
+		}
+
+		setting_priority settings_priority() const override
+		{
+			return setting_priority::trackers;
 		}
 	};
 }

@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#include "game_ui.hpp"
 #include "dvars.hpp"
 
 namespace game_ui
@@ -243,296 +242,6 @@ namespace game_ui
 		}
 	}
 
-	void register_settings()
-	{
-		static auto* game_ui = new settings::Category("Game UI");
-		settings::register_category(game_ui);
-
-		// pause blur toggle
-		{
-			static auto* pause_blur = new settings::Toggle(
-				"Pause Menu Blur",
-				"When you pause the game, the background of the menu gets blurred.\n"
-				"This option allows you to turn that off.",
-				"pl_pauseMenuBlur"
-			);
-			settings::register_setting(pause_blur, game_ui);
-		}
-
-		// constantly showing ammo
-		{
-			static auto* always_show_ammo = new settings::Toggle(
-				"Always Show Ammo",
-				"After 8 seconds of not switching weapons, your ammo will fade away.\n"
-				"This option allows you to turn that off.",
-				"pl_alwaysShowAmmo"
-			);
-			settings::register_setting(always_show_ammo, game_ui);
-		}
-
-		// hud
-		{
-			static auto* draw_hud = new settings::Toggle(
-				"Show HUD",
-				"Removes points, ammo, etc. from the HUD.",
-				"cg_drawHUD"
-			);
-			settings::register_setting(draw_hud, game_ui);
-		}
-
-		// safe area
-		{
-			static auto* safe_area_sep = new settings::Separator("Safe Area Options");
-			settings::register_setting(safe_area_sep, game_ui);
-
-			// horizontal
-			{
-				static auto* horizontal_offset = new settings::PreciseSlider(
-					"Horizontal Offset",
-					"Adjusts the safe area horizontal axis.",
-					"safearea_adjusted_horizontal",
-					0.05f,
-					0.10f
-				);
-				settings::register_setting(horizontal_offset, game_ui);
-			}
-
-			// vertical
-			{
-				static auto* vertical_offset = new settings::PreciseSlider(
-					"Vertical Offset",
-					"Adjusts the safe area vertical axis.",
-					"safearea_adjusted_vertical",
-					0.05f,
-					0.10f
-				);
-				settings::register_setting(vertical_offset, game_ui);
-			}
-
-			// apply
-			{
-				static auto* apply = new settings::Button("Apply Safe Area", "", []
-				{
-					game::command::execute("vid_restart");
-				});
-				settings::register_setting(apply, game_ui);
-			}
-		}
-
-		// fov
-		{
-			static auto* fov_sep = new settings::Separator("FOV Options");
-			settings::register_setting(fov_sep, game_ui);
-
-			// fov
-			{
-				static auto* base_fov = new settings::PreciseSlider(
-					"FOV",
-					"Changes the base field of view.",
-					"pl_fov",
-					1.0f,
-					2.0f
-				);
-				settings::register_setting(base_fov, game_ui);
-			}
-
-			// fov scale
-			{
-				static auto* base_fov_scale = new settings::PreciseSlider(
-					"FOV Scale",
-					"Changes the base field of view scale.",
-					"pl_fovScale",
-					0.1f,
-					0.2f
-				);
-				settings::register_setting(base_fov_scale, game_ui);
-			}
-
-			// view model fov
-			{
-				static auto* view_model_fov = new settings::PreciseSlider(
-					"View Model FOV",
-					"Changes the field of view value that affects the view model.",
-					"pl_viewModelFov",
-					1.0f,
-					2.0f
-				);
-				settings::register_setting(view_model_fov, game_ui);
-			}
-
-			// apply
-			{
-				static auto* apply = new settings::Button(
-					"Apply FOV",
-					"",
-					apply_fov
-				);
-				settings::register_setting(apply, game_ui);
-			}
-		}
-
-		// cg_draws
-		{
-			static auto* debug_info_sep = new settings::Separator("Debug Info Options");
-			settings::register_setting(debug_info_sep, game_ui);
-
-			// debug info labels
-			{
-				static auto* info_labels = new settings::Toggle(
-					"Debug Info Labels",
-					"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
-					"cg_drawFPSLabels"
-				);
-				settings::register_setting(info_labels, game_ui);
-			}
-
-			// debug info position
-			{
-				static auto* debug_info_x = new settings::PreciseSlider(
-					"Debug Info X Offset",
-					"",
-					"pl_debugInfoX"
-				);
-				settings::register_setting(debug_info_x, game_ui);
-
-				static auto* debug_info_y = new settings::PreciseSlider(
-					"Debug Info Y Offset",
-					"",
-					"pl_debugInfoY"
-				);
-				settings::register_setting(debug_info_y, game_ui);
-			}
-		}
-
-		// score colors
-		{
-			static auto* score_colors_sep = new settings::Separator("Scoreboard Colors");
-			settings::register_setting(score_colors_sep, game_ui);
-
-			// background color
-			{
-				static auto* bg_color = new settings::Color(
-					"Scoreboard Background Color",
-					"",
-					"pl_scoreBgColor"
-				);
-				settings::register_setting(bg_color, game_ui);
-			}
-
-			// player 1 color
-			{
-				static auto* player0_color = new settings::Color(
-					"Player 1 Color",
-					"",
-					"pl_scorePlayer0_Color"
-				);
-				settings::register_setting(player0_color, game_ui);
-			}
-
-			// player 2 color
-			{
-				static auto* player1_color = new settings::Color(
-					"Player 2 Color",
-					"",
-					"pl_scorePlayer1_Color"
-				);
-				settings::register_setting(player1_color, game_ui);
-			}
-
-			// player 3 color
-			{
-				static auto* player2_color = new settings::Color(
-					"Player 3 Color",
-					"",
-					"pl_scorePlayer2_Color"
-				);
-				settings::register_setting(player2_color, game_ui);
-			}
-
-			// player 4 color
-			{
-				static auto* player3_color = new settings::Color(
-					"Player 4 Color",
-					"",
-					"pl_scorePlayer3_Color"
-				);
-				settings::register_setting(player3_color, game_ui);
-			}
-		}
-
-		// reload warning colors
-		{
-			static auto* reload_colors_sep = new settings::Separator("Reload Warning");
-			settings::register_setting(reload_colors_sep, game_ui);
-
-			{
-				static auto* reload_color1 = new settings::Color(
-					"Reload Warning Color 1",
-					"",
-					"pl_reloadWarningColor1"
-				);
-				settings::register_setting(reload_color1, game_ui);
-			}
-
-			{
-				static auto* reload_color2 = new settings::Color(
-					"Reload Warning Color 2",
-					"",
-					"pl_reloadWarningColor2"
-				);
-				settings::register_setting(reload_color2, game_ui);
-			}
-		}
-
-		// low ammo warning colors
-		{
-			static auto* low_ammo_colors_sep = new settings::Separator("Low Ammo Warning");
-			settings::register_setting(low_ammo_colors_sep, game_ui);
-
-			{
-				static auto* low_ammo_color1 = new settings::Color(
-					"Low Ammo Warning Color 1",
-					"",
-					"pl_lowAmmoWarningColor1"
-				);
-				settings::register_setting(low_ammo_color1, game_ui);
-			}
-
-			{
-				static auto* low_ammo_color2 = new settings::Color(
-					"Low Ammo Warning Color 2",
-					"",
-					"pl_lowAmmoWarningColor2"
-				);
-				settings::register_setting(low_ammo_color2, game_ui);
-			}
-		}
-
-		// no ammo warning colors
-		{
-			static auto* no_ammo_colors_sep = new settings::Separator("No Ammo Warning");
-			settings::register_setting(no_ammo_colors_sep, game_ui);
-
-			{
-				static auto* no_ammo_color1 = new settings::Color(
-					"No Ammo Warning Color 1",
-					"",
-					"pl_noAmmoWarningColor1"
-				);
-				settings::register_setting(no_ammo_color1, game_ui);
-			}
-
-			{
-				static auto* no_ammo_color2 = new settings::Color(
-					"No Ammo Warning Color 2",
-					"",
-					"pl_noAmmoWarningColor2"
-				);
-				settings::register_setting(no_ammo_color2, game_ui);
-			}
-		}
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -571,13 +280,308 @@ namespace game_ui
 
 		void on_game_init() override
 		{
-			const auto cg_fov = game::get_dvar_float("cg_fov");
-			const auto cg_fov_scale = game::get_dvar_float("cg_fovScale");
-			const auto cg_fov_default = game::get_dvar_float("cg_fov_default");
+			const auto fov = game::get_dvar_float("cg_fov");
+			const auto fov_scale = game::get_dvar_float("cg_fovScale");
+			const auto fov_default = game::get_dvar_float("cg_fov_default");
 
-			game::Dvar_SetFloatByName("pl_fov",				cg_fov);
-			game::Dvar_SetFloatByName("pl_fovScale",		cg_fov_scale);
-			game::Dvar_SetFloatByName("pl_viewModelFov",	cg_fov_default);
+			game::Dvar_SetFloatByName("pl_fov",				fov);
+			game::Dvar_SetFloatByName("pl_fovScale",		fov_scale);
+			game::Dvar_SetFloatByName("pl_viewModelFov",	fov_default);
+		}
+
+		void register_settings() override
+		{
+			static auto* game_ui = new settings::Category("Game UI");
+			settings::register_category(game_ui);
+
+			// pause blur toggle
+			{
+				static auto* pause_blur = new settings::Toggle(
+					"Pause Menu Blur",
+					"When you pause the game, the background of the menu gets blurred.\n"
+					"This option allows you to turn that off.",
+					"pl_pauseMenuBlur"
+				);
+				settings::register_setting(pause_blur, game_ui);
+			}
+
+			// constantly showing ammo
+			{
+				static auto* always_show_ammo = new settings::Toggle(
+					"Always Show Ammo",
+					"After 8 seconds of not switching weapons, your ammo will fade away.\n"
+					"This option allows you to turn that off.",
+					"pl_alwaysShowAmmo"
+				);
+				settings::register_setting(always_show_ammo, game_ui);
+			}
+
+			// hud
+			{
+				static auto* draw_hud = new settings::Toggle(
+					"Show HUD",
+					"Removes points, ammo, etc. from the HUD.",
+					"cg_drawHUD"
+				);
+				settings::register_setting(draw_hud, game_ui);
+			}
+
+			// safe area
+			{
+				static auto* safe_area_sep = new settings::Separator("Safe Area Options");
+				settings::register_setting(safe_area_sep, game_ui);
+
+				// horizontal
+				{
+					static auto* horizontal_offset = new settings::PreciseSlider(
+						"Horizontal Offset",
+						"Adjusts the safe area horizontal axis.",
+						"safearea_adjusted_horizontal",
+						0.05f,
+						0.10f
+					);
+					settings::register_setting(horizontal_offset, game_ui);
+				}
+
+				// vertical
+				{
+					static auto* vertical_offset = new settings::PreciseSlider(
+						"Vertical Offset",
+						"Adjusts the safe area vertical axis.",
+						"safearea_adjusted_vertical",
+						0.05f,
+						0.10f
+					);
+					settings::register_setting(vertical_offset, game_ui);
+				}
+
+				// apply
+				{
+					static auto* apply = new settings::Button("Apply Safe Area", "", []
+						{
+							game::command::execute("vid_restart");
+						});
+					settings::register_setting(apply, game_ui);
+				}
+			}
+
+			// fov
+			{
+				static auto* fov_sep = new settings::Separator("FOV Options");
+				settings::register_setting(fov_sep, game_ui);
+
+				// fov
+				{
+					static auto* base_fov = new settings::PreciseSlider(
+						"FOV",
+						"Changes the base field of view.",
+						"pl_fov",
+						1.0f,
+						2.0f
+					);
+					settings::register_setting(base_fov, game_ui);
+				}
+
+				// fov scale
+				{
+					static auto* base_fov_scale = new settings::PreciseSlider(
+						"FOV Scale",
+						"Changes the base field of view scale.",
+						"pl_fovScale",
+						0.1f,
+						0.2f
+					);
+					settings::register_setting(base_fov_scale, game_ui);
+				}
+
+				// view model fov
+				{
+					static auto* view_model_fov = new settings::PreciseSlider(
+						"View Model FOV",
+						"Changes the field of view value that affects the view model.",
+						"pl_viewModelFov",
+						1.0f,
+						2.0f
+					);
+					settings::register_setting(view_model_fov, game_ui);
+				}
+
+				// apply
+				{
+					static auto* apply = new settings::Button(
+						"Apply FOV",
+						"",
+						apply_fov
+					);
+					settings::register_setting(apply, game_ui);
+				}
+			}
+
+			// cg_draws
+			{
+				static auto* debug_info_sep = new settings::Separator("Debug Info Options");
+				settings::register_setting(debug_info_sep, game_ui);
+
+				// debug info labels
+				{
+					static auto* info_labels = new settings::Toggle(
+						"Debug Info Labels",
+						"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
+						"cg_drawFPSLabels"
+					);
+					settings::register_setting(info_labels, game_ui);
+				}
+
+				// debug info position
+				{
+					static auto* debug_info_x = new settings::PreciseSlider(
+						"Debug Info X Offset",
+						"",
+						"pl_debugInfoX"
+					);
+					settings::register_setting(debug_info_x, game_ui);
+
+					static auto* debug_info_y = new settings::PreciseSlider(
+						"Debug Info Y Offset",
+						"",
+						"pl_debugInfoY"
+					);
+					settings::register_setting(debug_info_y, game_ui);
+				}
+			}
+
+			// score colors
+			{
+				static auto* score_colors_sep = new settings::Separator("Scoreboard Colors");
+				settings::register_setting(score_colors_sep, game_ui);
+
+				// background color
+				{
+					static auto* bg_color = new settings::Color(
+						"Scoreboard Background Color",
+						"",
+						"pl_scoreBgColor"
+					);
+					settings::register_setting(bg_color, game_ui);
+				}
+
+				// player 1 color
+				{
+					static auto* player0_color = new settings::Color(
+						"Player 1 Color",
+						"",
+						"pl_scorePlayer0_Color"
+					);
+					settings::register_setting(player0_color, game_ui);
+				}
+
+				// player 2 color
+				{
+					static auto* player1_color = new settings::Color(
+						"Player 2 Color",
+						"",
+						"pl_scorePlayer1_Color"
+					);
+					settings::register_setting(player1_color, game_ui);
+				}
+
+				// player 3 color
+				{
+					static auto* player2_color = new settings::Color(
+						"Player 3 Color",
+						"",
+						"pl_scorePlayer2_Color"
+					);
+					settings::register_setting(player2_color, game_ui);
+				}
+
+				// player 4 color
+				{
+					static auto* player3_color = new settings::Color(
+						"Player 4 Color",
+						"",
+						"pl_scorePlayer3_Color"
+					);
+					settings::register_setting(player3_color, game_ui);
+				}
+			}
+
+			// reload warning colors
+			{
+				static auto* reload_colors_sep = new settings::Separator("Reload Warning");
+				settings::register_setting(reload_colors_sep, game_ui);
+
+				{
+					static auto* reload_color1 = new settings::Color(
+						"Reload Warning Color 1",
+						"",
+						"pl_reloadWarningColor1"
+					);
+					settings::register_setting(reload_color1, game_ui);
+				}
+
+				{
+					static auto* reload_color2 = new settings::Color(
+						"Reload Warning Color 2",
+						"",
+						"pl_reloadWarningColor2"
+					);
+					settings::register_setting(reload_color2, game_ui);
+				}
+			}
+
+			// low ammo warning colors
+			{
+				static auto* low_ammo_colors_sep = new settings::Separator("Low Ammo Warning");
+				settings::register_setting(low_ammo_colors_sep, game_ui);
+
+				{
+					static auto* low_ammo_color1 = new settings::Color(
+						"Low Ammo Warning Color 1",
+						"",
+						"pl_lowAmmoWarningColor1"
+					);
+					settings::register_setting(low_ammo_color1, game_ui);
+				}
+
+				{
+					static auto* low_ammo_color2 = new settings::Color(
+						"Low Ammo Warning Color 2",
+						"",
+						"pl_lowAmmoWarningColor2"
+					);
+					settings::register_setting(low_ammo_color2, game_ui);
+				}
+			}
+
+			// no ammo warning colors
+			{
+				static auto* no_ammo_colors_sep = new settings::Separator("No Ammo Warning");
+				settings::register_setting(no_ammo_colors_sep, game_ui);
+
+				{
+					static auto* no_ammo_color1 = new settings::Color(
+						"No Ammo Warning Color 1",
+						"",
+						"pl_noAmmoWarningColor1"
+					);
+					settings::register_setting(no_ammo_color1, game_ui);
+				}
+
+				{
+					static auto* no_ammo_color2 = new settings::Color(
+						"No Ammo Warning Color 2",
+						"",
+						"pl_noAmmoWarningColor2"
+					);
+					settings::register_setting(no_ammo_color2, game_ui);
+				}
+			}
+		}
+
+		setting_priority settings_priority() const override
+		{
+			return setting_priority::game_ui;
 		}
 	};
 }

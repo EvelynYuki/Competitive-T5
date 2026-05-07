@@ -1,13 +1,5 @@
 #include <std_include.hpp>
 
-#include "general.hpp"
-#include "trackers.hpp"
-#include "demos.hpp"
-#include "game_ui.hpp"
-#include "game_timer.hpp"
-#include "round_timer.hpp"
-#include "trap_timers.hpp"
-#include "pap_timer.hpp"
 #include "overlay.hpp"
 
 namespace config
@@ -120,21 +112,14 @@ namespace config
 		{
 			in_mouse_event_hook.create(game::IN_MouseEvent, in_mouse_event_stub);
 
-			general::register_settings();
-			trackers::register_settings();
-			demos::register_settings();
-			game_ui::register_settings();
-			game_timer::register_settings();
-			round_timer::register_settings();
-			trap_timers::register_settings();
-			pap_timer::register_settings();
-
 			// debugging options always come last
 #ifdef DEBUG
 			register_debug_settings();
 #endif
+		}
 
-			// be sure to init the overlay after settings
+		void on_post_startup() override
+		{
 			overlay::init();
 		}
 	};

@@ -40,6 +40,30 @@ namespace component_loader
 				}
 			);
 		}
+
+		void register_settings()
+		{
+			std::vector<component_interface*> settings_components;
+
+			for (const auto& component : get_components())
+			{
+				settings_components.push_back(component.get());
+			}
+
+			std::ranges::stable_sort(settings_components,
+				[](const auto* a, const auto* b)
+				{
+					return a->settings_priority() > b->settings_priority();
+				}
+			);
+
+			std::reverse(settings_components.begin(), settings_components.end());
+
+			for (auto& component : settings_components)
+			{
+				component->register_settings();
+			}
+		}
 	}
 
 	void register_component(registration_functor functor)
@@ -62,6 +86,9 @@ namespace component_loader
 				{
 					init_component(functor());
 				}
+
+				// register in an exact order
+				register_settings();
 			}
 			catch (const std::exception& e)
 			{
@@ -108,6 +135,26 @@ namespace component_loader
 				for (const auto& component : get_components())
 				{
 					component->on_shutdown();
+				}
+			}
+			catch (const std::exception& e)
+			{
+				game::show_error(e.what());
+			}
+		};
+
+		res();
+	}
+
+	void on_post_startup()
+	{
+		static auto res = []
+		{
+			try
+			{
+				for (const auto& component : get_components())
+				{
+					component->on_post_startup();
 				}
 			}
 			catch (const std::exception& e)

@@ -10,6 +10,7 @@ namespace component_loader
 	bool init();
 
 	bool on_startup();
+	void on_post_startup();
 	void on_shutdown();
 
 	void on_game_init([[maybe_unused]] int level_time, [[maybe_unused]] int restart);

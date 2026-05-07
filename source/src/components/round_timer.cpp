@@ -1,7 +1,5 @@
 #include <std_include.hpp>
 
-#include "round_timer.hpp"
-
 #include "renderer.hpp"
 #include "threader.hpp"
 
@@ -116,96 +114,6 @@ namespace round_timer
 		}
 	}
 
-	void register_settings()
-	{
-		game::Dvar_RegisterBool("pl_drawRt", false, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterBool("pl_rtMilliseconds", true, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterBool("pl_rtShadow", true, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_rtFont", "Large", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_rtAlignment", "Left", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterColor("pl_rtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_rtX", 10.0f, 0.0f,
-				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f,
-			static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
-
-		// category
-		static auto* category = new settings::Category("Round Timer");
-		settings::register_category(category);
-
-		// toggle
-		{
-			draw_timer = new settings::Toggle("Enabled", "", "pl_drawRt");
-			settings::register_setting(draw_timer, category);
-		}
-
-		// milliseconds
-		{
-			draw_millis = new settings::Toggle("Milliseconds", "", "pl_rtMilliseconds");
-			settings::register_setting(draw_millis, category);
-		}
-
-		// shadow
-		{
-			draw_shadow = new settings::Toggle("Text Shadow", "", "pl_rtShadow");
-			settings::register_setting(draw_shadow, category);
-		}
-
-		// font
-		{
-			timer_font = new settings::Choice(
-				"Font", "",
-				{ "Debug (Large)", "Debug (Small)", "Console",
-					"Extra Large", "Large", "Bold", "Normal", "Small" },
-				"pl_rtFont"
-			);
-			settings::register_setting(timer_font, category);
-		}
-
-		// anchor
-		{
-			timer_alignment = new settings::Choice(
-				"Alignment", "",
-
-				{
-					"Left",
-					"Center",
-					"Right"
-				},
-
-				"pl_rtAlignment"
-			);
-			settings::register_setting(timer_alignment, category);
-		}
-
-		// scale
-		{
-			timer_scale = new settings::PreciseSlider("Scale", "", "pl_rtScale", 0.1f, 0.5f);
-			settings::register_setting(timer_scale, category);
-		}
-
-		// x
-		{
-			timer_x = new settings::PreciseSlider("X Position", "", "pl_rtX");
-			settings::register_setting(timer_x, category);
-		}
-
-		// y
-		{
-			timer_y = new settings::PreciseSlider("Y Position", "", "pl_rtY");
-			settings::register_setting(timer_y, category);
-		}
-
-		// color
-		{
-			timer_color = new settings::Color("Color", "", "pl_rtColor");
-			settings::register_setting(timer_color, category);
-		}
-
-		initialized = true;
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -236,6 +144,101 @@ namespace round_timer
 		void on_round_end() override
 		{
 			timer.stop();
+		}
+
+		void register_settings() override
+		{
+			game::Dvar_RegisterBool("pl_drawRt", false, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_rtMilliseconds", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_rtShadow", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_rtFont", "Large", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_rtAlignment", "Left", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterColor("pl_rtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_rtX", 10.0f, 0.0f,
+				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f,
+				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
+
+			// category
+			static auto* category = new settings::Category("Round Timer");
+			settings::register_category(category);
+
+			// toggle
+			{
+				draw_timer = new settings::Toggle("Enabled", "", "pl_drawRt");
+				settings::register_setting(draw_timer, category);
+			}
+
+			// milliseconds
+			{
+				draw_millis = new settings::Toggle("Milliseconds", "", "pl_rtMilliseconds");
+				settings::register_setting(draw_millis, category);
+			}
+
+			// shadow
+			{
+				draw_shadow = new settings::Toggle("Text Shadow", "", "pl_rtShadow");
+				settings::register_setting(draw_shadow, category);
+			}
+
+			// font
+			{
+				timer_font = new settings::Choice(
+					"Font", "",
+					{ "Debug (Large)", "Debug (Small)", "Console",
+						"Extra Large", "Large", "Bold", "Normal", "Small" },
+					"pl_rtFont"
+				);
+				settings::register_setting(timer_font, category);
+			}
+
+			// anchor
+			{
+				timer_alignment = new settings::Choice(
+					"Alignment", "",
+
+					{
+						"Left",
+						"Center",
+						"Right"
+					},
+
+					"pl_rtAlignment"
+				);
+				settings::register_setting(timer_alignment, category);
+			}
+
+			// scale
+			{
+				timer_scale = new settings::PreciseSlider("Scale", "", "pl_rtScale", 0.1f, 0.5f);
+				settings::register_setting(timer_scale, category);
+			}
+
+			// x
+			{
+				timer_x = new settings::PreciseSlider("X Position", "", "pl_rtX");
+				settings::register_setting(timer_x, category);
+			}
+
+			// y
+			{
+				timer_y = new settings::PreciseSlider("Y Position", "", "pl_rtY");
+				settings::register_setting(timer_y, category);
+			}
+
+			// color
+			{
+				timer_color = new settings::Color("Color", "", "pl_rtColor");
+				settings::register_setting(timer_color, category);
+			}
+
+			initialized = true;
+		}
+
+		setting_priority settings_priority() const override
+		{
+			return setting_priority::round_timer;
 		}
 	};
 }

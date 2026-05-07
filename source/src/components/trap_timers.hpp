@@ -20,6 +20,4 @@ namespace trap_timers
 		bool cooldown_started = false;
 		utils::timer::Timer timer;
 	};
-
-	void register_settings();
 }

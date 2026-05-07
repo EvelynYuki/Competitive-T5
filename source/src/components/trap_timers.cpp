@@ -199,104 +199,6 @@ namespace trap_timers
 		}
 	}
 
-	void register_settings()
-	{
-		game::Dvar_RegisterBool("pl_drawTt", false, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterBool("pl_ttShadow", true, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_ttFont", "Normal", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_ttAlignment", "Left", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f,
-			static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f,
-			static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
-
-		// category
-		static auto* category = new settings::Category("Trap Timers");
-		settings::register_category(category);
-
-		// toggle
-		{
-			draw_timers = new settings::Toggle("Enabled", "", "pl_drawTt");
-			settings::register_setting(draw_timers, category);
-		}
-
-		// milliseconds
-		{
-			draw_millis = new settings::Toggle("Milliseconds", "", "pl_ttMilliseconds");
-			settings::register_setting(draw_millis, category);
-		}
-
-		// shadow
-		{
-			draw_shadow = new settings::Toggle("Text Shadow", "", "pl_ttShadow");
-			settings::register_setting(draw_shadow, category);
-		}
-
-		// font
-		{
-			timers_font = new settings::Choice(
-				"Font", "",
-				{ "Debug (Large)", "Debug (Small)", "Console",
-					"Extra Large", "Large", "Bold", "Normal", "Small" },
-				"pl_ttFont"
-			);
-			settings::register_setting(timers_font, category);
-		}
-
-		// anchor
-		{
-			timers_alignment = new settings::Choice(
-				"Alignment", "",
-				{ "Left", "Right" },
-				"pl_ttAlignment"
-			);
-			settings::register_setting(timers_alignment, category);
-		}
-
-		// scale
-		{
-			timers_scale = new settings::PreciseSlider("Scale", "", "pl_ttScale", 0.1f, 0.5f);
-			settings::register_setting(timers_scale, category);
-		}
-
-		// x
-		{
-			timers_x = new settings::PreciseSlider("X Position", "", "pl_ttX");
-			settings::register_setting(timers_x, category);
-		}
-
-		// y
-		{
-			timers_y = new settings::PreciseSlider("Y Position", "", "pl_ttY");
-			settings::register_setting(timers_y, category);
-		}
-
-		// spacing
-		{
-			timer_spacing = new settings::PreciseSlider("Spacing", "", "pl_ttSpacing");
-			settings::register_setting(timer_spacing, category);
-		}
-
-		// color
-		{
-			timers_color = new settings::Color("Active Color", "", "pl_ttColor");
-			settings::register_setting(timers_color, category);
-		}
-
-		// cooldown color
-		{
-			cooldown_color = new settings::Color("Cooldown Color", "", "pl_ttCooldownColor");
-			settings::register_setting(cooldown_color, category);
-		}
-
-		initialized = true;
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -345,6 +247,109 @@ namespace trap_timers
 		void on_game_shutdown() override
 		{
 			active_trap_timers.clear();
+		}
+
+		void register_settings() override
+		{
+			game::Dvar_RegisterBool("pl_drawTt", false, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_ttShadow", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_ttFont", "Normal", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_ttAlignment", "Left", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f,
+				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f,
+				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
+
+			// category
+			static auto* category = new settings::Category("Trap Timers");
+			settings::register_category(category);
+
+			// toggle
+			{
+				draw_timers = new settings::Toggle("Enabled", "", "pl_drawTt");
+				settings::register_setting(draw_timers, category);
+			}
+
+			// milliseconds
+			{
+				draw_millis = new settings::Toggle("Milliseconds", "", "pl_ttMilliseconds");
+				settings::register_setting(draw_millis, category);
+			}
+
+			// shadow
+			{
+				draw_shadow = new settings::Toggle("Text Shadow", "", "pl_ttShadow");
+				settings::register_setting(draw_shadow, category);
+			}
+
+			// font
+			{
+				timers_font = new settings::Choice(
+					"Font", "",
+					{ "Debug (Large)", "Debug (Small)", "Console",
+						"Extra Large", "Large", "Bold", "Normal", "Small" },
+					"pl_ttFont"
+				);
+				settings::register_setting(timers_font, category);
+			}
+
+			// anchor
+			{
+				timers_alignment = new settings::Choice(
+					"Alignment", "",
+					{ "Left", "Right" },
+					"pl_ttAlignment"
+				);
+				settings::register_setting(timers_alignment, category);
+			}
+
+			// scale
+			{
+				timers_scale = new settings::PreciseSlider("Scale", "", "pl_ttScale", 0.1f, 0.5f);
+				settings::register_setting(timers_scale, category);
+			}
+
+			// x
+			{
+				timers_x = new settings::PreciseSlider("X Position", "", "pl_ttX");
+				settings::register_setting(timers_x, category);
+			}
+
+			// y
+			{
+				timers_y = new settings::PreciseSlider("Y Position", "", "pl_ttY");
+				settings::register_setting(timers_y, category);
+			}
+
+			// spacing
+			{
+				timer_spacing = new settings::PreciseSlider("Spacing", "", "pl_ttSpacing");
+				settings::register_setting(timer_spacing, category);
+			}
+
+			// color
+			{
+				timers_color = new settings::Color("Active Color", "", "pl_ttColor");
+				settings::register_setting(timers_color, category);
+			}
+
+			// cooldown color
+			{
+				cooldown_color = new settings::Color("Cooldown Color", "", "pl_ttCooldownColor");
+				settings::register_setting(cooldown_color, category);
+			}
+
+			initialized = true;
+		}
+
+		setting_priority settings_priority() const override
+		{
+			return setting_priority::trap_timers;
 		}
 	};
 }

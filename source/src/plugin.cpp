@@ -33,6 +33,8 @@ namespace plugin
 					return;
 				}
 
+				component_loader::on_post_startup();
+
 				setup_callbacks();
 			}
 			catch (std::exception& e)

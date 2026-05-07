@@ -1,7 +1,6 @@
 #include <std_include.hpp>
 
 #include "renderer.hpp"
-#include "demos.hpp"
 
 namespace demos
 {
@@ -72,138 +71,6 @@ namespace demos
 		}
 	}
 
-	void register_settings()
-	{
-		static auto* demos = new settings::Category("Demos");
-		settings::register_category(demos);
-
-		// short tutorial
-		{
-			static auto* text_tut = new settings::Text(
-				"A demo allows you to have the game record itself, so if you ever lose gameplay, then you have a backup.\n\n"
-
-				"Demo files will not take up much space on their own, a full game to reset is only a few gigabytes.\n"
-				"You'll want to save the demo file for your game somewhere safe.\n\n"
-
-				"To play back a demo, go to the main menu, open the console and type \"demo [file name]\", then press Enter.\n"
-				"Example: \"demo my_first_demo\"",
-				{
-					1.0f,
-					200.0f / 255.0f,
-					55.0f / 255.0f,
-					0.85f
-				}
-			);
-			settings::register_setting(text_tut, demos);
-		}
-
-		// manual recording
-		{
-			static auto* recording_sep = new settings::Separator("Recording Options");
-			settings::register_setting(recording_sep, demos);
-
-			// auto record
-			{
-				static auto* auto_record = new settings::Toggle(
-					"Record Automatically (Recommended)",
-					"Will automatically record demos.",
-					"cl_autodemorecord"
-				);
-
-				settings::register_setting(auto_record, demos);
-			}
-
-			// open demos folder
-			{
-				static auto* demos_folder = new settings::Button(
-					"Open Demos Folder",
-					"",
-					open_demos_folder
-				);
-				settings::register_setting(demos_folder, demos);
-			}
-
-			// start
-			{
-				static auto* start_rec = new settings::Button(
-					"Start Recording",
-					"Starts recording a new demo.",
-					start_recording
-				);
-				settings::register_setting(start_rec, demos);
-			}
-
-			// stop
-			{
-				static auto* stop_rec = new settings::Button(
-					"Stop Recording",
-					"Stops recording the current demo.",
-					stop_recording
-				);
-				settings::register_setting(stop_rec, demos);
-			}
-		}
-
-		// viewing
-		{
-			static auto* recording_sep = new settings::Separator("Watching Options");
-			settings::register_setting(recording_sep, demos);
-
-			// pause
-			{
-				static auto* pause = new settings::Toggle(
-					"Pause",
-					"Will pause the current demo you are watching.",
-					"cl_pauseDemo"
-				);
-				settings::register_setting(pause, demos);
-			}
-
-			// jump pos
-			{
-				// hours
-				{
-					static auto* hours = new settings::Slider(
-						"Skip Hours",
-						"",
-						"pl_jumpHours"
-					);
-					settings::register_setting(hours, demos);
-				}
-
-				// minutes
-				{
-					static auto* minutes = new settings::Slider(
-						"Skip Minutes",
-						"",
-						"pl_jumpMinutes"
-					);
-					settings::register_setting(minutes, demos);
-				}
-
-				// seconds
-				{
-					static auto* seconds = new settings::Slider(
-						"Skip Seconds",
-						"",
-						"pl_jumpSeconds"
-					);
-					settings::register_setting(seconds, demos);
-				}
-
-				// skip
-				{
-					static auto* jump = new settings::Button(
-						"Skip Ahead",
-						"Will jump ahead in the current demo you are watching, based on the time you set above.",
-						skip_in_demo
-					);
-					settings::register_setting(jump, demos);
-				}
-			}
-		}
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -216,6 +83,143 @@ namespace demos
 			game::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::DVAR_ARCHIVE, "");
+		}
+
+		void register_settings() override
+		{
+			static auto* demos = new settings::Category("Demos");
+			settings::register_category(demos);
+
+			// short tutorial
+			{
+				static auto* text_tut = new settings::Text(
+					"A demo allows you to have the game record itself, so if you ever lose gameplay, then you have a backup.\n\n"
+
+					"Demo files will not take up much space on their own, a full game to reset is only a few gigabytes.\n"
+					"You'll want to save the demo file for your game somewhere safe.\n\n"
+
+					"To play back a demo, go to the main menu, open the console and type \"demo [file name]\", then press Enter.\n"
+					"Example: \"demo my_first_demo\"",
+					{
+						1.0f,
+						200.0f / 255.0f,
+						55.0f / 255.0f,
+						0.85f
+					}
+				);
+				settings::register_setting(text_tut, demos);
+			}
+
+			// manual recording
+			{
+				static auto* recording_sep = new settings::Separator("Recording Options");
+				settings::register_setting(recording_sep, demos);
+
+				// auto record
+				{
+					static auto* auto_record = new settings::Toggle(
+						"Record Automatically (Recommended)",
+						"Will automatically record demos.",
+						"cl_autodemorecord"
+					);
+
+					settings::register_setting(auto_record, demos);
+				}
+
+				// open demos folder
+				{
+					static auto* demos_folder = new settings::Button(
+						"Open Demos Folder",
+						"",
+						open_demos_folder
+					);
+					settings::register_setting(demos_folder, demos);
+				}
+
+				// start
+				{
+					static auto* start_rec = new settings::Button(
+						"Start Recording",
+						"Starts recording a new demo.",
+						start_recording
+					);
+					settings::register_setting(start_rec, demos);
+				}
+
+				// stop
+				{
+					static auto* stop_rec = new settings::Button(
+						"Stop Recording",
+						"Stops recording the current demo.",
+						stop_recording
+					);
+					settings::register_setting(stop_rec, demos);
+				}
+			}
+
+			// viewing
+			{
+				static auto* recording_sep = new settings::Separator("Watching Options");
+				settings::register_setting(recording_sep, demos);
+
+				// pause
+				{
+					static auto* pause = new settings::Toggle(
+						"Pause",
+						"Will pause the current demo you are watching.",
+						"cl_pauseDemo"
+					);
+					settings::register_setting(pause, demos);
+				}
+
+				// jump pos
+				{
+					// hours
+					{
+						static auto* hours = new settings::Slider(
+							"Skip Hours",
+							"",
+							"pl_jumpHours"
+						);
+						settings::register_setting(hours, demos);
+					}
+
+					// minutes
+					{
+						static auto* minutes = new settings::Slider(
+							"Skip Minutes",
+							"",
+							"pl_jumpMinutes"
+						);
+						settings::register_setting(minutes, demos);
+					}
+
+					// seconds
+					{
+						static auto* seconds = new settings::Slider(
+							"Skip Seconds",
+							"",
+							"pl_jumpSeconds"
+						);
+						settings::register_setting(seconds, demos);
+					}
+
+					// skip
+					{
+						static auto* jump = new settings::Button(
+							"Skip Ahead",
+							"Will jump ahead in the current demo you are watching, based on the time you set above.",
+							skip_in_demo
+						);
+						settings::register_setting(jump, demos);
+					}
+				}
+			}
+		}
+
+		setting_priority settings_priority() const override
+		{
+			return setting_priority::demos;
 		}
 	};
 }

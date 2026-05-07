@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#include "game_timer.hpp"
 #include "renderer.hpp"
 #include "threader.hpp"
 #include "notify.hpp"
@@ -135,123 +134,6 @@ namespace game_timer
 		}
 	}
 
-	void register_settings()
-	{
-		game::Dvar_RegisterBool("pl_drawGt", false, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterBool("pl_gtShadow", true, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_gtTimingMethod", "Level Time", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_gtFont", "Large", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterString("pl_gtAlignment", "Left", game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f,
-				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
-		game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f,
-			static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
-
-		// category
-		static auto* game_timer = new settings::Category("Game Timer");
-		settings::register_category(game_timer);
-
-		// disclaimer
-		{
-			static auto* info = new settings::Text(
-				"Disclaimer: This will not work for offhost players."
-				"\nOn coop games, you may have to fast restart in order for it to be accurate.",
-				{
-					1.0f,
-					200.0f / 255.0f,
-					55.0f / 255.0f,
-					0.85f
-				}
-			);
-			settings::register_setting(info, game_timer);
-		}
-
-		// toggle
-		{
-			draw_timer = new settings::Toggle("Enabled", "", "pl_drawGt");
-			settings::register_setting(draw_timer, game_timer);
-		}
-
-		// milliseconds
-		{
-			draw_millis = new settings::Toggle("Milliseconds", "", "pl_gtMilliseconds");
-			settings::register_setting(draw_millis, game_timer);
-		}
-
-		// shadow
-		{
-			draw_shadow = new settings::Toggle("Text Shadow", "", "pl_gtShadow");
-			settings::register_setting(draw_shadow, game_timer);
-		}
-
-		// timing method
-		{
-			timing_method = new settings::Choice(
-				"Timing Method", "",
-				{
-					"Level Time",
-					"Player Control"
-				},
-				"pl_gtTimingMethod"
-			);
-			settings::register_setting(timing_method, game_timer);
-		}
-
-		// font
-		{
-			timer_font = new settings::Choice(
-				"Font", "",
-				{ "Debug (Large)", "Debug (Small)", "Console",
-					"Extra Large", "Large", "Bold", "Normal", "Small" },
-				"pl_gtFont"
-			);
-			settings::register_setting(timer_font, game_timer);
-		}
-
-		// anchor
-		{
-			timer_alignment = new settings::Choice(
-				"Alignment", "",
-				{
-					"Left",
-					"Center",
-					"Right"
-				},
-				"pl_gtAlignment"
-			);
-			settings::register_setting(timer_alignment, game_timer);
-		}
-
-		// scale
-		{
-			timer_scale = new settings::PreciseSlider("Scale", "", "pl_gtScale", 0.1f, 0.5f);
-			settings::register_setting(timer_scale, game_timer);
-		}
-
-		// x
-		{
-			timer_x = new settings::PreciseSlider("X Position", "", "pl_gtX");
-			settings::register_setting(timer_x, game_timer);
-		}
-
-		// y
-		{
-			timer_y = new settings::PreciseSlider("Y Position", "", "pl_gtY");
-			settings::register_setting(timer_y, game_timer);
-		}
-
-		// color
-		{
-			timer_color = new settings::Color("Color", "", "pl_gtColor");
-			settings::register_setting(timer_color, game_timer);
-		}
-
-		initialized = true;
-	}
-
 	class component final : public component_interface
 	{
 	public:
@@ -296,6 +178,128 @@ namespace game_timer
 
 			control_timer.stop();
 			control_timer.reset();
+		}
+
+		void register_settings() override
+		{
+			game::Dvar_RegisterBool("pl_drawGt", false, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterBool("pl_gtShadow", true, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_gtTimingMethod", "Level Time", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_gtFont", "Large", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterString("pl_gtAlignment", "Left", game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f,
+				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+			game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f,
+				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
+
+			// category
+			static auto* game_timer = new settings::Category("Game Timer");
+			settings::register_category(game_timer);
+
+			// disclaimer
+			{
+				static auto* info = new settings::Text(
+					"Disclaimer: This will not work for offhost players."
+					"\nOn coop games, you may have to fast restart in order for it to be accurate.",
+					{
+						1.0f,
+						200.0f / 255.0f,
+						55.0f / 255.0f,
+						0.85f
+					}
+				);
+				settings::register_setting(info, game_timer);
+			}
+
+			// toggle
+			{
+				draw_timer = new settings::Toggle("Enabled", "", "pl_drawGt");
+				settings::register_setting(draw_timer, game_timer);
+			}
+
+			// milliseconds
+			{
+				draw_millis = new settings::Toggle("Milliseconds", "", "pl_gtMilliseconds");
+				settings::register_setting(draw_millis, game_timer);
+			}
+
+			// shadow
+			{
+				draw_shadow = new settings::Toggle("Text Shadow", "", "pl_gtShadow");
+				settings::register_setting(draw_shadow, game_timer);
+			}
+
+			// timing method
+			{
+				timing_method = new settings::Choice(
+					"Timing Method", "",
+					{
+						"Level Time",
+						"Player Control"
+					},
+					"pl_gtTimingMethod"
+				);
+				settings::register_setting(timing_method, game_timer);
+			}
+
+			// font
+			{
+				timer_font = new settings::Choice(
+					"Font", "",
+					{ "Debug (Large)", "Debug (Small)", "Console",
+						"Extra Large", "Large", "Bold", "Normal", "Small" },
+					"pl_gtFont"
+				);
+				settings::register_setting(timer_font, game_timer);
+			}
+
+			// anchor
+			{
+				timer_alignment = new settings::Choice(
+					"Alignment", "",
+					{
+						"Left",
+						"Center",
+						"Right"
+					},
+					"pl_gtAlignment"
+				);
+				settings::register_setting(timer_alignment, game_timer);
+			}
+
+			// scale
+			{
+				timer_scale = new settings::PreciseSlider("Scale", "", "pl_gtScale", 0.1f, 0.5f);
+				settings::register_setting(timer_scale, game_timer);
+			}
+
+			// x
+			{
+				timer_x = new settings::PreciseSlider("X Position", "", "pl_gtX");
+				settings::register_setting(timer_x, game_timer);
+			}
+
+			// y
+			{
+				timer_y = new settings::PreciseSlider("Y Position", "", "pl_gtY");
+				settings::register_setting(timer_y, game_timer);
+			}
+
+			// color
+			{
+				timer_color = new settings::Color("Color", "", "pl_gtColor");
+				settings::register_setting(timer_color, game_timer);
+			}
+
+			initialized = true;
+		}
+
+		setting_priority settings_priority() const override
+		{
+			return setting_priority::game_timer;
 		}
 	};
 }

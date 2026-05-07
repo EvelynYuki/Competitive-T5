@@ -7,12 +7,27 @@ enum class component_priority
 	high
 };
 
+enum class setting_priority
+{
+	none = 0,
+	general,
+	trackers,
+	demos,
+	game_ui,
+	game_timer,
+	round_timer,
+	trap_timers,
+	pap_timer
+};
+
 struct component_interface
 {
 	virtual ~component_interface() = default;
 
 	virtual void on_startup() {}
 	virtual void on_shutdown() {}
+	virtual void on_post_startup() {}
+	virtual void register_settings() {}
 
 	virtual void on_game_init() {}
 	virtual void on_game_shutdown() {}
@@ -23,6 +38,11 @@ struct component_interface
 	virtual component_priority priority() const
 	{
 		return component_priority::normal;
+	}
+
+	virtual setting_priority settings_priority() const
+	{
+		return setting_priority::none;
 	}
 
 	virtual std::string get_name() const

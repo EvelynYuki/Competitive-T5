@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "renderer.hpp"
 
 namespace renderer
@@ -37,4 +36,3 @@ namespace renderer
 }
 
 REGISTER_COMPONENT(renderer::component)
-#endif

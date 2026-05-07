@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "updater.hpp"
 #include "watermark.hpp"
 #include "renderer.hpp"
@@ -104,4 +103,3 @@ namespace updater
 }
 
 REGISTER_COMPONENT(updater::component)
-#endif

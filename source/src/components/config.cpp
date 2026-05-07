@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "general.hpp"
 #include "trackers.hpp"
 #include "demos.hpp"
@@ -142,4 +141,3 @@ namespace config
 }
 
 REGISTER_COMPONENT(config::component)
-#endif

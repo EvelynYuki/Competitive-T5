@@ -1,6 +1,5 @@
 #pragma once
 
-#ifndef CT5_LITE
 namespace dvars
 {
 	struct sync_entry_t
@@ -99,4 +98,3 @@ namespace dvars
 		});
 	}
 }
-#endif

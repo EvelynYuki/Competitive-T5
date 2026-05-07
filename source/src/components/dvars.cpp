@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "dvars.hpp"
 #include "threader.hpp"
 
@@ -35,4 +34,3 @@ namespace dvars
 }
 
 REGISTER_COMPONENT(dvars::component)
-#endif

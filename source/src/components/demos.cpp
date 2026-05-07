@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "renderer.hpp"
 #include "demos.hpp"
 
@@ -222,4 +221,3 @@ namespace demos
 }
 
 REGISTER_COMPONENT(demos::component)
-#endif

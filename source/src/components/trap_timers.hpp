@@ -1,6 +1,5 @@
 #pragma once
 
-#ifndef CT5_LITE
 #include <utils/timer.hpp>
 
 namespace trap_timers
@@ -24,4 +23,3 @@ namespace trap_timers
 
 	void register_settings();
 }
-#endif

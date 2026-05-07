@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "characters.hpp"
 
 namespace characters
@@ -259,4 +258,3 @@ namespace characters
 }
 
 REGISTER_COMPONENT(characters::component)
-#endif

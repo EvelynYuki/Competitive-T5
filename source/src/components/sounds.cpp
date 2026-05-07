@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "sounds.hpp"
 
 namespace sounds
@@ -112,4 +111,3 @@ namespace sounds
 }
 
 REGISTER_COMPONENT(sounds::component)
-#endif

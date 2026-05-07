@@ -1,6 +1,5 @@
 #pragma once
 
-#ifndef CT5_LITE
 namespace characters
 {
 	struct character_data_t
@@ -17,4 +16,3 @@ namespace characters
 		std::vector<const char*> character_names;
 	};
 }
-#endif

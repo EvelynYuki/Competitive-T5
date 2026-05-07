@@ -1,7 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
-
 #include "components/overlay.hpp"
 #include "hooks.hpp"
 #include "handler.hpp"
@@ -90,5 +88,3 @@ namespace overlay::hooks
 		}
 	}
 }
-
-#endif

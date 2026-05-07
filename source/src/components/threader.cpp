@@ -1,6 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
 #include "threader.hpp"
 
 namespace threader
@@ -36,4 +35,3 @@ namespace threader
 }
 
 REGISTER_COMPONENT(threader::component)
-#endif

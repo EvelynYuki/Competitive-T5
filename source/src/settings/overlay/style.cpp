@@ -1,7 +1,5 @@
 #include <std_include.hpp>
 
-#ifndef CT5_LITE
-
 #include "style.hpp"
 #include "font.hpp"
 
@@ -119,5 +117,3 @@ namespace overlay::style
 		apply_scaling(style);
 	}
 }
-
-#endif

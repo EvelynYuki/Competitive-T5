@@ -4,7 +4,6 @@
 #include "overlay.hpp"
 #include "renderer.hpp"
 #include "threader.hpp"
-#include "updater.hpp"
 
 namespace overlay
 {

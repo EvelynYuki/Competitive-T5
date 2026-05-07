@@ -1,5 +1,7 @@
 #include <std_include.hpp>
 
+#include "updater/updater.hpp"
+
 #include <utils/finally.hpp>
 
 namespace plugin
@@ -53,6 +55,8 @@ namespace plugin
 	{
 		this->interface_ = interface_ptr;
 
+		updater::on_startup();
+
 		this->interface_->callbacks()->on_after_dvar_init([]
 		{
 			get()->get_interface()->scheduler()->once(init);
@@ -62,6 +66,7 @@ namespace plugin
 	void plugin::on_shutdown()
 	{
 		component_loader::on_shutdown();
+		updater::on_shutdown();
 	}
 
 	plutonium::sdk::iinterface* plugin::get_interface()

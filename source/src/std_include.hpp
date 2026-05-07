@@ -52,6 +52,13 @@
 #include <winhttp.h>
 #pragma comment(lib, "winhttp.lib")
 
+#define RAPIDJSON_NOEXCEPT
+#define RAPIDJSON_ASSERT(cond) if (cond); else throw std::runtime_error("rapidjson assert fail");
+
+#include <rapidjson/document.h>
+#include <rapidjson/prettywriter.h>
+#include <rapidjson/stringbuffer.h>
+
 // need to interact with all of these everywhere
 #include <plutonium_sdk.hpp>
 

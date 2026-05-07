@@ -1,0 +1,155 @@
+#include <std_include.hpp>
+
+#include "updater.hpp"
+
+#include <utils/http.hpp>
+#include <utils/thread.hpp>
+
+#define UPDATE_BRANCH GITLAB_URL L"/-/raw/main"
+#define UPDATE_FILE UPDATE_BRANCH L"/source/version.json"
+
+#undef GetObject
+
+namespace updater
+{
+	std::thread update_check_thread;
+
+	namespace
+	{
+		void remove_old_file()
+		{
+			const auto old_file = game::get_pluto_path() / "plugins" / "ct5.dll.old";
+			if (utils::io::file_exists(old_file))
+			{
+				utils::io::remove_file(old_file);
+			}
+		}
+
+		void rename_old_file()
+		{
+			const auto plugin_path = game::get_plugin_path();
+			const auto new_path = game::get_pluto_path() / "plugins" / "ct5.dll.old";
+			utils::io::move_file(plugin_path, new_path);
+		}
+
+		void write_new_file(const std::string& url)
+		{
+			const auto plugin_path = game::get_plugin_path();
+			const auto plugin_url = std::wstring(url.begin(), url.end());
+			const auto new_plugin_data = utils::http::get_data(plugin_url);
+			utils::io::write_file(plugin_path, new_plugin_data);
+		}
+
+		void update_plugin_file(const std::string& url)
+		{
+			rename_old_file();
+			write_new_file(url);
+		}
+
+		outdated_result outdated_plugin_file(const std::string& json)
+		{
+			rapidjson::Document doc{};
+			doc.Parse(json.data(), json.size());
+
+			if (!doc.IsArray())
+			{
+				return { false, "" };
+			}
+
+			for (const auto& element : doc.GetArray())
+			{
+				if (!element.IsObject())
+				{
+					continue;
+				}
+
+				auto obj = element.GetObject();
+				const auto valid = obj.HasMember("branch")
+					&& obj.HasMember("revision")
+					&& obj.HasMember("url");
+
+				if (!valid)
+				{
+					continue;
+				}
+
+				const auto branch = obj["branch"].GetString();
+				const auto revision = obj["revision"].GetString();
+				const auto url = obj["url"].GetString();
+
+				if (!utils::string::compare(branch, GIT_BRANCH))
+				{
+					continue;
+				}
+
+				if (!utils::string::compare(revision, GIT_REVISION_STR))
+				{
+					return { true, url };
+				}
+			}
+
+			return { false, "" };
+		}
+
+		void check_for_updates()
+		{
+			const auto cache_str = utils::http::get_cache_buster();
+			const auto cache_buster = std::wstring(cache_str.begin(), cache_str.end());
+			const auto file = UPDATE_FILE + cache_buster;
+
+			const auto version_data = utils::http::get_data(file);
+			const auto result = outdated_plugin_file(version_data);
+
+			if (result.outdated)
+			{
+				update_plugin_file(result.url);
+
+				game::show_error(
+					"A new plugin update has been downloaded.\n"
+					"Restart the game to apply it."
+				);
+			}
+		}
+
+		void check_plugin_count()
+		{
+			const auto plugins_path = game::get_pluto_path() / "plugins";
+			const auto plugins_list = utils::io::list_files(plugins_path);
+			const auto plugin_count = plugins_list.size();
+
+			if (plugin_count > 1)
+			{
+				game::show_error(
+					"CT5 must be the only plugin loaded.\n"
+					"Remove all other plugins and try again."
+				);
+			}
+		}
+	}
+
+	void on_startup()
+	{
+		remove_old_file();
+		check_plugin_count();
+
+		update_check_thread = utils::thread::create_named_thread("CT5 Updater", []
+		{
+			try
+			{
+				check_for_updates();
+			}
+			catch (const std::exception& e)
+			{
+				LOG_ERROR("Failed to check for updates: {}", e.what());
+			}
+		});
+	}
+
+	void on_shutdown()
+	{
+		if (update_check_thread.joinable())
+		{
+			update_check_thread.join();
+		}
+	}
+}

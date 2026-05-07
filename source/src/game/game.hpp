@@ -43,4 +43,5 @@ namespace game
 	int get_free_variables();
 	int get_pluto_version();
 	std::filesystem::path get_pluto_path();
+	std::filesystem::path get_plugin_path();
 }

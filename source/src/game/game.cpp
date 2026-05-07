@@ -155,4 +155,10 @@ namespace game
 		static utils::nt::library self{};
 		return self.get_folder().parent_path();
 	}
+
+	std::filesystem::path get_plugin_path()
+	{
+		static auto self = utils::nt::library::get_by_address(get_plugin_path);
+		return self.get_path();
+	}
 }

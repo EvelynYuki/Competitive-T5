@@ -12,7 +12,7 @@
 
 namespace updater
 {
-	std::thread update_check_thread;
+	std::thread update_thread;
 
 	namespace
 	{
@@ -132,7 +132,7 @@ namespace updater
 		remove_old_file();
 		check_plugin_count();
 
-		update_check_thread = utils::thread::create_named_thread("Plugin Updater", []
+		update_thread = utils::thread::create_named_thread("Plugin Updater", []
 		{
 			try
 			{
@@ -147,9 +147,9 @@ namespace updater
 
 	void on_shutdown()
 	{
-		if (update_check_thread.joinable())
+		if (update_thread.joinable())
 		{
-			update_check_thread.join();
+			update_thread.join();
 		}
 	}
 }

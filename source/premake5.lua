@@ -195,7 +195,7 @@ workspace "competitive-t5"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
 
-    configurations { "Debug", "Sound Debug", "Release", "Release (Lite)" }
+    configurations { "Debug", "Sound Debug", "Release" }
     language "C++"
     cppdialect "C++20"
     architecture "x86"
@@ -210,13 +210,6 @@ workspace "competitive-t5"
         optimize "Size"
         buildoptions { "/GL" }
         defines { "NDEBUG" }
-        runtime "Release"
-    filter {}
-
-    filter "configurations:Release (Lite)"
-        optimize "Size"
-        buildoptions { "/GL" }
-        defines { "NDEBUG", "CT5_LITE" }
         runtime "Release"
     filter {}
 
@@ -235,11 +228,7 @@ project "plugin"
     language "C++"
     targetname "ct5"
 
-    filter "configurations:Release (Lite)"
-        targetname "ct5-lite"
-    filter {}
-
-    filter "configurations:Release or configurations:Release (Lite)"
+    filter "configurations:Release"
         linkoptions {
             "/LTCG",
             "/DYNAMICBASE:NO",

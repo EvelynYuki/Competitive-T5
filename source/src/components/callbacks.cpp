@@ -2,8 +2,6 @@
 
 #include "callbacks.hpp"
 
-#define SOUND_DEBUG
-
 namespace components::callbacks
 {
     static std::vector<callback_t> render_callbacks{};

@@ -86,6 +86,11 @@ namespace anticheat
 				flash_hashes();
 			}
 		}
+
+		component_priority priority() const override
+		{
+			return component_priority::high;
+		}
 	};
 }
 

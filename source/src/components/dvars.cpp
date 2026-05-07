@@ -25,11 +25,6 @@ namespace dvars
 		{
 			threader::add(sync_dvars);
 		}
-
-		component_priority priority() const override
-		{
-			return component_priority::high;
-		}
 	};
 }
 

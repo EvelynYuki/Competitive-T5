@@ -45,21 +45,6 @@ namespace anticheat
 			return sr_round || late_round;
 		}
 
-		void check_plugin_count()
-		{
-			const auto plugins_path = game::get_pluto_path() / "plugins";
-			const auto plugins_list = utils::io::list_files(plugins_path);
-			const auto plugin_count = plugins_list.size();
-
-			if (plugin_count > 1)
-			{
-				game::show_error(
-					"CT5 must be the only plugin loaded.\n"
-					"Remove any other plugins and try again."
-				);
-			}
-		}
-
 		void check_pluto_version()
 		{
 			const auto version = game::get_pluto_version();
@@ -80,7 +65,6 @@ namespace anticheat
 		void on_startup() override
 		{
 			check_pluto_version();
-			check_plugin_count();
 			set_pluto_dvars();
 
 			// flash at the end of a game

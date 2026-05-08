@@ -12,18 +12,15 @@ namespace components::trackers
 	static game::dvar_s* pl_drawClaymores;
 	static game::dvar_s* pl_drawHitsRemaining;
 	static game::dvar_s* pl_drawAimValue;
+	static game::dvar_s* pl_drawVelocity;
 
 	utils::hook::detour cg_draw_fps_hook;
 
-	static int powerups_grabbed;
+	int powerups_grabbed = 0;
+	int max_velocity = 0;
 
 	namespace
 	{
-		void reset_counters()
-		{
-			powerups_grabbed = 0;
-		}
-
 		// TODO: make this not shit to look at
 		int get_claymore_count()
 		{
@@ -98,15 +95,22 @@ namespace components::trackers
 					? std::format("{:.2f} aim value", value)
 					: std::format("{:.2f}", value);
 				y += game::rendering::debug_line(text, y);
+			}
 
-				// tell what direction to turn
-				const auto turn_threshold = 200000;
-				const auto recommended_action =
-					value < -turn_threshold ? "turn left" :
-					value >  turn_threshold ? "turn right" :
-					"";
+			if (game::get_dvar_bool("pl_drawVelocity"))
+			{
+				const auto velo_raw = *reinterpret_cast<float*>(0x1A53900);
+				const auto velo_whole = static_cast<int>(velo_raw);
 
-				y += game::rendering::debug_line(recommended_action, y);
+				if (velo_whole > max_velocity)
+				{
+					max_velocity = velo_whole;
+				}
+
+				const auto text = show_labels
+					? std::format("{}/{} velocity", velo_whole, max_velocity)
+					: std::format("{}/{}", velo_whole, max_velocity);
+				y += game::rendering::debug_line(text, y);
 			}
 		}
 
@@ -148,6 +152,7 @@ namespace components::trackers
 			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
 			pl_drawHitsRemaining = game::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::DVAR_ARCHIVE, "");
 			pl_drawAimValue = game::Dvar_RegisterBool("pl_drawAimValue", false, game::DVAR_ARCHIVE, "");
+			pl_drawVelocity = game::Dvar_RegisterBool("pl_drawVelocity", false, game::DVAR_ARCHIVE, "");
 
 			// cg_debugInfoCornerOffset
 			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
@@ -160,17 +165,19 @@ namespace components::trackers
 
 		void on_round_start() override
 		{
-			reset_counters();
+			powerups_grabbed = 0;
 		}
 
 		void on_game_init() override
 		{
-			reset_counters();
+			powerups_grabbed = 0;
+			max_velocity = 0;
 		}
 
 		void on_game_shutdown() override
 		{
-			reset_counters();
+			powerups_grabbed = 0;
+			max_velocity = 0;
 		}
 
 		void register_settings() override
@@ -332,6 +339,16 @@ namespace components::trackers
 						"pl_drawHitsRemaining"
 					);
 					settings::register_setting(hits_remaining, trackers);
+				}
+
+				// velocity
+				{
+					static auto* velocity = new settings::Toggle(
+						"Velocity",
+						"",
+						"pl_drawVelocity"
+					);
+					settings::register_setting(velocity, trackers);
 				}
 
 				// "aim value"

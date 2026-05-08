@@ -127,9 +127,9 @@ namespace game::rendering
 		auto* scr_place_full = reinterpret_cast<ScreenPlacement*>(0xC78E18);
 
 		// base the x off the screen placement and tracker x offset
-		const float x = scr_place_full->virtualViewableMax[0]
+		const auto x = scr_place_full->virtualViewableMax[0]
 			- scr_place_full->virtualViewableMin[0]
-			+ get_dvar_float("pl_trackersOffsetX");
+			+ game::get_dvar_float("cg_debugInfoCornerOffset");
 
 		CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
 		return line_spacing;

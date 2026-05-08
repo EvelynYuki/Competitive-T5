@@ -6,11 +6,6 @@ namespace components::game_ui
 {
 	static game::dvar_s* pl_pauseMenuBlur;
 	static game::dvar_s* pl_alwaysShowAmmo;
-	static game::dvar_s* pl_debugInfoX;
-	static game::dvar_s* pl_debugInfoY;
-
-	static game::dvar_s* pl_trackersOffsetX;
-	static game::dvar_s* pl_trackersOffsetY;
 
 	static game::dvar_s* pl_fov;
 	static game::dvar_s* pl_fovScale;
@@ -54,14 +49,6 @@ namespace components::game_ui
 					return pl_alwaysShowAmmo && pl_alwaysShowAmmo->current.enabled ? 0.0f : 8.0f;
 				});
 			}
-
-			// cg_debugInfoCornerOffset
-			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
-			{
-				const auto x = game::get_dvar_float("pl_debugInfoX");
-				const auto y = game::get_dvar_float("pl_debugInfoY");
-				return game::vec2_t{ x, y };
-			});
 
 			// scoreboard
 			{
@@ -254,12 +241,6 @@ namespace components::game_ui
 			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
 			pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
 
-			pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
-			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
-
-			pl_trackersOffsetX = game::Dvar_RegisterFloat("pl_trackersOffsetX", 0.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
-			pl_trackersOffsetY = game::Dvar_RegisterFloat("pl_trackersOffsetY", 20.0f, -1000.0f, 1000.0f, game::DVAR_ARCHIVE, "");
-
 			pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 0.209f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
 			pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
 			pl_scorePlayer1_Color = game::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::DVAR_ARCHIVE, "");
@@ -414,39 +395,6 @@ namespace components::game_ui
 						apply_fov
 					);
 					settings::register_setting(apply, game_ui);
-				}
-			}
-
-			// cg_draws
-			{
-				static auto* debug_info_sep = new settings::Separator("Debug Info Options");
-				settings::register_setting(debug_info_sep, game_ui);
-
-				// debug info labels
-				{
-					static auto* info_labels = new settings::Toggle(
-						"Debug Info Labels",
-						"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
-						"cg_drawFPSLabels"
-					);
-					settings::register_setting(info_labels, game_ui);
-				}
-
-				// debug info position
-				{
-					static auto* debug_info_x = new settings::PreciseSlider(
-						"Debug Info X Offset",
-						"",
-						"pl_debugInfoX"
-					);
-					settings::register_setting(debug_info_x, game_ui);
-
-					static auto* debug_info_y = new settings::PreciseSlider(
-						"Debug Info Y Offset",
-						"",
-						"pl_debugInfoY"
-					);
-					settings::register_setting(debug_info_y, game_ui);
 				}
 			}
 

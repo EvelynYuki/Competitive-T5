@@ -1,16 +1,19 @@
 #include <std_include.hpp>
 
 #include "callbacks.hpp"
+#include "dvars.hpp"
 
 namespace components::trackers
 {
-	static game::dvar_s* pl_drawLabels;
+	static game::dvar_s* pl_debugInfoX;
+	static game::dvar_s* pl_debugInfoY;
+
 	static game::dvar_s* pl_dropsGrabbed;
 	static game::dvar_s* pl_drawClaymores;
 	static game::dvar_s* pl_drawHitsRemaining;
 	static game::dvar_s* pl_drawAimValue;
 
-	utils::hook::detour debug_info_hook;
+	utils::hook::detour cg_draw_fps_hook;
 
 	static int powerups_grabbed;
 
@@ -52,10 +55,9 @@ namespace components::trackers
 			return static_cast<int>(variables / 9.25);
 		}
 
-		void draw_trackers()
+		void draw_trackers(float& y)
 		{
 			const auto show_labels = game::get_dvar_bool("pl_drawLabels");
-			auto y = game::get_dvar_float("pl_trackersOffsetY");
 
 			if (game::get_dvar_bool("pl_dropsGrabbed"))
 			{
@@ -108,11 +110,17 @@ namespace components::trackers
 			}
 		}
 
-		void debug_info_stub(int localClientNum)
+		float cg_draw_fps_stub(int localClientNum, const game::ScreenPlacement* scrPlace,
+			float y, game::meminfo_t* meminfo)
 		{
-			// call original to preserve plutonium's draws
-			debug_info_hook.invoke<void>(localClientNum);
-			draw_trackers();
+			// restore vanilla check
+			if (game::cg_drawFPS->current.enabled)
+			{
+				y = cg_draw_fps_hook.invoke<float>(localClientNum, scrPlace, y, meminfo);
+			}
+
+			draw_trackers(y);
+			return y;
 		}
 	}
 
@@ -121,7 +129,11 @@ namespace components::trackers
 	public:
 		void on_startup() override
 		{
-			debug_info_hook.create(0x5BF0F0, debug_info_stub);
+			cg_draw_fps_hook.create(game::CG_DrawFPS, cg_draw_fps_stub);
+
+			// force cg_drawfps to always run
+			utils::hook::nop(0x5BF13C, 2);
+			utils::hook::nop(0x5BF148, 2);
 
 			// notify listener for powerup grab
 			callbacks::on_gsc_notify("powerup_grabbed", []
@@ -129,11 +141,21 @@ namespace components::trackers
 				powerups_grabbed++;
 			});
 
-			pl_drawLabels = game::Dvar_RegisterBool("pl_drawLabels", true, game::DVAR_ARCHIVE, "");
+			pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
+			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
+
 			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
 			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
 			pl_drawHitsRemaining = game::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::DVAR_ARCHIVE, "");
 			pl_drawAimValue = game::Dvar_RegisterBool("pl_drawAimValue", false, game::DVAR_ARCHIVE, "");
+
+			// cg_debugInfoCornerOffset
+			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
+			{
+				const auto x = game::get_dvar_float("pl_debugInfoX");
+				const auto y = game::get_dvar_float("pl_debugInfoY");
+				return game::vec2_t{ x, y };
+			});
 		}
 
 		void on_round_start() override
@@ -337,46 +359,36 @@ namespace components::trackers
 				}
 			}
 
+			// cg_draws
 			{
-				static auto* ct5_trackers_sep = new settings::Separator("Plugin Tracker Options");
-				settings::register_setting(ct5_trackers_sep, trackers);
+				static auto* debug_info_sep = new settings::Separator("Tracker Options");
+				settings::register_setting(debug_info_sep, trackers);
 
-				// disclaimer
+				// debug info labels
 				{
-					static auto* info = new settings::Text(
-						"The option \"Draw Labels\" below will only apply to the plugin's trackers.\n"
-						"If you wish to toggle them off for Plutonium's trackers, look for \"Debug Info Labels\" under the \"Game UI\" tab.",
-						{
-							1.0f,
-							200.0f / 255.0f,
-							55.0f / 255.0f,
-							0.85f
-						}
+					static auto* info_labels = new settings::Toggle(
+						"Tracker Labels",
+						"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
+						"cg_drawFPSLabels"
 					);
-					settings::register_setting(info, trackers);
+					settings::register_setting(info_labels, trackers);
 				}
 
+				// debug info position
 				{
-					static auto* ct5_labels = new settings::Toggle(
-						"Draw Labels",
+					static auto* debug_info_x = new settings::PreciseSlider(
+						"Trackers X Offset",
 						"",
-						"pl_drawLabels"
+						"pl_debugInfoX"
 					);
-					settings::register_setting(ct5_labels, trackers);
+					settings::register_setting(debug_info_x, trackers);
 
-					static auto* trackers_x_pos = new settings::PreciseSlider(
-						"X Offset",
+					static auto* debug_info_y = new settings::PreciseSlider(
+						"Tracker Y Offset",
 						"",
-						"pl_trackersOffsetX"
+						"pl_debugInfoY"
 					);
-					settings::register_setting(trackers_x_pos, trackers);
-
-					static auto* trackers_y_pos = new settings::PreciseSlider(
-						"Y Offset",
-						"",
-						"pl_trackersOffsetY"
-					);
-					settings::register_setting(trackers_y_pos, trackers);
+					settings::register_setting(debug_info_y, trackers);
 				}
 			}
 		}

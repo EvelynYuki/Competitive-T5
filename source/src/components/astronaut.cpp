@@ -63,7 +63,7 @@ namespace components::astronaut
 			return ai->name;
 		}
 
-		char* scr_set_zombie_name_stub(unsigned int ent_num)
+		char* gscr_set_zombie_name_stub(unsigned int ent_num)
 		{
 			// vanilla checks
 			if (ent_num > 0xFFFF)
@@ -134,7 +134,7 @@ namespace components::astronaut
 	public:
 		void on_startup() override
 		{
-			scr_set_zombie_name_hook.create(game::Scr_SetZombieName, scr_set_zombie_name_stub);
+			scr_set_zombie_name_hook.create(game::GScr_SetZombieName, gscr_set_zombie_name_stub);
 			game::command::add("reloadAstroNames", load_custom_names);
 
 			load_custom_names();

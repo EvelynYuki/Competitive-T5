@@ -110,6 +110,9 @@ namespace components::game_timer
 			const auto elapsed = static_cast<std::chrono::milliseconds>(total_ms);
 			level_timer.set_elapsed(elapsed);
 
+			// also tick the control timer
+			control_timer.elapsed();
+
 			const auto& timer_to_use = get_timer();
 			const auto game_time = timer_to_use.format(timer_to_use.elapsed(), draw_ms);
 			const auto len = std::strlen(game_time.c_str());

@@ -135,8 +135,15 @@ namespace updater
 
 	void on_startup()
 	{
-		remove_old_file();
-		check_plugin_count();
-		check_for_updates();
+		try
+		{
+			remove_old_file();
+			check_plugin_count();
+			check_for_updates();
+		}
+		catch (const std::exception& e)
+		{
+			LOG_ERROR("Failed to check for updates: {}", e.what());
+		}
 	}
 }

@@ -127,7 +127,7 @@ namespace updater
 			{
 				game::show_error(
 					"Competitive-T5 must be the only plugin loaded.\n"
-					"Remove all other plugins and try again."
+					"Remove all other files from \"%LocalAppData%\\Plutonium\\plugins\" and try again."
 				);
 			}
 		}

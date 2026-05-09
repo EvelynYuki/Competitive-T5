@@ -15,6 +15,8 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Online mode.
 5. To open the plugin's menu, press `F9` or type `ct5` in the in-game console and press Enter.
 
+A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T5/-/blob/main/source/CHANGELOG.md).
+
 # Features
 Everything is OFF by default, except for the following anticheat features:
 - Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` as those are required for ALL runs.

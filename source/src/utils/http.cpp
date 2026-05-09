@@ -4,6 +4,11 @@
 
 namespace utils::http
 {
+	constexpr auto RESOLVE_TIMEOUT_MS = 10000;
+	constexpr auto CONNECT_TIMEOUT_MS = 10000;
+	constexpr auto SEND_TIMEOUT_MS = 15000;
+	constexpr auto RECEIVE_TIMEOUT_MS = 30000;
+
 	namespace
 	{
 		void throw_last_error(const std::string& msg)
@@ -75,6 +80,16 @@ namespace utils::http
 			if (!session.get())
 			{
 				throw_last_error("WinHttpOpen failed");
+			}
+
+			if (!WinHttpSetTimeouts(
+				session.get(),
+				RESOLVE_TIMEOUT_MS,
+				CONNECT_TIMEOUT_MS,
+				SEND_TIMEOUT_MS,
+				RECEIVE_TIMEOUT_MS))
+			{
+				throw_last_error("WinHttpSetTimeouts failed");
 			}
 
 			return session;

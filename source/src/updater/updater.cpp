@@ -143,8 +143,11 @@ namespace updater
 
 #ifndef DEBUG
 			// give them the option to pause plugin updates
-			if (utils::flags::has_flag("noupdate"))
+			// also don't check for updates if we just updated
+			if (utils::flags::has_flag("noupdate")
+				|| utils::flags::has_flag("justupdated"))
 			{
+				LOG_INFO("Skipping update check.");
 				return;
 			}
 

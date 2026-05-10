@@ -310,7 +310,7 @@ namespace utils::nt
 		const auto pluto_path = game::get_pluto_path().string();
 		const auto player_name = flags::get_arg("+name");
 		const auto args = std::format(
-			"\"{}\" t5sp \"{}\" -lan +name \"{}\"",
+			"\"{}\" t5sp \"{}\" -lan +name \"{}\" -justupdated",
 			self_path, game_folder, player_name);
 
 		std::vector<char> command_line(args.begin(), args.end());

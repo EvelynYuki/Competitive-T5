@@ -3,6 +3,7 @@
 #include "updater.hpp"
 
 #include <utils/http.hpp>
+#include <utils/flags.hpp>
 #include <utils/thread.hpp>
 
 #define UPDATE_BRANCH GITLAB_URL L"/-/raw/main"
@@ -139,6 +140,13 @@ namespace updater
 		{
 			remove_old_file();
 			check_plugin_count();
+
+			// give them the option to pause plugin updates
+			if (utils::flags::has_flag("-noupdate"))
+			{
+				return;
+			}
+
 			check_for_updates();
 		}
 		catch (const std::exception& e)

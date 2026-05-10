@@ -7,9 +7,9 @@
 	- You can pause plugin updates with the `-noupdate` command line flag.
 - Added in-game aim tracker, along with a button to reset the value back to 0.
 - Added a new optional timing method to the game timer, you can now make it start on the exact frame that the player gains control.
-- Added a search bar to the plugin menu for the current tab.
-- Added the ability to reset all settings in the current tab.
-- Added a button that opens the GitLab page in the plugin menu.
+- Added the ability to reset all settings in the current in-game menu tab.
+- Added a search bar to the in-game menu for the current tab.
+- Added a button that opens the GitLab page in the in-game menu.
 - The plugin's watermark now only shows while paused or on the main menu. It is also now more closely styled to match Plutonium's watermark.
 - Round timer has changed drastically:
    - Now activates when `start_of_round` is notified, and pauses when `end_of_round` is notified, the timing overall is the most accurate out of any timer available.
@@ -26,11 +26,11 @@
 		- George maxes will not be supported until the community can come to a conclusion on whether or not automatically tracking those should be allowed period, since it can change how you track your drop cycle. TIM's command was already disallowed because of this.
 	- All of your missed insta-kill rounds.
 	- All of your round times, the following rounds are tracked: 5, 10, 15, 20, 25, 30, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 163, 170, 180, 190, 200, 210, 220, 230, 240, 250, 255.
-	- All instakill rounds.
-	- Nuke times, when the round timer is past these times, you can pick up a nuke and it will end the round, assuming you have been constantly killing zombies. Note that this data was collected from community members, so they might not be frame perfect.
 	- Claymores chart, contains the amount of claymores it takes to start killing zombies at on round 30-75.
 	- How many scav shots it takes to kill on each round, up until 78.
 	- All rounds that the instakill powerup will work on round 139 and above.
+	- Nuke times for all player counts, when the round timer is past these times, you can pick up a nuke and it will end the round, assuming you have been constantly killing zombies.
+	- All instakill rounds.
 
 ### Anticheat
 - The plugin will now automatically flash the hashes upon game over, this is the most important flash time of all so that we can see if something was modified during the game.
@@ -39,8 +39,8 @@
 	- The reason these are not done before round speedrun rounds, is to not ruin player screenshots, while maintaining integrity.
 
 ### Bug Fixes
-- Fixed an issue with timers jumping after coming out of hibernation.
-- Fixed crash when loading a mod, was related to the plugin menu detecting a lost device.
+- Fixed crash when loading a mod.
+- Fixed an issue with timers jumping after coming out of hibernation or system lock.
 - Fixed invisible hands/gun bug on "FIVE" when you had a character override selected.
 - Fixed numerous issues/crashes with the overlay, it should work perfectly now.
 - Fixed the mule kick toggle overwriting the vanilla dvar value.

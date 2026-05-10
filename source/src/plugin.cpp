@@ -55,9 +55,7 @@ namespace plugin
 	{
 		this->interface_ = interface_ptr;
 
-#ifndef DEBUG
 		updater::on_startup();
-#endif
 
 		this->interface_->callbacks()->on_after_dvar_init([]
 		{

@@ -127,7 +127,7 @@ namespace updater
 			if (plugin_count > 1)
 			{
 				game::show_error(
-					"Competitive-T5 must be the only plugin loaded.\n"
+					"Competitive-T5 (ct5.dll) must be the only plugin loaded.\n"
 					"Remove all other files from \"%LocalAppData%\\Plutonium\\plugins\" and try again."
 				);
 			}
@@ -141,6 +141,7 @@ namespace updater
 			remove_old_file();
 			check_plugin_count();
 
+#ifndef DEBUG
 			// give them the option to pause plugin updates
 			if (utils::flags::has_flag("-noupdate"))
 			{
@@ -148,6 +149,7 @@ namespace updater
 			}
 
 			check_for_updates();
+#endif
 		}
 		catch (const std::exception& e)
 		{

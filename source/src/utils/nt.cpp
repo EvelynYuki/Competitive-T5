@@ -298,7 +298,7 @@ namespace utils::nt
 		return std::string(LPSTR(LockResource(handle)), SizeofResource(lib, res));
 	}
 
-	void relaunch_self()
+	void relaunch_host()
 	{
 		// the current dir is set to the game folder by pluto
 		char game_folder[MAX_PATH];

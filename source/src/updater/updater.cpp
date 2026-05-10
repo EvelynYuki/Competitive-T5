@@ -109,7 +109,7 @@ namespace updater
 				update_plugin_file(result.url);
 
 				LOG_INFO("Updated plugin file, restarting Plutonium.");
-				utils::nt::relaunch_self();
+				utils::nt::relaunch_host();
 				exit(0);
 			}
 			else

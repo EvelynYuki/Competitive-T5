@@ -134,7 +134,7 @@ namespace updater
 		}
 	}
 
-	void on_startup()
+	void run()
 	{
 		try
 		{
@@ -143,7 +143,7 @@ namespace updater
 
 #ifndef DEBUG
 			// give them the option to pause plugin updates
-			if (utils::flags::has_flag("-noupdate"))
+			if (utils::flags::has_flag("noupdate"))
 			{
 				return;
 			}

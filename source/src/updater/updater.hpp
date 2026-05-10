@@ -9,5 +9,5 @@ namespace updater
 		std::string remote_revision;
 	};
 
-	void on_startup();
+	void run();
 }

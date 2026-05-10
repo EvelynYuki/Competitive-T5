@@ -2,6 +2,39 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## Next Update - Date Not Determined
+- The plugin will now *automatically* check for an update upon game-start. If an update is downloaded, it will automatically restart the game to load the new plugin version.
+	- You can pause plugin updates with the `-noupdate` command line flag.
+- Added in-game aim tracker, along with a button to reset the value back to 0.
+- Added a new optional timing method to the game timer, you can now make it start on the exact frame that the player gains control.
+- Added a search bar to the plugin menu for the current tab.
+- Added the ability to reset all settings in the current tab.
+- Added a button that opens the GitLab page in the plugin menu.
+- The plugin's watermark now only shows while paused or on the main menu. It is also now more closely styled to match Plutonium's watermark.
+- Round timer has changed drastically:
+   - Now activates when `start_of_round` is notified, and pauses when `end_of_round` is notified, the timing overall is the most accurate out of any timer available.
+   - On Call of The Dead, the timer will start when George is first attacked. This logic will not apply on Strat Tester, as the delay was removed in the mod.
+   - On Moon, NML should be handled properly now.
+- Trap timer behavior has been dialed down a bit, it no longer shows the name, but is more accurate due to switching to notifies.
+- Discontinued the lite version of the plugin, as there is no reason for it to exist at this point.
+- Removed the individual plugin tracker offset. It now goes off of the normal Draw FPS offset.
+	- This was causing issues for integrity, as the trackers would block the identifier by default.
+- Moved the debug info offset options to the Trackers tab, they are now listed under the "Tracker Options" section.
+
+### Anticheat
+- The plugin will now automatically flash the hashes upon game over, this is the most important flash time of all so that we can see if something was modified during the game.
+- The automatic hashes flash has been changed from the time based solution to a round based one. Every 8th round after round 100 (so round 28, 38, etc.) will now flash hashes accordingly.
+	- Round speedrun rounds have been accounted for as well. At the end of round 28, 48, 68 and 98 the hashes will be flashed.
+	- The reason these are not done before round speedrun rounds, is to not ruin player screenshots, while maintaining integrity.
+
+### Bug Fixes
+- Fixed an issue with timers jumping after coming out of hibernation.
+- Fixed crash when loading a mod, was related to the plugin menu detecting a lost device.
+- Fixed invisible hands/gun bug on "FIVE" when you had a character override selected.
+- Fixed numerous issues/crashes with the overlay, it should work perfectly now.
+- Fixed an issue where you could set your Max FPS to unlegit values via the menu option.
+- Fixed the mule kick toggle overwriting the vanilla dvar value.
+
 ## r595 - Apr 20, 2026 - Hotfix
 - Fixed players being able to set the Max FPS value to something above 250 or below 20.
 

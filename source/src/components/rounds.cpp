@@ -66,7 +66,6 @@ namespace components::rounds
 				return;
 			}
 
-			round_number++;
 			component_loader::on_round_start();
 		}
 
@@ -151,6 +150,10 @@ namespace components::rounds
 	public:
 		void on_startup() override
 		{
+			callbacks::on_gsc_notify("between_round_over", []
+			{
+				round_number++;
+			});
 			callbacks::on_gsc_notify("start_of_round", round_start);
 			callbacks::on_gsc_notify("end_of_round", round_end);
 

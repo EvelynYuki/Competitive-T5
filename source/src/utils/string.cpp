@@ -5,12 +5,6 @@
 
 namespace utils::string
 {
-	std::wstring to_wide(const std::string& str)
-	{
-		std::wstring wide(str.begin(), str.end());
-		return wide;
-	}
-
 	const char* va(const char* fmt, ...)
 	{
 		static thread_local va_provider<8, 256> provider;

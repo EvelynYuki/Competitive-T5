@@ -113,8 +113,15 @@ namespace components::callbacks
 			return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);
 		}
 
-		void process_notify(const std::string& name)
+		void process_notify(unsigned int, unsigned int stringValue, game::VariableValue*)
 		{
+			const auto* str = game::SL_ConvertToString(stringValue, game::SCRIPTINSTANCE_SERVER);
+			if (!str)
+			{
+				return;
+			}
+
+			const std::string name = str;
 			const auto it = gsc_notify_callbacks.find(name);
 
 			if (it == gsc_notify_callbacks.end())
@@ -125,15 +132,6 @@ namespace components::callbacks
 			for (const auto& callback : it->second)
 			{
 				callback();
-			}
-		}
-
-		void preprocess_notify([[maybe_unused]] int notifyListOwnerId, unsigned int stringValue, [[maybe_unused]] game::VariableValue* top)
-		{
-			const char* name = game::SL_ConvertToString(stringValue, game::SCRIPTINSTANCE_SERVER);
-			if (name)
-			{
-				process_notify(name);
 			}
 		}
 
@@ -154,7 +152,7 @@ namespace components::callbacks
 				mov     eax, [esp + 0x10]
 				push    eax
 
-				call    preprocess_notify
+				call    process_notify
 				add     esp, 0x0C // pop args
 
 				// restore inst

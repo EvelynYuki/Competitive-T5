@@ -20,6 +20,17 @@
 - Removed the individual plugin tracker offset. It now goes off of the normal Draw FPS offset.
 	- This was causing issues for integrity, as the trackers would block the identifier by default.
 - Moved the debug info offset options to the Trackers tab, they are now listed under the "Tracker Options" section.
+- Introduced the "Cheat Sheet" tab, this contains the most common information for the game:
+	- Current round, this display is lore accurate to when the game increases the round.
+	- All tracked special rounds. This supports dog rounds, doc rounds & monkey rounds. 
+		- George maxes will not be supported until the community can come to a conclusion on whether or not automatically tracking those should be allowed period, since it can change how you track your drop cycle. TIM's command was already disallowed because of this.
+	- All of your missed insta-kill rounds.
+	- All of your round times, the following rounds are tracked: 5, 10, 15, 20, 25, 30, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 163, 170, 180, 190, 200, 210, 220, 230, 240, 250, 255.
+	- All instakill rounds.
+	- Nuke times, when the round timer is past these times, you can pick up a nuke and it will end the round, assuming you have been constantly killing zombies. Note that this data was collected from community members, so they might not be frame perfect.
+	- Claymores chart, contains the amount of claymores it takes to start killing zombies at on round 30-75.
+	- How many scav shots it takes to kill on each round, up until 78.
+	- All rounds that the instakill powerup will work on round 139 and above.
 
 ### Anticheat
 - The plugin will now automatically flash the hashes upon game over, this is the most important flash time of all so that we can see if something was modified during the game.
@@ -32,7 +43,6 @@
 - Fixed crash when loading a mod, was related to the plugin menu detecting a lost device.
 - Fixed invisible hands/gun bug on "FIVE" when you had a character override selected.
 - Fixed numerous issues/crashes with the overlay, it should work perfectly now.
-- Fixed an issue where you could set your Max FPS to unlegit values via the menu option.
 - Fixed the mule kick toggle overwriting the vanilla dvar value.
 
 ## r595 - Apr 20, 2026 - Hotfix

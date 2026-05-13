@@ -2,5 +2,6 @@
 
 namespace components::rounds
 {
+	extern std::set<int> special_rounds;
 	extern int round_number;
 }

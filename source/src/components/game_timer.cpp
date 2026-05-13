@@ -1,6 +1,8 @@
 #include <std_include.hpp>
 
+#include "game_timer.hpp"
 #include "callbacks.hpp"
+#include "rounds.hpp"
 
 #include <utils/timer.hpp>
 
@@ -19,8 +21,16 @@ namespace components::game_timer
 
 	static utils::timer::Timer level_timer;
 	static utils::timer::Timer control_timer;
-	bool initialized = false;
+	static std::vector<round_time_t> times{};
 	bool started_from_lander = false;
+	bool initialized = false;
+
+	static std::unordered_set<int> rounds_being_tracked =
+	{
+		5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 67, 70, 75, 80, 85,
+		90, 95, 100, 110, 120, 130, 140, 150, 160, 163, 170, 180, 190, 200,
+		210, 220, 230, 240, 250, 255
+	};
 
 	namespace
 	{
@@ -135,6 +145,11 @@ namespace components::game_timer
 		}
 	}
 
+	std::vector<round_time_t>& get_times()
+	{
+		return times;
+	}
+
 	class component final : public component_interface
 	{
 	public:
@@ -168,6 +183,7 @@ namespace components::game_timer
 		void on_game_init() override
 		{
 			started_from_lander = false;
+			times.clear();
 
 			control_timer.stop();
 			control_timer.reset();
@@ -176,9 +192,23 @@ namespace components::game_timer
 		void on_game_shutdown() override
 		{
 			started_from_lander = false;
+			times.clear();
 
 			control_timer.stop();
 			control_timer.reset();
+		}
+
+		void on_round_switch() override
+		{
+			const auto& timer = get_timer();
+			const auto round = rounds::round_number;
+			const auto time = std::chrono::duration_cast<std::chrono::milliseconds>(timer.accumulated_);
+			const auto data = round_time_t{ round, time };
+
+			if (rounds_being_tracked.contains(round))
+			{
+				times.emplace_back(data);
+			}
 		}
 
 		void register_settings() override

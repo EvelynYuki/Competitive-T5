@@ -117,8 +117,7 @@ namespace components::trackers
 		float cg_draw_fps_stub(int localClientNum, const game::ScreenPlacement* scrPlace,
 			float y, game::meminfo_t* meminfo)
 		{
-			// restore vanilla check
-			if (game::cg_drawFPS->current.enabled)
+			if (game::get_dvar_int("cg_drawFPS") > 0)
 			{
 				y = cg_draw_fps_hook.invoke<float>(localClientNum, scrPlace, y, meminfo);
 			}
@@ -135,7 +134,7 @@ namespace components::trackers
 		{
 			cg_draw_fps_hook.create(game::CG_DrawFPS, cg_draw_fps_stub);
 
-			// force cg_drawfps to always run
+			// force CG_DrawFps to always run
 			utils::hook::nop(0x5BF13C, 2);
 			utils::hook::nop(0x5BF148, 2);
 

@@ -1,7 +1,9 @@
 #include <std_include.hpp>
 
 #include "settings/overlay/handler.hpp"
+#include "settings/cheat_sheet.hpp"
 #include "callbacks.hpp"
+#include "rounds.hpp"
 #include "overlay.hpp"
 
 namespace components::overlay
@@ -14,7 +16,7 @@ namespace components::overlay
 	utils::hook::detour in_mouse_event_hook;
 
 	static char search_buffer[512] = "";
-	static settings::Category* current_category = nullptr;
+	settings::Category* current_category = nullptr;
 
 	namespace
 	{
@@ -123,7 +125,7 @@ namespace components::overlay
 						if (ImGui::BeginPopupModal("Confirm Reset", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
 						{
 							const auto name = current_category->get_name();
-							ImGui::Text("Reset all settings in \"%s\"?", name.c_str());
+							ImGui::TextWrapped("Reset all settings in \"%s\"?", name.c_str());
 							ImGui::Separator();
 
 							if (ImGui::Button("Yes", ImVec2(120, 0)))
@@ -156,17 +158,20 @@ namespace components::overlay
 				}
 
 				// far right
-				ImGui::TableNextColumn();
+				if (current_category)
 				{
-					const auto right_width = 250.0f;
-					const auto avail = ImGui::GetContentRegionAvail().x;
-					if (avail > right_width)
+					ImGui::TableNextColumn();
 					{
-						ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail - right_width));
-					}
+						const auto right_width = 250.0f;
+						const auto avail = ImGui::GetContentRegionAvail().x;
+						if (avail > right_width)
+						{
+							ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (avail - right_width));
+						}
 
-					ImGui::SetNextItemWidth(right_width);
-					ImGui::InputTextWithHint("##search", "Search...", search_buffer, IM_ARRAYSIZE(search_buffer));
+						ImGui::SetNextItemWidth(right_width);
+						ImGui::InputTextWithHint("##search", "Search...", search_buffer, IM_ARRAYSIZE(search_buffer));
+					}
 				}
 
 				ImGui::EndTable();
@@ -269,7 +274,9 @@ namespace components::overlay
 						const auto& description = setting->get_description();
 						if (!description.empty() && ImGui::IsItemHovered())
 						{
+							ImGui::PushTextWrapPos();
 							ImGui::SetTooltip(description.c_str());
+							ImGui::PopTextWrapPos();
 						}
 					}
 
@@ -281,6 +288,8 @@ namespace components::overlay
 					ImGui::EndTabItem();
 				}
 			}
+
+			cheat_sheet::render();
 
 			ImGui::EndTabBar();
 		}

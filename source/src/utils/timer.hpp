@@ -32,7 +32,7 @@ namespace utils::timer
 		std::chrono::milliseconds elapsed() const;
 		std::chrono::milliseconds remaining() const;
 
-		std::string format(std::chrono::milliseconds ms, bool with_ms = true) const;
+		static std::string format(std::chrono::milliseconds ms, bool with_ms = true);
 
 	private:
 		bool running_;
@@ -40,9 +40,10 @@ namespace utils::timer
 		bool countdown_;
 
 		mutable std::chrono::steady_clock::time_point last_now_;
-		mutable std::chrono::steady_clock::duration accumulated_;
-
 		std::chrono::steady_clock::time_point start_point_;
 		std::chrono::milliseconds remaining_;
+
+	public:
+		mutable std::chrono::steady_clock::duration accumulated_;
 	};
 }

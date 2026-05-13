@@ -5,6 +5,12 @@
 
 namespace components::rounds
 {
+	std::set<int> special_rounds{};
+
+#ifdef GEORGE_MAX_TRACKING
+	bool track_george_max = false;
+#endif
+
 	int round_number = 0;
 
 	namespace moon
@@ -41,16 +47,28 @@ namespace components::rounds
 			return mapname == "zombie_moon";
 		}
 
-		bool is_cotd()
+		void add_special_round()
 		{
-			const auto mapname = game::get_map_name();
-			return mapname == "zombie_coast";
+			// prevent vanilla from placing the next round in there
+			if (!special_rounds.empty())
+			{
+				const auto last_special_round = *std::prev(special_rounds.end());
+				if (round_number - last_special_round < 4)
+				{
+					LOG_WARN("Ignoring false special round add: {}", round_number);
+					return;
+				}
+			}
+
+			special_rounds.insert(round_number);
 		}
 
 		void round_start()
 		{
 			// cotd
-			if (is_cotd() && !cotd::director_attacked && !game::in_strat_tester())
+			if (game::get_map_name() == "zombie_coast"
+				&& !cotd::director_attacked
+				&& !game::in_strat_tester())
 			{
 				return;
 			}
@@ -81,6 +99,15 @@ namespace components::rounds
 				moon::skip_teleport_end = false;
 				return;
 			}
+
+#ifdef GEORGE_MAX_TRACKING
+			// cotd
+			if (track_george_max)
+			{
+				track_george_max = false;
+				add_special_round();
+			}
+#endif
 
 			component_loader::on_round_end();
 		}
@@ -153,6 +180,7 @@ namespace components::rounds
 			callbacks::on_gsc_notify("between_round_over", []
 			{
 				round_number++;
+				component_loader::on_round_switch();
 			});
 			callbacks::on_gsc_notify("start_of_round", round_start);
 			callbacks::on_gsc_notify("end_of_round", round_end);
@@ -173,11 +201,35 @@ namespace components::rounds
 			// moon specifics
 			callbacks::on_gsc_notify("enter_nml", enter_nml);
 			callbacks::on_gsc_notify("track_nml_time", leave_nml);
+
+			// kino, five, asc, snn, der
+			callbacks::on_gsc_notify("dog_round", add_special_round);
+			callbacks::on_gsc_notify("thief_round", add_special_round);
+			callbacks::on_gsc_notify("monkey_round", add_special_round);
+
+#ifdef GEORGE_MAX_TRACKING
+			callbacks::on_gsc_notify("director_max_ammo_drop", []
+			{
+				track_george_max = true;
+			});
+#endif
 		}
 
 		void on_game_init() override
 		{
-			round_number = 0;
+			if (!game::get_dvar_bool("zombiemode"))
+			{
+				round_number = 0;
+				return;
+			}
+
+			round_number = 1;
+
+#ifdef GEORGE_MAX_TRACKING
+			track_george_max = false;
+#endif
+
+			special_rounds.clear();
 
 			moon::reset();
 			cotd::reset();
@@ -186,14 +238,6 @@ namespace components::rounds
 			{
 				moon::at_nml = true;
 			}
-		}
-
-		void on_game_shutdown() override
-		{
-			round_number = 0;
-
-			moon::reset();
-			cotd::reset();
 		}
 	};
 }

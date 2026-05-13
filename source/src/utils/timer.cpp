@@ -117,7 +117,7 @@ namespace utils::timer
 		return std::max(remaining, 0ms);
 	}
 
-	std::string Timer::format(std::chrono::milliseconds ms, bool with_ms) const
+	std::string Timer::format(std::chrono::milliseconds ms, bool with_ms)
 	{
 		const auto total_ms = ms.count();
 		const auto total_secs = total_ms / 1000;

@@ -211,6 +211,21 @@ namespace component_loader
 		}
 	}
 
+	void on_round_switch()
+	{
+		try
+		{
+			for (const auto& component : get_components())
+			{
+				component->on_round_switch();
+			}
+		}
+		catch (const std::exception& e)
+		{
+			game::show_error(e.what());
+		}
+	}
+
 	void on_round_end()
 	{
 		try

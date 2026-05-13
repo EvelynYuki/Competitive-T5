@@ -33,6 +33,7 @@ struct component_interface
 	virtual void on_game_shutdown() {}
 
 	virtual void on_round_start() {}
+	virtual void on_round_switch() {}
 	virtual void on_round_end() {}
 
 	virtual component_priority priority() const

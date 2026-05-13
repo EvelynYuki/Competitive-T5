@@ -17,6 +17,7 @@ namespace component_loader
 	void on_game_shutdown([[maybe_unused]] int freeing_scripts);
 
 	void on_round_start();
+	void on_round_switch();
 	void on_round_end();
 
 	template <typename T>

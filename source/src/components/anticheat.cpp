@@ -5,6 +5,14 @@
 
 namespace components::anticheat
 {
+	static std::unordered_set<int> speedrun_rounds =
+	{
+		28,
+		48,
+		68,
+		98
+	};
+
 	namespace
 	{
 		void set_pluto_dvars()
@@ -30,17 +38,9 @@ namespace components::anticheat
 
 		bool should_flash_hashes()
 		{
-			static std::unordered_set<int> sr_rounds =
-			{
-				28,
-				48,
-				68,
-				98
-			};
-
 			const auto round = rounds::round_number;
 			const auto late_round = round > 100 && round % 10 == 8;
-			const auto sr_round = sr_rounds.contains(round);
+			const auto sr_round = speedrun_rounds.contains(round);
 			const auto coast_sr_round = game::get_map_name() == "zombie_coast"
 				&& (round == 78 || round == 88);
 

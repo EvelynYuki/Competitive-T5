@@ -11,9 +11,16 @@ namespace components::dvars
 	{
 		void sync_dvars()
 		{
-			for (auto& entry : sync_entries)
+			try
 			{
-				entry.apply();
+				for (auto& entry : sync_entries)
+				{
+					entry.apply();
+				}
+			}
+			catch (const std::exception& e)
+			{
+				LOG_ERROR("Dvar Sync Error: {}", e.what());
 			}
 		}
 	}

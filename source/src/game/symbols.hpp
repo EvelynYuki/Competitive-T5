@@ -15,6 +15,7 @@ namespace game
 
 	WEAK symbol<dvar_s> cg_fov{ 0x2FF6888 };
 	WEAK symbol<dvar_s> cg_drawFPS{ 0x2F67B68 };
+	WEAK symbol<dvar_s> cg_debugAnimData{ 0x2F67C00 };
 	WEAK symbol<dvar_s> cg_fovScale{ 0x2FF66A8 };
 	WEAK symbol<dvar_s> cg_drawpaused{ 0x2FF6844 };
 	WEAK symbol<dvar_s> cg_fov_default{ 0x2FF669C };

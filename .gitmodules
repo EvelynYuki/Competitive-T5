@@ -10,6 +10,3 @@
 [submodule "deps/plutonium-sdk"]
 	path = deps/plutonium-sdk
 	url = https://github.com/plutoniummod/plutonium-sdk.git
-[submodule "deps/curl"]
-	path = deps/curl
-	url = https://github.com/curl/curl.git

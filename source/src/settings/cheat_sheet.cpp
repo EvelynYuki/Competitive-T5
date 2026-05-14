@@ -236,7 +236,7 @@ namespace cheat_sheet
 		{ "78",		"69 shots" },
 	};
 
-	static std::set<int> insta_rounds =
+	std::set<int> insta_rounds =
 	{
 		163, 165, 167, 169,
 		171, 173, 175, 177, 179,
@@ -395,7 +395,7 @@ namespace cheat_sheet
 				std::vector<int> missed_instas_entries{};
 				for (auto round : special_rounds)
 				{
-					const bool is_insta_round = insta_rounds.count(round) != 0;
+					const bool is_insta_round = insta_rounds.contains(round);
 					if (!is_insta_round)
 					{
 						continue;

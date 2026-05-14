@@ -55,7 +55,6 @@ namespace components::rounds
 				const auto last_special_round = *std::prev(special_rounds.end());
 				if (round_number - last_special_round < 4)
 				{
-					LOG_WARN("Ignoring false special round add: {}", round_number);
 					return;
 				}
 			}

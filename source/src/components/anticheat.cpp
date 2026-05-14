@@ -3,6 +3,8 @@
 #include "rounds.hpp"
 #include "callbacks.hpp"
 
+#include "settings/cheat_sheet.hpp"
+
 namespace components::anticheat
 {
 	static std::unordered_set<int> speedrun_rounds =
@@ -43,6 +45,12 @@ namespace components::anticheat
 			const auto sr_round = speedrun_rounds.contains(round);
 			const auto coast_sr_round = game::get_map_name() == "zombie_coast"
 				&& (round == 78 || round == 88);
+
+			// don't flash right before an insta round
+			if (cheat_sheet::insta_rounds.contains(round + 1))
+			{
+				return false;
+			}
 
 			return sr_round || late_round || coast_sr_round;
 		}

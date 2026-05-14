@@ -2,6 +2,8 @@
 
 namespace cheat_sheet
 {
+	extern std::set<int> insta_rounds;
+
 	struct table_entry_t
 	{
 		const char* key;

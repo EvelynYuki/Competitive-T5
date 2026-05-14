@@ -1,9 +1,4 @@
-# DOWNLOADS
-## [FULL (r603)](https://gitlab.com/-/project/69669518/uploads/e80bec03e3c87fd2caa096e59c50667e/ct5.dll)
-Main version with all features compiled into it.
-
-## [LITE](https://gitlab.com/-/project/69669518/uploads/58e50728e5016c1728225b0f760ff22c/ct5-lite.dll)
-This version of the plugin is for those who don't want to modify as much about the game. Everything is stripped out during compile time, except for the anticheat features, such as flashing the hashes mid-game at the end of rounds, as those are absolutely necessary.
+# [DOWNLOAD (r700)](https://gitlab.com/-/project/69669518/uploads/f7270b20a9f0df523cd897e16e522210/ct5.dll)
 
 # Competitive-T5
 A plugin for Plutonium T5 that adds competitive zombies features.
@@ -53,9 +48,12 @@ Everything is OFF by default, except for the following anticheat features:
 - Toggle for Excavator alarms on Moon.
 
 # Trackers
-- Ability to toggle ALL of Plutonium's native trackers.
+- Ability to toggle all of Plutonium's native trackers.
 - Drops grabbed on the current round.
 - Claymores on the map counter.
+- Remaining box hits.
+- Aim value, includes a button to reset it.
+- Velocity value.
 
 # Demos
 - Contains an introduction to demo recording in Zombies.

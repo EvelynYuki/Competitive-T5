@@ -17,13 +17,13 @@ namespace components::trap_timers
 	static settings::Color* timers_color;
 	static settings::Color* cooldown_color;
 
-	static std::unordered_map<std::string, map_timings> map_timing_data;
-	static std::vector<trap_timer> active_trap_timers;
+	static std::unordered_map<std::string, map_timings_t> map_timing_data;
+	static std::vector<trap_timer_t> active_trap_timers;
 	bool initialized = false;
 
 	namespace
 	{
-		map_timings get_timings()
+		map_timings_t get_timings()
 		{
 			const auto mapname = game::get_map_name();
 
@@ -46,7 +46,7 @@ namespace components::trap_timers
 				return;
 			}
 
-			trap_timer t{};
+			trap_timer_t t{};
 			t.active_time = timings.active_time;
 			t.cooldown_time = timings.cooldown_time;
 
@@ -65,7 +65,7 @@ namespace components::trap_timers
 				return;
 			}
 
-			trap_timer t{};
+			trap_timer_t t{};
 			t.active_time = 30s;
 			t.cooldown_time = 45s;
 

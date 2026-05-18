@@ -6,13 +6,13 @@ namespace components::trap_timers
 {
 	using timing = std::chrono::milliseconds;
 
-	struct map_timings
+	struct map_timings_t
 	{
 		timing active_time;
 		timing cooldown_time;
 	};
 
-	struct trap_timer
+	struct trap_timer_t
 	{
 		timing active_time;
 		timing cooldown_time;

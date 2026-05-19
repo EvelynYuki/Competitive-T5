@@ -195,7 +195,7 @@ workspace "competitive-t5"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
 
-    configurations { "Debug", "Sound Debug", "Release" }
+    configurations { "Debug", "Release" }
     language "C++"
     cppdialect "C++20"
     architecture "x86"
@@ -216,11 +216,6 @@ workspace "competitive-t5"
     filter "configurations:Debug"
         optimize "Debug"
         defines { "DEBUG", "_DEBUG" }
-    filter {}
-
-    filter "configurations:Sound Debug"
-        optimize "Debug"
-        defines { "SOUND_DEBUG" }
     filter {}
 
 project "plugin"

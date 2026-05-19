@@ -21,9 +21,16 @@ namespace components::callbacks
     {
         void com_frame_try_block_function_stub()
 		{
-			for (const auto& callback : frame_callbacks)
+			try
 			{
-				callback();
+				for (const auto& callback : frame_callbacks)
+				{
+					callback();
+				}
+			}
+			catch (const std::exception& e)
+			{
+				LOG_ERROR("frame callback error: {}", e.what());
 			}
 
 			com_frame_try_block_function_hook.invoke<void>();
@@ -31,55 +38,60 @@ namespace components::callbacks
 
         void snd_end_frame_stub()
 		{
-			for (const auto& callback : render_callbacks)
+			try
 			{
-				callback();
+				for (const auto& callback : render_callbacks)
+				{
+					callback();
+				}
+			}
+			catch (const std::exception& e)
+			{
+				LOG_ERROR("render callback error: {}", e.what());
 			}
 
 			r_end_frame_hook.invoke<void>();
 		}
 
-#ifdef SOUND_DEBUG
-		void print_sound_info(game::SndStartAliasInfo* info)
-		{
-			const auto* alias = info->alias->name;
-			const auto* path = info->alias->soundFile->u.loadSnd->name;
-			const auto origin = game::vec3_t{ info->org[0], info->org[1], info->org[2] };
-
-			LOG_WARN(
-				"SOUND PLAYED:\n"
-				"     alias: {}\n"
-				"     path: {}\n"
-				"     origin: ({}, {}, {})\n",
-				alias,
-				path,
-				origin.x,
-				origin.y,
-				origin.z
-			);
-		}
-#endif
-
 		bool process_sound(game::SndStartAliasInfo* startAliasInfo)
 		{
-			const auto* sound_alias = startAliasInfo->alias->name;
-			if (!sound_alias)
+			if (!startAliasInfo || !startAliasInfo->alias)
 			{
 				return false;
 			}
 
-			const std::string name = sound_alias;
-			const auto it = sound_callbacks.find(name);
-			if (it != sound_callbacks.end())
+			const char* sound_alias = startAliasInfo->alias->name;
+			if (!sound_alias || *sound_alias == '\0')
+			{
+				return false;
+			}
+
+			const std::string_view name{ sound_alias };
+
+			auto execute_callback = [&](const auto& callback) -> bool
+			{
+				try
+				{
+					return callback(startAliasInfo);
+				}
+				catch (const std::exception& e)
+				{
+					LOG_ERROR("sound callback error for '{}': {}", name, e.what());
+				}
+				catch (...)
+				{
+					LOG_ERROR("unknown sound callback error for '{}'", name);
+				}
+
+				return false;
+			};
+
+			if (const auto it = sound_callbacks.find(std::string(name)); it != sound_callbacks.end())
 			{
 				for (const auto& callback : it->second)
 				{
-					if (callback(startAliasInfo))
+					if (execute_callback(callback))
 					{
-#ifdef SOUND_DEBUG
-						LOG_WARN("Sound cancelled: {}", sound_alias);
-#endif
-
 						return false;
 					}
 				}
@@ -87,12 +99,14 @@ namespace components::callbacks
 
 			for (const auto& [prefix, callback] : sound_prefix_callbacks)
 			{
-				if (name.starts_with(prefix))
+				if (!name.starts_with(prefix))
 				{
-					if (callback(startAliasInfo))
-					{
-						return false;
-					}
+					continue;
+				}
+
+				if (execute_callback(callback))
+				{
+					return false;
 				}
 			}
 
@@ -106,17 +120,13 @@ namespace components::callbacks
 				return -1;
 			}
 
-#ifdef SOUND_DEBUG
-			print_sound_info(startAliasInfo);
-#endif
-
 			return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);
 		}
 
 		void process_notify(unsigned int, unsigned int stringValue, game::VariableValue*)
 		{
 			const auto* str = game::SL_ConvertToString(stringValue, game::SCRIPTINSTANCE_SERVER);
-			if (!str)
+			if (!str || *str == '\0')
 			{
 				return;
 			}
@@ -129,9 +139,16 @@ namespace components::callbacks
 				return;
 			}
 
-			for (const auto& callback : it->second)
+			try
 			{
-				callback();
+				for (const auto& callback : it->second)
+				{
+					callback();
+				}
+			}
+			catch (const std::exception& e)
+			{
+				LOG_ERROR("notify callback error: {}", e.what());
 			}
 		}
 

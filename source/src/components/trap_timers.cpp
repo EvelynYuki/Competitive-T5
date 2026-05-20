@@ -48,7 +48,7 @@ namespace components::trap_timers
 
 			trap_timer_t t{};
 			t.active_time = timings.active_time;
-			t.cooldown_time = timings.cooldown_time;
+			t.cooldown_time = timings.cooldown_time + 1500ms;
 
 			const auto total_time = t.active_time + t.cooldown_time;
 			t.timer.set_countdown(true);
@@ -67,7 +67,7 @@ namespace components::trap_timers
 
 			trap_timer_t t{};
 			t.active_time = 30s;
-			t.cooldown_time = 45s;
+			t.cooldown_time = 45s + 1500ms;
 
 			const auto total_time = t.active_time + t.cooldown_time;
 			t.timer.set_countdown(true);

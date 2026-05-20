@@ -2,6 +2,10 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r704 - May 20, 2026
+- Fixed trap timers not accounting for the switch animation time.
+- Improved error handling.
+
 ## r700 - May 14, 2026
 - The plugin will now *automatically* check for an update upon game-start. If an update is found, it will be downloaded and Plutonium will automatically be restarted to load the new plugin version.
 	- You can pause plugin updates with the `-noupdate` command line flag.

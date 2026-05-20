@@ -1,4 +1,4 @@
-# [DOWNLOAD (r700)](https://gitlab.com/-/project/69669518/uploads/f7270b20a9f0df523cd897e16e522210/ct5.dll)
+# [DOWNLOAD (r704)](https://gitlab.com/-/project/69669518/uploads/f2fdd33a340c2ff5937b33a15efcfd00/ct5.dll)
 
 # Competitive-T5
 A plugin for Plutonium T5 that adds competitive zombies features.

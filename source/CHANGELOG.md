@@ -2,6 +2,9 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r706 - May 21, 2026
+- Fixed a potential issue with character viewmodels being invisible when taking a zipline.
+
 ## r704 - May 20, 2026
 - Fixed trap timers not accounting for the switch animation time.
 - Improved error handling.

@@ -22,22 +22,22 @@ namespace components::characters
 	};
 
 	static std::vector<character_data_t> characters = {
-		{ "Dempsey",   "viewmodel_usa_pow_arms",				"vox_plr_0_",		ultimis_maps },
-		{ "Nikolai",   "viewmodel_rus_prisoner_arms",			"vox_plr_1_",		ultimis_maps },
-		{ "Takeo",     "viewmodel_vtn_nva_standard_arms",		"vox_plr_2_",		ultimis_maps },
-		{ "Richtofen", "viewmodel_usa_hazmat_arms",				"vox_plr_3_",		ultimis_maps },
+		{ "Dempsey",			"viewmodel_usa_pow_arms",				"vox_plr_0_",		ultimis_maps },
+		{ "Nikolai",			"viewmodel_rus_prisoner_arms",			"vox_plr_1_",		ultimis_maps },
+		{ "Takeo",				"viewmodel_vtn_nva_standard_arms",		"vox_plr_2_",		ultimis_maps },
+		{ "Richtofen",			"viewmodel_usa_hazmat_arms",			"vox_plr_3_",		ultimis_maps },
 
 		// Five
-		{ "JFK",       "viewmodel_usa_pow_arms",				"vox_plr_0_",		{ "zombie_pentagon" } },
-		{ "McNamara",  "viewmodel_usa_pow_arms",				"vox_plr_1_",		{ "zombie_pentagon" } },
-		{ "Nixon",     "viewmodel_usa_pow_arms",				"vox_plr_2_",		{ "zombie_pentagon" } },
-		{ "Castro",    "viewmodel_usa_pow_arms",				"vox_plr_3_",		{ "zombie_pentagon" } },
+		{ "JFK",				"viewmodel_usa_pow_arms",				"vox_plr_0_",		{ "zombie_pentagon" } },
+		{ "McNamara",			"viewmodel_usa_pow_arms",				"vox_plr_1_",		{ "zombie_pentagon" } },
+		{ "Nixon",				"viewmodel_usa_pow_arms",				"vox_plr_2_",		{ "zombie_pentagon" } },
+		{ "Castro",				"viewmodel_usa_pow_arms",				"vox_plr_3_",		{ "zombie_pentagon" } },
 
 		// COTD
-		{ "Sarah Gellar",		"viewmodel_zom_gellar_arms",	"vox_plr_0_",		{ "zombie_coast" } },
-		{ "Robert Englund",		"viewmodel_zom_englund_arms",	"vox_plr_1_",		{ "zombie_coast" } },
-		{ "Danny Trejo",		"viewmodel_zom_trejo_arms",		"vox_plr_2_",		{ "zombie_coast" } },
-		{ "Michael Rooker",		"viewmodel_zom_rooker_arms",	"vox_plr_3_",		{ "zombie_coast" } }
+		{ "Sarah Gellar",		"viewmodel_zom_gellar_arms",			"vox_plr_0_",		{ "zombie_coast" } },
+		{ "Robert Englund",		"viewmodel_zom_englund_arms",			"vox_plr_1_",		{ "zombie_coast" } },
+		{ "Danny Trejo",		"viewmodel_zom_trejo_arms",				"vox_plr_2_",		{ "zombie_coast" } },
+		{ "Michael Rooker",		"viewmodel_zom_rooker_arms",			"vox_plr_3_",		{ "zombie_coast" } }
 	};
 
 	static std::vector<character_group_t> character_groups = {
@@ -178,11 +178,26 @@ namespace components::characters
 			return false;
 		}
 
-		bool is_character_viewmodel(const char* model_name)
+		bool is_character_viewmodel(const std::string& model_name)
 		{
+			// don't set on five
+			const auto mapname = game::get_map_name();
+			if (mapname == "zombie_pentagon")
+			{
+				return false;
+			}
+
+			// ziplines set this
+			if (model_name == "viewmodel_hands_no_model")
+			{
+				return false;
+			}
+
 			for (const auto& c : characters)
 			{
-				if (std::strcmp(model_name, c.model) == 0)
+				std::string c_model = c.model;
+
+				if (model_name == c_model)
 				{
 					return true;
 				}
@@ -200,8 +215,7 @@ namespace components::characters
 		int g_modelindex_stub(const char* model_name)
 		{
 			// filter out irrelevant model names
-			const auto is_pentagon = game::get_map_name() == "zombie_pentagon";
-			if (is_pentagon || !is_character_viewmodel(model_name))
+			if (!is_character_viewmodel(model_name))
 			{
 				return g_modelindex_hook.invoke<int>(model_name);
 			}

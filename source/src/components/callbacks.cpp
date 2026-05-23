@@ -213,7 +213,7 @@ namespace components::callbacks
 		{
 			com_frame_try_block_function_hook.create(game::Com_Frame_Try_Block_Function, com_frame_try_block_function_stub);
 			
-            // SND_EndFrame because pluto drawing needs to be above everything the plugin renders
+            // SND_EndFrame because pluto drawing needs to be above the plugin hud
 			r_end_frame_hook.create(game::SND_EndFrame, snd_end_frame_stub);
 
 			sd_start_alias_hook.create(game::SD_StartAlias, sd_start_alias_stub);

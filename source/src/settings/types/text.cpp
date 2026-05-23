@@ -8,6 +8,9 @@ namespace settings
 	{
 		const auto& text = this->get_name();
 		const auto& col = this->color_;
-		ImGui::TextColored(col, text.c_str());
+
+		ImGui::PushStyleColor(ImGuiCol_Text, col);
+		ImGui::TextWrapped(text.c_str());
+		ImGui::PopStyleColor();
 	}
 }

@@ -122,6 +122,12 @@ namespace components::trackers
 				y = cg_draw_fps_hook.invoke<float>(localClientNum, scrPlace, y, meminfo);
 			}
 
+			// don't draw for non-host players
+			if (game::is_coop() && !game::is_coop_and_hosting())
+			{
+				return y;
+			}
+
 			draw_trackers(y);
 			return y;
 		}

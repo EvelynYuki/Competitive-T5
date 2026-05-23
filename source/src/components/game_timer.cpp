@@ -85,6 +85,12 @@ namespace components::game_timer
 				return;
 			}
 
+			// don't draw for non-host players
+			if (game::is_coop() && !game::is_coop_and_hosting())
+			{
+				return;
+			}
+
 			const auto draw = draw_timer->get();
 			if (!draw)
 			{

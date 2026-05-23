@@ -52,17 +52,22 @@ namespace game
 
 	bool is_ingame()
 	{
-		return Dvar_GetBool("cl_ingame");
+		return get_dvar_bool("cl_ingame");
 	}
 
 	bool is_paused()
 	{
-		return game::Dvar_GetInt("cl_paused") == 1;
+		return get_dvar_int("cl_paused") == 1;
 	}
 
 	bool is_coop()
 	{
-		return game::Dvar_GetInt("sp_minplayers") > 1;
+		return get_dvar_bool("onlinegame");
+	}
+
+	bool is_coop_and_hosting()
+	{
+		return get_dvar_bool("onlinegameandhost");
 	}
 
 	bool is_multiplayer()

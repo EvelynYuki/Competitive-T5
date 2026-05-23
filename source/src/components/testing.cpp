@@ -1,11 +1,13 @@
 #include <std_include.hpp>
 
+#include "callbacks.hpp"
+
 #ifdef DEBUG
 namespace components::testing
 {
 	namespace
 	{
-		void test_cmd()
+		void test_cmd_f()
 		{
 			const auto args = game::command::args();
 			if (args.size() == 0)
@@ -16,6 +18,15 @@ namespace components::testing
 
 			LOG_INFO("test = {}", args.at(0));
 		}
+
+		void print_onlinegame_f()
+		{
+			const auto onlinegame = game::get_dvar_bool("onlinegame");
+			const auto onlinegameandhost = game::get_dvar_bool("onlinegameandhost");
+
+			LOG_INFO("onlinegame: {}", onlinegame);
+			LOG_INFO("onlinegameandhost: {}", onlinegameandhost);
+		}
 	}
 
 	class component final : public component_interface
@@ -23,7 +34,8 @@ namespace components::testing
 	public:
 		void on_startup() override
 		{
-			game::command::add("test", test_cmd);
+			game::command::add("test", test_cmd_f);
+			game::command::add("print_onlinegame", print_onlinegame_f);
 		}
 	};
 }

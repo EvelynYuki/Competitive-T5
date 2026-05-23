@@ -62,6 +62,11 @@ namespace game
 
 	bool is_coop()
 	{
+		if (get_map_name() == "frontend")
+		{
+			return false;
+		}
+
 		return get_dvar_bool("onlinegame");
 	}
 

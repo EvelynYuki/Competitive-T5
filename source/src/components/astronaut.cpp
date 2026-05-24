@@ -68,14 +68,14 @@ namespace components::astronaut
 			// vanilla checks
 			if (ent_num > 0xFFFF)
 			{
-				game::Com_Error(0, "scr_set_zombie_name_stub: not an entity");
+				game::Com_Error(0, "gscr_set_zombie_name_stub: not an entity");
 				return nullptr;
 			}
 
 			auto* ent = get_ent(ent_num);
 			if (!ent->ai)
 			{
-				game::Com_Error(0, "scr_set_zombie_name_stub: not an ai");
+				game::Com_Error(0, "gscr_set_zombie_name_stub: not an ai");
 				return nullptr;
 			}
 

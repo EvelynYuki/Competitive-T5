@@ -93,7 +93,7 @@ namespace components::general
 		void on_startup() override
 		{
 			// vanilla dvar, doesn't get registered by the engine thank god
-			// it's archive because we want this state to save
+			// it's archive because we want this to save
 			game::Dvar_RegisterBool("scr_zm_extra_perk_all", true, game::DVAR_ARCHIVE, "");
 
 			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");

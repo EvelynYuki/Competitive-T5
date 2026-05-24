@@ -208,12 +208,24 @@ namespace components::characters
 
 		const char* get_override_model(const char* model_name)
 		{
-			const auto* c = get_character_data();
-			return c ? c->model : model_name;
+			const auto* character = cached_character;
+
+			if (!character)
+			{
+				return model_name;
+			}
+
+			return character->model;
 		}
 
 		int g_modelindex_stub(const char* model_name)
 		{
+			// don't set characters on coop
+			if (game::is_coop())
+			{
+				return g_modelindex_hook.invoke<int>(model_name);
+			}
+
 			// filter out irrelevant model names
 			if (!is_character_viewmodel(model_name))
 			{
@@ -227,6 +239,12 @@ namespace components::characters
 
 		int snd_find_alias_id_stub(const char* alias_name)
 		{
+			// don't set characters on coop
+			if (game::is_coop())
+			{
+				return snd_find_alias_id_hook.invoke<int>(alias_name);
+			}
+
 			// filter out irrelevant sound aliases
 			if (!is_character_vox(alias_name))
 			{

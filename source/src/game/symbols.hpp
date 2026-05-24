@@ -84,7 +84,7 @@ namespace game
 		scriptInstance_t inst)> CopyString{ 0x542140 };
 	WEAK symbol<unsigned int __cdecl(const char* str,
 		scriptInstance_t inst)> SL_FindString{ 0x42F420 };
-	WEAK symbol<const char* __cdecl(int stringValue,
+	WEAK symbol<const char* __cdecl(unsigned int stringValue,
 		scriptInstance_t scriptInstance)> SL_ConvertToString{ 0x687530 };
 	WEAK symbol<unsigned int __cdecl(const char* str, unsigned int user,
 		scriptInstance_t inst)> SL_GetString_{ 0x463130 };

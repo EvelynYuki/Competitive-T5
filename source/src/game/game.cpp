@@ -75,6 +75,11 @@ namespace game
 		return get_dvar_bool("onlinegameandhost");
 	}
 
+	bool is_non_host()
+	{
+		return is_coop() && !is_coop_and_hosting();
+	}
+
 	bool is_multiplayer()
 	{
 		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;

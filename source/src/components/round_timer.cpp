@@ -62,7 +62,7 @@ namespace components::round_timer
 			}
 
 			// don't draw for non-host players
-			if (game::is_coop() && !game::is_coop_and_hosting())
+			if (game::is_non_host())
 			{
 				return;
 			}

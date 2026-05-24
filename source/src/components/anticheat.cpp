@@ -7,13 +7,7 @@
 
 namespace components::anticheat
 {
-	static std::unordered_set<int> speedrun_rounds =
-	{
-		28,
-		48,
-		68,
-		98
-	};
+	static std::unordered_set<int> speedrun_rounds = { 28, 48, 68, 98 };
 
 	namespace
 	{

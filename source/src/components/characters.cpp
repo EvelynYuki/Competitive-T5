@@ -128,7 +128,7 @@ namespace components::characters
 			}
 
 			// locate the specific character based on the option name
-			// they are combined into 3 per option, due to how vanilla works
+			// they are combined into 3 characters per option, since its easier due to how t5 sets them
 			const character_data_t* character = nullptr;
 			for (const auto& name : group->character_names)
 			{
@@ -251,7 +251,7 @@ namespace components::characters
 				return snd_find_alias_id_hook.invoke<int>(alias_name);
 			}
 
-			// try to find character data based on the dvar
+			// were we able to find character data for the map?
 			const auto* character = cached_character;
 			if (!character)
 			{

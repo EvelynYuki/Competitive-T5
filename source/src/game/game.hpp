@@ -29,6 +29,7 @@ namespace game
 	bool is_paused();
 	bool is_coop();
 	bool is_coop_and_hosting();
+	bool is_non_host();
 	bool is_multiplayer();
 
 	std::string get_map_name();

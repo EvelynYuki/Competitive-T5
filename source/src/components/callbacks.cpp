@@ -125,7 +125,13 @@ namespace components::callbacks
 
 		void process_notify(unsigned int, unsigned int stringValue, game::VariableValue*)
 		{
-			const auto* str = game::SL_ConvertToString(stringValue, game::SCRIPTINSTANCE_SERVER);
+			auto inst = game::SCRIPTINSTANCE_SERVER;
+			if (game::is_non_host())
+			{
+				inst = game::SCRIPTINSTANCE_CLIENT;
+			}
+
+			const auto* str = game::SL_ConvertToString(stringValue, inst);
 			if (!str || *str == '\0')
 			{
 				return;
@@ -215,7 +221,6 @@ namespace components::callbacks
 			
             // SND_EndFrame because pluto drawing needs to be above the plugin hud
 			r_end_frame_hook.create(game::SND_EndFrame, snd_end_frame_stub);
-
 			sd_start_alias_hook.create(game::SD_StartAlias, sd_start_alias_stub);
 
 			vm_notify_hook.create(game::VM_Notify, vm_notify_stub);

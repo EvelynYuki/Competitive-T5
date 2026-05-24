@@ -78,7 +78,10 @@ namespace components::anticheat
 		void on_game_init() override
 		{
 			// avoids false positives with fast_restart and cheat state
-			game::Dvar_SetBoolByName("sv_cheats", false);
+			if (!game::in_strat_tester())
+			{
+				game::Dvar_SetBoolByName("sv_cheats", false);
+			}
 
 			set_pluto_dvars();
 		}

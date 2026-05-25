@@ -121,8 +121,27 @@ namespace updater
 		void check_plugin_count()
 		{
 			const auto plugins_path = game::get_pluto_path() / "plugins";
-			const auto plugins_list = utils::io::list_files(plugins_path);
-			const auto plugin_count = plugins_list.size();
+
+#ifdef DEBUG
+			LOG_WARN("Plugins path: {}", plugins_path.string());
+#endif
+
+			size_t plugin_count = 0;
+			for (const auto& entry : std::filesystem::directory_iterator(plugins_path))
+			{
+				if (!entry.is_regular_file())
+				{
+					continue;
+				}
+
+				if (entry.path().extension() == ".dll")
+				{
+#ifdef DEBUG
+					LOG_WARN("Found plugin: {}", entry.path().string());
+#endif
+					++plugin_count;
+				}
+			}
 
 			if (plugin_count > 1)
 			{

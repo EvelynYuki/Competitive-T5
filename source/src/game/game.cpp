@@ -93,7 +93,7 @@ namespace game
 	bool in_zombies_map()
 	{
 		const auto mapname = get_map_name();
-		const auto ingame = game::is_ingame();
+		const auto ingame = is_ingame();
 		return utils::string::starts_with(mapname, "zombie_") && ingame;
 	}
 
@@ -105,7 +105,7 @@ namespace game
 
 	bool in_strat_tester()
 	{
-		const auto fs_game = game::get_dvar_string("fs_game");
+		const auto fs_game = get_dvar_string("fs_game");
 		return fs_game == "mods/Strat Tester";
 	}
 
@@ -116,7 +116,7 @@ namespace game
 			&& a.z == b.z;
 	}
 
-	bool compare_colors(game::color_t a, game::color_t b)
+	bool compare_colors(color_t a, color_t b)
 	{
 		return a.r == b.r
 			&& a.g == b.g
@@ -160,7 +160,7 @@ namespace game
 
 	int get_pluto_version()
 	{
-		const auto shortver = game::get_dvar_string("shortversion");
+		const auto shortver = get_dvar_string("shortversion");
 		const auto version = shortver.substr(1);
 		return std::stoi(version);
 	}

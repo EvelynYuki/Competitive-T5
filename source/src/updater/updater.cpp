@@ -47,7 +47,7 @@ namespace updater
 			write_new_file(url);
 		}
 
-		outdated_result outdated_plugin_file(const std::string& json)
+		version_parse_result parse_version_data(const std::string& json)
 		{
 			rapidjson::Document doc{};
 			doc.Parse(json.data(), json.size());
@@ -101,14 +101,16 @@ namespace updater
 			const auto file = UPDATE_FILE + cache_buster;
 
 			const auto version_data = utils::http::get_data(file);
-			const auto result = outdated_plugin_file(version_data);
+			const auto result = parse_version_data(version_data);
 
 			if (result.outdated)
 			{
-				LOG_INFO("Outdated revision ({}), latest is {}", GIT_REVISION_STR, result.remote_revision);
+				LOG_INFO("Outdated revision ({}), latest is {}", GIT_REVISION_STR, result.revision);
 				update_plugin_file(result.url);
 
 				LOG_INFO("Updated plugin file, restarting Plutonium.");
+				std::this_thread::sleep_for(2s);
+
 				utils::nt::relaunch_host();
 				utils::nt::terminate(0);
 			}
@@ -121,12 +123,8 @@ namespace updater
 		void check_plugin_count()
 		{
 			const auto plugins_path = game::get_pluto_path() / "plugins";
-
-#ifdef DEBUG
-			LOG_WARN("Plugins path: {}", plugins_path.string());
-#endif
-
 			size_t plugin_count = 0;
+
 			for (const auto& entry : std::filesystem::directory_iterator(plugins_path))
 			{
 				if (!entry.is_regular_file())
@@ -136,9 +134,6 @@ namespace updater
 
 				if (entry.path().extension() == ".dll")
 				{
-#ifdef DEBUG
-					LOG_WARN("Found plugin: {}", entry.path().string());
-#endif
 					++plugin_count;
 				}
 			}

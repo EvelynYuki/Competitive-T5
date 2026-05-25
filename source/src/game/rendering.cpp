@@ -129,7 +129,7 @@ namespace game::rendering
 		// base the x off the screen placement and tracker x offset
 		const auto x = scr_place_full->virtualViewableMax[0]
 			- scr_place_full->virtualViewableMin[0]
-			+ game::get_dvar_float("cg_debugInfoCornerOffset");
+			+ get_dvar_float("cg_debugInfoCornerOffset");
 
 		CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
 		return line_spacing;

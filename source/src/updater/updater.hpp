@@ -2,11 +2,11 @@
 
 namespace updater
 {
-	struct outdated_result
+	struct version_parse_result
 	{
 		bool outdated;
 		std::string url;
-		std::string remote_revision;
+		std::string revision;
 	};
 
 	void run();

@@ -59,7 +59,7 @@ namespace game::command
 	std::vector<std::string> args()
 	{
 		std::vector<std::string> args{};
-		const auto count = game::Cmd_Argc();
+		const auto count = Cmd_Argc();
 
 		// arg 0 is always the command's name
 		// but i will never care about that
@@ -72,7 +72,7 @@ namespace game::command
 
 		for (auto i = 1; i < count; i++)
 		{
-			const auto* arg = game::Cmd_Argv(i);
+			const auto* arg = Cmd_Argv(i);
 			args.emplace_back(arg);
 		}
 

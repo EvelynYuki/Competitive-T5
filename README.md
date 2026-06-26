@@ -13,11 +13,15 @@ A plugin for Plutonium T5 that adds competitive zombies features.
 A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T5/-/blob/main/source/CHANGELOG.md).
 
 # Features
-Everything is OFF by default, except for the following anticheat features:
-- Automatically sets `cg_flashScriptHashes 1` and `cg_drawIdentifier 1` as those are required for ALL runs.
-- Automatically executes `flashScriptHashes 1` at the end of a round every 5th hour since the game started, as that is necessary to detect memory writing.
-- Prevents you from enabling `sv_cheats` too quickly, as that can cause false positives of the `*` text appearing.
-- The plugin will automatically make sure you're on the latest version of Plutonium at the time of release. This is required to ensure integrity of the game.
+
+## Game Verification
+- Automatically sets the `cg_flashScriptHashes` and `cg_drawIdentifier` dvars.
+- Automatically shows the script hashes on screen at the end of certain rounds:
+	- Every round speedrun: 28, 48, 68, 98.
+	- Every round ending in 8 after round 100.
+	- On Call of The Dead, it will display at the end of 78 and 88.
+	- If the game ends due to a game over.
+- The plugin will automatically make sure you're on the latest version of Plutonium at the time of release.
 
 # General
 - Toggle for setting fixed backspeed.

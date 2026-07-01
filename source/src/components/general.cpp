@@ -38,12 +38,14 @@ namespace components::general
 			{
 				dvars::register_sync<float>("player_backSpeedScale", []
 				{
-					return pl_fixedBackspeed->current.enabled ? 1.0f : 0.7f;
+					return pl_fixedBackspeed->current.enabled
+						&& game::get_game_type() == game::GAMETYPE_ZM ? 1.0f : 0.7f;
 				});
 
 				dvars::register_sync<float>("player_strafeSpeedScale", []
 				{
-					return pl_fixedBackspeed->current.enabled ? 1.0f : 0.8f;
+					return pl_fixedBackspeed->current.enabled
+						&& game::get_game_type() == game::GAMETYPE_ZM ? 1.0f : 0.8f;
 				});
 			}
 
@@ -69,7 +71,8 @@ namespace components::general
 			// cg_drawFPS
 			dvars::register_sync<int>("cg_drawFPS", []
 			{
-				return pl_drawFPS->current.enabled ? 1 : 0;
+				return pl_drawFPS->current.enabled
+					|| game::get_game_type() == game::GAMETYPE_SP ? 1 : 0;
 			});
 
 			// coops timeout
@@ -363,7 +366,7 @@ namespace components::general
 				// zombie screams toggle
 				{
 					static auto* mute_zombies = new settings::Toggle(
-						"Mute Zombies Screams",
+						"Mute Zombie Screams",
 						"",
 						"pl_muteZombies"
 					);

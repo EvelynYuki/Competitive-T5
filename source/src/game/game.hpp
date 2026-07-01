@@ -20,6 +20,16 @@ namespace game
 		float x, y;
 	};
 
+	enum gameType_t
+	{
+		GAMETYPE_SP = 0x0,
+		GAMETYPE_ZM = 0x1,
+		GAMETYPE_FRONTEND = 0x2,
+		GAMETYPE_UNKNOWN = 0x3,
+
+		GAMETYPE_COUNT
+	};;
+
 	std::string get_dvar_string(const char* name);
 	bool get_dvar_bool(const char* name);
 	int get_dvar_int(const char* name);
@@ -31,19 +41,17 @@ namespace game
 	bool is_coop_and_hosting();
 	bool is_non_host();
 	bool is_multiplayer();
-
-	std::string get_map_name();
-
-	bool in_zombies_map();
-	bool in_main_menu();
 	bool in_strat_tester();
-
-	bool org_cmp(const vec3_t& a, const vec3_t& b);
 	bool compare_colors(color_t a, color_t b);
+
 	void show_error(const std::string& message);
 
 	int get_free_variables();
 	int get_pluto_version();
+
+	gameType_t get_game_type();
+	std::string get_map_name();
+
 	std::filesystem::path get_pluto_path();
 	std::filesystem::path get_plugin_path();
 }

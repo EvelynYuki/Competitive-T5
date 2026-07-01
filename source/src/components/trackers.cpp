@@ -97,7 +97,8 @@ namespace components::trackers
 				y += game::rendering::debug_line(text, y);
 			}
 
-			if (game::get_dvar_bool("pl_drawVelocity"))
+			if (game::get_dvar_bool("pl_drawVelocity")
+				|| game::get_game_type() == game::GAMETYPE_SP)
 			{
 				const auto velo_raw = *reinterpret_cast<float*>(0x1A53900);
 				const auto velo_whole = static_cast<int>(velo_raw);
@@ -112,12 +113,24 @@ namespace components::trackers
 					: std::format("{}/{}", velo_whole, max_velocity);
 				y += game::rendering::debug_line(text, y);
 			}
+
+			// campaign speedruns require this information
+			if (game::get_game_type() == game::GAMETYPE_SP)
+			{
+				const auto fov = game::get_dvar_float("cg_fov");
+				const auto fov_min = game::get_dvar_float("cg_fovMin");
+				const auto fov_scale = game::get_dvar_float("cg_fovScale");
+
+				const auto text = std::format("{:.2f}, {:.2f}, {:.2f}", fov, fov_scale, fov_min);
+				y += game::rendering::debug_line(text.c_str(), y);
+			}
 		}
 
 		float cg_draw_fps_stub(int localClientNum, const game::ScreenPlacement* scrPlace,
 			float y, game::meminfo_t* meminfo)
 		{
-			if (game::get_dvar_int("cg_drawFPS") > 0)
+			if (game::get_dvar_int("cg_drawFPS") > 0
+				|| game::get_game_type() == game::GAMETYPE_SP)
 			{
 				y = cg_draw_fps_hook.invoke<float>(localClientNum, scrPlace, y, meminfo);
 			}

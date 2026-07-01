@@ -216,7 +216,7 @@ namespace components::rounds
 
 		void on_game_init() override
 		{
-			if (!game::get_dvar_bool("zombiemode"))
+			if (game::get_game_type() != game::GAMETYPE_ZM)
 			{
 				round_number = 0;
 				return;

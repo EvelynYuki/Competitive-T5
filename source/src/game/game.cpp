@@ -85,35 +85,10 @@ namespace game
 		return *reinterpret_cast<int*>(0x401337) == 0x281488C0;
 	}
 
-	std::string get_map_name()
-	{
-		return get_dvar_string("mapname");
-	}
-
-	bool in_zombies_map()
-	{
-		const auto mapname = get_map_name();
-		const auto ingame = is_ingame();
-		return utils::string::starts_with(mapname, "zombie_") && ingame;
-	}
-
-	bool in_main_menu()
-	{
-		const auto mapname = get_map_name();
-		return mapname == "frontend";
-	}
-
 	bool in_strat_tester()
 	{
 		const auto fs_game = get_dvar_string("fs_game");
 		return fs_game == "mods/Strat Tester";
-	}
-
-	bool org_cmp(const vec3_t& a, const vec3_t& b)
-	{
-		return a.x == b.x
-			&& a.y == b.y
-			&& a.z == b.z;
 	}
 
 	bool compare_colors(color_t a, color_t b)
@@ -163,6 +138,29 @@ namespace game
 		const auto shortver = get_dvar_string("shortversion");
 		const auto version = shortver.substr(1);
 		return std::stoi(version);
+	}
+
+	std::string get_map_name()
+	{
+		return get_dvar_string("mapname");
+	}
+
+	gameType_t get_game_type()
+	{
+		if (get_dvar_bool("spmode"))
+		{
+			return gameType_t::GAMETYPE_SP;
+		}
+		else if (get_dvar_bool("zombiemode"))
+		{
+			return gameType_t::GAMETYPE_ZM;
+		}
+		else if (get_map_name() == "frontend")
+		{
+			return gameType_t::GAMETYPE_FRONTEND;
+		}
+
+		return gameType_t::GAMETYPE_UNKNOWN;
 	}
 
 	std::filesystem::path get_pluto_path()

@@ -8,7 +8,7 @@ namespace components::watermark
 	{
 		bool should_draw()
 		{
-			const auto paused_or_frontend = game::is_paused() || game::in_main_menu();
+			const auto paused_or_frontend = game::is_paused() || game::get_game_type() == game::GAMETYPE_FRONTEND;
 			return paused_or_frontend && game::is_ingame();
 		}
 

@@ -51,7 +51,8 @@ namespace components::overlay
 			}
 
 			// auto pause to prevent ending a game
-			const auto pause = !game::is_paused() && !game::in_main_menu();
+			const auto pause = !game::is_paused()
+				&& game::get_game_type() != game::GAMETYPE_FRONTEND;
 			if (open && pause)
 			{
 				game::command::execute("pause");

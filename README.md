@@ -1,7 +1,7 @@
-# [DOWNLOAD](https://gitlab.com/-/project/69669518/uploads/8d659b235ddb4065108298676a98414b/ct5.dll)
+# [DOWNLOAD](https://gitlab.com/-/project/69669518/uploads/885ee54d847f18af22cd5f643d8493c5/ct5.dll)
 
 # Competitive-T5
-A plugin for Plutonium T5 that adds competitive zombies features.
+A plugin for Plutonium T5 with the purpose of providing quality of life features and enforcement of competitive rules.
 
 # Installing
 1. Download the `ct5.dll` file from the download button above.
@@ -22,6 +22,9 @@ A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T
 	- On Call of The Dead, it will display at the end of 78 and 88.
 	- If the game ends due to a game over.
 - The plugin will automatically make sure you're on the latest version of Plutonium at the time of release.
+- While in a campaign mission:
+	- Fixed Backspeed is force disabled.
+	- FPS, Velocity & FOV values will be drawn to the screen.
 
 # General
 - Toggle for setting fixed backspeed.

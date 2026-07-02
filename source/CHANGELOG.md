@@ -2,6 +2,11 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r719 - July 1, 2026
+- Added the following while in a campaign mission to align with speedrunning rules:
+	- Fixed Backspeed is force disabled.
+	- FPS, Velocity & FOV values will be drawn to the screen.
+
 ## r715 - May 24, 2026
 - Fixed edgecase with the updater checking for multiple plugin files (thanks CRAFTEDsam).
 - `sv_cheats` will only be reset to 0 upon restart if you're not in the Strat Tester mod.

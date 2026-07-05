@@ -2,6 +2,8 @@
 
 #include "callbacks.hpp"
 
+#include <utils/hook.hpp>
+
 #ifdef DEBUG
 namespace components::testing
 {

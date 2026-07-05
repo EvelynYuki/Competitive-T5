@@ -113,8 +113,33 @@ namespace components::callbacks
 			return true;
 		}
 
+#ifdef SND_DEBUG
+		void print_sound_info(game::SndStartAliasInfo* info)
+		{
+			const auto* alias = info->alias->name;
+			const auto* path = info->alias->soundFile->u.loadSnd->name;
+			const auto origin = game::vec3_t{ info->org[0], info->org[1], info->org[2] };
+
+			LOG_WARN(
+				"SOUND PLAYED:\n"
+				"     alias: {}\n"
+				"     path: {}\n"
+				"     origin: ({}, {}, {})\n",
+				alias,
+				path,
+				origin.x,
+				origin.y,
+				origin.z
+			);
+		}
+#endif
+
 		int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, unsigned int voice)
 		{
+#ifdef SND_DEBUG
+			print_sound_info(startAliasInfo);
+#endif
+
 			if (!process_sound(startAliasInfo))
 			{
 				return -1;

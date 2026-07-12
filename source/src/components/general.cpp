@@ -8,6 +8,7 @@ namespace components::general
 {
 	static game::dvar_s* pl_fixedBackspeed;
 	static game::dvar_s* pl_enableKnifeLunge;
+	static game::dvar_s* pl_enableMuleKick;
 	static game::dvar_s* pl_maxTimeouts;
 	static game::dvar_s* pl_drawFPS;
 	static game::dvar_s* pl_muteCharacters;
@@ -68,6 +69,12 @@ namespace components::general
 				return pl_enableKnifeLunge->current.enabled;
 			});
 
+			// mule kick
+			dvars::register_sync<bool>("scr_zm_extra_perk_all", []
+			{
+				return pl_enableMuleKick->current.enabled;
+			});
+
 			// cg_drawFPS
 			dvars::register_sync<int>("cg_drawFPS", []
 			{
@@ -95,12 +102,11 @@ namespace components::general
 	public:
 		void on_startup() override
 		{
-			// vanilla dvar, doesn't get registered by the engine thank god
-			// it's archive because we want this to save
 			game::Dvar_RegisterBool("scr_zm_extra_perk_all", true, game::DVAR_ARCHIVE, "");
 
 			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");
 			pl_enableKnifeLunge = game::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::DVAR_ARCHIVE, "");
+			pl_enableMuleKick = game::Dvar_RegisterBool("pl_enableMuleKick", true, game::DVAR_ARCHIVE, "");
 			pl_maxTimeouts = game::Dvar_RegisterBool("pl_maxTimeouts", false, game::DVAR_ARCHIVE, "");
 			pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
 			pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
@@ -166,7 +172,7 @@ namespace components::general
 					"Since Plutonium does not have an \"offline mode\" natively, this option lets you replicate that behavior.\n\n"
 					"NOTE: This requires a map restart to take effect.",
 
-					"scr_zm_extra_perk_all"
+					"pl_enableMuleKick"
 				);
 				settings::register_setting(mule_kick, general);
 			}

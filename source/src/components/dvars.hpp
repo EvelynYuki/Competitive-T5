@@ -12,6 +12,12 @@ namespace components::dvars
 	template <typename T>
 	void sync_dvar(const char* target, const T& value)
 	{
+		// do not sync this in strat tester, let the mod override the dvar instead
+		if (!std::strcmp(target, "scr_zm_extra_perk_all") && game::in_strat_tester())
+		{
+			return;
+		}
+
 		const auto* dvar = game::Dvar_FindVar(target);
 
 		// dvar was invalid

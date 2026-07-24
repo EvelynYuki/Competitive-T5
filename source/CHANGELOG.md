@@ -2,6 +2,9 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r724 - July 24, 2026
+- Stopped setting the Mule Kick dvar while Strat Tester is loaded.
+
 ## r722 - July 11, 2026
 - Fixed a problem with the `Enable Mule Kick` toggle not saving.
 

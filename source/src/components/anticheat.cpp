@@ -73,6 +73,25 @@ namespace components::anticheat
 
 			// flash at the end of a game
 			callbacks::on_gsc_notify("end_game", flash_hashes);
+
+			// end of all campaign missions
+			callbacks::on_gsc_notifies(
+			{
+				"ill_be_fine",				// cuba.ff
+				"step8_freedom",			// vorkuta.ff
+				"start_dioramas",			// flashpoint.ff
+				"tow_jeep_ended",			// khe_sanh.ff
+				"player_in_boat",			// hue_city.ff
+				"kill_rest",				// kowloon.ff
+				"ship_explode",				// fullahead.ff
+				"player_leaves_tunnel",		// creek_1.ff
+				"player_fallen",			// river.ff
+				"open_steiner",				// wmd.ff
+				"cave_is_cleared",			// pow.ff
+				"hudson_in_office",			// rebirth.ff
+				"hudson_punch",				// int_escape.ff
+				"water_stuff_go",			// underwaterbase.ff
+			}, flash_hashes);
 		}
 
 		void on_game_init() override

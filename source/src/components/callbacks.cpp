@@ -113,7 +113,7 @@ namespace components::callbacks
 			return true;
 		}
 
-#ifdef SND_DEBUG
+	#ifdef SND_DEBUG
 		void print_sound_info(game::SndStartAliasInfo* info)
 		{
 			const auto* alias = info->alias->name;
@@ -132,13 +132,13 @@ namespace components::callbacks
 				origin.z
 			);
 		}
-#endif
+	#endif
 
 		int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, unsigned int voice)
 		{
-#ifdef SND_DEBUG
+		#ifdef SND_DEBUG
 			print_sound_info(startAliasInfo);
-#endif
+		#endif
 
 			if (!process_sound(startAliasInfo))
 			{
@@ -147,6 +147,10 @@ namespace components::callbacks
 
 			return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);
 		}
+
+	#ifdef DEBUG
+		static std::unordered_map<std::string, std::chrono::steady_clock::time_point> notify_debug_times{};
+	#endif
 
 		void process_notify(unsigned int, unsigned int stringValue, game::VariableValue*)
 		{
@@ -163,8 +167,22 @@ namespace components::callbacks
 			}
 
 			const std::string name = str;
-			const auto it = gsc_notify_callbacks.find(name);
 
+		#ifdef DEBUG
+			{
+				const auto now = std::chrono::steady_clock::now();
+				auto& last_print = notify_debug_times[name];
+
+				if (last_print == std::chrono::steady_clock::time_point{} ||
+					now - last_print >= 30s)
+				{
+					last_print = now;
+					LOG_WARN("NOTIFY: {}", name);
+				}
+			}
+		#endif
+
+			const auto it = gsc_notify_callbacks.find(name);
 			if (it == gsc_notify_callbacks.end())
 			{
 				return;
@@ -236,6 +254,14 @@ namespace components::callbacks
 	void on_gsc_notify(const std::string& name, callback_t callback)
 	{
 		gsc_notify_callbacks[name].emplace_back(std::move(callback));
+	}
+
+	void on_gsc_notifies(const std::vector<std::string>& names, callback_t callback)
+	{
+		for (const auto& name : names)
+		{
+			on_gsc_notify(name, callback);
+		}
 	}
 
     struct component final : component_interface

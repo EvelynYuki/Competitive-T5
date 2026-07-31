@@ -75,9 +75,9 @@ namespace components::rounds
 			// moon
 			if (is_moon() && (moon::at_nml || moon::skip_teleport_start))
 			{
-#ifdef NML_STATE_PRINTS
+			#ifdef NML_STATE_PRINTS
 				LOG_WARN("Skipped round start");
-#endif
+			#endif
 
 				moon::skip_teleport_start = false;
 				return;
@@ -91,9 +91,9 @@ namespace components::rounds
 			// moon
 			if (is_moon() && (moon::at_nml || moon::skip_teleport_end))
 			{
-#ifdef NML_STATE_PRINTS
+			#ifdef NML_STATE_PRINTS
 				LOG_WARN("Skipped round end");
-#endif
+			#endif
 
 				moon::skip_teleport_end = false;
 				return;
@@ -118,25 +118,25 @@ namespace components::rounds
 				return;
 			}
 
-#ifdef NML_STATE_PRINTS
+		#ifdef NML_STATE_PRINTS
 			LOG_WARN("enter_nml");
-#endif
+		#endif
 
 			if (!moon::initial_nml_leave)
 			{
 				moon::at_nml = true;
 
-#ifdef NML_STATE_PRINTS
+			#ifdef NML_STATE_PRINTS
 				LOG_WARN("Set at_nml to 1 (should only do this twice here)");
-#endif
+			#endif
 			}
 			else
 			{
 				moon::at_nml = !moon::at_nml;
 
-#ifdef NML_STATE_PRINTS
+			#ifdef NML_STATE_PRINTS
 				LOG_WARN("Inverted at_nml to {}", moon::at_nml);
-#endif
+			#endif
 
 				if (!moon::at_nml)
 				{
@@ -153,18 +153,18 @@ namespace components::rounds
 				return;
 			}
 
-#ifdef NML_STATE_PRINTS
+		#ifdef NML_STATE_PRINTS
 			LOG_WARN("leave_nml");
-#endif
+		#endif
 
 			if (moon::initial_nml_leave)
 			{
 				return;
 			}
 
-#ifdef NML_STATE_PRINTS
+		#ifdef NML_STATE_PRINTS
 			LOG_WARN("Setting at_nml to 0");
-#endif
+		#endif
 
 			moon::at_nml = false;
 			moon::initial_nml_leave = true;

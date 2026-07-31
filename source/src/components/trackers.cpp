@@ -173,20 +173,6 @@ namespace components::trackers
 			static auto* trackers = new settings::Category("Trackers");
 			settings::register_category(trackers);
 
-			// disclaimer
-			{
-				static auto* info = new settings::Text(
-					"Disclaimer: Some trackers will not work for offhost players.",
-					{
-						1.0f,
-						200.0f / 255.0f,
-						55.0f / 255.0f,
-						0.85f
-					}
-				);
-				settings::register_setting(info, trackers);
-			}
-
 			// pluto
 			{
 				static auto* pluto_sep = new settings::Separator("Plutonium Trackers");
@@ -332,6 +318,20 @@ namespace components::trackers
 			{
 				static auto* ct5_sep = new settings::Separator("Plugin Trackers");
 				settings::register_setting(ct5_sep, trackers);
+
+				// disclaimer
+				{
+					static auto* info = new settings::Text(
+						"Disclaimer: Some trackers will not work for offhost players.",
+						{
+							1.0f,
+							200.0f / 255.0f,
+							55.0f / 255.0f,
+							0.85f
+						}
+					);
+					settings::register_setting(info, trackers);
+				}
 
 				// drops grabbed counter
 				{

@@ -333,10 +333,10 @@ namespace cheat_sheet
 			overlay::current_category = nullptr;
 			const auto& special_rounds = rounds::special_rounds;
 
-#ifdef DEBUG
+		#ifdef DEBUG
 			// lore accurate round
 			ImGui::Text("Current Round: %i", rounds::round_number);
-#endif
+		#endif
 
 			// round times
 			{

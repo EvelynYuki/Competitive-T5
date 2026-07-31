@@ -11,8 +11,6 @@ namespace components::trackers
 	static game::dvar_s* pl_dropsGrabbed;
 	static game::dvar_s* pl_drawClaymores;
 	static game::dvar_s* pl_drawHitsRemaining;
-	static game::dvar_s* pl_drawAimValue;
-	static game::dvar_s* pl_drawVelocity;
 
 	utils::hook::detour cg_draw_fps_hook;
 
@@ -88,32 +86,6 @@ namespace components::trackers
 				y += game::rendering::debug_line(text, y);
 			}
 
-			if (game::get_dvar_bool("pl_drawAimValue"))
-			{
-				const auto value = *game::aimValue;
-				const auto text = show_labels
-					? std::format("{:.2f} aim value", value)
-					: std::format("{:.2f}", value);
-				y += game::rendering::debug_line(text, y);
-			}
-
-			if (game::get_dvar_bool("pl_drawVelocity")
-				|| game::get_game_type() == game::GAMETYPE_SP)
-			{
-				const auto velo_raw = *reinterpret_cast<float*>(0x1A53900);
-				const auto velo_whole = static_cast<int>(velo_raw);
-
-				if (velo_whole > max_velocity)
-				{
-					max_velocity = velo_whole;
-				}
-
-				const auto text = show_labels
-					? std::format("{}/{} velocity", velo_whole, max_velocity)
-					: std::format("{}/{}", velo_whole, max_velocity);
-				y += game::rendering::debug_line(text, y);
-			}
-
 			// campaign speedruns require this information
 			if (game::get_game_type() == game::GAMETYPE_SP)
 			{
@@ -169,8 +141,6 @@ namespace components::trackers
 			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
 			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
 			pl_drawHitsRemaining = game::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::DVAR_ARCHIVE, "");
-			pl_drawAimValue = game::Dvar_RegisterBool("pl_drawAimValue", false, game::DVAR_ARCHIVE, "");
-			pl_drawVelocity = game::Dvar_RegisterBool("pl_drawVelocity", false, game::DVAR_ARCHIVE, "");
 
 			// cg_debugInfoCornerOffset
 			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
@@ -279,7 +249,8 @@ namespace components::trackers
 						"\n- Current entities count"
 						"\n- Current entities count peak"
 						"\n- Current entity handles value"
-						"\n- Entity handles value peak",
+						"\n- Entity handles value peak"
+						"\n- Current snapshot entities",
 
 						"cg_drawEntityUsage"
 					);
@@ -308,19 +279,52 @@ namespace components::trackers
 					settings::register_setting(draw_script_usage, trackers);
 				}
 
+				// velocity
+				{
+					static auto* velocity = new settings::Toggle(
+						"Player Velocity",
+						"",
+						"cg_drawVelocity"
+					);
+					settings::register_setting(velocity, trackers);
+				}
+
+				// view angles
+				{
+					static auto* view_angles = new settings::Toggle(
+						"View Angles",
+						"If the middle value reaches a certain amount, you will be unable to turn.\n"
+						"You can also reset it back to 0 by clicking the \"Reset View Angles\" button.",
+						"cg_drawViewAngles"
+					);
+					settings::register_setting(view_angles, trackers);
+				}
+
 				// memtree
 				{
 					static auto* draw_string_usage = new settings::Slider(
 						"String Usage (Memtree Error)",
 
 						"Will display the following information:"
-						"\n- 0: Displays nothing"
-						"\n- 1: Displays peak client/server memtree values"
-						"\n- 2: Displays client/server memtree values, plus peak values",
+						"\n- 0: Nothing"
+						"\n- 1: Peak client/server memtree values"
+						"\n- 2: Client/server memtree values, plus peak values",
 
 						"cg_drawStringUsage"
 					);
 					settings::register_setting(draw_string_usage, trackers);
+				}
+
+				// reset
+				{
+					static auto* reset_view_angles = new settings::Button(
+						"Reset View Angles",
+						"When you click this, you will be turned around, so be careful when unpausing.",
+						[] {
+							*game::viewangles[1] = 0.0f;
+						}
+					);
+					settings::register_setting(reset_view_angles, trackers);
 				}
 			}
 
@@ -357,40 +361,6 @@ namespace components::trackers
 						"pl_drawHitsRemaining"
 					);
 					settings::register_setting(hits_remaining, trackers);
-				}
-
-				// velocity
-				{
-					static auto* velocity = new settings::Toggle(
-						"Velocity",
-						"",
-						"pl_drawVelocity"
-					);
-					settings::register_setting(velocity, trackers);
-				}
-
-				// "aim value"
-				{
-					static auto* aim_value = new settings::Toggle(
-						"Aim Value",
-						"If the aim value reaches a certain amount, you will be unable to turn.\n"
-						"The tracker will tell you when to turn. You want it as close to 0 as possible.\n"
-						"You can also reset it back to 0 by clicking the \"Reset Aim Value\".",
-						"pl_drawAimValue"
-					);
-					settings::register_setting(aim_value, trackers);
-				}
-
-				// aim value reset
-				{
-					static auto* reset_aim_value = new settings::Button(
-						"Reset Aim Value",
-						"When you click this, you will be turned around, so be careful when unpausing.",
-						[] {
-							*game::aimValue = 0.0f;
-						}
-					);
-					settings::register_setting(reset_aim_value, trackers);
 				}
 			}
 

@@ -51,7 +51,7 @@ namespace game
 	WEAK symbol<IDirect3DDevice9*> dx_device{ 0x3963448 };
 	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
 	WEAK symbol<DxGlobals> dx{ 0x3963440 };
-	WEAK symbol<float> aimValue{ 0x2911E24 };
+	WEAK symbol<float*> viewangles{ 0x2911E20 };
 
 	// g
 	WEAK symbol<float> G_AspectRatio{ 0x2EE752C };

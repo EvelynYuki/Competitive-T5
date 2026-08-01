@@ -166,7 +166,6 @@ namespace utils::nt
 		HANDLE handle_{InvalidHandle};
 	};
 
-
 	class registry_key
 	{
 	public:
@@ -247,4 +246,5 @@ namespace utils::nt
 	__declspec(noreturn) void terminate(uint32_t code = 0);
 
 	std::string get_user_name();
+	int get_process_count(const std::string& name);
 }

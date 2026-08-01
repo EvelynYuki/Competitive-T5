@@ -146,6 +146,13 @@ namespace updater
 				);
 			}
 		}
+
+		bool multiple_instances()
+		{
+			const utils::nt::library host{};
+			const auto name = host.get_name();
+			return utils::nt::get_process_count(name) > 1;
+		}
 	}
 
 	void run()
@@ -154,6 +161,11 @@ namespace updater
 		{
 			remove_old_file();
 			check_plugin_count();
+
+			if (multiple_instances())
+			{
+				return;
+			}
 
 #ifndef DEBUG
 			// give them the option to pause plugin updates

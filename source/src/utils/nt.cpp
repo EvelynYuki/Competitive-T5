@@ -349,4 +349,32 @@ namespace utils::nt
 
 		return std::string(username, username_len - 1);
 	}
+
+	int get_process_count(const std::string& name)
+	{
+		int count = 0;
+
+		const auto snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+		if (snapshot == INVALID_HANDLE_VALUE)
+		{
+			return 0;
+		}
+
+		PROCESSENTRY32 entry{};
+		entry.dwSize = sizeof(entry);
+
+		if (Process32First(snapshot, &entry))
+		{
+			do
+			{
+				if (_stricmp(entry.szExeFile, name.c_str()) == 0)
+				{
+					++count;
+				}
+			} while (Process32Next(snapshot, &entry));
+		}
+
+		CloseHandle(snapshot);
+		return count;
+	}
 }

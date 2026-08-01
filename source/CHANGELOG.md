@@ -2,6 +2,10 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r727 - July 31, 2026
+- The plugin will now flash at the end of a campaign mission, this will vary from mission to mission.
+- Removed plugin aim and velocity trackers in favor of Plutonium's native ones (`cg_drawVelocity` and `cg_drawViewAngles`), which are now in the plugin menu.
+
 ## r724 - July 24, 2026
 - Stopped setting the Mule Kick dvar while Strat Tester is loaded.
 

@@ -76,6 +76,13 @@ namespace game
 		float y, meminfo_t* meminfo)> CG_DrawFPS{ 0x6779D0 };
 	WEAK symbol<float __cdecl(ScreenPlacement* scrPlace, float x, float y, float xScale, float yScale,
 		const char* s, const float* color, int align, Font_s* font)> CG_DrawDevString{ 0x589F90 };
+	WEAK symbol<float __cdecl(const ScreenPlacement* sP,
+		float posX,
+		float posY,
+		float labelWidth,
+		const char* text,
+		const char* label,
+		const float* color)> CG_CornerDebugPrint{ 0x772FE0 };
 
 	// sl
 	WEAK symbol<void __cdecl(const char* str,

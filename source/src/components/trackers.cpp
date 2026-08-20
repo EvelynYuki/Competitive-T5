@@ -52,7 +52,7 @@ namespace components::trackers
 
 		void draw_trackers(float& y)
 		{
-			const auto show_labels = game::get_dvar_bool("pl_drawLabels");
+			const auto show_labels = game::get_dvar_bool("cg_drawFPSLabels");
 
 			if (game::get_dvar_bool("pl_dropsGrabbed"))
 			{

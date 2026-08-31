@@ -228,9 +228,9 @@ namespace components::game_timer
 			game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f,
-				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+				static_cast<float>(game::vidConfig->displayWidth), game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f,
-				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
+				static_cast<float>(game::vidConfig->displayHeight), game::DVAR_ARCHIVE, "");
 
 			// category
 			static auto* game_timer = new settings::Category("Game Timer");

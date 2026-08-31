@@ -44,10 +44,6 @@ namespace game
 	WEAK symbol<int> Num_SnapshotEntities{ 0x286D034 };
 	WEAK symbol<const char*> G_LanguageName{ 0x276C0D0 };
 
-	WEAK symbol<int> WindowWidth{ 0x39660E0 };
-	WEAK symbol<int> WindowHeight{ 0x39660E4 };
-	WEAK symbol<const char*> G_WindowTitle{ 0x9D839C };
-
 	WEAK symbol<IDirect3DDevice9*> dx_device{ 0x3963448 };
 	WEAK symbol<vidConfig_t> vidConfig{ 0x3966148 };
 	WEAK symbol<DxGlobals> dx{ 0x3963440 };

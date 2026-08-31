@@ -33,7 +33,7 @@ namespace components::watermark
 			const auto max_chars = std::strlen(text);
 			const auto width = game::R_TextWidth(text, max_chars, font) * scale;
 			const auto height = font->pixelHeight * scale;
-			const auto x = (*game::WindowWidth - width) - 10.0f;
+			const auto x = (game::vidConfig->displayWidth - width) - 10.0f;
 			const auto y = height + 30.0f;
 
 			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, game::rendering::TEXT_STYLE_SHADOW_NORMAL);

@@ -182,8 +182,8 @@ namespace components::overlay
 
 	void render()
 	{
-		const auto window_width = *game::WindowWidth;
-		const auto window_height = *game::WindowHeight;
+		const auto window_width = game::vidConfig->displayWidth;
+		const auto window_height = game::vidConfig->displayHeight;
 
 		// calculate size relative to the window
 		constexpr auto size = 0.75f;

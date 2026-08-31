@@ -95,8 +95,8 @@ namespace game::rendering
 
 		if (centered)
 		{
-			const auto screen_width = static_cast<float>(*WindowWidth);
-			const auto screen_height = static_cast<float>(*WindowHeight);
+			const auto screen_width = static_cast<float>(game::vidConfig->displayWidth);
+			const auto screen_height = static_cast<float>(game::vidConfig->displayHeight);
 
 			const auto text_width = R_TextWidth(text, 0, font) * scale;
 			const auto text_height = R_TextHeight(font) * scale;

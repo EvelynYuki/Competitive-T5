@@ -257,9 +257,9 @@ namespace components::trap_timers
 			game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f,
-				static_cast<float>(*game::WindowWidth), game::DVAR_ARCHIVE, "");
+				static_cast<float>(game::vidConfig->displayWidth), game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f,
-				static_cast<float>(*game::WindowHeight), game::DVAR_ARCHIVE, "");
+				static_cast<float>(game::vidConfig->displayHeight), game::DVAR_ARCHIVE, "");
 			game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
 
 			// category

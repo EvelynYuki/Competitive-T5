@@ -129,7 +129,7 @@ namespace overlay::handler
 
 		bool set_device()
 		{
-			device = *game::dx_device;
+			device = *game::vars::dx_device;
 			hooks::hook_table = *reinterpret_cast<void***>(device);
 
 			if (!device)

@@ -20,7 +20,7 @@ namespace components::watermark
 				return;
 			}
 
-			game::Font_s* font = game::rendering::smallFont;
+			game::structs::Font_s* font = game::rendering::smallFont;
 			if (!font)
 			{
 				return;
@@ -31,9 +31,9 @@ namespace components::watermark
 			constexpr auto scale = 0.8f;
 
 			const auto max_chars = std::strlen(text);
-			const auto width = game::R_TextWidth(text, max_chars, font) * scale;
+			const auto width = game::funcs::R_TextWidth(text, max_chars, font) * scale;
 			const auto height = font->pixelHeight * scale;
-			const auto x = (game::vidConfig->displayWidth - width) - 10.0f;
+			const auto x = (game::vars::vidConfig->displayWidth - width) - 10.0f;
 			const auto y = height + 30.0f;
 
 			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, game::rendering::TEXT_STYLE_SHADOW_NORMAL);

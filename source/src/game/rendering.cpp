@@ -69,14 +69,14 @@ namespace game::rendering
 
 	void setup_fonts()
 	{
-		smallDevFont	= R_RegisterFont("fonts/smallDevFont",	1);
-		bigDevFont		= R_RegisterFont("fonts/bigDevFont",	1);
-		consoleFont		= R_RegisterFont("fonts/consoleFont",	1);
-		bigFont			= R_RegisterFont("fonts/bigFont",		1);
-		smallFont		= R_RegisterFont("fonts/smallFont",		1);
-		boldFont		= R_RegisterFont("fonts/boldFont",		1);
-		normalFont		= R_RegisterFont("fonts/normalFont",	1);
-		extraBigFont	= R_RegisterFont("fonts/extraBigFont",	1);
+		smallDevFont	= game::funcs::R_RegisterFont("fonts/smallDevFont",	1);
+		bigDevFont		= game::funcs::R_RegisterFont("fonts/bigDevFont",	1);
+		consoleFont		= game::funcs::R_RegisterFont("fonts/consoleFont",	1);
+		bigFont			= game::funcs::R_RegisterFont("fonts/bigFont",		1);
+		smallFont		= game::funcs::R_RegisterFont("fonts/smallFont",		1);
+		boldFont		= game::funcs::R_RegisterFont("fonts/boldFont",		1);
+		normalFont		= game::funcs::R_RegisterFont("fonts/normalFont",	1);
+		extraBigFont	= game::funcs::R_RegisterFont("fonts/extraBigFont",	1);
 	}
 
 	int R_TextHeight(const Font_s* font)
@@ -95,10 +95,10 @@ namespace game::rendering
 
 		if (centered)
 		{
-			const auto screen_width = static_cast<float>(game::vidConfig->displayWidth);
-			const auto screen_height = static_cast<float>(game::vidConfig->displayHeight);
+			const auto screen_width = static_cast<float>(game::vars::vidConfig->displayWidth);
+			const auto screen_height = static_cast<float>(game::vars::vidConfig->displayHeight);
 
-			const auto text_width = R_TextWidth(text, 0, font) * scale;
+			const auto text_width = game::funcs::R_TextWidth(text, 0, font) * scale;
 			const auto text_height = R_TextHeight(font) * scale;
 
 			const auto centered_x = (screen_width - text_width) / 2.0f + x;
@@ -113,10 +113,10 @@ namespace game::rendering
 			const float base_shadow_offset = 1.0f;
 			const float shadow_offset = base_shadow_offset * scale;
 			constexpr float shadow_color[4] = { 0.0f, 0.0f, 0.0f, 0.3f };
-			R_AddCmdDrawText(text, max_chars, font, x + shadow_offset, y + shadow_offset, scale, scale, rotation, shadow_color, style);
+			game::funcs::R_AddCmdDrawText(text, max_chars, font, x + shadow_offset, y + shadow_offset, scale, scale, rotation, shadow_color, style);
 		}
 
-		R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, style);
+		game::funcs::R_AddCmdDrawText(text, max_chars, font, x, y, scale, scale, rotation, color, style);
 	}
 
 	float debug_line(const std::string& text, float y)
@@ -131,7 +131,7 @@ namespace game::rendering
 			- scr_place_full->virtualViewableMin[0]
 			+ get_dvar_float("cg_debugInfoCornerOffset");
 
-		CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
+		game::funcs::CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
 		return line_spacing;
 	}
 

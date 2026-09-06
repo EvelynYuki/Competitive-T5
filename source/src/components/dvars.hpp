@@ -12,7 +12,7 @@ namespace components::dvars
 	template <typename T>
 	void sync_dvar(const char* target, const T& value)
 	{
-		const auto* dvar = game::Dvar_FindVar(target);
+		const auto* dvar = game::funcs::Dvar_FindVar(target);
 
 		// dvar was invalid
 		if (!dvar)
@@ -28,13 +28,13 @@ namespace components::dvars
 
 			if (!matches)
 			{
-				game::Dvar_SetVec2(dvar, val.x, val.y);
+				game::funcs::Dvar_SetVec2(dvar, val.x, val.y);
 			}
 		}
 		else if constexpr (std::is_same_v<T, game::color_t>)
 		{
 			float color[4]{};
-			game::Dvar_GetUnpackedColor(dvar, color);
+			game::funcs::Dvar_GetUnpackedColor(dvar, color);
 
 			const auto final_color = game::color_t
 			{
@@ -49,7 +49,7 @@ namespace components::dvars
 
 			if (!matches)
 			{
-				game::Dvar_SetColor(dvar, val.r, val.g, val.b, val.a);
+				game::funcs::Dvar_SetColor(dvar, val.r, val.g, val.b, val.a);
 			}
 		}
 		// bool
@@ -57,7 +57,7 @@ namespace components::dvars
 		{
 			if (dvar->current.enabled != value)
 			{
-				game::Dvar_SetBool(dvar, value);
+				game::funcs::Dvar_SetBool(dvar, value);
 			}
 		}
 		// int
@@ -65,7 +65,7 @@ namespace components::dvars
 		{
 			if (dvar->current.integer != value)
 			{
-				game::Dvar_SetInt(dvar, value);
+				game::funcs::Dvar_SetInt(dvar, value);
 			}
 		}
 		// float
@@ -73,7 +73,7 @@ namespace components::dvars
 		{
 			if (dvar->current.value != value)
 			{
-				game::Dvar_SetFloat(dvar, value);
+				game::funcs::Dvar_SetFloat(dvar, value);
 			}
 		}
 		// string
@@ -81,7 +81,7 @@ namespace components::dvars
 		{
 			if (std::strcmp(dvar->current.string, value) == 0)
 			{
-				game::Dvar_SetString(dvar, value);
+				game::funcs::Dvar_SetString(dvar, value);
 			}
 		}
 	}

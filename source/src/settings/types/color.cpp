@@ -13,7 +13,7 @@ namespace settings
 		}
 
 		float color[4]{};
-		game::Dvar_GetUnpackedColor(dvar, color);
+		game::funcs::Dvar_GetUnpackedColor(dvar, color);
 
 		const auto r = color[0];
 		const auto g = color[1];
@@ -28,7 +28,7 @@ namespace settings
 		const auto* dvar = this->get_dvar();
 		if (dvar)
 		{
-			game::Dvar_SetColor(dvar, value.r, value.g, value.b, value.a);
+			game::funcs::Dvar_SetColor(dvar, value.r, value.g, value.b, value.a);
 		}
 	}
 

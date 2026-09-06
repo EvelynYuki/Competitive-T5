@@ -12,7 +12,7 @@ namespace settings
 	void Toggle::set(bool value)
 	{
 		const auto* dvar = this->get_dvar();
-		game::Dvar_SetBool(dvar, value);
+		game::funcs::Dvar_SetBool(dvar, value);
 	}
 
 	void Toggle::draw_ui_component()

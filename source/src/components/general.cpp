@@ -6,28 +6,28 @@
 
 namespace components::general
 {
-	static game::dvar_s* pl_fixedBackspeed;
-	static game::dvar_s* pl_enableKnifeLunge;
-	static game::dvar_s* pl_maxTimeouts;
-	static game::dvar_s* pl_drawFPS;
-	static game::dvar_s* pl_muteCharacters;
-	static game::dvar_s* pl_characterOverride;
-	static game::dvar_s* pl_muteZombies;
-	static game::dvar_s* pl_muteAlarms;
+	static game::structs::dvar_s* pl_fixedBackspeed;
+	static game::structs::dvar_s* pl_enableKnifeLunge;
+	static game::structs::dvar_s* pl_maxTimeouts;
+	static game::structs::dvar_s* pl_drawFPS;
+	static game::structs::dvar_s* pl_muteCharacters;
+	static game::structs::dvar_s* pl_characterOverride;
+	static game::structs::dvar_s* pl_muteZombies;
+	static game::structs::dvar_s* pl_muteAlarms;
 
 	namespace
 	{
-		bool on_player_vox([[maybe_unused]] game::SndStartAliasInfo* info)
+		bool on_player_vox([[maybe_unused]] game::structs::SndStartAliasInfo* info)
 		{
 			return game::get_dvar_bool("pl_muteCharacters");
 		}
 
-		bool on_zombie_scream([[maybe_unused]] game::SndStartAliasInfo* info)
+		bool on_zombie_scream([[maybe_unused]] game::structs::SndStartAliasInfo* info)
 		{
 			return game::get_dvar_bool("pl_muteZombies");
 		}
 
-		bool on_excavator_alarm([[maybe_unused]] game::SndStartAliasInfo* info)
+		bool on_excavator_alarm([[maybe_unused]] game::structs::SndStartAliasInfo* info)
 		{
 			return game::get_dvar_bool("pl_muteAlarms");
 		}
@@ -95,14 +95,14 @@ namespace components::general
 	public:
 		void on_startup() override
 		{
-			pl_fixedBackspeed = game::Dvar_RegisterBool("pl_fixedBackspeed", true, game::DVAR_ARCHIVE, "");
-			pl_enableKnifeLunge = game::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::DVAR_ARCHIVE, "");
-			pl_maxTimeouts = game::Dvar_RegisterBool("pl_maxTimeouts", false, game::DVAR_ARCHIVE, "");
-			pl_drawFPS = game::Dvar_RegisterBool("pl_drawFPS", false, game::DVAR_ARCHIVE, "");
-			pl_muteCharacters = game::Dvar_RegisterBool("pl_muteCharacters", false, game::DVAR_ARCHIVE, "");
-			pl_characterOverride = game::Dvar_RegisterString("pl_characterOverride", "None", game::DVAR_ARCHIVE, "");
-			pl_muteZombies = game::Dvar_RegisterBool("pl_muteZombies", false, game::DVAR_ARCHIVE, "");
-			pl_muteAlarms = game::Dvar_RegisterBool("pl_muteAlarms", false, game::DVAR_ARCHIVE, "");
+			pl_fixedBackspeed = game::funcs::Dvar_RegisterBool("pl_fixedBackspeed", true, game::structs::DVAR_ARCHIVE, "");
+			pl_enableKnifeLunge = game::funcs::Dvar_RegisterBool("pl_enableKnifeLunge", true, game::structs::DVAR_ARCHIVE, "");
+			pl_maxTimeouts = game::funcs::Dvar_RegisterBool("pl_maxTimeouts", false, game::structs::DVAR_ARCHIVE, "");
+			pl_drawFPS = game::funcs::Dvar_RegisterBool("pl_drawFPS", false, game::structs::DVAR_ARCHIVE, "");
+			pl_muteCharacters = game::funcs::Dvar_RegisterBool("pl_muteCharacters", false, game::structs::DVAR_ARCHIVE, "");
+			pl_characterOverride = game::funcs::Dvar_RegisterString("pl_characterOverride", "None", game::structs::DVAR_ARCHIVE, "");
+			pl_muteZombies = game::funcs::Dvar_RegisterBool("pl_muteZombies", false, game::structs::DVAR_ARCHIVE, "");
+			pl_muteAlarms = game::funcs::Dvar_RegisterBool("pl_muteAlarms", false, game::structs::DVAR_ARCHIVE, "");
 
 			// player voice lines
 			callbacks::on_sound_prefix("vox_plr_", on_player_vox);

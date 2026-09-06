@@ -175,7 +175,7 @@ namespace components::trap_timers
 				const auto* time = time_str.c_str();
 
 				const auto time_len = std::strlen(time);
-				const auto time_width = game::R_TextWidth(time, time_len, font);
+				const auto time_width = game::funcs::R_TextWidth(time, time_len, font);
 
 				auto time_x = x;
 				apply_alignment(time_width * scale, time_x);
@@ -248,19 +248,19 @@ namespace components::trap_timers
 
 		void register_settings() override
 		{
-			game::Dvar_RegisterBool("pl_drawTt", false, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterBool("pl_ttMilliseconds", true, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterBool("pl_ttShadow", true, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_ttFont", "Normal", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_ttAlignment", "Left", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f,
-				static_cast<float>(game::vidConfig->displayWidth), game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f,
-				static_cast<float>(game::vidConfig->displayHeight), game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_drawTt", false, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_ttMilliseconds", true, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_ttShadow", true, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_ttFont", "Normal", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_ttAlignment", "Left", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_ttScale", 1.0f, 0.5f, 2.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterColor("pl_ttColor", 1.0f, 1.0f, 1.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterColor("pl_ttCooldownColor", 1.0f, 1.0f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_ttX", 12.0f, 0.0f,
+				static_cast<float>(game::vars::vidConfig->displayWidth), game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_ttY", 210.0f, 0.0f,
+				static_cast<float>(game::vars::vidConfig->displayHeight), game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::structs::DVAR_ARCHIVE, "");
 
 			// category
 			static auto* category = new settings::Category("Trap Timers");

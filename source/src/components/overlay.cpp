@@ -140,7 +140,7 @@ namespace components::overlay
 										continue;
 									}
 
-									game::Dvar_Reset(dvar, game::DVAR_SOURCE_INTERNAL);
+									game::funcs::Dvar_Reset(dvar, game::structs::DVAR_SOURCE_INTERNAL);
 								}
 
 								ImGui::CloseCurrentPopup();
@@ -182,8 +182,8 @@ namespace components::overlay
 
 	void render()
 	{
-		const auto window_width = game::vidConfig->displayWidth;
-		const auto window_height = game::vidConfig->displayHeight;
+		const auto window_width = game::vars::vidConfig->displayWidth;
+		const auto window_height = game::vars::vidConfig->displayHeight;
 
 		// calculate size relative to the window
 		constexpr auto size = 0.75f;
@@ -311,8 +311,8 @@ namespace components::overlay
 	public:
 		void on_startup() override
 		{
-			in_frame_hook.create(game::IN_Frame, in_frame_stub);
-			in_mouse_event_hook.create(game::IN_MouseEvent, in_mouse_event_stub);
+			in_frame_hook.create(game::funcs::IN_Frame, in_frame_stub);
+			in_mouse_event_hook.create(game::funcs::IN_MouseEvent, in_mouse_event_stub);
 		}
 
 		void on_shutdown() override

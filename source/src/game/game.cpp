@@ -8,7 +8,7 @@ namespace game
 {
 	std::string get_dvar_string(const char* name)
 	{
-		const auto* dvar = Dvar_FindVar(name);
+		const auto* dvar = game::funcs::Dvar_FindVar(name);
 		if (!dvar)
 		{
 			return {};
@@ -19,7 +19,7 @@ namespace game
 
 	bool get_dvar_bool(const char* name)
 	{
-		const auto* dvar = Dvar_FindVar(name);
+		const auto* dvar = game::funcs::Dvar_FindVar(name);
 		if (!dvar)
 		{
 			return false;
@@ -30,7 +30,7 @@ namespace game
 
 	int get_dvar_int(const char* name)
 	{
-		const auto* dvar = Dvar_FindVar(name);
+		const auto* dvar = game::funcs::Dvar_FindVar(name);
 		if (!dvar)
 		{
 			return 0;
@@ -41,7 +41,7 @@ namespace game
 
 	float get_dvar_float(const char* name)
 	{
-		const auto* dvar = Dvar_FindVar(name);
+		const auto* dvar = game::funcs::Dvar_FindVar(name);
 		if (!dvar)
 		{
 			return 0.0f;
@@ -107,12 +107,12 @@ namespace game
 
 	int get_free_variables()
 	{
-		if (!gScrVarGlob)
+		if (!game::vars::gScrVarGlob)
 		{
 			return 0;
 		}
 
-		const auto glob = *gScrVarGlob;
+		const auto glob = *game::vars::gScrVarGlob;
 		if (!glob)
 		{
 			return 0;
@@ -122,9 +122,9 @@ namespace game
 		for (int i = 0; i < MAX_VARIABLES; ++i)
 		{
 			const auto variable = glob->childVariables[i];
-			const auto status = static_cast<VarStat>(variable.w.bits.status);
+			const auto status = static_cast<structs::VarStat>(variable.w.bits.status);
 
-			if (status == VarStat::FREE)
+			if (status == structs::VarStat::FREE)
 			{
 				++free;
 			}

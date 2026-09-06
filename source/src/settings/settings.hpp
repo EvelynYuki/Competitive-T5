@@ -32,9 +32,9 @@ namespace settings
 			return this->description_;
 		}
 
-		game::dvar_s* get_dvar() const
+		game::structs::dvar_s* get_dvar() const
 		{
-			return game::Dvar_FindVar(dvar_name_);
+			return game::funcs::Dvar_FindVar(dvar_name_);
 		}
 
 		bool has_dvar() const
@@ -107,7 +107,7 @@ namespace settings
 
 	void register_category(Category* category);
 	void register_setting(Setting* setting, Category* category);
-	game::Font_s* get_font(const char* value);
+	game::structs::Font_s* get_font(const char* value);
 
 	std::vector<Category*> get_categories();
 }

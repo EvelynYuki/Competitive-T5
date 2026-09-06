@@ -13,8 +13,8 @@ namespace components::anticheat
 	{
 		void set_pluto_dvars()
 		{
-			const auto* cg_drawIdentifier = game::Dvar_FindVar("cg_drawIdentifier");
-			const auto* cg_flashScriptHashes = game::Dvar_FindVar("cg_flashScriptHashes");
+			const auto* cg_drawIdentifier = game::funcs::Dvar_FindVar("cg_drawIdentifier");
+			const auto* cg_flashScriptHashes = game::funcs::Dvar_FindVar("cg_flashScriptHashes");
 			const auto disable = game::in_strat_tester();
 
 			if (!cg_drawIdentifier || !cg_flashScriptHashes)
@@ -22,8 +22,8 @@ namespace components::anticheat
 				return;
 			}
 
-			game::Dvar_SetBool(cg_drawIdentifier, !disable);
-			game::Dvar_SetInt(cg_flashScriptHashes, disable ? 0 : 1);
+			game::funcs::Dvar_SetBool(cg_drawIdentifier, !disable);
+			game::funcs::Dvar_SetInt(cg_flashScriptHashes, disable ? 0 : 1);
 		}
 
 		void flash_hashes()
@@ -99,7 +99,7 @@ namespace components::anticheat
 			// avoids false positives with fast_restart and cheat state
 			if (!game::in_strat_tester())
 			{
-				game::Dvar_SetBoolByName("sv_cheats", false);
+				game::funcs::Dvar_SetBoolByName("sv_cheats", false);
 			}
 
 			set_pluto_dvars();

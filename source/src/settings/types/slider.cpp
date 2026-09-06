@@ -20,7 +20,7 @@ namespace settings
 		}
 
 		const auto* dvar = this->get_dvar();
-		game::Dvar_SetInt(dvar, value);
+		game::funcs::Dvar_SetInt(dvar, value);
 	}
 
 	void Slider::draw_ui_component()

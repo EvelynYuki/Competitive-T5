@@ -29,7 +29,7 @@ namespace settings
 			return {};
 		}
 
-		return game::Dvar_GetString(dvar->name);
+		return game::funcs::Dvar_GetString(dvar->name);
 	}
 
 	void Choice::set(const char* value)
@@ -37,7 +37,7 @@ namespace settings
 		const auto* dvar = this->get_dvar();
 		if (dvar)
 		{
-			game::Dvar_SetString(dvar, value);
+			game::funcs::Dvar_SetString(dvar, value);
 		}
 	}
 

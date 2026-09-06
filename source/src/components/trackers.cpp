@@ -5,12 +5,12 @@
 
 namespace components::trackers
 {
-	static game::dvar_s* pl_debugInfoX;
-	static game::dvar_s* pl_debugInfoY;
+	static game::structs::dvar_s* pl_debugInfoX;
+	static game::structs::dvar_s* pl_debugInfoY;
 
-	static game::dvar_s* pl_dropsGrabbed;
-	static game::dvar_s* pl_drawClaymores;
-	static game::dvar_s* pl_drawHitsRemaining;
+	static game::structs::dvar_s* pl_dropsGrabbed;
+	static game::structs::dvar_s* pl_drawClaymores;
+	static game::structs::dvar_s* pl_drawHitsRemaining;
 
 	utils::hook::detour cg_draw_fps_hook;
 
@@ -26,7 +26,7 @@ namespace components::trackers
 			int ent_count = 0;
 			int claymores = 0;
 
-			while (ent_count < *game::G_EntitiesAllocated)
+			while (ent_count < *game::vars::num_entities)
 			{
 				// check if the entity is actually valid
 				// also check the entity type for 4
@@ -98,8 +98,8 @@ namespace components::trackers
 			}
 		}
 
-		float cg_draw_fps_stub(int localClientNum, const game::ScreenPlacement* scrPlace,
-			float y, game::meminfo_t* meminfo)
+		float cg_draw_fps_stub(int localClientNum, const game::structs::ScreenPlacement* scrPlace,
+			float y, game::structs::meminfo_t* meminfo)
 		{
 			if (game::get_dvar_int("cg_drawFPS") > 0
 				|| game::get_game_type() == game::GAMETYPE_SP)
@@ -123,7 +123,7 @@ namespace components::trackers
 	public:
 		void on_startup() override
 		{
-			cg_draw_fps_hook.create(game::CG_DrawFPS, cg_draw_fps_stub);
+			cg_draw_fps_hook.create(game::funcs::CG_DrawFPS, cg_draw_fps_stub);
 
 			// force CG_DrawFps to always run
 			utils::hook::nop(0x5BF13C, 2);
@@ -135,12 +135,12 @@ namespace components::trackers
 				powerups_grabbed++;
 			});
 
-			pl_debugInfoX = game::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::DVAR_ARCHIVE, "");
-			pl_debugInfoY = game::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::DVAR_ARCHIVE, "");
+			pl_debugInfoX = game::funcs::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_debugInfoY = game::funcs::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::structs::DVAR_ARCHIVE, "");
 
-			pl_dropsGrabbed = game::Dvar_RegisterBool("pl_dropsGrabbed", false, game::DVAR_ARCHIVE, "");
-			pl_drawClaymores = game::Dvar_RegisterBool("pl_drawClaymores", false, game::DVAR_ARCHIVE, "");
-			pl_drawHitsRemaining = game::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::DVAR_ARCHIVE, "");
+			pl_dropsGrabbed = game::funcs::Dvar_RegisterBool("pl_dropsGrabbed", false, game::structs::DVAR_ARCHIVE, "");
+			pl_drawClaymores = game::funcs::Dvar_RegisterBool("pl_drawClaymores", false, game::structs::DVAR_ARCHIVE, "");
+			pl_drawHitsRemaining = game::funcs::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::structs::DVAR_ARCHIVE, "");
 
 			// cg_debugInfoCornerOffset
 			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
@@ -307,7 +307,7 @@ namespace components::trackers
 						"Reset View Angles",
 						"When you click this, you will be turned around, so be careful when unpausing.",
 						[] {
-							*game::viewangles[1] = 0.0f;
+							*game::vars::viewangles[1] = 0.0f;
 						}
 					);
 					settings::register_setting(reset_view_angles, trackers);

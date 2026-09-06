@@ -68,14 +68,14 @@ namespace components::astronaut
 			// vanilla checks
 			if (ent_num > 0xFFFF)
 			{
-				game::Com_Error(0, "gscr_set_zombie_name_stub: not an entity");
+				game::funcs::Com_Error(0, "gscr_set_zombie_name_stub: not an entity");
 				return nullptr;
 			}
 
 			auto* ent = get_ent(ent_num);
 			if (!ent->ai)
 			{
-				game::Com_Error(0, "gscr_set_zombie_name_stub: not an ai");
+				game::funcs::Com_Error(0, "gscr_set_zombie_name_stub: not an ai");
 				return nullptr;
 			}
 
@@ -134,7 +134,7 @@ namespace components::astronaut
 	public:
 		void on_startup() override
 		{
-			scr_set_zombie_name_hook.create(game::GScr_SetZombieName, gscr_set_zombie_name_stub);
+			scr_set_zombie_name_hook.create(game::funcs::GScr_SetZombieName, gscr_set_zombie_name_stub);
 			game::command::add("reloadAstroNames", load_custom_names);
 
 			load_custom_names();

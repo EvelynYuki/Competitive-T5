@@ -42,7 +42,7 @@ namespace game::command
 		validate_cmd_end(text);
 
         const auto* cmd = text.c_str();
-		Cbuf_AddText(0, cmd);
+		game::funcs::Cbuf_AddText(0, cmd);
     }
 
 	void execute(const cmd_builder& builder)
@@ -52,14 +52,14 @@ namespace game::command
 
 	void add(const char* name, void(*callback)())
 	{
-		cmd_function_s* allocation = utils::memory::allocate<cmd_function_s>();
-		Cmd_AddCommandInternal(name, callback, allocation);
+		structs::cmd_function_s* allocation = utils::memory::allocate<structs::cmd_function_s>();
+		game::funcs::Cmd_AddCommandInternal(name, callback, allocation);
 	}
 
 	std::vector<std::string> args()
 	{
 		std::vector<std::string> args{};
-		const auto count = Cmd_Argc();
+		const auto count = game::funcs::Cmd_Argc();
 
 		// arg 0 is always the command's name
 		// but i will never care about that
@@ -72,7 +72,7 @@ namespace game::command
 
 		for (auto i = 1; i < count; i++)
 		{
-			const auto* arg = Cmd_Argv(i);
+			const auto* arg = game::funcs::Cmd_Argv(i);
 			args.emplace_back(arg);
 		}
 

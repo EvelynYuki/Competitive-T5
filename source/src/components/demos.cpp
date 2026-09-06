@@ -44,7 +44,7 @@ namespace components::demos
 
 			// clamp to signed int cap, surely some idiot will try higher
 			const int clamped = static_cast<int>(std::clamp(total_ms, 0LL, LL_MAX));
-			game::Dvar_SetIntByName("cl_jumpDemoTime", clamped);
+			game::funcs::Dvar_SetIntByName("cl_jumpDemoTime", clamped);
 		}
 
 		void open_demos_folder()
@@ -78,9 +78,9 @@ namespace components::demos
 			const auto max_minutes = 60;
 			const auto max_seconds = 60;
 
-			game::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::structs::DVAR_ARCHIVE, "");
 		}
 
 		void register_settings() override

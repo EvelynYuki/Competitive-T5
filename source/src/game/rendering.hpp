@@ -2,6 +2,8 @@
 
 namespace game::rendering
 {
+	using namespace structs;
+
 	extern Font_s* smallDevFont;
 	extern Font_s* bigDevFont;
 	extern Font_s* consoleFont;

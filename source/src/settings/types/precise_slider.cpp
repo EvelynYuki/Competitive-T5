@@ -12,7 +12,7 @@ namespace settings
 	void PreciseSlider::set(float value)
 	{
 		const auto* dvar = this->get_dvar();
-		game::Dvar_SetFloat(dvar, value);
+		game::funcs::Dvar_SetFloat(dvar, value);
 	}
 
 	void PreciseSlider::draw_ui_component()

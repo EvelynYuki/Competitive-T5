@@ -53,7 +53,7 @@ namespace components::callbacks
 			r_end_frame_hook.invoke<void>();
 		}
 
-		bool process_sound(game::SndStartAliasInfo* startAliasInfo)
+		bool process_sound(game::structs::SndStartAliasInfo* startAliasInfo)
 		{
 			if (!startAliasInfo || !startAliasInfo->alias)
 			{
@@ -134,7 +134,7 @@ namespace components::callbacks
 		}
 	#endif
 
-		int sd_start_alias_stub(game::SndStartAliasInfo* startAliasInfo, unsigned int voice)
+		int sd_start_alias_stub(game::structs::SndStartAliasInfo* startAliasInfo, unsigned int voice)
 		{
 		#ifdef SND_DEBUG
 			print_sound_info(startAliasInfo);
@@ -152,15 +152,15 @@ namespace components::callbacks
 		static std::unordered_map<std::string, std::chrono::steady_clock::time_point> notify_debug_times{};
 	#endif
 
-		void process_notify(unsigned int, unsigned int stringValue, game::VariableValue*)
+		void process_notify(unsigned int, unsigned int stringValue, game::structs::VariableValue*)
 		{
-			auto inst = game::SCRIPTINSTANCE_SERVER;
+			auto inst = game::structs::scriptInstance_t::SCRIPTINSTANCE_SERVER;
 			if (game::is_non_host())
 			{
-				inst = game::SCRIPTINSTANCE_CLIENT;
+				inst = game::structs::scriptInstance_t::SCRIPTINSTANCE_CLIENT;
 			}
 
-			const auto* str = game::SL_ConvertToString(stringValue, inst);
+			const auto* str = game::funcs::SL_ConvertToString(stringValue, inst);
 			if (!str || *str == '\0')
 			{
 				return;
@@ -268,13 +268,13 @@ namespace components::callbacks
 	{
 		void on_startup() override
 		{
-			com_frame_try_block_function_hook.create(game::Com_Frame_Try_Block_Function, com_frame_try_block_function_stub);
+			com_frame_try_block_function_hook.create(game::funcs::Com_Frame_Try_Block_Function, com_frame_try_block_function_stub);
 			
             // SND_EndFrame because pluto drawing needs to be above the plugin hud
-			r_end_frame_hook.create(game::SND_EndFrame, snd_end_frame_stub);
-			sd_start_alias_hook.create(game::SD_StartAlias, sd_start_alias_stub);
+			r_end_frame_hook.create(game::funcs::SND_EndFrame, snd_end_frame_stub);
+			sd_start_alias_hook.create(game::funcs::SD_StartAlias, sd_start_alias_stub);
 
-			vm_notify_hook.create(game::VM_Notify, vm_notify_stub);
+			vm_notify_hook.create(game::funcs::VM_Notify, vm_notify_stub);
 			o_vm_notify = vm_notify_hook.get_original();
 		}
 	};

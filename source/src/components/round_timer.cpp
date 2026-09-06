@@ -100,7 +100,7 @@ namespace components::round_timer
 
 			// calculate the width
 			const auto len = std::strlen(round_time.c_str());
-			const auto text_width = static_cast<float>(game::R_TextWidth(round_time.c_str(), len, font));
+			const auto text_width = static_cast<float>(game::funcs::R_TextWidth(round_time.c_str(), len, font));
 			const auto final_width = text_width * scale;
 
 			// factor in the anchor value
@@ -153,17 +153,17 @@ namespace components::round_timer
 
 		void register_settings() override
 		{
-			game::Dvar_RegisterBool("pl_drawRt", false, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterBool("pl_rtMilliseconds", true, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterBool("pl_rtShadow", true, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_rtFont", "Large", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_rtAlignment", "Left", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterColor("pl_rtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_rtX", 10.0f, 0.0f,
-				static_cast<float>(game::vidConfig->displayWidth), game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f,
-				static_cast<float>(game::vidConfig->displayHeight), game::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_drawRt", false, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_rtMilliseconds", true, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_rtShadow", true, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_rtFont", "Large", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_rtAlignment", "Left", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_rtScale", 1.0f, 0.5f, 2.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterColor("pl_rtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_rtX", 10.0f, 0.0f,
+				static_cast<float>(game::vars::vidConfig->displayWidth), game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_rtY", 105.0f, 0.0f,
+				static_cast<float>(game::vars::vidConfig->displayHeight), game::structs::DVAR_ARCHIVE, "");
 
 			// category
 			static auto* category = new settings::Category("Round Timer");

@@ -4,27 +4,27 @@
 
 namespace components::game_ui
 {
-	static game::dvar_s* pl_pauseMenuBlur;
-	static game::dvar_s* pl_alwaysShowAmmo;
+	static game::structs::dvar_s* pl_pauseMenuBlur;
+	static game::structs::dvar_s* pl_alwaysShowAmmo;
 
-	static game::dvar_s* pl_fov;
-	static game::dvar_s* pl_fovScale;
-	static game::dvar_s* pl_viewModelFov;
+	static game::structs::dvar_s* pl_fov;
+	static game::structs::dvar_s* pl_fovScale;
+	static game::structs::dvar_s* pl_viewModelFov;
 
-	static game::dvar_s* pl_scoreBgColor;
-	static game::dvar_s* pl_scorePlayer0_Color;
-	static game::dvar_s* pl_scorePlayer1_Color;
-	static game::dvar_s* pl_scorePlayer2_Color;
-	static game::dvar_s* pl_scorePlayer3_Color;
+	static game::structs::dvar_s* pl_scoreBgColor;
+	static game::structs::dvar_s* pl_scorePlayer0_Color;
+	static game::structs::dvar_s* pl_scorePlayer1_Color;
+	static game::structs::dvar_s* pl_scorePlayer2_Color;
+	static game::structs::dvar_s* pl_scorePlayer3_Color;
 
-	static game::dvar_s* pl_reloadWarningColor1;
-	static game::dvar_s* pl_reloadWarningColor2;
+	static game::structs::dvar_s* pl_reloadWarningColor1;
+	static game::structs::dvar_s* pl_reloadWarningColor2;
 
-	static game::dvar_s* pl_lowAmmoWarningColor1;
-	static game::dvar_s* pl_lowAmmoWarningColor2;
+	static game::structs::dvar_s* pl_lowAmmoWarningColor1;
+	static game::structs::dvar_s* pl_lowAmmoWarningColor2;
 
-	static game::dvar_s* pl_noAmmoWarningColor1;
-	static game::dvar_s* pl_noAmmoWarningColor2;
+	static game::structs::dvar_s* pl_noAmmoWarningColor1;
+	static game::structs::dvar_s* pl_noAmmoWarningColor2;
 
 	namespace
 	{
@@ -55,7 +55,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("cg_ScoresColor_Zombie", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_scoreBgColor, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_scoreBgColor, color);
 
 					return game::color_t
 					{
@@ -69,7 +69,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_0", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_scorePlayer0_Color, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_scorePlayer0_Color, color);
 
 					return game::color_t
 					{
@@ -83,7 +83,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_1", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_scorePlayer1_Color, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_scorePlayer1_Color, color);
 
 					return game::color_t
 					{
@@ -97,7 +97,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_2", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_scorePlayer2_Color, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_scorePlayer2_Color, color);
 
 					return game::color_t
 					{
@@ -111,7 +111,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("cg_ScoresColor_Gamertag_3", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_scorePlayer3_Color, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_scorePlayer3_Color, color);
 
 					return game::color_t
 					{
@@ -128,7 +128,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("lowAmmoWarningColor1", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_reloadWarningColor1, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_reloadWarningColor1, color);
 
 					return game::color_t
 					{
@@ -142,7 +142,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("lowAmmoWarningColor2", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_reloadWarningColor2, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_reloadWarningColor2, color);
 
 					return game::color_t
 					{
@@ -159,7 +159,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("lowAmmoWarningNoReloadColor1", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor1, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor1, color);
 
 					return game::color_t
 					{
@@ -173,7 +173,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("lowAmmoWarningNoReloadColor2", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor2, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_lowAmmoWarningColor2, color);
 
 					return game::color_t
 					{
@@ -190,7 +190,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("lowAmmoWarningNoAmmoColor1", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_noAmmoWarningColor1, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_noAmmoWarningColor1, color);
 
 					return game::color_t
 					{
@@ -204,7 +204,7 @@ namespace components::game_ui
 				dvars::register_sync<game::color_t>("lowAmmoWarningNoAmmoColor2", []
 				{
 					float color[4]{};
-					game::Dvar_GetUnpackedColor(pl_noAmmoWarningColor2, color);
+					game::funcs::Dvar_GetUnpackedColor(pl_noAmmoWarningColor2, color);
 
 					return game::color_t
 					{
@@ -223,9 +223,9 @@ namespace components::game_ui
 			const auto fov_scale = std::to_string(pl_fovScale->current.value);
 			const auto view_model_fov = std::to_string(pl_viewModelFov->current.value);
 
-			game::Dvar_SetFromStringByNameFromSource("cg_fov",			fov.c_str(),				game::DVAR_SOURCE_CT5, 0);
-			game::Dvar_SetFromStringByNameFromSource("cg_fovScale",		fov_scale.c_str(),			game::DVAR_SOURCE_CT5, 0);
-			game::Dvar_SetFromStringByNameFromSource("cg_fov_default",	view_model_fov.c_str(),		game::DVAR_SOURCE_CT5, 0);
+			game::funcs::Dvar_SetFromStringByNameFromSource("cg_fov",			fov.c_str(),				game::structs::DVAR_SOURCE_CT5, 0);
+			game::funcs::Dvar_SetFromStringByNameFromSource("cg_fovScale",	fov_scale.c_str(),			game::structs::DVAR_SOURCE_CT5, 0);
+			game::funcs::Dvar_SetFromStringByNameFromSource("cg_fov_default",	view_model_fov.c_str(),		game::structs::DVAR_SOURCE_CT5, 0);
 		}
 	}
 
@@ -234,27 +234,27 @@ namespace components::game_ui
 	public:
 		void on_startup() override
 		{
-			pl_pauseMenuBlur = game::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::DVAR_ARCHIVE, "");
-			pl_alwaysShowAmmo = game::Dvar_RegisterBool("pl_alwaysShowAmmo", false, game::DVAR_ARCHIVE, "");
+			pl_pauseMenuBlur = game::funcs::Dvar_RegisterBool("pl_pauseMenuBlur", true, game::structs::DVAR_ARCHIVE, "");
+			pl_alwaysShowAmmo = game::funcs::Dvar_RegisterBool("pl_alwaysShowAmmo", false, game::structs::DVAR_ARCHIVE, "");
 
-			pl_fov = game::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
-			pl_fovScale = game::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::DVAR_ARCHIVE, "");
-			pl_viewModelFov = game::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::DVAR_ARCHIVE, "");
+			pl_fov = game::funcs::Dvar_RegisterFloat("pl_fov", 65.0f, 65.0f, 120.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_fovScale = game::funcs::Dvar_RegisterFloat("pl_fovScale", 1.0f, 0.2f, 2.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_viewModelFov = game::funcs::Dvar_RegisterFloat("pl_viewModelFov", 65.0f, 65.0f, 120.0f, game::structs::DVAR_ARCHIVE, "");
 
-			pl_scoreBgColor = game::Dvar_RegisterColor("pl_scoreBgColor", 0.209f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			pl_scorePlayer0_Color = game::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			pl_scorePlayer1_Color = game::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::DVAR_ARCHIVE, "");
-			pl_scorePlayer2_Color = game::Dvar_RegisterColor("pl_scorePlayer2_Color", 0.965f, 0.792f, 0.314f, 1.0f, game::DVAR_ARCHIVE, "");
-			pl_scorePlayer3_Color = game::Dvar_RegisterColor("pl_scorePlayer3_Color", 0.514f, 0.925f, 0.533f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_scoreBgColor = game::funcs::Dvar_RegisterColor("pl_scoreBgColor", 0.209f, 0.0f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_scorePlayer0_Color = game::funcs::Dvar_RegisterColor("pl_scorePlayer0_Color", 1.0f, 1.0f, 1.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_scorePlayer1_Color = game::funcs::Dvar_RegisterColor("pl_scorePlayer1_Color", 0.486f, 0.812f, 0.933f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_scorePlayer2_Color = game::funcs::Dvar_RegisterColor("pl_scorePlayer2_Color", 0.965f, 0.792f, 0.314f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_scorePlayer3_Color = game::funcs::Dvar_RegisterColor("pl_scorePlayer3_Color", 0.514f, 0.925f, 0.533f, 1.0f, game::structs::DVAR_ARCHIVE, "");
 
-			pl_reloadWarningColor1 = game::Dvar_RegisterColor("pl_reloadWarningColor1", 0.901f, 0.901f, 0.901f, 0.8f, game::DVAR_ARCHIVE, "");
-			pl_reloadWarningColor2 = game::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_reloadWarningColor1 = game::funcs::Dvar_RegisterColor("pl_reloadWarningColor1", 0.901f, 0.901f, 0.901f, 0.8f, game::structs::DVAR_ARCHIVE, "");
+			pl_reloadWarningColor2 = game::funcs::Dvar_RegisterColor("pl_reloadWarningColor2", 1.0f, 1.0f, 1.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
 
-			pl_lowAmmoWarningColor1 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor1", 0.701f, 0.701f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			pl_lowAmmoWarningColor2 = game::Dvar_RegisterColor("pl_lowAmmoWarningColor2", 1.0f, 1.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_lowAmmoWarningColor1 = game::funcs::Dvar_RegisterColor("pl_lowAmmoWarningColor1", 0.701f, 0.701f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			pl_lowAmmoWarningColor2 = game::funcs::Dvar_RegisterColor("pl_lowAmmoWarningColor2", 1.0f, 1.0f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
 
-			pl_noAmmoWarningColor1 = game::Dvar_RegisterColor("pl_noAmmoWarningColor1", 0.8f, 0.0f, 0.0f, 0.8f, game::DVAR_ARCHIVE, "");
-			pl_noAmmoWarningColor2 = game::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::DVAR_ARCHIVE, "");
+			pl_noAmmoWarningColor1 = game::funcs::Dvar_RegisterColor("pl_noAmmoWarningColor1", 0.8f, 0.0f, 0.0f, 0.8f, game::structs::DVAR_ARCHIVE, "");
+			pl_noAmmoWarningColor2 = game::funcs::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
 
 			register_syncs();
 		}
@@ -265,9 +265,9 @@ namespace components::game_ui
 			const auto fov_scale = game::get_dvar_float("cg_fovScale");
 			const auto fov_default = game::get_dvar_float("cg_fov_default");
 
-			game::Dvar_SetFloatByName("pl_fov",				fov);
-			game::Dvar_SetFloatByName("pl_fovScale",		fov_scale);
-			game::Dvar_SetFloatByName("pl_viewModelFov",	fov_default);
+			game::funcs::Dvar_SetFloatByName("pl_fov",				fov);
+			game::funcs::Dvar_SetFloatByName("pl_fovScale",		fov_scale);
+			game::funcs::Dvar_SetFloatByName("pl_viewModelFov",	fov_default);
 		}
 
 		void register_settings() override

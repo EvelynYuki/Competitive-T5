@@ -278,8 +278,8 @@ namespace components::characters
 	public:
 		void on_startup() override
 		{
-			g_modelindex_hook.create(game::G_ModelIndex, g_modelindex_stub);
-			snd_find_alias_id_hook.create(game::SND_FindAliasID, snd_find_alias_id_stub);
+			g_modelindex_hook.create(game::funcs::G_ModelIndex, g_modelindex_stub);
+			snd_find_alias_id_hook.create(game::funcs::SND_FindAliasID, snd_find_alias_id_stub);
 		}
 
 		void on_game_init() override

@@ -33,9 +33,9 @@ namespace settings
 		return categories_;
 	}
 
-	game::Font_s* get_font(const char* value)
+	game::structs::Font_s* get_font(const char* value)
 	{
-		static std::unordered_map<std::string, game::Font_s*> font_names = {
+		static std::unordered_map<std::string, game::structs::Font_s*> font_names = {
 			{ "Debug (Large)",	game::rendering::bigDevFont },
 			{ "Debug (Small)",	game::rendering::smallDevFont },
 			{ "Console",		game::rendering::consoleFont },

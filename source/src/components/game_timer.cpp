@@ -120,7 +120,7 @@ namespace components::game_timer
 			}
 
 			// set the level timer time
-			const int level_time = *game::G_LevelTime;
+			const int level_time = *game::vars::eventTime;
 			const auto time = static_cast<int64_t>(level_time) * 500000LL;
 			const auto total_ms = time / 10000;
 			const auto elapsed = static_cast<std::chrono::milliseconds>(total_ms);
@@ -132,7 +132,7 @@ namespace components::game_timer
 			const auto& timer_to_use = get_timer();
 			const auto game_time = timer_to_use.format(timer_to_use.elapsed(), draw_ms);
 			const auto len = std::strlen(game_time.c_str());
-			const auto non_ms_width = static_cast<float>(game::R_TextWidth(game_time.c_str(), len, font));
+			const auto non_ms_width = static_cast<float>(game::funcs::R_TextWidth(game_time.c_str(), len, font));
 			const auto total_width = non_ms_width * scale;
 
 			// factor in the anchor value
@@ -219,18 +219,18 @@ namespace components::game_timer
 
 		void register_settings() override
 		{
-			game::Dvar_RegisterBool("pl_drawGt", false, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterBool("pl_gtMilliseconds", true, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterBool("pl_gtShadow", true, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_gtTimingMethod", "Level Time", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_gtFont", "Large", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterString("pl_gtAlignment", "Left", game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f,
-				static_cast<float>(game::vidConfig->displayWidth), game::DVAR_ARCHIVE, "");
-			game::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f,
-				static_cast<float>(game::vidConfig->displayHeight), game::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_drawGt", false, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_gtMilliseconds", true, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterBool("pl_gtShadow", true, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_gtTimingMethod", "Level Time", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_gtFont", "Large", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterString("pl_gtAlignment", "Left", game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_gtScale", 1.0f, 0.5f, 2.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterColor("pl_gtColor", 1.0f, 1.0f, 1.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_gtX", 10.0f, 0.0f,
+				static_cast<float>(game::vars::vidConfig->displayWidth), game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterFloat("pl_gtY", 60.0f, 0.0f,
+				static_cast<float>(game::vars::vidConfig->displayHeight), game::structs::DVAR_ARCHIVE, "");
 
 			// category
 			static auto* game_timer = new settings::Category("Game Timer");

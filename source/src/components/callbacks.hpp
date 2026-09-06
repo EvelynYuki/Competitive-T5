@@ -3,7 +3,7 @@
 namespace components::callbacks
 {
 	using callback_t = std::function<void()>;
-	using snd_callback_t = std::function<bool(game::SndStartAliasInfo*)>;
+	using snd_callback_t = std::function<bool(game::structs::SndStartAliasInfo*)>;
 
 	void on_frame(callback_t callback);
 	void on_render(callback_t callback);

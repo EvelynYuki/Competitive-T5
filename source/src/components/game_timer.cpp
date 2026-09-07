@@ -22,7 +22,6 @@ namespace components::game_timer
 	static utils::timer::Timer level_timer;
 	static utils::timer::Timer control_timer;
 	static std::vector<round_time_t> times{};
-	bool started_from_lander = false;
 	bool initialized = false;
 
 	static std::unordered_set<int> rounds_being_tracked =
@@ -164,42 +163,22 @@ namespace components::game_timer
 			callbacks::on_render(draw_game_timer);
 			callbacks::on_frame(watch_for_pauses);
 
-			callbacks::on_gsc_notify("lander_grounded", []
-			{
-				const auto on_ascension = game::get_map_name() == "zombie_cosmodrome";
-				if (on_ascension && !started_from_lander)
-				{
-					started_from_lander = true;
-					control_timer.start();
-				}
-			});
-
 			callbacks::on_gsc_notify("fade_in_complete", []
 			{
-				const auto on_ascension = game::get_map_name() == "zombie_cosmodrome";
-
-				// don't start on ascension from this notify, we'll go off the lander
-				if (!on_ascension)
-				{
-					control_timer.start();
-				}
+				control_timer.start();
 			});
 		}
 
 		void on_game_init() override
 		{
-			started_from_lander = false;
 			times.clear();
-
 			control_timer.stop();
 			control_timer.reset();
 		}
 
 		void on_game_shutdown() override
 		{
-			started_from_lander = false;
 			times.clear();
-
 			control_timer.stop();
 			control_timer.reset();
 		}

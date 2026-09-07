@@ -2,6 +2,9 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r736 - September 7th, 2026
+- Fixed player control method on Ascension with the game timer.
+
 ## r733 - September 1st, 2026
 - Fixed tracker labels toggle still using the old dvar.
 

@@ -14,11 +14,13 @@ namespace components::watermark
 
 		void draw_watermark()
 		{
+		#ifndef STAGING_BUILD
 			// so we don't annoy people
 			if (!should_draw())
 			{
 				return;
 			}
+		#endif
 
 			game::structs::Font_s* font = game::rendering::smallFont;
 			if (!font)
@@ -26,10 +28,16 @@ namespace components::watermark
 				return;
 			}
 
-			constexpr float color[4] = { 0.8f, 0.8f, 0.8f, 0.2f };
+		#ifndef STAGING_BUILD
 			constexpr auto* text = "CT5 " GIT_REVISION_STR;
-			constexpr auto scale = 0.8f;
+			constexpr float color[4] = { 0.8f, 0.8f, 0.8f, 0.2f };
+		#else
+			constexpr auto* text = "CT5 " GIT_REVISION_STR " (TEST BUILD - NOT INTENDED FOR REAL GAMES)";
+			const auto rainbow = game::rendering::get_rainbow_color(0.2f);
+			const float color[4] = { rainbow.r, rainbow.g, rainbow.b, rainbow.a };
+		#endif
 
+			constexpr auto scale = 0.8f;
 			const auto max_chars = std::strlen(text);
 			const auto width = game::funcs::R_TextWidth(text, max_chars, font) * scale;
 			const auto height = font->pixelHeight * scale;

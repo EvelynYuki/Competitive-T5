@@ -4,7 +4,7 @@
 
 #include <utils/hook.hpp>
 
-#ifdef DEBUG
+#ifdef STAGING_BUILD
 namespace components::testing
 {
 	namespace

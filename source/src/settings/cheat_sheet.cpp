@@ -333,7 +333,7 @@ namespace cheat_sheet
 			overlay::current_category = nullptr;
 			const auto& special_rounds = rounds::special_rounds;
 
-		#ifdef DEBUG
+		#ifdef STAGING_BUILD
 			// lore accurate round
 			ImGui::Text("Current Round: %i", rounds::round_number);
 		#endif

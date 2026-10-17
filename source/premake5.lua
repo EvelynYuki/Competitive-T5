@@ -17,25 +17,6 @@ function cstrquote(value)
     return result
 end
 
-function get_pluto_revision()
-    local url = "https://cdn.plutoniummod.com/updater/prod/info.json"
-
-    local proc = io.popen('curl -fsSL "' .. url .. '"', "r")
-    if not proc then
-        return nil
-    end
-
-    local body = proc:read("*a")
-    proc:close()
-
-    if not body then
-        return nil
-    end
-
-    local rev = string.match(body, '"revision"%s*:%s*(%d+)')
-    return rev
-end
-
 dependencies = {
     basePath = "../deps"
 }
@@ -173,13 +154,7 @@ newaction {
             versionHeader:write("#define GIT_REVISION " .. revNumber .. "\n")
             versionHeader:write("#define GIT_REVISION_STR \"r" .. revNumber .. "\"\n")
 
-            local plutoRevision = get_pluto_revision()
-            if plutoRevision == nil then
-                print("Failed to fetch Plutonium revision, falling back to last known revision")
-                plutoRevision = 5260
-            else
-                print("Latest Plutonium revision: " .. plutoRevision)
-            end
+            local plutoRevision = 5354 -- last Guy build, anything after is possibly problematic for competitive games
             versionHeader:write("#define MIN_PLUTO_VER " .. plutoRevision .. "\n")
 
             versionHeader:close()
@@ -195,7 +170,7 @@ workspace "competitive-t5"
     objdir "%{wks.location}/obj"
     targetdir "%{wks.location}/bin/%{cfg.platform}/%{cfg.buildcfg}"
 
-    configurations { "Debug", "Release" }
+    configurations { "Debug", "Staging", "Release" }
     language "C++"
     cppdialect "C++20"
     architecture "x86"
@@ -213,9 +188,16 @@ workspace "competitive-t5"
         runtime "Release"
     filter {}
 
+    filter "configurations:Staging"
+        optimize "Size"
+        buildoptions { "/GL" }
+        defines { "NDEBUG", "STAGING_BUILD" }
+        runtime "Release"
+    filter {}
+
     filter "configurations:Debug"
         optimize "Debug"
-        defines { "DEBUG", "_DEBUG" }
+        defines { "DEBUG", "_DEBUG", "STAGING_BUILD" }
     filter {}
 
 project "plugin"
@@ -245,10 +227,6 @@ project "plugin"
     prebuildcommands { "pushd %{_MAIN_SCRIPT_DIR}", "premake5 generate-buildinfo", "popd" }
 
     dependencies.imports()
-
-    postbuildcommands {
-        'cmd /C move /Y "%{cfg.buildtarget.directory}/%{cfg.buildtarget.basename}%{cfg.buildtarget.extension}" "%LOCALAPPDATA%\\Plutonium\\plugins"'
-    }
 
 group "Dependencies"
     dependencies.projects()

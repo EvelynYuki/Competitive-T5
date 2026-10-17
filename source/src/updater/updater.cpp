@@ -159,6 +159,7 @@ namespace updater
 	{
 		try
 		{
+			// still check these things no matter what, as any build type can still conflict with other plugins
 			remove_old_file();
 			check_plugin_count();
 
@@ -167,7 +168,7 @@ namespace updater
 				return;
 			}
 
-#ifndef DEBUG
+		#ifndef STAGING_BUILD
 			// give them the option to pause plugin updates
 			// also don't check for updates if we just updated
 			if (utils::flags::has_flag("noupdate")
@@ -178,7 +179,7 @@ namespace updater
 			}
 
 			check_for_updates();
-#endif
+		#endif
 		}
 		catch (const std::exception& e)
 		{

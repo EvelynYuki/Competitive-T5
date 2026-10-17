@@ -148,7 +148,7 @@ namespace components::callbacks
 			return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);
 		}
 
-	#ifdef DEBUG
+	#ifdef STAGING_BUILD
 		static std::unordered_map<std::string, std::chrono::steady_clock::time_point> notify_debug_times{};
 	#endif
 
@@ -168,7 +168,7 @@ namespace components::callbacks
 
 			const std::string name = str;
 
-		#ifdef DEBUG
+		#ifdef STAGING_BUILD
 			{
 				const auto now = std::chrono::steady_clock::now();
 				auto& last_print = notify_debug_times[name];

@@ -1,7 +1,5 @@
 #pragma once
 
-#define GITLAB_URL "https://gitlab.com/EvelynYuki/Competitive-T5"
-
 #define WIN32_LEAN_AND_MEAN
 
 #include <cassert>
@@ -72,7 +70,7 @@ using namespace std::chrono_literals;
 
 #include <game/structs.hpp>
 #include <game/game.hpp>
-#include <game/rendering.hpp>
+#include <game/drawing.hpp>
 
 #include <utils/io.hpp>
 #include <utils/hook.hpp>
@@ -86,3 +84,5 @@ using namespace std::chrono_literals;
 #define LOG_INFO(fmt, ...)  plugin::get()->get_interface()->logging()->info(std::format(fmt, __VA_ARGS__))
 #define LOG_WARN(fmt, ...)  plugin::get()->get_interface()->logging()->warn(std::format(fmt, __VA_ARGS__))
 #define LOG_ERROR(fmt, ...) plugin::get()->get_interface()->logging()->error(std::format(fmt, __VA_ARGS__))
+
+#define GITLAB_URL "https://gitlab.com/EvelynYuki/Competitive-T5"

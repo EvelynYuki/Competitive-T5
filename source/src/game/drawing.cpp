@@ -1,10 +1,10 @@
 #include <std_include.hpp>
 
-#include "rendering.hpp"
+#include "drawing.hpp"
 
 #define RAINBOW_SPEED 0.15f
 
-namespace game::rendering
+namespace game::drawing
 {
 	Font_s* smallDevFont;
 	Font_s* bigDevFont;

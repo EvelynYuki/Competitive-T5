@@ -1,6 +1,6 @@
 #pragma once
 
-namespace game::rendering
+namespace game::drawing
 {
 	using namespace structs;
 

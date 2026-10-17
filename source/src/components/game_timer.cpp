@@ -115,6 +115,9 @@ namespace components::game_timer
 			auto* font = settings::get_font(timer_font->get());
 			if (!font)
 			{
+			#ifdef STAGING_BUILD
+				LOG_ERROR("Game timer font was nullptr. ({})", timer_font->get());
+			#endif
 				return;
 			}
 
@@ -138,7 +141,7 @@ namespace components::game_timer
 			apply_alignment(total_width, x);
 
 			// draw game time
-			game::rendering::text(
+			game::drawing::text(
 				game_time.c_str(),
 				font,
 				x,
@@ -160,7 +163,7 @@ namespace components::game_timer
 	public:
 		void on_startup() override
 		{
-			callbacks::on_render(draw_game_timer);
+			callbacks::on_draw(draw_game_timer);
 			callbacks::on_frame(watch_for_pauses);
 
 			callbacks::on_gsc_notify("fade_in_complete", []

@@ -180,7 +180,7 @@ namespace components::overlay
 		}
 	}
 
-	void render()
+	void draw()
 	{
 		const auto window_width = game::vars::vidConfig->displayWidth;
 		const auto window_height = game::vars::vidConfig->displayHeight;
@@ -271,7 +271,7 @@ namespace components::overlay
 							ImGui::EndGroup();
 						}
 
-						// do the description after rendering, but only if we have one
+						// do the description after drawing, but only if we have one
 						const auto& description = setting->get_description();
 						if (!description.empty() && ImGui::IsItemHovered())
 						{
@@ -290,7 +290,7 @@ namespace components::overlay
 				}
 			}
 
-			cheat_sheet::render();
+			cheat_sheet::draw();
 
 			ImGui::EndTabBar();
 		}

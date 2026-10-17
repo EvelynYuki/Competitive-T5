@@ -4,7 +4,7 @@
 
 namespace components::callbacks
 {
-    static std::vector<callback_t> render_callbacks{};
+    static std::vector<callback_t> draw_callbacks{};
     static std::vector<callback_t> frame_callbacks{};
 	static std::unordered_map<std::string, std::vector<callback_t>> gsc_notify_callbacks{};
 	static std::unordered_map<std::string, std::vector<snd_callback_t>> sound_callbacks{};
@@ -40,14 +40,14 @@ namespace components::callbacks
 		{
 			try
 			{
-				for (const auto& callback : render_callbacks)
+				for (const auto& callback : draw_callbacks)
 				{
 					callback();
 				}
 			}
 			catch (const std::exception& e)
 			{
-				LOG_ERROR("render callback error: {}", e.what());
+				LOG_ERROR("draw callback error: {}", e.what());
 			}
 
 			r_end_frame_hook.invoke<void>();
@@ -168,6 +168,7 @@ namespace components::callbacks
 
 			const std::string name = str;
 
+			// debug printing of notify strings
 		#ifdef STAGING_BUILD
 			{
 				const auto now = std::chrono::steady_clock::now();
@@ -236,9 +237,9 @@ namespace components::callbacks
 		frame_callbacks.emplace_back(callback);
 	}
 
-	void on_render(callback_t callback)
+	void on_draw(callback_t callback)
 	{
-		render_callbacks.emplace_back(callback);
+		draw_callbacks.emplace_back(callback);
 	}
 
 	void on_sound(const std::string& name, snd_callback_t callback)

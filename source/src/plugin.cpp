@@ -28,7 +28,7 @@ namespace plugin
 			{
 				// for some reason the dev fonts are destroyed
 				// and we want the hud to be able to use those
-				game::rendering::setup_fonts();
+				game::drawing::setup_fonts();
 
 				if (!setup_components())
 				{

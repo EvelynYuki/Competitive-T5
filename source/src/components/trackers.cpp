@@ -61,7 +61,7 @@ namespace components::trackers
 					? std::format("{} drop grabbed", powerups_grabbed)
 					: std::format("{} drops grabbed", powerups_grabbed)
 					: std::format("{}", powerups_grabbed);
-				y += game::rendering::debug_line(text, y);
+				y += game::drawing::debug_line(text, y);
 			}
 
 			if (game::get_dvar_bool("pl_drawClaymores"))
@@ -72,7 +72,7 @@ namespace components::trackers
 					? std::format("{} claymore", clays)
 					: std::format("{} claymores", clays)
 					: std::format("{}", clays);
-				y += game::rendering::debug_line(text, y);
+				y += game::drawing::debug_line(text, y);
 			}
 
 			if (game::get_dvar_bool("pl_drawHitsRemaining"))
@@ -83,7 +83,7 @@ namespace components::trackers
 					? std::format("{} hit left", hits)
 					: std::format("{} hits left", hits)
 					: std::format("{}", hits);
-				y += game::rendering::debug_line(text, y);
+				y += game::drawing::debug_line(text, y);
 			}
 
 			// campaign speedruns require this information
@@ -94,7 +94,7 @@ namespace components::trackers
 				const auto fov_scale = game::get_dvar_float("cg_fovScale");
 
 				const auto text = std::format("{:.2f}, {:.2f}, {:.2f}", fov, fov_scale, fov_min);
-				y += game::rendering::debug_line(text.c_str(), y);
+				y += game::drawing::debug_line(text.c_str(), y);
 			}
 		}
 
@@ -307,7 +307,7 @@ namespace components::trackers
 						"Reset View Angles",
 						"When you click this, you will be turned around, so be careful when unpausing.",
 						[] {
-							*game::vars::viewangles[1] = 0.0f;
+							*game::vars::h_viewangle = 0.0f;
 						}
 					);
 					settings::register_setting(reset_view_angles, trackers);

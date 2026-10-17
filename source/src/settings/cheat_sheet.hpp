@@ -18,5 +18,5 @@ namespace cheat_sheet
 		std::vector<table_entry_t> four;
 	};
 
-	void render();
+	void draw();
 }

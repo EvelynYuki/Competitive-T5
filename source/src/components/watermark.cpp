@@ -22,7 +22,7 @@ namespace components::watermark
 			}
 		#endif
 
-			game::structs::Font_s* font = game::rendering::smallFont;
+			game::structs::Font_s* font = game::drawing::smallFont;
 			if (!font)
 			{
 				return;
@@ -33,7 +33,7 @@ namespace components::watermark
 			constexpr float color[4] = { 0.8f, 0.8f, 0.8f, 0.2f };
 		#else
 			constexpr auto* text = "CT5 " GIT_REVISION_STR " (TEST BUILD - NOT INTENDED FOR REAL GAMES)";
-			const auto rainbow = game::rendering::get_rainbow_color(0.2f);
+			const auto rainbow = game::drawing::get_rainbow_color(0.2f);
 			const float color[4] = { rainbow.r, rainbow.g, rainbow.b, rainbow.a };
 		#endif
 
@@ -44,7 +44,7 @@ namespace components::watermark
 			const auto x = (game::vars::vidConfig->displayWidth - width) - 10.0f;
 			const auto y = height + 30.0f;
 
-			game::rendering::text(text, font, x, y, scale, color, false, false, 0.0f, game::rendering::TEXT_STYLE_SHADOW_NORMAL);
+			game::drawing::text(text, font, x, y, scale, color, false, false, 0.0f, game::drawing::TEXT_STYLE_SHADOW_NORMAL);
 		}
 	}
 
@@ -53,7 +53,7 @@ namespace components::watermark
 	public:
 		void on_startup() override
 		{
-			callbacks::on_render(draw_watermark);
+			callbacks::on_draw(draw_watermark);
 		}
 	};
 }

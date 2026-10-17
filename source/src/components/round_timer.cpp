@@ -107,7 +107,7 @@ namespace components::round_timer
 			apply_alignment(final_width, x);
 
 			// draw game time
-			game::rendering::text(
+			game::drawing::text(
 				round_time.c_str(),
 				font,
 				x,
@@ -124,7 +124,7 @@ namespace components::round_timer
 	public:
 		void on_startup() override
 		{
-			callbacks::on_render(draw_round_timer);
+			callbacks::on_draw(draw_round_timer);
 			callbacks::on_frame(watch_for_pauses);
 		}
 

@@ -170,7 +170,7 @@ namespace overlay::handler
 		ImGui_ImplWin32_NewFrame();
 		ImGui::NewFrame();
 
-		components::overlay::render();
+		components::overlay::draw();
 
 		ImGui::EndFrame();
 		ImGui::Render();

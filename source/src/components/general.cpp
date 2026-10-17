@@ -174,25 +174,46 @@ namespace components::general
 					"Modifies the seconds before a player disconnects from a coop game to the maximum values.\n\n"
 					"NOTE: If you're going to enable this, ALL players in the game must also enable it.",
 
-					"pl_maxTimeouts",
-					settings::layout_type::FULL // avoid conflicting with the 25d button
+					"pl_maxTimeouts"
 				);
 				settings::register_setting(max_timeouts, general);
 			}
 
 			// 25d fix
 			{
-				static auto* fade_button = new settings::Button(
+				static auto* black_screen_fix = new settings::Toggle(
 					"Fix 25 Day Black Screen",
+
 					"This button will allow you to fix a bug that occurs after 25 days,\n"
 					"where the map fade-in overlays on top of the game.\n\n"
-					"NOTE: You must click the button AFTER the black screen kicks in.",
-					[] {
-						game::command::execute("fade 0 0 0 0 0");
+					"This will automatically take effect upon enabling it.",
+
+					"cl_fix_25day_blackscreen",
+					settings::layout_type::FULL // avoid conflicting with the mirror world button
+				);
+				settings::register_setting(black_screen_fix, general);
+			}
+
+			// mirror world
+			{
+				static auto* invert_projection = new settings::Button(
+					"Toggle Mirror World",
+
+					"Inverts the game the opposite direction, visual bugs WILL occur.\n\n"
+					"NOTE: While it does not change how the game works, it is a massive visual change, be careful when using this in real games!",
+
+					[]
+					{
+						const auto* dvar_name = "cg_fools_flip_projection";
+						auto new_value = game::get_dvar_bool(dvar_name);
+
+						game::funcs::Dvar_SetBoolByName(dvar_name, !new_value);
+						game::command::execute("vid_restart");
 					},
+
 					250.0f
 				);
-				settings::register_setting(fade_button, general);
+				settings::register_setting(invert_projection, general);
 			}
 
 			// fix sound issues

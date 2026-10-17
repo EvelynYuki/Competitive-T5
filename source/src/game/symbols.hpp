@@ -8,7 +8,7 @@ namespace game
 	{
 		WEAK symbol<IDirect3DDevice9*> dx_device{ 0x3963448 };
 		WEAK symbol<structs::vidConfig_t> vidConfig{ 0x3966148 };
-		WEAK symbol<float*> viewangles{ 0x2911E20 };
+		WEAK symbol<float> h_viewangle{ 0x2911E24 };
 
 		WEAK symbol<int> eventTime{ 0x1A79870 };
 		WEAK symbol<int> num_entities{ 0x1C0314C };

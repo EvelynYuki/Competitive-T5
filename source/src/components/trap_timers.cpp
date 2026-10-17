@@ -180,7 +180,7 @@ namespace components::trap_timers
 				auto time_x = x;
 				apply_alignment(time_width * scale, time_x);
 
-				game::rendering::text(
+				game::drawing::text(
 					time,
 					font,
 					time_x,
@@ -229,7 +229,7 @@ namespace components::trap_timers
 				},
 			};
 
-			callbacks::on_render(draw_trap_timers);
+			callbacks::on_draw(draw_trap_timers);
 			callbacks::on_frame(watch_for_pauses);
 
 			callbacks::on_gsc_notify("switch_activated", on_switch_activated);

@@ -99,7 +99,6 @@ namespace updater
 			const auto cache_str = utils::http::get_cache_buster();
 			const auto cache_buster = std::wstring(cache_str.begin(), cache_str.end());
 			const auto file = UPDATE_FILE + cache_buster;
-
 			const auto version_data = utils::http::get_data(file);
 			const auto result = parse_version_data(version_data);
 

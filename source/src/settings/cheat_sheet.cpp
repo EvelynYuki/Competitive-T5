@@ -326,7 +326,7 @@ namespace cheat_sheet
 		}
 	}
 
-	void render()
+	void draw()
 	{
 		if (ImGui::BeginTabItem("Cheat Sheet"))
 		{

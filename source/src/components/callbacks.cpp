@@ -17,6 +17,8 @@ namespace components::callbacks
 
 	void* o_vm_notify = nullptr;
 
+	const game::structs::dvar_s* pl_debugPrints;
+
     namespace
     {
         void com_frame_try_block_function_stub()
@@ -113,8 +115,7 @@ namespace components::callbacks
 			return true;
 		}
 
-	#ifdef SND_DEBUG
-		void print_sound_info(game::SndStartAliasInfo* info)
+		void print_sound_info(game::structs::SndStartAliasInfo* info)
 		{
 			const auto* alias = info->alias->name;
 			const auto* path = info->alias->soundFile->u.loadSnd->name;
@@ -132,13 +133,13 @@ namespace components::callbacks
 				origin.z
 			);
 		}
-	#endif
 
 		int sd_start_alias_stub(game::structs::SndStartAliasInfo* startAliasInfo, unsigned int voice)
 		{
-		#ifdef SND_DEBUG
-			print_sound_info(startAliasInfo);
-		#endif
+			if (pl_debugPrints && pl_debugPrints->current.integer == 1)
+			{
+				print_sound_info(startAliasInfo);
+			}
 
 			if (!process_sound(startAliasInfo))
 			{
@@ -148,9 +149,7 @@ namespace components::callbacks
 			return sd_start_alias_hook.invoke<int>(startAliasInfo, voice);
 		}
 
-	#ifdef STAGING_BUILD
 		static std::unordered_map<std::string, std::chrono::steady_clock::time_point> notify_debug_times{};
-	#endif
 
 		void process_notify(unsigned int, unsigned int stringValue, game::structs::VariableValue*)
 		{
@@ -169,19 +168,18 @@ namespace components::callbacks
 			const std::string name = str;
 
 			// debug printing of notify strings
-		#ifdef STAGING_BUILD
+			if (pl_debugPrints && pl_debugPrints->current.integer == 2)
 			{
 				const auto now = std::chrono::steady_clock::now();
 				auto& last_print = notify_debug_times[name];
 
 				if (last_print == std::chrono::steady_clock::time_point{} ||
-					now - last_print >= 30s)
+					now - last_print >= 10s)
 				{
 					last_print = now;
 					LOG_WARN("NOTIFY: {}", name);
 				}
 			}
-		#endif
 
 			const auto it = gsc_notify_callbacks.find(name);
 			if (it == gsc_notify_callbacks.end())
@@ -269,6 +267,12 @@ namespace components::callbacks
 	{
 		void on_startup() override
 		{
+			pl_debugPrints = game::funcs::Dvar_RegisterInt("pl_debugPrints", 0, 0, 2, game::structs::DVAR_CHEAT,
+				"Enable debug prints build into CT5. Requires sv_cheats to be set to 1."
+				"\n0: Disabled."
+				"\n1: Print playing sound effect locations and file names."
+				"\n2: Print notify strings as they are processed.");
+
 			com_frame_try_block_function_hook.create(game::funcs::Com_Frame_Try_Block_Function, com_frame_try_block_function_stub);
 			
             // SND_EndFrame because pluto drawing needs to be above the plugin hud

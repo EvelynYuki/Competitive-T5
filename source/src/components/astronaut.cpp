@@ -136,7 +136,6 @@ namespace components::astronaut
 		{
 			scr_set_zombie_name_hook.create(game::funcs::GScr_SetZombieName, gscr_set_zombie_name_stub);
 			game::command::add("reloadAstroNames", load_custom_names);
-
 			load_custom_names();
 		}
 	};

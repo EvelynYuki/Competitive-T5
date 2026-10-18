@@ -78,7 +78,7 @@ namespace components::demos
 			const auto max_minutes = 60;
 			const auto max_seconds = 60;
 
-			game::funcs::Dvar_RegisterInt("pl_jumpHours",		0, 0, max_hours, game::structs::DVAR_ARCHIVE, "");
+			game::funcs::Dvar_RegisterInt("pl_jumpHours",	0, 0, max_hours, game::structs::DVAR_ARCHIVE, "");
 			game::funcs::Dvar_RegisterInt("pl_jumpMinutes",	0, 0, max_minutes, game::structs::DVAR_ARCHIVE, "");
 			game::funcs::Dvar_RegisterInt("pl_jumpSeconds",	0, 0, max_seconds, game::structs::DVAR_ARCHIVE, "");
 		}
@@ -97,6 +97,7 @@ namespace components::demos
 					"You'll want to save the demo file for your game somewhere safe.\n\n"
 
 					"To play back a demo, go to the main menu, open the console and type \"demo [file name]\", then press Enter.\n"
+					"NOTE: You may want to set \"fx_enable\" to 0 in the console before skipping around in a demo to avoid a game crash.\n"
 					"Example: \"demo my_first_demo\"",
 					{
 						1.0f,

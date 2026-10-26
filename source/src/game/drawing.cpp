@@ -73,7 +73,7 @@ namespace game::drawing
 		bigDevFont		= game::funcs::R_RegisterFont("fonts/bigDevFont",	1);
 		consoleFont		= game::funcs::R_RegisterFont("fonts/consoleFont",	1);
 		bigFont			= game::funcs::R_RegisterFont("fonts/bigFont",		1);
-		smallFont		= game::funcs::R_RegisterFont("fonts/smallFont",		1);
+		smallFont		= game::funcs::R_RegisterFont("fonts/smallFont",	1);
 		boldFont		= game::funcs::R_RegisterFont("fonts/boldFont",		1);
 		normalFont		= game::funcs::R_RegisterFont("fonts/normalFont",	1);
 		extraBigFont	= game::funcs::R_RegisterFont("fonts/extraBigFont",	1);

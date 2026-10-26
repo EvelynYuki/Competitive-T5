@@ -257,6 +257,11 @@ namespace components::game_ui
 			pl_noAmmoWarningColor2 = game::funcs::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
 
 			register_syncs();
+
+			game::command::add("refreshFonts", []()
+			{
+				game::drawing::setup_fonts();
+			});
 		}
 
 		void on_game_init() override

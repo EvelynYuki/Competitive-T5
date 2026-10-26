@@ -3,8 +3,7 @@
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
 ## r745 - October 25th, 2026
-- Added "Refresh Fonts" button as a potential way to fix timers/trackers from disappearing after using the `pause_hard` command. If this proves to work, a more proper fix will be implemented.
-	- Tests were ran by players and they were inconclusive.
+- Added "Refresh Fonts" button to the Game UI tab, this serves as a possible way to fix timers/trackers from disappearing after using the `pause_hard` command. If this proves to be effective, a more proper fix will be implemented.
 - Added a warning in the demos menu about disabling the `fx_enable` dvar to prevent a vanilla crash when viewing them.
 - Added `pl_debugPrints` dvar for printing of played sound file paths for easier modification.
 - Added toggle for the 25 day fix that exists in Plutonium, this makes the fade command obsolete when enabled.

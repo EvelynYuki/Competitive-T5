@@ -312,6 +312,20 @@ namespace components::game_ui
 				settings::register_setting(draw_hud, game_ui);
 			}
 
+			// refresh fonts
+			{
+				static auto* fresh_fonts = new settings::Button(
+					"Refresh Fonts",
+					"TEMPORARY FIX: pause_hard can sometimes break timers, trackers, etc.\n"
+					"Clicking this button COULD fix the issue, but it is not guaranteed.",
+					[]()
+					{
+						game::drawing::setup_fonts();
+					}
+				);
+				settings::register_setting(fresh_fonts, game_ui);
+			}
+
 			// safe area
 			{
 				static auto* safe_area_sep = new settings::Separator("Safe Area Options");
@@ -344,9 +358,9 @@ namespace components::game_ui
 				// apply
 				{
 					static auto* apply = new settings::Button("Apply Safe Area", "", []
-						{
-							game::command::execute("vid_restart");
-						});
+					{
+						game::command::execute("vid_restart");
+					});
 					settings::register_setting(apply, game_ui);
 				}
 			}

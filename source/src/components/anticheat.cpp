@@ -51,6 +51,7 @@ namespace components::anticheat
 
 		void check_pluto_version()
 		{
+		#ifdef COMP_LAUNCHER_BUILD
 			const auto full_version = game::get_dvar_string("version");
 			const auto comp_id = "-oldstable";
 			if (!utils::string::contains(full_version, comp_id))
@@ -61,12 +62,13 @@ namespace components::anticheat
 					"Please switch to Plutonium-oldstable as soon as possible.");
 				game::show_error(msg);
 			}
+		#endif
 
 			const auto version = game::get_pluto_version();
 			if (version < MIN_PLUTO_VER)
 			{
 				const auto msg = std::format(
-					"The plugin only supports Plutonium-oldstable r{} or higher.", MIN_PLUTO_VER);
+					"The plugin only supports Plutonium r{} or higher.", MIN_PLUTO_VER);
 				game::show_error(msg);
 			}
 		}

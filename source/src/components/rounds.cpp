@@ -7,10 +7,6 @@ namespace components::rounds
 {
 	std::set<int> special_rounds{};
 
-#ifdef GEORGE_MAX_TRACKING
-	bool track_george_max = false;
-#endif
-
 	int round_number = 0;
 
 	namespace moon
@@ -98,15 +94,6 @@ namespace components::rounds
 				moon::skip_teleport_end = false;
 				return;
 			}
-
-#ifdef GEORGE_MAX_TRACKING
-			// cotd
-			if (track_george_max)
-			{
-				track_george_max = false;
-				add_special_round();
-			}
-#endif
 
 			component_loader::on_round_end();
 		}
@@ -205,13 +192,6 @@ namespace components::rounds
 			callbacks::on_gsc_notify("dog_round", add_special_round);
 			callbacks::on_gsc_notify("thief_round", add_special_round);
 			callbacks::on_gsc_notify("monkey_round", add_special_round);
-
-#ifdef GEORGE_MAX_TRACKING
-			callbacks::on_gsc_notify("director_max_ammo_drop", []
-			{
-				track_george_max = true;
-			});
-#endif
 		}
 
 		void on_game_init() override
@@ -223,11 +203,6 @@ namespace components::rounds
 			}
 
 			round_number = 1;
-
-#ifdef GEORGE_MAX_TRACKING
-			track_george_max = false;
-#endif
-
 			special_rounds.clear();
 
 			moon::reset();

@@ -1,4 +1,4 @@
-# [DOWNLOAD](https://gitlab.com/-/project/69669518/uploads/253e6ac520c26a232b5f2b546a5f84f0/ct5.dll)
+# [DOWNLOAD](https://gitlab.com/-/project/69669518/uploads/4b93cf9290ed9884b9803f2211ee1cb0/ct5.dll)
 
 # Competitive-T5
 A plugin for Plutonium T5 with the purpose of providing quality of life features and enforcement of competitive rules.
@@ -56,11 +56,7 @@ A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T
 
 # Trackers
 - Ability to toggle all of Plutonium's native trackers.
-- Drops grabbed on the current round.
-- Claymores on the map counter.
-- Remaining box hits.
-- Aim value, includes a button to reset it.
-- Velocity value.
+- Remaining box hits (will not be accurate on pre-patch).
 
 # Demos
 - Contains an introduction to demo recording in Zombies.

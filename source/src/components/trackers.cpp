@@ -36,7 +36,9 @@ namespace components::trackers
 			}
 
 			// campaign speedruns require this information
-			if (game::get_game_type() == game::GAMETYPE_SP)
+			// doa might also require it soon
+			if (game::get_game_type() == game::GAMETYPE_SP
+				|| game::get_game_type() == game::GAMETYPE_ZT)
 			{
 				const auto fov = game::get_dvar_float("cg_fov");
 				const auto fov_min = game::get_dvar_float("cg_fovMin");

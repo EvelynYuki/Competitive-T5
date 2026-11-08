@@ -151,6 +151,10 @@ namespace game
 		{
 			return gameType_t::GAMETYPE_SP;
 		}
+		else if (get_map_name() == "zombietron")
+		{
+			return gameType_t::GAMETYPE_ZT;
+		}
 		else if (get_dvar_bool("zombiemode"))
 		{
 			return gameType_t::GAMETYPE_ZM;

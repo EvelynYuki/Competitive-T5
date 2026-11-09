@@ -8,12 +8,53 @@ namespace components::trackers
 	static game::structs::dvar_s* pl_debugInfoX;
 	static game::structs::dvar_s* pl_debugInfoY;
 
+#ifdef ILLEGAL_TRACKERS
+	static game::structs::dvar_s* pl_dropsGrabbed;
+	static game::structs::dvar_s* pl_drawClaymores;
+#endif
 	static game::structs::dvar_s* pl_drawHitsRemaining;
 
 	utils::hook::detour cg_draw_fps_hook;
+#ifdef ILLEGAL_TRACKERS
+	int powerups_grabbed = 0;
+#endif
 
 	namespace
 	{
+	#ifdef ILLEGAL_TRACKERS
+		// TODO: get the structs for this, still untested but should work (in theory)
+		int get_claymore_count()
+		{
+			auto* gentities = reinterpret_cast<gentity_s*>(0x1A7981C);
+			auto num_entities = *game::vars::num_entities;
+			int clay_count = 0;
+
+			for (int i = 0; i < num_entities; ++i)
+			{
+				auto ent = &gentities[i];
+
+				if (!ent->r.inuse)
+				{
+					continue;
+				}
+
+				const auto* model_name = game::funcs::SL_ConvertToString(ent->model);
+				if (!model_name)
+				{
+					continue;
+				}
+
+				// TODO: verify this name
+				if (utils::string::compare(model_name, "weapon_claymore_no_legs"))
+				{
+					clay_count++;
+				}
+			}
+
+			return clay_count;
+		}
+	#endif
+
 		int get_hits_remaining()
 		{
 			const auto variables = game::get_free_variables();
@@ -23,6 +64,29 @@ namespace components::trackers
 		void draw_trackers(float& y)
 		{
 			const auto show_labels = game::get_dvar_bool("cg_drawFPSLabels");
+
+		#ifdef ILLEGAL_TRACKERS
+			if (game::get_dvar_bool("pl_dropsGrabbed"))
+			{
+				const auto text = show_labels
+					? powerups_grabbed == 1
+					? std::format("{} drop grabbed", powerups_grabbed)
+					: std::format("{} drops grabbed", powerups_grabbed)
+					: std::format("{}", powerups_grabbed);
+				y += game::drawing::debug_line(text, y);
+			}
+
+			if (game::get_dvar_bool("pl_drawClaymores"))
+			{
+				const auto clays = get_claymore_count();
+				const auto text = show_labels
+					? clays == 1
+					? std::format("{} claymore", clays)
+					: std::format("{} claymores", clays)
+					: std::format("{}", clays);
+				y += game::drawing::debug_line(text, y);
+			}
+		#endif
 
 			if (game::get_dvar_bool("pl_drawHitsRemaining"))
 			{
@@ -80,9 +144,22 @@ namespace components::trackers
 			utils::hook::nop(0x5BF13C, 2);
 			utils::hook::nop(0x5BF148, 2);
 
+		#ifdef ILLEGAL_TRACKERS
+			// notify listener for powerup grab
+			callbacks::on_gsc_notify("powerup_grabbed", []
+			{
+				powerups_grabbed++;
+			});
+		#endif
+
 			pl_debugInfoX = game::funcs::Dvar_RegisterFloat("pl_debugInfoX", 0.0f, -200.0f, 640.0f, game::structs::DVAR_ARCHIVE, "");
 			pl_debugInfoY = game::funcs::Dvar_RegisterFloat("pl_debugInfoY", 16.0f, 16.0f, 640.0f, game::structs::DVAR_ARCHIVE, "");
+
 			pl_drawHitsRemaining = game::funcs::Dvar_RegisterBool("pl_drawHitsRemaining", false, game::structs::DVAR_ARCHIVE, "");
+		#ifdef ILLEGAL_TRACKERS
+			pl_dropsGrabbed = game::funcs::Dvar_RegisterBool("pl_dropsGrabbed", false, game::structs::DVAR_ARCHIVE, "");
+			pl_drawClaymores = game::funcs::Dvar_RegisterBool("pl_drawClaymores", false, game::structs::DVAR_ARCHIVE, "");
+		#endif
 
 			// cg_debugInfoCornerOffset
 			dvars::register_sync<game::vec2_t>("cg_debugInfoCornerOffset", []
@@ -92,6 +169,23 @@ namespace components::trackers
 				return game::vec2_t{ x, y };
 			});
 		}
+
+	#ifdef ILLEGAL_TRACKERS
+		void on_round_start() override
+		{
+			powerups_grabbed = 0;
+		}
+
+		void on_game_init() override
+		{
+			powerups_grabbed = 0;
+		}
+
+		void on_game_shutdown() override
+		{
+			powerups_grabbed = 0;
+		}
+	#endif
 
 		void register_settings() override
 		{
@@ -257,6 +351,28 @@ namespace components::trackers
 					);
 					settings::register_setting(info, trackers);
 				}
+
+			#ifdef ILLEGAL_TRACKERS
+				// drops grabbed counter
+				{
+					static auto* drops_grabbed = new settings::Toggle(
+						"Drops Grabbed",
+						"This will display the amount of drops that have been grabbed on the current round.",
+						"pl_dropsGrabbed"
+					);
+					settings::register_setting(drops_grabbed, trackers);
+				}
+
+				// claymores counter
+				{
+					static auto* claymores = new settings::Toggle(
+						"Claymores Counter",
+						"This will display the amount of claymores that are on the map.",
+						"pl_drawClaymores"
+					);
+					settings::register_setting(claymores, trackers);
+				}
+			#endif
 
 				// hits remaining estimate
 				{

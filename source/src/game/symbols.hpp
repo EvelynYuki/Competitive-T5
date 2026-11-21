@@ -14,7 +14,10 @@ namespace game
 		WEAK symbol<int> num_entities{ 0x1C0314C };
 
 		WEAK symbol<structs::scrVarGlob_t*> gScrVarGlob{ 0x32C8580 };
-		WEAK symbol<structs::scrVarPub_t*> gScrVarPub{ 0x32C8680 };
+		// scrVarPub_t gScrVarPub[SCRIPT_INSTANCE_MAX], index with .get()[inst]
+		WEAK symbol<structs::scrVarPub_t> gScrVarPub{ 0x32C8680 };
+		// scrCompilePub_t gScrCompilePub[SCRIPT_INSTANCE_MAX]
+		WEAK symbol<structs::scrCompilePub_t> gScrCompilePub{ 0x0 }; // TODO: address
 	}
 
 	namespace funcs
@@ -44,6 +47,15 @@ namespace game
 		// sl
 		WEAK symbol<const char* __cdecl(unsigned int stringValue,
 			structs::scriptInstance_t scriptInstance)> SL_ConvertToString{ 0x687530 };
+
+		// returns 0 if the string was never interned, never allocates
+		WEAK symbol<unsigned int __cdecl(const char* str,
+			structs::scriptInstance_t inst)> SL_FindLowercaseString{ 0x0 }; // TODO: address
+
+		// scr
+		// name is a canonical string id for fields (see gScrCompilePub), returns 0 if missing
+		WEAK symbol<unsigned int __cdecl(structs::scriptInstance_t inst,
+			unsigned int parentId, unsigned int name)> FindVariable{ 0x0 }; // TODO: address
 
 		// in
 		WEAK symbol<void()> IN_Frame{ 0x58C520 };

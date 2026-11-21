@@ -391,7 +391,16 @@ namespace game::structs
 		const char* endScriptBuffer;
 		unsigned __int16* saveIdMap;
 		unsigned __int16* saveIdMapRev;
+		unsigned int numScriptThreads;
+		unsigned int numScriptValues;
+		unsigned int numScriptObjects;
+		const char* varUsagePos;
+		int ext_threadcount;
+		int totalObjectRefCount;
+		volatile unsigned int totalVectorRefCount;
 	};
+	ASSERT_STRUCT_OFFSET(scrVarPub_t, levelId, 0x20)
+	ASSERT_STRUCT_SIZE(scrVarPub_t, 0x74)
 
 	enum scriptInstance_t
 	{
@@ -407,6 +416,8 @@ namespace game::structs
 		HEAD = 0x40
 	};
 
+	// values match the T5 PDB enum in KisakBlack (cscr_variable.h); T5 has no
+	// INCLUDE_CODEPOS, so every type after DEV_CODEPOS is one lower than T6's
 	enum class VarType : __int32
 	{
 		UNDEFINED = 0x00,
@@ -424,20 +435,23 @@ namespace game::structs
 		STACK = 0x0A,
 		ANIMATION = 0x0B,
 		DEV_CODEPOS = 0x0C,
-		INCLUDE_CODEPOS = 0x0D,
-		THREAD = 0x0E,
-		NOTIFY_THREAD = 0x0F,
-		TIME_THREAD = 0x10,
-		CHLD_THREAD = 0x11,
-		OBJECT = 0x12,
-		DEAD_ENTITY = 0x13,
-		ENTITY = 0x14,
-		ARRAY = 0x15,
-		DEAD_THREAD = 0x16,
-		COUNT = 0x17,
-		THREAD_LIST = 0x18,
-		ENDON_LIST = 0x19
+		THREAD = 0x0D,		// FIRST_OBJECT
+		NOTIFY_THREAD = 0x0E,
+		TIME_THREAD = 0x0F,
+		CHLD_THREAD = 0x10,
+		OBJECT = 0x11,
+		DEAD_ENTITY = 0x12,
+		ENTITY = 0x13,
+		ARRAY = 0x14,
+		DEAD_THREAD = 0x15,
+		COUNT = 0x16,
+		THREAD_LIST = 0x17,
+		ENDON_LIST = 0x18
 	};
+
+	constexpr unsigned int VAR_TYPE_MASK = 0x1F;
+	constexpr unsigned int VAR_STAT_MASK = 0x60;	// VarStat values, unshifted
+	constexpr unsigned int VAR_NAME_SHIFT = 8;
 
 	union VariableUnion
 	{
@@ -545,6 +559,24 @@ namespace game::structs
 	};
 	ASSERT_STRUCT_SIZE(scrVarGlob_t, 0x160000)
 	ASSERT_STRUCT_OFFSET(scrVarGlob_t, childVariables, 0x60000)
+
+	// only the canonical string table is needed; it maps an SL string id to the
+	// canonical id that script field names (level.xxx) are stored under. it is only
+	// cleared in Scr_BeginLoadScripts, so it stays valid after scripts load
+	struct scrCompilePub_t
+	{
+		int value_count;
+		int far_function_count;
+		unsigned int loadedscripts;
+		unsigned int scriptsPos;
+		unsigned int scriptsCount;
+		unsigned int builtinFunc;
+		unsigned int builtinMeth;
+		unsigned __int16 canonicalStrings[65536];
+		char __pad0[0x1101C];
+	};
+	ASSERT_STRUCT_OFFSET(scrCompilePub_t, canonicalStrings, 0x1C)
+	ASSERT_STRUCT_SIZE(scrCompilePub_t, 0x21038)
 
 	struct __declspec(align(4)) vidConfig_t
 	{

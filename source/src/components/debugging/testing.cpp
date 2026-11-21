@@ -5,7 +5,7 @@
 #include <utils/hook.hpp>
 
 #ifdef STAGING_BUILD
-namespace components::testing
+namespace components::debugging::testing
 {
 	namespace
 	{
@@ -42,5 +42,5 @@ namespace components::testing
 	};
 }
 
-REGISTER_COMPONENT(components::testing::component)
+REGISTER_COMPONENT(components::debugging::testing::component)
 #endif

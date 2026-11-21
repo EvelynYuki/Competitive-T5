@@ -1,6 +1,6 @@
 #include <std_include.hpp>
 
-#include "callbacks.hpp"
+#include "components/callbacks.hpp"
 
 #include <utils/hook.hpp>
 
@@ -14,11 +14,11 @@ namespace components::testing
 			const auto args = game::command::args();
 			if (args.size() == 0)
 			{
-				LOG_ERROR("USAGE: test <type>");
+				LOG_ERROR("USAGE: test <arg>");
 				return;
 			}
 
-			LOG_INFO("test = {}", args.at(0));
+			LOG_INFO("Command: \"test {}\"", args.at(0));
 		}
 
 		void print_onlinegame_f()
@@ -26,8 +26,8 @@ namespace components::testing
 			const auto onlinegame = game::get_dvar_bool("onlinegame");
 			const auto onlinegameandhost = game::get_dvar_bool("onlinegameandhost");
 
-			LOG_INFO("onlinegame: {}", onlinegame);
-			LOG_INFO("onlinegameandhost: {}", onlinegameandhost);
+			LOG_INFO("\"onlinegame\" value: {}", onlinegame);
+			LOG_INFO("\"onlinegameandhost\" value: {}", onlinegameandhost);
 		}
 	}
 

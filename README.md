@@ -1,20 +1,18 @@
-# [DOWNLOAD](https://gitlab.com/-/project/69669518/uploads/4b93cf9290ed9884b9803f2211ee1cb0/ct5.dll)
-
 # Competitive-T5
 A plugin for Plutonium T5 with the purpose of providing quality of life features and enforcement of competitive rules.
 
 # Installing
-1. Download the `ct5.dll` file from the download button above.
-2. Navigate to the `%LocalAppData%/Plutonium` folder, create a folder called `plugins` there.
-3. Put `ct5.dll` in the newly created plugins folder.
-4. Start Plutonium T5 Zombies in LAN Mode, the plugin will not load in Online mode.
+1. Make sure you are using the [Competitive Plutonium Launcher](https://b2.wtf/tools/competitive-launcher), soon this will not work on the main version of Plutonium.
+2. Download the `ct5.dll` file from the [Releases](https://github.com/EvelynYuki/Competitive-T5/releases/latest) page.
+3. Navigate to the `%LocalAppData%/Plutonium-oldstable` folder, create a folder called `plugins` there.
+4. Put `ct5.dll` in the newly created plugins folder.
 5. To open the plugin's menu, press `F9` or type `ct5` in the in-game console and press Enter.
 
-A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T5/-/blob/main/source/CHANGELOG.md).
+A full changelog can be found [here](CHANGELOG.md).
 
-# Features
+## Features
 
-## Game Verification
+### Game Verification
 - Automatically sets the `cg_flashScriptHashes` and `cg_drawIdentifier` dvars.
 - Automatically shows the script hashes on screen at the end of certain rounds:
 	- Every round speedrun: 28, 48, 68, 98.
@@ -26,7 +24,7 @@ A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T
 	- Fixed Backspeed is force disabled.
 	- FPS, Velocity & FOV values will be drawn to the screen.
 
-# General
+### General
 - Toggle for setting fixed backspeed.
 - Toggle for knife lunge, can also be achieved by connecting a controller (vanilla feature).
 - Mule Kick perk toggle, will be turned on in Co-Op by the Plutonium client.
@@ -34,64 +32,64 @@ A full changelog can be found [here](https://gitlab.com/EvelynYuki/Competitive-T
 - Button to fix the 25 day black screen.
 - Button to fix various sound bugs by restarting the sound system.
 
-### Mouse
+#### Mouse
 - Toggle for raw mouse input.
 - Toggle for the polling rate fix in Plutonium.
 
-### Controller
+#### Controller
 - Toggle for native aim assist, when disabled this will restore the dual input functionality.
 - Toggle for native rumble/vibration.
 
-### Characters
+#### Characters
 - Ability to mute character voicelines.
 - Can also select which character you want to play with.
 
-### FPS
+#### FPS
 - Toggle for the native FPS counter.
 - Ability to adjust your Max FPS, hard capped at 20-250.
 
-### Sound
+#### Sound
 - Toggle for all Zombie screams.
 - Toggle for Excavator alarms on Moon.
 
-# Trackers
+### Trackers
 - Ability to toggle all of Plutonium's native trackers.
 - Remaining box hits (will not be accurate on pre-patch).
 
-# Demos
+### Demos
 - Contains an introduction to demo recording in Zombies.
 
-### Recording
+#### Recording
 - Toggle for automatic demo recording. It is highly recommended to enable this.
 - Button to open the folder that contains the demo files.
 - Controls to start and stop recording a demo manually.
 
-### Watching
+#### Watching
 - Toggle for pausing the current demo you're watching.
 - Options for skipping ahead in the current demo you're watching.
 
-# Game UI
+### Game UI
 - Toggle for the pause menu blur.
 - Toggle for most of the HUD, mainly for screenshots.
 - Adjust the HUD safe area, very similar to Xbox 360.
 
-### FOV
+#### FOV
 - Base FOV
 - Base FOV Scale
 - View Model FOV
 
-### Debug Info
+#### Debug Info
 - Toggle for the labels on FPS and Plutonium trackers.
 - Options to move the debug info around.
 
-### Misc Colors
+#### Misc Colors
 The following colors can be changed in the **Game UI** section:
 - All player colors on the scoreboard.
 - Color of the reload warning.
 - Color of the low ammo warning.
 - Color of the no ammo warning.
 
-# Timers
+### Timers
 All timers in the plugin are highly customizable, and are inside of the game as well.
 
 - Game Timer (still hooked to entities, in the future will be changed to when the player can move).
@@ -99,11 +97,11 @@ All timers in the plugin are highly customizable, and are inside of the game as 
 - Pack a Punch timer (COTD only, displays how long the machine has left on the map for).
 - Trap Timers that displays all traps that have been hit.
 
-# Astronaut Name
+### Astronaut Name
 You can change the astronaut's name on Moon to any list of names that you want:
 
 1. Start the game with the plugin.
-2. Navigate to `%LocalAppData%/Plutonium/storage/t5` and you will see a file called `astronaut-names.txt`, open it.
+2. Navigate to `%LocalAppData%/Plutonium-oldstable/storage/t5` and you will see a file called `astronaut-names.txt`, open it.
 3. By default, the file is blank. The plugin reads this file line by line, meaning each line is a new name that the astronaut can have, there is a cap of 30 characters per name.
 	- If you wish to just have one name, put it on the first line of the file and remove the other ones.
 4. Once you are done, save the file and load up Moon, you will see one of your names the next time the astronaut spawns.

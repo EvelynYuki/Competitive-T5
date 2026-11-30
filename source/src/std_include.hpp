@@ -37,8 +37,8 @@
 #include <lmcons.h>
 
 // plugin libraries
-#include <d3dx9.h>
-#pragma comment(lib, "d3dx9.lib")
+#include <d3d9.h>
+#pragma comment(lib, "d3d9.lib")
 
 #include <imgui.h>
 #include <backends/imgui_impl_win32.h>
@@ -85,4 +85,4 @@ using namespace std::chrono_literals;
 #define LOG_WARN(fmt, ...)  plugin::get()->get_interface()->logging()->warn(std::format(fmt, __VA_ARGS__))
 #define LOG_ERROR(fmt, ...) plugin::get()->get_interface()->logging()->error(std::format(fmt, __VA_ARGS__))
 
-#define GITLAB_URL "https://gitlab.com/EvelynYuki/Competitive-T5"
+#define REPOSITORY_URL "https://github.com/EvelynYuki/Competitive-T5"

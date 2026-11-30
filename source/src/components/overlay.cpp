@@ -111,7 +111,7 @@ namespace components::overlay
 					if (ImGui::Button("Open Gitlab Page", ImVec2(175.0f, 30.0f)))
 					{
 						auto* ctx = ImGui::GetCurrentContext();
-						ImGui::GetPlatformIO().Platform_OpenInShellFn(ctx, GITLAB_URL);
+						ImGui::GetPlatformIO().Platform_OpenInShellFn(ctx, REPOSITORY_URL);
 					}
 
 					// allow them to reset the tab's settings

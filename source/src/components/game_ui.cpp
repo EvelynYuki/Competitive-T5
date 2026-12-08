@@ -257,11 +257,6 @@ namespace components::game_ui
 			pl_noAmmoWarningColor2 = game::funcs::Dvar_RegisterColor("pl_noAmmoWarningColor2", 1.0f, 0.0f, 0.0f, 1.0f, game::structs::DVAR_ARCHIVE, "");
 
 			register_syncs();
-
-			game::command::add("refreshFonts", []()
-			{
-				game::drawing::setup_fonts();
-			});
 		}
 
 		void on_game_init() override
@@ -310,20 +305,6 @@ namespace components::game_ui
 					"cg_drawHUD"
 				);
 				settings::register_setting(draw_hud, game_ui);
-			}
-
-			// refresh fonts
-			{
-				static auto* fresh_fonts = new settings::Button(
-					"Refresh Fonts",
-					"TEMPORARY FIX: pause_hard can sometimes break timers, trackers, etc.\n"
-					"Clicking this button COULD fix the issue, but it is not guaranteed.",
-					[]()
-					{
-						game::drawing::setup_fonts();
-					}
-				);
-				settings::register_setting(fresh_fonts, game_ui);
 			}
 
 			// safe area

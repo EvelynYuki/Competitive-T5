@@ -15,6 +15,15 @@ namespace game
 
 		WEAK symbol<structs::scrVarGlob_t*> gScrVarGlob{ 0x32C8580 };
 		WEAK symbol<structs::scrVarPub_t*> gScrVarPub{ 0x32C8680 };
+
+		WEAK pointer<structs::Font_s> smallDevFont{ 0x2FF55F8 };
+		WEAK pointer<structs::Font_s> bigDevFont{ 0x2FF55FC };
+		WEAK pointer<structs::Font_s> consoleFont{ 0x257613C };
+		WEAK pointer<structs::Font_s> bigFont{ 0x2576134 };
+		WEAK pointer<structs::Font_s> smallFont{ 0x2576138 };
+		WEAK pointer<structs::Font_s> boldFont{ 0x2576140 };
+		WEAK pointer<structs::Font_s> normalFont{ 0x2576144 };
+		WEAK pointer<structs::Font_s> extraBigFont{ 0x2576148 };
 	}
 
 	namespace funcs

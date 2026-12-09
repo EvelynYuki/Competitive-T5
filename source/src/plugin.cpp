@@ -26,17 +26,12 @@ namespace plugin
 		{
 			try
 			{
-				// for some reason the dev fonts are destroyed
-				// and we want the hud to be able to use those
-				game::drawing::setup_fonts();
-
 				if (!setup_components())
 				{
 					return;
 				}
 
 				component_loader::on_post_startup();
-
 				setup_callbacks();
 			}
 			catch (std::exception& e)
@@ -54,7 +49,6 @@ namespace plugin
 	void plugin::on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game)
 	{
 		this->interface_ = interface_ptr;
-
 		updater::run();
 
 		this->interface_->callbacks()->on_after_dvar_init([]

@@ -49,17 +49,19 @@ namespace plugin
 	void plugin::on_startup(plutonium::sdk::iinterface* interface_ptr, [[maybe_unused]] plutonium::sdk::game game)
 	{
 		this->interface_ = interface_ptr;
-		updater::run();
+		// updater::run();
 
-		this->interface_->callbacks()->on_after_dvar_init([]
-		{
-			get()->get_interface()->scheduler()->once(init);
-		});
+		// this->interface_->callbacks()->on_after_dvar_init([]
+		// {
+		// 	get()->get_interface()->scheduler()->once(init);
+		// });
+
+		printf("WE ARE ALIVE\n");
 	}
 
 	void plugin::on_shutdown()
 	{
-		component_loader::on_shutdown();
+		//component_loader::on_shutdown();
 	}
 
 	plutonium::sdk::iinterface* plugin::get_interface()

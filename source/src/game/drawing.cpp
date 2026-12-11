@@ -6,6 +6,15 @@
 
 namespace game::drawing
 {
+	Font_s* smallDevFont;
+	Font_s* bigDevFont;
+	Font_s* consoleFont;
+	Font_s* bigFont;
+	Font_s* smallFont;
+	Font_s* boldFont;
+	Font_s* normalFont;
+	Font_s* extraBigFont;
+
 	namespace
 	{
 		static rgb_sector_t hue_sector_to_rgb(float hue, float intensity, float secondary)
@@ -56,6 +65,18 @@ namespace game::drawing
 				alpha
 			};
 		}
+	}
+
+	void setup_fonts()
+	{
+		smallDevFont	= game::funcs::R_RegisterFont("fonts/smallDevFont",	1);
+		bigDevFont		= game::funcs::R_RegisterFont("fonts/bigDevFont",	1);
+		consoleFont		= game::funcs::R_RegisterFont("fonts/consoleFont",	1);
+		bigFont			= game::funcs::R_RegisterFont("fonts/bigFont",		1);
+		smallFont		= game::funcs::R_RegisterFont("fonts/smallFont",	1);
+		boldFont		= game::funcs::R_RegisterFont("fonts/boldFont",		1);
+		normalFont		= game::funcs::R_RegisterFont("fonts/normalFont",	1);
+		extraBigFont	= game::funcs::R_RegisterFont("fonts/extraBigFont",	1);
 	}
 
 	int R_TextHeight(const Font_s* font)
@@ -110,7 +131,7 @@ namespace game::drawing
 			- scr_place_full->virtualViewableMin[0]
 			+ get_dvar_float("cg_debugInfoCornerOffset");
 
-		game::funcs::CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, game::vars::smallDevFont);
+		game::funcs::CG_DrawDevString(scr_place_full, x, y, scale, scale, text.c_str(), color, 6, smallDevFont);
 		return line_spacing;
 	}
 

@@ -14,17 +14,6 @@ private:
 	std::size_t address_{};
 };
 
-template <typename T>
-struct pointer : base_symbol<T*>
-{
-	using base_symbol<T*>::base_symbol;
-
-	[[nodiscard]] T*& slot() const { return *this->get(); }
-
-	operator T* () const { return this->slot(); }
-	T* operator->() const { return this->slot(); }
-};
-
 template <typename T> struct symbol : base_symbol<T>
 {
 	using base_symbol<T>::base_symbol;

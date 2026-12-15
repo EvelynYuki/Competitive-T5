@@ -6,8 +6,7 @@
 #include <utils/flags.hpp>
 #include <utils/thread.hpp>
 
-#define UPDATE_BRANCH GITLAB_URL L"/-/raw/main"
-#define UPDATE_FILE UPDATE_BRANCH L"/source/version.json"
+#define UPDATE_FILE L"https://raw.githubusercontent.com/EvelynYuki/Competitive-T5/refs/heads/main/source/version.json"
 
 #undef GetObject
 

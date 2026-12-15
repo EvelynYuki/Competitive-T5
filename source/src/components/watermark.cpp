@@ -22,7 +22,7 @@ namespace components::watermark
 			}
 		#endif
 
-			game::structs::Font_s* font = game::drawing::smallFont;
+			game::structs::Font_s* font = game::vars::smallFont;
 			if (!font)
 			{
 				return;

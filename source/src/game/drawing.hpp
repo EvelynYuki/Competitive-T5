@@ -4,15 +4,6 @@ namespace game::drawing
 {
 	using namespace structs;
 
-	extern Font_s* smallDevFont;
-	extern Font_s* bigDevFont;
-	extern Font_s* consoleFont;
-	extern Font_s* bigFont;
-	extern Font_s* smallFont;
-	extern Font_s* boldFont;
-	extern Font_s* normalFont;
-	extern Font_s* extraBigFont;
-
 	struct rgba_sector_t
 	{
 		float r, g, b, a;
@@ -31,7 +22,6 @@ namespace game::drawing
 		// 128 exists, but no noticable difference to 0
 	};
 
-	void setup_fonts();
 	int R_TextHeight(const Font_s* font);
 	void text(const char* text, Font_s* font, float x, float y, float scale, const float color[4], bool shadow, bool centered = false, float rotation = 0.0f, text_style_t style = TEXT_STYLE_NONE);
 	float debug_line(const std::string& text, float y);

@@ -14,10 +14,17 @@ namespace game
 		WEAK symbol<int> num_entities{ 0x1C0314C };
 
 		WEAK symbol<structs::scrVarGlob_t*> gScrVarGlob{ 0x32C8580 };
-		// scrVarPub_t gScrVarPub[SCRIPT_INSTANCE_MAX], index with .get()[inst]
 		WEAK symbol<structs::scrVarPub_t> gScrVarPub{ 0x32C8680 };
-		// scrCompilePub_t gScrCompilePub[SCRIPT_INSTANCE_MAX]
 		WEAK symbol<structs::scrCompilePub_t> gScrCompilePub{ 0x0 }; // TODO: address
+
+		WEAK pointer<structs::Font_s> smallDevFont{ 0x2FF55F8 };
+		WEAK pointer<structs::Font_s> bigDevFont{ 0x2FF55FC };
+		WEAK pointer<structs::Font_s> consoleFont{ 0x257613C };
+		WEAK pointer<structs::Font_s> bigFont{ 0x2576134 };
+		WEAK pointer<structs::Font_s> smallFont{ 0x2576138 };
+		WEAK pointer<structs::Font_s> boldFont{ 0x2576140 };
+		WEAK pointer<structs::Font_s> normalFont{ 0x2576144 };
+		WEAK pointer<structs::Font_s> extraBigFont{ 0x2576148 };
 	}
 
 	namespace funcs

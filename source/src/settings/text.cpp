@@ -10,7 +10,7 @@ namespace settings
 		const auto& col = this->color_;
 
 		ImGui::PushStyleColor(ImGuiCol_Text, col);
-		ImGui::TextWrapped(text.c_str());
+		ImGui::TextWrapped("%s", text.c_str());
 		ImGui::PopStyleColor();
 	}
 }

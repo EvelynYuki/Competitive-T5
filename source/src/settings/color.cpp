@@ -38,7 +38,7 @@ namespace settings
 		const auto& name = this->get_name();
 		auto value = this->get();
 
-		ImGui::Text(name.c_str());
+		ImGui::TextUnformatted(name.c_str());
 
 		float color[4] = { value.r, value.g, value.b, value.a };
 		if (ImGui::ColorEdit4(id.c_str(), color))

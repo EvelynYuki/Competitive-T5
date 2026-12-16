@@ -272,15 +272,14 @@ namespace components::game_ui
 
 		void register_settings() override
 		{
-			static auto* game_ui = new settings::Category("Game UI");
+			static auto* game_ui = new settings::Category("tab.game_ui");
 			settings::register_category(game_ui);
 
 			// pause blur toggle
 			{
 				static auto* pause_blur = new settings::Toggle(
-					"Pause Menu Blur",
-					"When you pause the game, the background of the menu gets blurred.\n"
-					"This option allows you to turn that off.",
+					"game_ui.pause_menu_blur",
+					"game_ui.pause_menu_blur.description",
 					"pl_pauseMenuBlur"
 				);
 				settings::register_setting(pause_blur, game_ui);
@@ -289,9 +288,8 @@ namespace components::game_ui
 			// constantly showing ammo
 			{
 				static auto* always_show_ammo = new settings::Toggle(
-					"Always Show Ammo",
-					"After 8 seconds of not switching weapons, your ammo will fade away.\n"
-					"This option allows you to turn that off.",
+					"game_ui.always_show_ammo",
+					"game_ui.always_show_ammo.description",
 					"pl_alwaysShowAmmo"
 				);
 				settings::register_setting(always_show_ammo, game_ui);
@@ -300,8 +298,8 @@ namespace components::game_ui
 			// hud
 			{
 				static auto* draw_hud = new settings::Toggle(
-					"Show HUD",
-					"Removes points, ammo, etc. from the HUD.",
+					"game_ui.show_hud",
+					"game_ui.show_hud.description",
 					"cg_drawHUD"
 				);
 				settings::register_setting(draw_hud, game_ui);
@@ -309,14 +307,14 @@ namespace components::game_ui
 
 			// safe area
 			{
-				static auto* safe_area_sep = new settings::Separator("Safe Area Options");
+				static auto* safe_area_sep = new settings::Separator("game_ui.safe_area_options");
 				settings::register_setting(safe_area_sep, game_ui);
 
 				// horizontal
 				{
 					static auto* horizontal_offset = new settings::PreciseSlider(
-						"Horizontal Offset",
-						"Adjusts the safe area horizontal axis.",
+						"game_ui.horizontal_offset",
+						"game_ui.horizontal_offset.description",
 						"safearea_adjusted_horizontal",
 						0.05f,
 						0.10f
@@ -327,8 +325,8 @@ namespace components::game_ui
 				// vertical
 				{
 					static auto* vertical_offset = new settings::PreciseSlider(
-						"Vertical Offset",
-						"Adjusts the safe area vertical axis.",
+						"game_ui.vertical_offset",
+						"game_ui.vertical_offset.description",
 						"safearea_adjusted_vertical",
 						0.05f,
 						0.10f
@@ -338,7 +336,7 @@ namespace components::game_ui
 
 				// apply
 				{
-					static auto* apply = new settings::Button("Apply Safe Area", "", []
+					static auto* apply = new settings::Button("game_ui.apply_safe_area", "", []
 					{
 						game::command::execute("vid_restart");
 					});
@@ -348,14 +346,14 @@ namespace components::game_ui
 
 			// fov
 			{
-				static auto* fov_sep = new settings::Separator("FOV Options");
+				static auto* fov_sep = new settings::Separator("game_ui.fov_options");
 				settings::register_setting(fov_sep, game_ui);
 
 				// fov
 				{
 					static auto* base_fov = new settings::PreciseSlider(
-						"FOV",
-						"Changes the base field of view.",
+						"game_ui.fov",
+						"game_ui.fov.description",
 						"pl_fov",
 						1.0f,
 						2.0f
@@ -366,8 +364,8 @@ namespace components::game_ui
 				// fov scale
 				{
 					static auto* base_fov_scale = new settings::PreciseSlider(
-						"FOV Scale",
-						"Changes the base field of view scale.",
+						"game_ui.fov_scale",
+						"game_ui.fov_scale.description",
 						"pl_fovScale",
 						0.1f,
 						0.2f
@@ -378,8 +376,8 @@ namespace components::game_ui
 				// view model fov
 				{
 					static auto* view_model_fov = new settings::PreciseSlider(
-						"View Model FOV",
-						"Changes the field of view value that affects the view model.",
+						"game_ui.view_model_fov",
+						"game_ui.view_model_fov.description",
 						"pl_viewModelFov",
 						1.0f,
 						2.0f
@@ -390,7 +388,7 @@ namespace components::game_ui
 				// apply
 				{
 					static auto* apply = new settings::Button(
-						"Apply FOV",
+						"game_ui.apply_fov",
 						"",
 						apply_fov
 					);
@@ -400,13 +398,13 @@ namespace components::game_ui
 
 			// score colors
 			{
-				static auto* score_colors_sep = new settings::Separator("Scoreboard Colors");
+				static auto* score_colors_sep = new settings::Separator("game_ui.scoreboard_colors");
 				settings::register_setting(score_colors_sep, game_ui);
 
 				// background color
 				{
 					static auto* bg_color = new settings::Color(
-						"Scoreboard Background Color",
+						"game_ui.scoreboard_background_color",
 						"",
 						"pl_scoreBgColor"
 					);
@@ -416,7 +414,7 @@ namespace components::game_ui
 				// player 1 color
 				{
 					static auto* player0_color = new settings::Color(
-						"Player 1 Color",
+						"game_ui.player_1_color",
 						"",
 						"pl_scorePlayer0_Color"
 					);
@@ -426,7 +424,7 @@ namespace components::game_ui
 				// player 2 color
 				{
 					static auto* player1_color = new settings::Color(
-						"Player 2 Color",
+						"game_ui.player_2_color",
 						"",
 						"pl_scorePlayer1_Color"
 					);
@@ -436,7 +434,7 @@ namespace components::game_ui
 				// player 3 color
 				{
 					static auto* player2_color = new settings::Color(
-						"Player 3 Color",
+						"game_ui.player_3_color",
 						"",
 						"pl_scorePlayer2_Color"
 					);
@@ -446,7 +444,7 @@ namespace components::game_ui
 				// player 4 color
 				{
 					static auto* player3_color = new settings::Color(
-						"Player 4 Color",
+						"game_ui.player_4_color",
 						"",
 						"pl_scorePlayer3_Color"
 					);
@@ -456,12 +454,12 @@ namespace components::game_ui
 
 			// reload warning colors
 			{
-				static auto* reload_colors_sep = new settings::Separator("Reload Warning");
+				static auto* reload_colors_sep = new settings::Separator("game_ui.reload_warning");
 				settings::register_setting(reload_colors_sep, game_ui);
 
 				{
 					static auto* reload_color1 = new settings::Color(
-						"Reload Warning Color 1",
+						"game_ui.reload_warning_color_1",
 						"",
 						"pl_reloadWarningColor1"
 					);
@@ -470,7 +468,7 @@ namespace components::game_ui
 
 				{
 					static auto* reload_color2 = new settings::Color(
-						"Reload Warning Color 2",
+						"game_ui.reload_warning_color_2",
 						"",
 						"pl_reloadWarningColor2"
 					);
@@ -480,12 +478,12 @@ namespace components::game_ui
 
 			// low ammo warning colors
 			{
-				static auto* low_ammo_colors_sep = new settings::Separator("Low Ammo Warning");
+				static auto* low_ammo_colors_sep = new settings::Separator("game_ui.low_ammo_warning");
 				settings::register_setting(low_ammo_colors_sep, game_ui);
 
 				{
 					static auto* low_ammo_color1 = new settings::Color(
-						"Low Ammo Warning Color 1",
+						"game_ui.low_ammo_warning_color_1",
 						"",
 						"pl_lowAmmoWarningColor1"
 					);
@@ -494,7 +492,7 @@ namespace components::game_ui
 
 				{
 					static auto* low_ammo_color2 = new settings::Color(
-						"Low Ammo Warning Color 2",
+						"game_ui.low_ammo_warning_color_2",
 						"",
 						"pl_lowAmmoWarningColor2"
 					);
@@ -504,12 +502,12 @@ namespace components::game_ui
 
 			// no ammo warning colors
 			{
-				static auto* no_ammo_colors_sep = new settings::Separator("No Ammo Warning");
+				static auto* no_ammo_colors_sep = new settings::Separator("game_ui.no_ammo_warning");
 				settings::register_setting(no_ammo_colors_sep, game_ui);
 
 				{
 					static auto* no_ammo_color1 = new settings::Color(
-						"No Ammo Warning Color 1",
+						"game_ui.no_ammo_warning_color_1",
 						"",
 						"pl_noAmmoWarningColor1"
 					);
@@ -518,7 +516,7 @@ namespace components::game_ui
 
 				{
 					static auto* no_ammo_color2 = new settings::Color(
-						"No Ammo Warning Color 2",
+						"game_ui.no_ammo_warning_color_2",
 						"",
 						"pl_noAmmoWarningColor2"
 					);

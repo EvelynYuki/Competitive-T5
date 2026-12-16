@@ -36,7 +36,7 @@ namespace settings
 		const auto min = s_min > 0 ? s_min : dvar->limits.integer.min;
 		const auto max = s_max > 0 ? s_max : dvar->limits.integer.max;
 
-		ImGui::Text(name.c_str());
+		ImGui::TextUnformatted(name.c_str());
 		ImGui::PushItemWidth(::overlay::style::scaled(COMPONENT_WIDTH));
 
 		// slider input

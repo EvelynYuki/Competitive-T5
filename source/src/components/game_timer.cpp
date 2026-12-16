@@ -289,14 +289,13 @@ namespace components::game_timer
 				static_cast<float>(game::vars::vidConfig->displayHeight), game::structs::DVAR_ARCHIVE, "");
 
 			// category
-			static auto* game_timer = new settings::Category("Game Timer");
+			static auto* game_timer = new settings::Category("tab.game_timer");
 			settings::register_category(game_timer);
 
 			// disclaimer
 			{
 				static auto* info = new settings::Text(
-					"Off-host timers require the updated plugin on the host and client."
-					"\nOn coop games, you may have to fast restart in order for it to be accurate.",
+					"game_timer.info",
 					{
 						1.0f,
 						200.0f / 255.0f,
@@ -309,26 +308,26 @@ namespace components::game_timer
 
 			// toggle
 			{
-				draw_timer = new settings::Toggle("Enabled", "", "pl_drawGt");
+				draw_timer = new settings::Toggle("game_timer.enabled", "", "pl_drawGt");
 				settings::register_setting(draw_timer, game_timer);
 			}
 
 			// milliseconds
 			{
-				draw_millis = new settings::Toggle("Milliseconds", "", "pl_gtMilliseconds");
+				draw_millis = new settings::Toggle("game_timer.milliseconds", "", "pl_gtMilliseconds");
 				settings::register_setting(draw_millis, game_timer);
 			}
 
 			// shadow
 			{
-				draw_shadow = new settings::Toggle("Text Shadow", "", "pl_gtShadow");
+				draw_shadow = new settings::Toggle("game_timer.text_shadow", "", "pl_gtShadow");
 				settings::register_setting(draw_shadow, game_timer);
 			}
 
 			// timing method
 			{
 				timing_method = new settings::Choice(
-					"Timing Method", "",
+					"game_timer.timing_method", "",
 					{
 						"Level Time",
 						"Player Control"
@@ -341,7 +340,7 @@ namespace components::game_timer
 			// font
 			{
 				timer_font = new settings::Choice(
-					"Font", "",
+					"game_timer.font", "",
 					{ "Debug (Large)", "Debug (Small)", "Console",
 						"Extra Large", "Large", "Bold", "Normal", "Small" },
 					"pl_gtFont"
@@ -352,7 +351,7 @@ namespace components::game_timer
 			// anchor
 			{
 				timer_alignment = new settings::Choice(
-					"Alignment", "",
+					"game_timer.alignment", "",
 					{
 						"Left",
 						"Center",
@@ -365,25 +364,25 @@ namespace components::game_timer
 
 			// scale
 			{
-				timer_scale = new settings::PreciseSlider("Scale", "", "pl_gtScale", 0.1f, 0.5f);
+				timer_scale = new settings::PreciseSlider("game_timer.scale", "", "pl_gtScale", 0.1f, 0.5f);
 				settings::register_setting(timer_scale, game_timer);
 			}
 
 			// x
 			{
-				timer_x = new settings::PreciseSlider("X Position", "", "pl_gtX");
+				timer_x = new settings::PreciseSlider("game_timer.x_position", "", "pl_gtX");
 				settings::register_setting(timer_x, game_timer);
 			}
 
 			// y
 			{
-				timer_y = new settings::PreciseSlider("Y Position", "", "pl_gtY");
+				timer_y = new settings::PreciseSlider("game_timer.y_position", "", "pl_gtY");
 				settings::register_setting(timer_y, game_timer);
 			}
 
 			// color
 			{
-				timer_color = new settings::Color("Color", "", "pl_gtColor");
+				timer_color = new settings::Color("game_timer.color", "", "pl_gtColor");
 				settings::register_setting(timer_color, game_timer);
 			}
 

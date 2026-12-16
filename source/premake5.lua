@@ -78,10 +78,36 @@ newaction {
     end
 }
 
+local function generate_languages(directory)
+    local files = os.matchfiles("localization/*.json")
+    table.sort(files)
+    assert(os.isfile("localization/en.json"), "Missing English language catalog")
+    local entries = {}
+    for index, file in ipairs(files) do
+        local code = path.getbasename(file)
+        assert(code:match("^[%w_-]+$"), "Invalid language code: " .. code)
+        entries[index] = string.format('CT5_LANGUAGE(%d, "%s", "%s")\n', 100 + index, code, path.getname(file))
+    end
+
+    os.mkdir(directory)
+    local filename = directory .. "/languages.inc"
+    local content = table.concat(entries)
+    local previous = io.open(filename, "rb")
+    if previous then
+        local unchanged = previous:read("*a") == content
+        previous:close()
+        if unchanged then return end
+    end
+    local output = assert(io.open(filename, "wb"))
+    assert(output:write(content))
+    output:close()
+end
+
 newaction {
     trigger = "generate-buildinfo",
     description = "Sets up build information file.",
     onWorkspace = function(wks)
+        generate_languages(wks.location .. "/src")
         -- get old version number from version.hpp if any
         local oldVersion = "(none)"
         local oldVersionHeader = io.open(wks.location .. "/src/version.hpp", "r")
@@ -220,9 +246,9 @@ project "plugin"
     pchheader "std_include.hpp"
     pchsource "src/std_include.cpp"
 
-    files { "./src/**.hpp", "./src/**.cpp" }
+    files { "./src/**.hpp", "./src/**.cpp", "./src/overlay/localization.rc", "./localization/*.json" }
     includedirs { "./src", "%{prj.location}/src" }
-    resincludedirs { "$(ProjectDir)src" }
+    resincludedirs { "./localization", "$(ProjectDir)src" }
 
     prebuildcommands { "pushd %{_MAIN_SCRIPT_DIR}", "premake5 generate-buildinfo", "popd" }
 

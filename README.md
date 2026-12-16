@@ -126,3 +126,19 @@ Name 3
 In **F9 → First Box**, enable **Auto Fast Restart** and choose one starting location from each map's dropdown. Choose **Any** to accept every start on that map. The toggle is off by default and applies to solo games and co-op games you host.
 
 In co-op, the host's location choices and restart limit apply to everyone. The plugin checks the opening box during the intro and queues at most one `fast_restart` per co-op start.
+
+### Menu language
+Choose a language under **F9 > General > Language**. The menu uses only translations embedded in `ct5.dll`.
+
+To add a language, copy `source/localization/en.json` to a file such as `fr.json` or `pt-BR.json` in the same directory. Set `language.name` to the name shown in the dropdown, translate the values, save as UTF-8, and rebuild the plugin. The build automatically embeds every JSON file in that directory.
+
+You can also start with a tiny file. For example, this entire **fr.json** translates one tab. Missing entries use English.
+
+~~~json
+{
+    "language.name": "Français",
+    "tab.general": "Général"
+}
+~~~
+
+Keep keys and placeholders such as `{tab}` unchanged.

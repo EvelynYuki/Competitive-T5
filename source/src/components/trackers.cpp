@@ -195,24 +195,20 @@ namespace components::trackers
 
 		void register_settings() override
 		{
-			static auto* trackers = new settings::Category("Trackers");
+			static auto* trackers = new settings::Category("tab.trackers");
 			settings::register_category(trackers);
 
 			// pluto
 			{
-				static auto* pluto_sep = new settings::Separator("Plutonium Trackers");
+				static auto* pluto_sep = new settings::Separator("trackers.plutonium_trackers");
 				settings::register_setting(pluto_sep, trackers);
 
 				// reset
 				{
 					static auto* draw_reset = new settings::Toggle(
-						"Reset/Black Screen",
+						"trackers.reset_black_screen",
 
-						"Will display the following information:"
-						"\n- Current accumulated entities count"
-						"\n- Estimated time until reset occurs"
-						"\n- Time the server has been alive for"
-						"\n- Frame time, useful for the 25 day black screen",
+						"trackers.reset_black_screen.description",
 
 						"cg_drawReset"
 					);
@@ -222,13 +218,9 @@ namespace components::trackers
 				// hunk
 				{
 					static auto* draw_mem_usage = new settings::Toggle(
-						"Memory Usage (Hunk Error)",
+						"trackers.memory_usage_hunk_error",
 
-						"Will display the following information:"
-						"\n- Hunk high value"
-						"\n- Hunk low value"
-						"\n- Current MB in use"
-						"\n- Peak MB used by the game",
+						"trackers.memory_usage_hunk_error.description",
 
 						"cg_drawMemUsage"
 					);
@@ -238,11 +230,9 @@ namespace components::trackers
 				// anims
 				{
 					static auto* draw_anim_usage = new settings::Toggle(
-						"Anim Usage",
+						"trackers.anim_usage",
 
-						"Will display the following information:"
-						"\n- g_xAnimInfo value"
-						"\n- g_xAnimInfo value peak",
+						"trackers.anim_usage.description",
 
 						"cg_drawAnimInfo"
 					);
@@ -252,16 +242,9 @@ namespace components::trackers
 				// entities
 				{
 					static auto* draw_ent_usage = new settings::Toggle(
-						"Entity Usage (G_Spawn Error)",
+						"trackers.entity_usage_g_spawn_error",
 
-						"Will display the following information:"
-						"\n- Fake entities value"
-						"\n- Fake entities value peak"
-						"\n- Current entities count"
-						"\n- Current entities count peak"
-						"\n- Current entity handles value"
-						"\n- Entity handles value peak"
-						"\n- Current snapshot entities",
+						"trackers.entity_usage_g_spawn_error.description",
 
 						"cg_drawEntityUsage"
 					);
@@ -271,19 +254,9 @@ namespace components::trackers
 				// variables
 				{
 					static auto* draw_script_usage = new settings::Toggle(
-						"Script Usage (Box Error)",
+						"trackers.script_usage_box_error",
 
-						"Will display the following information:"
-						"\n- Current GSC parent variables"
-						"\n- GSC parent variables peak"
-						"\n- Current GSC child variables"
-						"\n- GSC child variables peak"
-						"\n- Current GSC threads count"
-						"\n- Current CSC parent variables"
-						"\n- CSC parent variables peak"
-						"\n- Current CSC child variables"
-						"\n- CSC child variables peak"
-						"\n- Current CSC threads count",
+						"trackers.script_usage_box_error.description",
 
 						"cg_drawScriptUsage"
 					);
@@ -293,7 +266,7 @@ namespace components::trackers
 				// velocity
 				{
 					static auto* velocity = new settings::Toggle(
-						"Player Velocity",
+						"trackers.player_velocity",
 						"",
 						"cg_drawVelocity"
 					);
@@ -303,9 +276,8 @@ namespace components::trackers
 				// view angles
 				{
 					static auto* view_angles = new settings::Toggle(
-						"View Angles",
-						"If the middle value reaches a certain amount, you will be unable to turn.\n"
-						"You can also reset it back to 0 by clicking the \"Reset View Angles\" button.",
+						"trackers.view_angles",
+						"trackers.view_angles.description",
 						"cg_drawViewAngles"
 					);
 					settings::register_setting(view_angles, trackers);
@@ -314,12 +286,9 @@ namespace components::trackers
 				// memtree
 				{
 					static auto* draw_string_usage = new settings::Slider(
-						"String Usage (Memtree Error)",
+						"trackers.string_usage_memtree_error",
 
-						"Will display the following information:"
-						"\n- 0: Nothing"
-						"\n- 1: Peak client/server memtree values"
-						"\n- 2: Client/server memtree values, plus peak values",
+						"trackers.string_usage_memtree_error.description",
 
 						"cg_drawStringUsage"
 					);
@@ -329,8 +298,8 @@ namespace components::trackers
 				// reset
 				{
 					static auto* reset_view_angles = new settings::Button(
-						"Reset View Angles",
-						"When you click this, you will be turned around, so be careful when unpausing.",
+						"trackers.reset_view_angles",
+						"trackers.reset_view_angles.description",
 						[] {
 							*game::vars::h_viewangle = 0.0f;
 						}
@@ -341,13 +310,13 @@ namespace components::trackers
 
 			// plugin
 			{
-				static auto* ct5_sep = new settings::Separator("Plugin Trackers");
+				static auto* ct5_sep = new settings::Separator("trackers.plugin_trackers");
 				settings::register_setting(ct5_sep, trackers);
 
 				// disclaimer
 				{
 					static auto* info = new settings::Text(
-						"Disclaimer: Some trackers will not work for offhost players.",
+						"trackers.info",
 						{
 							1.0f,
 							200.0f / 255.0f,
@@ -362,8 +331,8 @@ namespace components::trackers
 				// drops grabbed counter
 				{
 					static auto* drops_grabbed = new settings::Toggle(
-						"Drops Grabbed",
-						"This will display the amount of drops that have been grabbed on the current round.",
+						"trackers.drops_grabbed",
+						"trackers.drops_grabbed.description",
 						"pl_dropsGrabbed"
 					);
 					settings::register_setting(drops_grabbed, trackers);
@@ -372,8 +341,8 @@ namespace components::trackers
 				// claymores counter
 				{
 					static auto* claymores = new settings::Toggle(
-						"Claymores Counter",
-						"This will display the amount of claymores that are on the map.",
+						"trackers.claymores_counter",
+						"trackers.claymores_counter.description",
 						"pl_drawClaymores"
 					);
 					settings::register_setting(claymores, trackers);
@@ -383,8 +352,8 @@ namespace components::trackers
 				// hits remaining estimate
 				{
 					static auto* hits_remaining = new settings::Toggle(
-						"Box Hits Remaining",
-						"Displays the amount of box hits that are left in your game.",
+						"trackers.box_hits_remaining",
+						"trackers.box_hits_remaining.description",
 						"pl_drawHitsRemaining"
 					);
 					settings::register_setting(hits_remaining, trackers);
@@ -392,9 +361,8 @@ namespace components::trackers
 
 				{
 					static auto* round_sph = new settings::Toggle(
-						"Round SPH",
-						"Show seconds per horde to all players at the end of each normal round. "
-						"Only the host controls this message. The Cheat Sheet always records round SPH.",
+						"trackers.round_sph",
+						"trackers.round_sph.description",
 						"pl_showRoundSph"
 					);
 					settings::register_setting(round_sph, trackers);
@@ -403,14 +371,14 @@ namespace components::trackers
 
 			// cg_draws
 			{
-				static auto* debug_info_sep = new settings::Separator("Tracker Options");
+				static auto* debug_info_sep = new settings::Separator("trackers.tracker_options");
 				settings::register_setting(debug_info_sep, trackers);
 
 				// debug info labels
 				{
 					static auto* info_labels = new settings::Toggle(
-						"Tracker Labels",
-						"Allows for toggling of labels from cg_drawFPS, cg_drawReset, etc.",
+						"trackers.tracker_labels",
+						"trackers.tracker_labels.description",
 						"cg_drawFPSLabels"
 					);
 					settings::register_setting(info_labels, trackers);
@@ -419,14 +387,14 @@ namespace components::trackers
 				// debug info position
 				{
 					static auto* debug_info_x = new settings::PreciseSlider(
-						"Trackers X Offset",
+						"trackers.trackers_x_offset",
 						"",
 						"pl_debugInfoX"
 					);
 					settings::register_setting(debug_info_x, trackers);
 
 					static auto* debug_info_y = new settings::PreciseSlider(
-						"Tracker Y Offset",
+						"trackers.tracker_y_offset",
 						"",
 						"pl_debugInfoY"
 					);

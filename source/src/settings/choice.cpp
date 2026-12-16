@@ -46,7 +46,7 @@ namespace settings
 	{
 		const auto& name = this->get_name();
 
-		ImGui::Text(name.c_str());
+		ImGui::TextUnformatted(name.c_str());
 		ImGui::PushItemWidth(::overlay::style::scaled(this->width_));
 
 		// get the current value index
@@ -54,8 +54,12 @@ namespace settings
 		this->index_ = get_current_index(current, this->allowed_values_);
 		const auto id = "##_" + this->get_id() + "_combo";
 
-		// combo box
-		if (ImGui::Combo(id.c_str(), &this->index_, this->allowed_values_.data(), this->allowed_values_.size()))
+		for (size_t i = 0; i < label_keys_.size(); ++i)
+		{
+			labels_[i] = localization::translate(label_keys_[i].c_str());
+		}
+
+		if (ImGui::Combo(id.c_str(), &this->index_, labels_.data(), static_cast<int>(labels_.size())))
 		{
 			this->set(this->allowed_values_[this->index_]);
 		}

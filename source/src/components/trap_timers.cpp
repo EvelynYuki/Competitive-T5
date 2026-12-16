@@ -304,31 +304,31 @@ namespace components::trap_timers
 			game::funcs::Dvar_RegisterFloat("pl_ttSpacing", 0.0f, 0.0f, 10.0f, game::structs::DVAR_ARCHIVE, "");
 
 			// category
-			static auto* category = new settings::Category("Trap Timers");
+			static auto* category = new settings::Category("tab.trap_timers");
 			settings::register_category(category);
 
 			// toggle
 			{
-				draw_timers = new settings::Toggle("Enabled", "", "pl_drawTt");
+				draw_timers = new settings::Toggle("trap_timers.enabled", "", "pl_drawTt");
 				settings::register_setting(draw_timers, category);
 			}
 
 			// milliseconds
 			{
-				draw_millis = new settings::Toggle("Milliseconds", "", "pl_ttMilliseconds");
+				draw_millis = new settings::Toggle("trap_timers.milliseconds", "", "pl_ttMilliseconds");
 				settings::register_setting(draw_millis, category);
 			}
 
 			// shadow
 			{
-				draw_shadow = new settings::Toggle("Text Shadow", "", "pl_ttShadow");
+				draw_shadow = new settings::Toggle("trap_timers.text_shadow", "", "pl_ttShadow");
 				settings::register_setting(draw_shadow, category);
 			}
 
 			// font
 			{
 				timers_font = new settings::Choice(
-					"Font", "",
+					"trap_timers.font", "",
 					{ "Debug (Large)", "Debug (Small)", "Console",
 						"Extra Large", "Large", "Bold", "Normal", "Small" },
 					"pl_ttFont"
@@ -339,7 +339,7 @@ namespace components::trap_timers
 			// anchor
 			{
 				timers_alignment = new settings::Choice(
-					"Alignment", "",
+					"trap_timers.alignment", "",
 					{ "Left", "Right" },
 					"pl_ttAlignment"
 				);
@@ -348,37 +348,37 @@ namespace components::trap_timers
 
 			// scale
 			{
-				timers_scale = new settings::PreciseSlider("Scale", "", "pl_ttScale", 0.1f, 0.5f);
+				timers_scale = new settings::PreciseSlider("trap_timers.scale", "", "pl_ttScale", 0.1f, 0.5f);
 				settings::register_setting(timers_scale, category);
 			}
 
 			// x
 			{
-				timers_x = new settings::PreciseSlider("X Position", "", "pl_ttX");
+				timers_x = new settings::PreciseSlider("trap_timers.x_position", "", "pl_ttX");
 				settings::register_setting(timers_x, category);
 			}
 
 			// y
 			{
-				timers_y = new settings::PreciseSlider("Y Position", "", "pl_ttY");
+				timers_y = new settings::PreciseSlider("trap_timers.y_position", "", "pl_ttY");
 				settings::register_setting(timers_y, category);
 			}
 
 			// spacing
 			{
-				timer_spacing = new settings::PreciseSlider("Spacing", "", "pl_ttSpacing");
+				timer_spacing = new settings::PreciseSlider("trap_timers.spacing", "", "pl_ttSpacing");
 				settings::register_setting(timer_spacing, category);
 			}
 
 			// color
 			{
-				timers_color = new settings::Color("Active Color", "", "pl_ttColor");
+				timers_color = new settings::Color("trap_timers.active_color", "", "pl_ttColor");
 				settings::register_setting(timers_color, category);
 			}
 
 			// cooldown color
 			{
-				cooldown_color = new settings::Color("Cooldown Color", "", "pl_ttCooldownColor");
+				cooldown_color = new settings::Color("trap_timers.cooldown_color", "", "pl_ttCooldownColor");
 				settings::register_setting(cooldown_color, category);
 			}
 

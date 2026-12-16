@@ -1,6 +1,7 @@
 #pragma once
 
 #include <utils/uuid.hpp>
+#include <overlay/localization.hpp>
 
 namespace settings
 {
@@ -19,7 +20,7 @@ namespace settings
 
 		std::string get_name() const
 		{
-			return this->name_;
+			return localization::translate(this->name_.c_str());
 		}
 
 		std::string get_id() const
@@ -29,7 +30,7 @@ namespace settings
 
 		std::string get_description() const
 		{
-			return this->description_;
+			return localization::translate(this->description_.c_str());
 		}
 
 		game::structs::dvar_s* get_dvar() const
@@ -95,7 +96,12 @@ namespace settings
 	public:
 		std::string get_name() const
 		{
-			return this->name_;
+			return localization::translate(this->name_.c_str());
+		}
+
+		const std::string& get_key() const
+		{
+			return name_;
 		}
 
 		std::vector<Setting*> get_settings()

@@ -85,20 +85,13 @@ namespace components::demos
 
 		void register_settings() override
 		{
-			static auto* demos = new settings::Category("Demos");
+			static auto* demos = new settings::Category("tab.demos");
 			settings::register_category(demos);
 
 			// short tutorial
 			{
 				static auto* text_tut = new settings::Text(
-					"A demo allows you to have the game record itself, so if you ever lose gameplay, then you have a backup.\n\n"
-
-					"Demo files will not take up much space on their own, a full game to reset is only a few gigabytes.\n"
-					"You'll want to save the demo file for your game somewhere safe.\n\n"
-
-					"To play back a demo, go to the main menu, open the console and type \"demo [file name]\", then press Enter.\n"
-					"NOTE: You may want to set \"fx_enable\" to 0 in the console before skipping around in a demo to avoid a game crash.\n"
-					"Example: \"demo my_first_demo\"",
+					"demos.info",
 					{
 						1.0f,
 						200.0f / 255.0f,
@@ -111,14 +104,14 @@ namespace components::demos
 
 			// manual recording
 			{
-				static auto* recording_sep = new settings::Separator("Recording Options");
+				static auto* recording_sep = new settings::Separator("demos.recording_options");
 				settings::register_setting(recording_sep, demos);
 
 				// auto record
 				{
 					static auto* auto_record = new settings::Toggle(
-						"Record Automatically (Recommended)",
-						"Will automatically record demos.",
+						"demos.record_automatically_recommended",
+						"demos.record_automatically_recommended.description",
 						"cl_autodemorecord"
 					);
 
@@ -128,7 +121,7 @@ namespace components::demos
 				// open demos folder
 				{
 					static auto* demos_folder = new settings::Button(
-						"Open Demos Folder",
+						"demos.open_demos_folder",
 						"",
 						open_demos_folder
 					);
@@ -138,8 +131,8 @@ namespace components::demos
 				// start
 				{
 					static auto* start_rec = new settings::Button(
-						"Start Recording",
-						"Starts recording a new demo.",
+						"demos.start_recording",
+						"demos.start_recording.description",
 						start_recording
 					);
 					settings::register_setting(start_rec, demos);
@@ -148,8 +141,8 @@ namespace components::demos
 				// stop
 				{
 					static auto* stop_rec = new settings::Button(
-						"Stop Recording",
-						"Stops recording the current demo.",
+						"demos.stop_recording",
+						"demos.stop_recording.description",
 						stop_recording
 					);
 					settings::register_setting(stop_rec, demos);
@@ -158,14 +151,14 @@ namespace components::demos
 
 			// viewing
 			{
-				static auto* recording_sep = new settings::Separator("Watching Options");
+				static auto* recording_sep = new settings::Separator("demos.watching_options");
 				settings::register_setting(recording_sep, demos);
 
 				// pause
 				{
 					static auto* pause = new settings::Toggle(
-						"Pause",
-						"Will pause the current demo you are watching.",
+						"demos.pause",
+						"demos.pause.description",
 						"cl_pauseDemo"
 					);
 					settings::register_setting(pause, demos);
@@ -176,7 +169,7 @@ namespace components::demos
 					// hours
 					{
 						static auto* hours = new settings::Slider(
-							"Skip Hours",
+							"demos.skip_hours",
 							"",
 							"pl_jumpHours"
 						);
@@ -186,7 +179,7 @@ namespace components::demos
 					// minutes
 					{
 						static auto* minutes = new settings::Slider(
-							"Skip Minutes",
+							"demos.skip_minutes",
 							"",
 							"pl_jumpMinutes"
 						);
@@ -196,7 +189,7 @@ namespace components::demos
 					// seconds
 					{
 						static auto* seconds = new settings::Slider(
-							"Skip Seconds",
+							"demos.skip_seconds",
 							"",
 							"pl_jumpSeconds"
 						);
@@ -206,8 +199,8 @@ namespace components::demos
 					// skip
 					{
 						static auto* jump = new settings::Button(
-							"Skip Ahead",
-							"Will jump ahead in the current demo you are watching, based on the time you set above.",
+							"demos.skip_ahead",
+							"demos.skip_ahead.description",
 							skip_in_demo
 						);
 						settings::register_setting(jump, demos);

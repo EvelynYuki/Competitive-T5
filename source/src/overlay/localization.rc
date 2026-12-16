@@ -1,0 +1,2 @@
+#define CT5_LANGUAGE(id, code, filename) id RCDATA filename
+#include "languages.inc"

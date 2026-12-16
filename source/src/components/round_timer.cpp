@@ -196,31 +196,31 @@ namespace components::round_timer
 				static_cast<float>(game::vars::vidConfig->displayHeight), game::structs::DVAR_ARCHIVE, "");
 
 			// category
-			static auto* category = new settings::Category("Round Timer");
+			static auto* category = new settings::Category("tab.round_timer");
 			settings::register_category(category);
 
 			// toggle
 			{
-				draw_timer = new settings::Toggle("Enabled", "", "pl_drawRt");
+				draw_timer = new settings::Toggle("round_timer.enabled", "", "pl_drawRt");
 				settings::register_setting(draw_timer, category);
 			}
 
 			// milliseconds
 			{
-				draw_millis = new settings::Toggle("Milliseconds", "", "pl_rtMilliseconds");
+				draw_millis = new settings::Toggle("round_timer.milliseconds", "", "pl_rtMilliseconds");
 				settings::register_setting(draw_millis, category);
 			}
 
 			// shadow
 			{
-				draw_shadow = new settings::Toggle("Text Shadow", "", "pl_rtShadow");
+				draw_shadow = new settings::Toggle("round_timer.text_shadow", "", "pl_rtShadow");
 				settings::register_setting(draw_shadow, category);
 			}
 
 			// font
 			{
 				timer_font = new settings::Choice(
-					"Font", "",
+					"round_timer.font", "",
 					{ "Debug (Large)", "Debug (Small)", "Console",
 						"Extra Large", "Large", "Bold", "Normal", "Small" },
 					"pl_rtFont"
@@ -231,7 +231,7 @@ namespace components::round_timer
 			// anchor
 			{
 				timer_alignment = new settings::Choice(
-					"Alignment", "",
+					"round_timer.alignment", "",
 
 					{
 						"Left",
@@ -246,25 +246,25 @@ namespace components::round_timer
 
 			// scale
 			{
-				timer_scale = new settings::PreciseSlider("Scale", "", "pl_rtScale", 0.1f, 0.5f);
+				timer_scale = new settings::PreciseSlider("round_timer.scale", "", "pl_rtScale", 0.1f, 0.5f);
 				settings::register_setting(timer_scale, category);
 			}
 
 			// x
 			{
-				timer_x = new settings::PreciseSlider("X Position", "", "pl_rtX");
+				timer_x = new settings::PreciseSlider("round_timer.x_position", "", "pl_rtX");
 				settings::register_setting(timer_x, category);
 			}
 
 			// y
 			{
-				timer_y = new settings::PreciseSlider("Y Position", "", "pl_rtY");
+				timer_y = new settings::PreciseSlider("round_timer.y_position", "", "pl_rtY");
 				settings::register_setting(timer_y, category);
 			}
 
 			// color
 			{
-				timer_color = new settings::Color("Color", "", "pl_rtColor");
+				timer_color = new settings::Color("round_timer.color", "", "pl_rtColor");
 				settings::register_setting(timer_color, category);
 			}
 

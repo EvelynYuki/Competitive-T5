@@ -49,44 +49,44 @@ namespace components::box_restart
 		};
 
 		const map_config maps[] = {
-			{"zombie_theater", "Kino der Toten", {
-				{"crematorium_chest", "Crematorium", "pl_boxKinoCrematorium"},
-				{"start_chest", "VIP Lounge", "pl_boxKinoVIP"},
-				{"alleyway_chest", "Alley", "pl_boxKinoAlley"},
-				{"dining_chest", "Dining Room", "pl_boxKinoDining"},
-				{"control_chest", "Boiler Room", "pl_boxKinoBoiler"},
-				{"dressing_chest", "Dressing Room", "pl_boxKinoDressing"},
-				{"stage_chest", "Stage", "pl_boxKinoStage"},
-				{"theater_chest", "Theater", "pl_boxKinoTheater"},
+			{"zombie_theater", "box_restart.kino_der_toten", {
+				{"crematorium_chest", "box_restart.crematorium", "pl_boxKinoCrematorium"},
+				{"start_chest", "box_restart.vip_lounge", "pl_boxKinoVIP"},
+				{"alleyway_chest", "box_restart.alley", "pl_boxKinoAlley"},
+				{"dining_chest", "box_restart.dining_room", "pl_boxKinoDining"},
+				{"control_chest", "box_restart.boiler_room", "pl_boxKinoBoiler"},
+				{"dressing_chest", "box_restart.dressing_room", "pl_boxKinoDressing"},
+				{"stage_chest", "box_restart.stage", "pl_boxKinoStage"},
+				{"theater_chest", "box_restart.theater", "pl_boxKinoTheater"},
 			}},
-			{"zombie_pentagon", "Five", {
-				{"start_chest", "Morgue", "pl_boxFiveMorgue"},
-				{"start_chest2", "Pig Research", "pl_boxFivePig"},
-				{"start_chest3", "Weapon Testing", "pl_boxFiveTesting"},
+			{"zombie_pentagon", "box_restart.five", {
+				{"start_chest", "box_restart.morgue", "pl_boxFiveMorgue"},
+				{"start_chest2", "box_restart.pig_research", "pl_boxFivePig"},
+				{"start_chest3", "box_restart.weapon_testing", "pl_boxFiveTesting"},
 			}},
-			{"zombie_coast", "Call of the Dead", {
-				{"residence_chest", "Lighthouse Station Roof", "pl_boxCotdRoof"},
-				{"shiphouse_chest", "Ship Sun Deck", "pl_boxCotdDeck"},
-				{"start_chest", "Mule Kick", "pl_boxCotdMule"},
-				{"lagoon_chest", "Boathouse", "pl_boxCotdBoathouse"},
-				{"lighthouse_chest", "Lighthouse Level 4", "pl_boxCotdLighthouse"},
+			{"zombie_coast", "box_restart.call_of_the_dead", {
+				{"residence_chest", "box_restart.lighthouse_station_roof", "pl_boxCotdRoof"},
+				{"shiphouse_chest", "box_restart.ship_sun_deck", "pl_boxCotdDeck"},
+				{"start_chest", "box_restart.mule_kick", "pl_boxCotdMule"},
+				{"lagoon_chest", "box_restart.boathouse", "pl_boxCotdBoathouse"},
+				{"lighthouse_chest", "box_restart.lighthouse_level_4", "pl_boxCotdLighthouse"},
 			}},
-			{"zombie_temple", "Shangri-La", {
-				{"caves1_chest", "Waterslide Exit", "pl_boxShangSlide"},
-				{"bridge_chest", "Waterfall", "pl_boxShangWaterfall"},
-				{"power_chest", "Water Wheels", "pl_boxShangPower"},
+			{"zombie_temple", "box_restart.shangri_la", {
+				{"caves1_chest", "box_restart.waterslide_exit", "pl_boxShangSlide"},
+				{"bridge_chest", "box_restart.waterfall", "pl_boxShangWaterfall"},
+				{"power_chest", "box_restart.water_wheels", "pl_boxShangPower"},
 			}},
-			{"zombie_moon", "Moon", {
-				{"start_chest", "Power", "pl_boxMoonPower"},
-				{"forest_chest", "Biodome", "pl_boxMoonDome"},
-				{"tower_east_chest", "Teleporter Area", "pl_boxMoonTeleporter"},
+			{"zombie_moon", "box_restart.moon", {
+				{"start_chest", "box_restart.power", "pl_boxMoonPower"},
+				{"forest_chest", "box_restart.biodome", "pl_boxMoonDome"},
+				{"tower_east_chest", "box_restart.teleporter_area", "pl_boxMoonTeleporter"},
 			}},
 		};
 
 		class map_choices final : public settings::Setting
 		{
 		public:
-			map_choices() : Setting("Starting locations", "", nullptr)
+			map_choices() : Setting("box_restart.starting_locations", "", nullptr)
 			{
 				has_dvar_ = false;
 			}
@@ -111,7 +111,7 @@ namespace components::box_restart
 				for (const auto& map : maps)
 				{
 					ImGui::TableNextColumn();
-					ImGui::TextUnformatted(map.title);
+					ImGui::TextUnformatted(localization::translate(map.title));
 				}
 				ImGui::TableNextRow();
 				for (const auto& map : maps)
@@ -119,17 +119,17 @@ namespace components::box_restart
 					ImGui::TableNextColumn();
 					ImGui::PushID(map.name);
 					const auto* selected = map.selected();
-					const char* preview = selected ? selected->label : "Any";
+					const char* preview = localization::translate(selected ? selected->label : "box_restart.any");
 					ImGui::SetNextItemWidth(-FLT_MIN);
 					if (ImGui::BeginCombo("##Location", preview, ImGuiComboFlags_HeightLarge))
 					{
-						if (ImGui::Selectable("Any", !selected))
+						if (ImGui::Selectable(localization::translate("box_restart.any"), !selected))
 						{
 							map.select(nullptr);
 						}
 						for (const auto& loc : map.locations)
 						{
-							if (ImGui::Selectable(loc.label, selected == &loc))
+							if (ImGui::Selectable(localization::translate(loc.label), selected == &loc))
 							{
 								map.select(&loc);
 							}
@@ -138,7 +138,7 @@ namespace components::box_restart
 					}
 					else if (ImGui::IsItemHovered())
 					{
-						ImGui::SetTooltip("%s - %s", map.title, preview);
+						ImGui::SetTooltip("%s - %s", localization::translate(map.title), preview);
 					}
 					ImGui::PopID();
 				}
@@ -373,26 +373,26 @@ namespace components::box_restart
 
 		void register_settings() override
 		{
-			auto* category = new settings::Category("First Box");
+			auto* category = new settings::Category("tab.first_box");
 			settings::register_category(category);
 			const auto toggle = [category](const char* name, const char* dvar, bool initial, const char* description)
 			{
-				game::funcs::Dvar_RegisterBool(dvar, initial, game::structs::DVAR_ARCHIVE, description);
+				game::funcs::Dvar_RegisterBool(dvar, initial, game::structs::DVAR_ARCHIVE, localization::translate(description));
 				settings::register_setting(new settings::Toggle(name, description, dvar), category);
 			};
 
-			toggle("Auto Fast Restart", "pl_boxRestart", false, "Applies in solo and when hosting co-op. In co-op, the match restarts for everyone.");
-			toggle("Show Restart Count", "pl_boxShowRestarts", true, "Show automatic box restarts in the trackers.");
+			toggle("box_restart.auto_fast_restart", "pl_boxRestart", false, "box_restart.auto_fast_restart.description");
+			toggle("box_restart.show_restart_count", "pl_boxShowRestarts", true, "box_restart.show_restart_count.description");
 
 			game::funcs::Dvar_RegisterInt("pl_boxRestartLimit", 25, 1, 100, game::structs::DVAR_ARCHIVE, "");
-			settings::register_setting(new settings::Slider("Maximum Restarts", "Keep the next start after this many retries.", "pl_boxRestartLimit"), category);
-			settings::register_setting(new settings::Separator("Starting Locations"), category);
+			settings::register_setting(new settings::Slider("box_restart.maximum_restarts", "box_restart.maximum_restarts.description", "pl_boxRestartLimit"), category);
+			settings::register_setting(new settings::Separator("box_restart.starting_locations"), category);
 
 			for (const auto& map : maps)
 			{
 				for (const auto& loc : map.locations)
 				{
-					game::funcs::Dvar_RegisterBool(loc.dvar, false, game::structs::DVAR_ARCHIVE, map.title);
+					game::funcs::Dvar_RegisterBool(loc.dvar, false, game::structs::DVAR_ARCHIVE, localization::translate(map.title));
 				}
 			}
 			settings::register_setting(new map_choices(), category);

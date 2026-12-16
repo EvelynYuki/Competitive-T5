@@ -110,7 +110,7 @@ namespace components::overlay
 				// far left
 				ImGui::TableNextColumn();
 				{
-					if (ImGui::Button("Open Gitlab Page", ImVec2(scaled(175), scaled(30))))
+					if (ImGui::Button(localization::translate("ui.open_gitlab_page"), ImVec2(scaled(175), scaled(30))))
 					{
 						auto* ctx = ImGui::GetCurrentContext();
 						ImGui::GetPlatformIO().Platform_OpenInShellFn(ctx, REPOSITORY_URL);
@@ -120,18 +120,23 @@ namespace components::overlay
 					if (current_category)
 					{
 						ImGui::SameLine();
-						if (ImGui::Button("Reset Tab Settings", ImVec2(scaled(175), scaled(30))))
+						if (ImGui::Button(localization::translate("ui.reset_tab_settings"), ImVec2(scaled(175), scaled(30))))
 						{
-							ImGui::OpenPopup("Confirm Reset");
+							ImGui::OpenPopup(localization::translate("ui.confirm_reset"));
 						}
 
-						if (ImGui::BeginPopupModal("Confirm Reset", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+						if (ImGui::BeginPopupModal(localization::translate("ui.confirm_reset"), nullptr, ImGuiWindowFlags_AlwaysAutoResize))
 						{
 							const auto name = current_category->get_name();
-							ImGui::TextWrapped("Reset all settings in \"%s\"?", name.c_str());
+							std::string question = localization::translate("ui.reset_question");
+							if (const auto pos = question.find("{tab}"); pos != std::string::npos)
+							{
+								question.replace(pos, 5, name);
+							}
+							ImGui::TextWrapped("%s", question.c_str());
 							ImGui::Separator();
 
-							if (ImGui::Button("Yes", ImVec2(scaled(120), 0)))
+							if (ImGui::Button(localization::translate("ui.yes"), ImVec2(scaled(120), 0)))
 							{
 								for (const auto& setting : current_category->get_settings())
 								{
@@ -143,7 +148,7 @@ namespace components::overlay
 
 							ImGui::SameLine();
 
-							if (ImGui::Button("Cancel", ImVec2(scaled(120), 0)))
+							if (ImGui::Button(localization::translate("ui.cancel"), ImVec2(scaled(120), 0)))
 							{
 								ImGui::CloseCurrentPopup();
 							}
@@ -166,7 +171,7 @@ namespace components::overlay
 						}
 
 						ImGui::SetNextItemWidth(right_width);
-						ImGui::InputTextWithHint("##search", "Search...", search_buffer, IM_ARRAYSIZE(search_buffer));
+						ImGui::InputTextWithHint("##search", localization::translate("ui.search"), search_buffer, IM_ARRAYSIZE(search_buffer));
 					}
 				}
 
@@ -177,6 +182,7 @@ namespace components::overlay
 
 	void draw()
 	{
+		localization::update();
 		const auto window_width = ImGui::GetIO().DisplaySize.x;
 		const auto window_height = ImGui::GetIO().DisplaySize.y;
 
@@ -203,7 +209,7 @@ namespace components::overlay
 
 		// title bar
 		constexpr ImGuiWindowFlags window_flags = ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse;
-		ImGui::Begin("Competitive T5 " GIT_REVISION_STR, &open, window_flags);
+		ImGui::Begin((std::string(localization::translate("ui.title")) + " " GIT_REVISION_STR "###ct5").c_str(), &open, window_flags);
 
 		// header for searching and other stuff
 		draw_header();
@@ -215,7 +221,7 @@ namespace components::overlay
 			// add each category
 			for (const auto& category : categories)
 			{
-				const auto& category_name = category->get_name();
+				const auto category_name = category->get_name() + "###" + category->get_key();
 
 				if (ImGui::BeginTabItem(category_name.c_str()))
 				{
@@ -268,7 +274,7 @@ namespace components::overlay
 						if (!description.empty() && ImGui::IsItemHovered())
 						{
 							ImGui::PushTextWrapPos();
-							ImGui::SetTooltip(description.c_str());
+							ImGui::SetTooltip("%s", description.c_str());
 							ImGui::PopTextWrapPos();
 						}
 					}
@@ -302,6 +308,7 @@ namespace components::overlay
 	public:
 		void on_startup() override
 		{
+			localization::initialize();
 			in_frame_hook.create(game::funcs::IN_Frame, in_frame_stub);
 			in_mouse_event_hook.create(game::funcs::IN_MouseEvent, in_mouse_event_stub);
 		}

@@ -206,36 +206,36 @@ namespace cheat_sheet
 
 	static std::vector<table_entry_t> insta_work_rounds =
 	{
-		{ "139", "1 shot" },
-		{ "147", "1 shot" },
-		{ "148", "1 shot" },
-		{ "154", "2 shots" },
-		{ "155", "1 shot" },
-		{ "161", "2 shots" },
+		{ "139", "sheet.1_shot" },
+		{ "147", "sheet.1_shot" },
+		{ "148", "sheet.1_shot" },
+		{ "154", "sheet.2_shots" },
+		{ "155", "sheet.1_shot" },
+		{ "161", "sheet.2_shots" },
 	};
 
 	static std::vector<table_entry_t> scav_per_round =
 	{
-		{ "1-33",	"1 shot" },
-		{ "34-41",	"2 shots" },
-		{ "42-45",	"3 shots" },
-		{ "46-48",	"4 shots" },
-		{ "49-50",	"5 shots" },
-		{ "51-52",	"6 shots" },
-		{ "53-54",	"7 shots" },
-		{ "55",		"8 shots" },
-		{ "56-57",	"9 shots" },
-		{ "58-59",	"11 shots" },
-		{ "60-61",	"13 shots" },
-		{ "62-63",	"15 shots" },
-		{ "64-65",	"18 shots" },
-		{ "66-67",	"22 shots" },
-		{ "68-69",	"27 shots" },
-		{ "70-71",	"32 shots" },
-		{ "72-73",	"39 shots" },
-		{ "74-75",	"47 shots" },
-		{ "76-77",	"57 shots" },
-		{ "78",		"69 shots" },
+		{ "1-33",	"sheet.1_shot" },
+		{ "34-41",	"sheet.2_shots" },
+		{ "42-45",	"sheet.3_shots" },
+		{ "46-48",	"sheet.4_shots" },
+		{ "49-50",	"sheet.5_shots" },
+		{ "51-52",	"sheet.6_shots" },
+		{ "53-54",	"sheet.7_shots" },
+		{ "55",		"sheet.8_shots" },
+		{ "56-57",	"sheet.9_shots" },
+		{ "58-59",	"sheet.11_shots" },
+		{ "60-61",	"sheet.13_shots" },
+		{ "62-63",	"sheet.15_shots" },
+		{ "64-65",	"sheet.18_shots" },
+		{ "66-67",	"sheet.22_shots" },
+		{ "68-69",	"sheet.27_shots" },
+		{ "70-71",	"sheet.32_shots" },
+		{ "72-73",	"sheet.39_shots" },
+		{ "74-75",	"sheet.47_shots" },
+		{ "76-77",	"sheet.57_shots" },
+		{ "78",		"sheet.69_shots" },
 	};
 
 	std::set<int> insta_rounds =
@@ -253,59 +253,59 @@ namespace cheat_sheet
 		262, 264, 265
 	};
 
-	static const char* const pull_trap_note = "Pulling traps will leak 1 permanent variable.";
+	static const char* const pull_trap_note = "sheet.trap_leak";
 
 	static const std::vector<const char*> global_box_error_factors =
 	{
-		"Box Error is based on the amount of \"variables\" accumulated, however it is only one of many in-game actions that can \"leak\" variables, others are temporary but most permanent. You only get 65535 variables to work with.",
-		"Versions of the game before the Rezzurection DLC have double the box error, due to the hacker device being added in Moon.",
-		"A hit on the box on the latest version of the game is the equivalent of 5 variables. This will be the most common permanent variable leak on most maps.",
-		"Shooting the M16 grenade launcher leaks 1 permanent variable.",
-		"Shooting the M72 Law or China Lake normally leaks 1 permanent variable per shot. Holding down shoot with the M72 Anarchy until the clip runs out only leaks permanent 1 variable per clip.",
-		"1 claymore will take away 2 and a half permanent box hits. Betties will still consume some permanent variables, but it is a significantly lower amount.",
-		"Falling from high distances, such as the top of lighthouse on Call of The Dead or the PHD platform on Ascension, will temporarily increase your variables by 500-600, this can error the game very early.",
-		"Spraying the horde with a bullet weapon will temporarily spike your variables by about 90-100, which can error your game early, due to temporary variable consumption from gaining points.",
-		"Any attraction weapon, such as the Awful Lawton, will temporarily leak about 50-90 variables PER SHOT until the zombies attracted to it die. Using more will leak even more.",
+		"sheet.variable_limit",
+		"sheet.dlc_versions",
+		"sheet.box_hit",
+		"sheet.m16",
+		"sheet.launcher",
+		"sheet.claymore",
+		"sheet.fall_damage",
+		"sheet.bullet_points",
+		"sheet.attraction",
 	};
 
 	static const std::vector<contributor_group_t> map_box_error_factors =
 	{
 		{
-			"Kino",
+			"sheet.kino",
 			{
-				"The mannequin with blood on it in the dressing room will leak 8-12 permanent variables every time you step near it.",
+				"sheet.mannequin",
 			}
 		},
 		{
-			"Call of The Dead",
+			"sheet.call_of_the_dead",
 			{
-				"Allowing the zombies to take any zipline will spike your variables by a significant amount, causing an early error.",
-				"Allowing the zombies to go into the water will spike your variables by a significant amount, causing an early error.",
+				"sheet.zombie_zipline",
+				"sheet.zombie_water",
 			}
 		},
 		{
-			"Shang",
+			"sheet.shang",
 			{
-				"Killing the first room monkeys will free up 100 variables per monkey, even more if you use the babygun or konami code to kill them. In Co-Op, if a player stays in MPL or the first room, they will not respawn, this is useful for gaining box hits during a trade.",
+				"sheet.monkeys",
 			}
 		},
 		{
-			"Shi No Numa",
+			"sheet.shi_no_numa",
 			{
-				"Each flogger activation will leak permanent variables. How much is unknown at this time.",
-				"Each zipline activation when going up to the main hut will leak permanent variables. The exact amount is unclear, it is predicted to be between 1-5.",
+				"sheet.flogger",
+				"sheet.zipline",
 				pull_trap_note,
 			}
 		},
 		{
-			"Der Riese",
+			"sheet.der_riese",
 			{
 				pull_trap_note,
-				"Completing the Fly Trap easter egg will free up a small amount of variables. It is currently unknown how much.",
+				"sheet.fly_trap",
 			}
 		},
 		{
-			"Verruckt",
+			"sheet.verruckt",
 			{
 				pull_trap_note,
 			}
@@ -314,71 +314,71 @@ namespace cheat_sheet
 
 	static const std::vector<const char*> box_error_misinformation =
 	{
-		"Blinking HUD elements, such as the Waffe icon on Call of The Dead, does NOT leak variables.",
-		"Throwing a Semtex does NOT leak variables.",
-		"Killing zombies with the centrifuge on Ascension does NOT leak variables.",
+		"sheet.hud",
+		"sheet.semtex",
+		"sheet.centrifuge",
 	};
 
 	static const std::vector<map_record_t> reset_times =
 	{
-		{ "Kino Der Toten", "Latest", "76:00", "76:01:49", "Games played with novas active will vary by as much as 2 hours." },
-		{ "", "1.0 - 1.1", "around 78:00", "N/A", "" },
-		{ "\"FIVE\"", "Latest", "71:00", "70:57:00", "" },
-		{ "", "1.0 - 1.1", "around 74:00", "N/A", "" },
-		{ "Ascension", "Latest", "70:20", "70:50:58", "" },
-		{ "", "1.2", "Untested", "N/A", "" },
-		{ "Call of The Dead", "Latest", "78:15", "77:33:29", "Finishing the easter egg will add a bunch of entities permanently.\nNo power reduces entities by an amount we haven't measured yet." },
-		{ "", "1.4", "Untested", "N/A", "" },
-		{ "Shang", "Latest", "68:45", "70:12:34", "Sample size for Shang is very small. Optimal reset time may be longer.\nNo power reduces entities by an amount we haven't measured yet." },
-		{ "", "1.6", "Untested", "N/A", "" },
-		{ "Moon", "Latest", "77:00", "77:01:31", "" },
-		{ "", "1.9", "Untested", "N/A", "" },
-		{ "Verruckt", "Latest", "85:00", "84:57:45", "" },
-		{ "", "1.9", "Untested", "N/A", "" },
-		{ "Shi No Numa", "Latest", "around 100:00:00", "98:47:48", "" },
-		{ "", "1.9", "Untested", "N/A", "" },
-		{ "Der Riese", "Latest", "77:40-77:45", "77:26:19", "" },
-		{ "", "1.9", "Untested", "N/A", "" },
+		{ "sheet.kino_der_toten", "sheet.latest", "76:00", "76:01:49", "sheet.novas" },
+		{ "", "1.0 - 1.1", "sheet.around_78_00", "sheet.n_a", "" },
+		{ "sheet._five", "sheet.latest", "71:00", "70:57:00", "" },
+		{ "", "1.0 - 1.1", "sheet.around_74_00", "sheet.n_a", "" },
+		{ "sheet.ascension", "sheet.latest", "70:20", "70:50:58", "" },
+		{ "", "1.2", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.call_of_the_dead", "sheet.latest", "78:15", "77:33:29", "sheet.cotd_reset" },
+		{ "", "1.4", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.shang", "sheet.latest", "68:45", "70:12:34", "sheet.shang_reset" },
+		{ "", "1.6", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.moon", "sheet.latest", "77:00", "77:01:31", "" },
+		{ "", "1.9", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.verruckt", "sheet.latest", "85:00", "84:57:45", "" },
+		{ "", "1.9", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.shi_no_numa", "sheet.latest", "sheet.around_100_00_00", "98:47:48", "" },
+		{ "", "1.9", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.der_riese", "sheet.latest", "77:40-77:45", "77:26:19", "" },
+		{ "", "1.9", "sheet.untested", "sheet.n_a", "" },
 	};
 
 	static const std::vector<map_record_t> box_error_records =
 	{
-		{ "Kino Der Toten", "Latest", "Untested", "2375 (didn't error)", "It is very unlikely you will hit box error on this map." },
-		{ "", "1.0", "Untested", "N/A", "" },
-		{ "\"FIVE\" (No Power)", "Latest", "Untested", "3190 (didn't error)", "" },
-		{ "", "1.0", "Untested", "N/A", "" },
-		{ "Ascension", "Latest", "3600+ w/ HK + M16", "3673 (didn't error)", "" },
-		{ "", "1.2", "Untested", "N/A", "" },
-		{ "Ascension (No Power)", "Latest", "4650-4700", "4699", "" },
-		{ "", "1.2", "9200+", "N/A", "" },
-		{ "Call of The Dead", "Latest", "3600-3700", "3714", "Graphic content set to \"unrestricted\" can lower box error by over 1000 hits.\nKilling zombies in the water is a leak. By how much is unknown at this time.\nPicking up the fuse early on will help prolong the box error, as the crew won't be spamming voicelines, which leaks an unmeasured amount of permanent variables." },
-		{ "", "1.4", "7000+", "N/A", "" },
-		{ "Shangri-La", "Latest", "3000+", "2865 (no power)", "For games that use noob tube spam on instas, expected error should be around 1500 box hits." },
-		{ "", "1.6", "Untested", "N/A", "" },
-		{ "Moon", "Latest", "3000+", "2790 (didn't error)", "Box error is avoidable on this map, as hacking the box will clear any leaked variables from hitting the box." },
-		{ "Nacht Der Untoten", "Latest", "4900", "4909", "" },
-		{ "Verruckt (No Power)", "Latest", "Untested", "N/A", "" },
-		{ "Shi No Numa", "Latest", "Untested", "N/A", "" },
-		{ "Der Riese", "Latest", "2800", "2821", "" },
+		{ "sheet.kino_der_toten", "sheet.latest", "sheet.untested", "sheet.2375_didn_t_error", "sheet.unlikely_box_error" },
+		{ "", "1.0", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet._five_no_power", "sheet.latest", "sheet.untested", "sheet.3190_didn_t_error", "" },
+		{ "", "1.0", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.ascension", "sheet.latest", "sheet.3600_w_hk_m16", "sheet.3673_didn_t_error", "" },
+		{ "", "1.2", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.ascension_no_power", "sheet.latest", "4650-4700", "4699", "" },
+		{ "", "1.2", "9200+", "sheet.n_a", "" },
+		{ "sheet.call_of_the_dead", "sheet.latest", "3600-3700", "3714", "sheet.graphic_content" },
+		{ "", "1.4", "7000+", "sheet.n_a", "" },
+		{ "sheet.shangri_la", "sheet.latest", "3000+", "sheet.2865_no_power", "sheet.grenade_spam" },
+		{ "", "1.6", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.moon", "sheet.latest", "3000+", "sheet.2790_didn_t_error", "sheet.hacker" },
+		{ "sheet.nacht_der_untoten", "sheet.latest", "4900", "4909", "" },
+		{ "sheet.verruckt_no_power", "sheet.latest", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.shi_no_numa", "sheet.latest", "sheet.untested", "sheet.n_a", "" },
+		{ "sheet.der_riese", "sheet.latest", "2800", "2821", "" },
 	};
 
 	static const std::vector<const char*> reset_factors =
 	{
-		"\"Reset\" is when the map restarts after the entity counter reaches the signed 32 bit integer limit.",
-		"1 entity = 12-15 minutes, it depends on the map's base entities. Each map is different.",
-		"In Co-Op, each player is 1 entity.",
-		"Removing the Quick Revive machine saves 3 entities.",
-		"Playing with Mule Kick disabled removes 3 entities with the power on, 2 entities with the power off.",
-		"Automatic Turrets add 1 entity while active.",
-		"Tiny corpses extends the reset time by a significant amount. Console can not change corpse count for some reason, making PC the most optimal platform.",
-		"Fast restarting/Restart level will carry over all entities accumulated during the previous session.",
-		"Reloading the map from the loading screen, map_restart command or normal map command will reset the entity counter to 0.",
-		"Changing \"Graphic Content\" in the settings to \"Reduced\" will increase reset time.",
-		"\"Debris\" style doors are entities, the number of which depends on how many objects the debris is made up of.",
-		"Pre Patch versions of each map has a longer reset due to Treyarch patching out of bounds exploits with invisible entities.",
-		"COTD/Shang/Moon: Doing the EE song removes 3 entities.",
-		"Shang: Going underground or leaving the maze increases reset time by a significant amount, as the monkeys in the first room despawn.",
-		"SNN: Activating the zipline will add 4 permanent entities upon the first activation.",
+		"sheet.definition",
+		"sheet.entity_time",
+		"sheet.coop",
+		"sheet.quick_revive",
+		"sheet.mule_kick",
+		"sheet.turret",
+		"sheet.tiny_corpses",
+		"sheet.fast_restart",
+		"sheet.reload",
+		"sheet.reduced_content",
+		"sheet.debris",
+		"sheet.pre_patch",
+		"sheet.song",
+		"sheet.maze",
+		"sheet.snn_zipline",
 	};
 
 	namespace
@@ -393,7 +393,7 @@ namespace cheat_sheet
 				ImGui::Text("%zu.", i + 1);
 				ImGui::SameLine();
 				ImGui::SetCursorPosX(start_x + text_offset);
-				ImGui::TextWrapped("%s", items[i]);
+				ImGui::TextWrapped("%s", localization::translate(items[i]));
 			}
 		}
 
@@ -401,7 +401,7 @@ namespace cheat_sheet
 		{
 			for (const auto& group : groups)
 			{
-				if (ImGui::CollapsingHeader(group.name))
+				if (ImGui::CollapsingHeader(localization::translate(group.name)))
 				{
 					draw_numbered_list(group.items);
 				}
@@ -414,7 +414,7 @@ namespace cheat_sheet
 			const char* legitimate_header,
 			const std::vector<map_record_t>& records)
 		{
-			const char* columns[] = { "Map", "Version", predicted_header, legitimate_header, "Notes" };
+			const char* columns[] = { "sheet.map", "sheet.version", predicted_header, legitimate_header, "sheet.notes" };
 
 			if (!ImGui::BeginTable(id, IM_ARRAYSIZE(columns), ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg))
 			{
@@ -424,7 +424,7 @@ namespace cheat_sheet
 			for (int i = 0; i < IM_ARRAYSIZE(columns); ++i)
 			{
 				const bool is_notes = i == IM_ARRAYSIZE(columns) - 1;
-				ImGui::TableSetupColumn(columns[i], is_notes ? ImGuiTableColumnFlags_WidthStretch : ImGuiTableColumnFlags_WidthFixed);
+				ImGui::TableSetupColumn(localization::translate(columns[i]), is_notes ? ImGuiTableColumnFlags_WidthStretch : ImGuiTableColumnFlags_WidthFixed);
 			}
 
 			ImGui::TableHeadersRow();
@@ -436,11 +436,11 @@ namespace cheat_sheet
 				for (const char* cell : { row.map, row.version, row.predicted, row.legitimate })
 				{
 					ImGui::TableNextColumn();
-					ImGui::TextUnformatted(cell);
+					ImGui::TextUnformatted(localization::translate(cell));
 				}
 
 				ImGui::TableNextColumn();
-				ImGui::TextWrapped("%s", row.notes);
+				ImGui::TextWrapped("%s", localization::translate(row.notes));
 			}
 
 			ImGui::EndTable();
@@ -483,12 +483,12 @@ namespace cheat_sheet
 
 			if (name)
 			{
-				ImGui::SeparatorText(name);
+				ImGui::SeparatorText(localization::translate(name));
 			}
 
 			if (description)
 			{
-				ImGui::TextWrapped(description);
+				ImGui::TextWrapped("%s", localization::translate(description));
 			}
 
 			if (ImGui::BeginTable(
@@ -500,7 +500,7 @@ namespace cheat_sheet
 				// headers
 				for (const auto* column : columns)
 				{
-					ImGui::TableSetupColumn(column);
+					ImGui::TableSetupColumn(localization::translate(column));
 				}
 
 				ImGui::TableHeadersRow();
@@ -521,7 +521,7 @@ namespace cheat_sheet
 
 	void draw()
 	{
-		if (ImGui::BeginTabItem("Cheat Sheet"))
+		if (ImGui::BeginTabItem((std::string(localization::translate("tab.cheat_sheet")) + "###cheat_sheet").c_str()))
 		{
 			components::overlay::current_category = nullptr;
 			const auto& special_rounds = rounds::special_rounds;
@@ -529,11 +529,11 @@ namespace cheat_sheet
 		#ifdef STAGING_BUILD
 			if (const auto round = rounds::get_round_number())
 			{
-				ImGui::Text("Current Round: %i", *round);
+				ImGui::Text("%s %i", localization::translate("sheet.current_round"), *round);
 			}
 			else
 			{
-				ImGui::TextUnformatted("Current Round: Unavailable");
+				ImGui::TextUnformatted(localization::translate("sheet.current_round_unavailable"));
 			}
 		#endif
 
@@ -543,9 +543,9 @@ namespace cheat_sheet
 				draw_table(
 					"round_times_table",
 					nullptr,
-					"Round Times",
+					"sheet.round_times",
 					times,
-					{ "Round", "Time" },
+					{ "sheet.round", "sheet.time" },
 					235.0f,
 					5,
 					[](const auto& data)
@@ -565,9 +565,9 @@ namespace cheat_sheet
 			draw_table(
 				"round_sph_table",
 				nullptr,
-				"Round SPH",
+				"sheet.round_sph",
 				round_sph::get_history(),
-				{ "Round", "SPH" },
+				{ "sheet.round", "sheet.sph" },
 				180.0f,
 				5,
 				[](const auto& data)
@@ -594,9 +594,9 @@ namespace cheat_sheet
 				draw_table(
 					"special_rounds_table",
 					nullptr,
-					"Special Rounds",
+					"sheet.special_rounds",
 					special_round_entries,
-					{ "Round" },
+					{ "sheet.round" },
 					125.0f,
 					5,
 					[](const auto& data)
@@ -626,9 +626,9 @@ namespace cheat_sheet
 				draw_table(
 					"missed_instas_table",
 					nullptr,
-					"Missed Instas",
+					"sheet.missed_instas",
 					missed_instas_entries,
-					{ "Round" },
+					{ "sheet.round" },
 					125.0f,
 					5,
 					[](const auto& data)
@@ -639,15 +639,15 @@ namespace cheat_sheet
 				);
 			}
 
-			ImGui::SeparatorText("Common Information");
+			ImGui::SeparatorText(localization::translate("sheet.common_information"));
 
 			// nuke times
 			draw_table(
 				"nuke_times_table",
 				nullptr,
-				"Nuke Times (Solo)",
+				"sheet.nuke_times_solo",
 				nuke_times.solo,
-				{ "Round", "Time" },
+				{ "sheet.round", "sheet.time" },
 				235.0f,
 				5,
 				[](const auto& data)
@@ -656,7 +656,7 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
@@ -665,9 +665,9 @@ namespace cheat_sheet
 			draw_table(
 				"nuke_times2p_table",
 				nullptr,
-				"Nuke Times (2P)",
+				"sheet.nuke_times_2p",
 				nuke_times.two,
-				{ "Round", "Time" },
+				{ "sheet.round", "sheet.time" },
 				235.0f,
 				5,
 				[](const auto& data)
@@ -676,7 +676,7 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
@@ -685,9 +685,9 @@ namespace cheat_sheet
 			draw_table(
 				"nuke_times3p_table",
 				nullptr,
-				"Nuke Times (3P)",
+				"sheet.nuke_times_3p",
 				nuke_times.three,
-				{ "Round", "Time" },
+				{ "sheet.round", "sheet.time" },
 				235.0f,
 				5,
 				[](const auto& data)
@@ -696,7 +696,7 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
@@ -705,9 +705,9 @@ namespace cheat_sheet
 			draw_table(
 				"nuke_times4p_table",
 				nullptr,
-				"Nuke Times (4P)",
+				"sheet.nuke_times_4p",
 				nuke_times.four,
-				{ "Round", "Time" },
+				{ "sheet.round", "sheet.time" },
 				235.0f,
 				5,
 				[](const auto& data)
@@ -716,7 +716,7 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
@@ -726,9 +726,9 @@ namespace cheat_sheet
 			draw_table(
 				"claymores_table",
 				nullptr,
-				"Claymores Per Round",
+				"sheet.claymores_per_round",
 				claymores_per_round,
-				{ "Rounds", "Claymores" },
+				{ "sheet.rounds", "sheet.claymores" },
 				235.0f,
 				5,
 				[](const auto& data)
@@ -737,7 +737,7 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
@@ -746,9 +746,9 @@ namespace cheat_sheet
 			draw_table(
 				"scav_shots_table",
 				nullptr,
-				"Scavenger Shots Per Round",
+				"sheet.scavenger_shots_per_round",
 				scav_per_round,
-				{ "Round", "Shots to Kill" },
+				{ "sheet.round", "sheet.shots_to_kill" },
 				250.0f,
 				5,
 				[](const auto& data)
@@ -757,7 +757,7 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
@@ -766,9 +766,9 @@ namespace cheat_sheet
 			draw_table(
 				"insta_work_table",
 				nullptr,
-				"Insta Kill Drop Working Rounds",
+				"sheet.insta_kill_drop_working_rounds",
 				insta_work_rounds,
-				{ "Round", "Shots to Kill" },
+				{ "sheet.round", "sheet.shots_to_kill" },
 				235.0f,
 				5,
 				[](const auto& data)
@@ -777,13 +777,13 @@ namespace cheat_sheet
 					ImGui::Text("%s", data.key);
 
 					ImGui::TableSetColumnIndex(1);
-					ImGui::Text("%s", data.value);
+					ImGui::TextUnformatted(localization::translate(data.value));
 				}
 			);
 
 			ImGui::Separator();
 
-			ImGui::Text("All Known Insta Kill Rounds");
+			ImGui::TextUnformatted(localization::translate("sheet.all_known_insta_kill_rounds"));
 			if (ImGui::BeginTable(
 				"insta_rounds_table",
 				4,
@@ -800,22 +800,22 @@ namespace cheat_sheet
 				ImGui::EndTable();
 			}
 
-			ImGui::SeparatorText("Map Reset Times");
-			draw_map_record_table("reset_times_table", "Predicted Time", "Longest Legitimate Time", reset_times);
+			ImGui::SeparatorText(localization::translate("sheet.map_reset_times"));
+			draw_map_record_table("reset_times_table", "sheet.predicted_time", "sheet.longest_legitimate_time", reset_times);
 
-			ImGui::SeparatorText("Reset Factors");
+			ImGui::SeparatorText(localization::translate("sheet.reset_factors"));
 			draw_numbered_list(reset_factors);
 
-			ImGui::SeparatorText("Box Error");
-			draw_map_record_table("box_error_table", "Predicted Amount", "Most Legitimate Amount", box_error_records);
+			ImGui::SeparatorText(localization::translate("sheet.box_error"));
+			draw_map_record_table("box_error_table", "sheet.predicted_amount", "sheet.most_legitimate_amount", box_error_records);
 
-			ImGui::SeparatorText("Global Box Error Factors");
+			ImGui::SeparatorText(localization::translate("sheet.global_box_error_factors"));
 			draw_numbered_list(global_box_error_factors);
 
-			ImGui::SeparatorText("Map Specific Box Error Factors");
+			ImGui::SeparatorText(localization::translate("sheet.map_specific_box_error_factors"));
 			draw_contributor_groups(map_box_error_factors);
 
-			ImGui::SeparatorText("Common Box Error Misinformation");
+			ImGui::SeparatorText(localization::translate("sheet.common_box_error_misinformation"));
 			draw_numbered_list(box_error_misinformation);
 
 			ImGui::EndTabItem();

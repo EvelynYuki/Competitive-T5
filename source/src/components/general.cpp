@@ -123,17 +123,16 @@ namespace components::general
 
 		void register_settings() override
 		{
-			static auto* general = new settings::Category("General");
+			static auto* general = new settings::Category("tab.general");
 			settings::register_category(general);
+			localization::register_selector(general);
 
 			// dead ops arcade movement toggle
 			{
 				static auto* fixed_backspeed = new settings::Toggle(
-					"Fixed Backspeed",
+					"general.fixed_backspeed",
 
-					"On the console versions of the game, your side-to-side and backwards movement speed is the same.\n"
-					"However on PC, this is not the case unless you load up Dead Ops Arcade first.\n\n"
-					"This option allows you to automatically set the backspeed values to match console.",
+					"general.fixed_backspeed.description",
 
 					"pl_fixedBackspeed"
 				);
@@ -143,10 +142,9 @@ namespace components::general
 			// knife lunge toggle
 			{
 				static auto* knife_lunge = new settings::Toggle(
-					"Enable Knife Lunge",
+					"general.enable_knife_lunge",
 
-					"On PC, when plugging in a controller, lunging into enemies when knifing gets disabled.\n\n"
-					"This option allows anyone to do it, as not everyone has a controller.",
+					"general.enable_knife_lunge.description",
 
 					"pl_enableKnifeLunge"
 				);
@@ -156,10 +154,9 @@ namespace components::general
 			// r_noborder toggle
 			{
 				static auto* no_border = new settings::Toggle(
-					"No Border (Recommended)",
+					"general.no_border_recommended",
 
-					"Removes the window border so you don't have to play in fullscreen, which avoids crashes related to it.\n\n"
-					"NOTE: This requires a game restart to take affect.",
+					"general.no_border_recommended.description",
 
 					"r_noborder"
 				);
@@ -169,10 +166,9 @@ namespace components::general
 			// coops
 			{
 				static auto* max_timeouts = new settings::Toggle(
-					"Max Coop Timeouts",
+					"general.max_coop_timeouts",
 
-					"Modifies the seconds before a player disconnects from a coop game to the maximum values.\n\n"
-					"NOTE: If you're going to enable this, ALL players in the game must also enable it.",
+					"general.max_coop_timeouts.description",
 
 					"pl_maxTimeouts"
 				);
@@ -182,11 +178,9 @@ namespace components::general
 			// 25d fix
 			{
 				static auto* black_screen_fix = new settings::Toggle(
-					"Fix 25 Day Black Screen",
+					"general.fix_25_day_black_screen",
 
-					"This button will allow you to fix a bug that occurs after 25 days,\n"
-					"where the map fade-in overlays on top of the game.\n\n"
-					"This will automatically take effect upon enabling it.",
+					"general.fix_25_day_black_screen.description",
 
 					"cl_fix_25day_blackscreen",
 					settings::layout_type::FULL // avoid conflicting with the mirror world button
@@ -197,10 +191,9 @@ namespace components::general
 			// mirror world
 			{
 				static auto* invert_projection = new settings::Button(
-					"Toggle Mirror World",
+					"general.toggle_mirror_world",
 
-					"Inverts the game the opposite direction, visual bugs WILL occur.\n\n"
-					"NOTE: While it does not change how the game works, it is a massive visual change, be careful when using this in real games!",
+					"general.toggle_mirror_world.description",
 
 					[]
 					{
@@ -219,8 +212,8 @@ namespace components::general
 			// fix sound issues
 			{
 				static auto* sound_button = new settings::Button(
-					"Restart Sound System",
-					"Sometimes you can lose all game sound, this button serves as a way to fix it.",
+					"general.restart_sound_system",
+					"general.restart_sound_system.description",
 					[] {
 						game::command::execute("snd_restart_soft");
 					},
@@ -231,16 +224,15 @@ namespace components::general
 
 			// mouse stuff
 			{
-				static auto* mouse_sep = new settings::Separator("Mouse Options");
+				static auto* mouse_sep = new settings::Separator("general.mouse_options");
 				settings::register_setting(mouse_sep, general);
 
 				// polling rate fix
 				{
 					static auto* fix_mouse_lag = new settings::Toggle(
-						"Polling Rate Fix",
+						"general.polling_rate_fix",
 
-						"Helps reduce hitches with aiming while using higher polling rates.\n\n"
-						"NOTE: This requires a game restart to take affect.",
+						"general.polling_rate_fix.description",
 
 						"fix_mouse_lag"
 					);
@@ -250,11 +242,9 @@ namespace components::general
 				// raw input
 				{
 					static auto* raw_input = new settings::Toggle(
-						"Raw Mouse Input",
+						"general.raw_mouse_input",
 
-						"Makes the game use raw, unprocessed data directly from your mouse sensor.\n"
-						"This can result in more accurate aim, and even negate issues with drivers.\n\n"
-						"NOTE: This requires a game restart to take affect.",
+						"general.raw_mouse_input.description",
 
 						"raw_input"
 					);
@@ -264,16 +254,15 @@ namespace components::general
 
 			// controller stuff
 			{
-				static auto* controller_sep = new settings::Separator("Controller Options");
+				static auto* controller_sep = new settings::Separator("general.controller_options");
 				settings::register_setting(controller_sep, general);
 
 				// aim assist
 				{
 					static auto* aim_assist = new settings::Toggle(
-						"Aim Assist/Disable Dual Input",
+						"general.aim_assist_disable_dual_input",
 
-						"Like on console, you will have aim assist in zombies, this allows you to turn that off.\n\n"
-						"When disabled, dual input with keyboard/mouse and a controller will be enabled.",
+						"general.aim_assist_disable_dual_input.description",
 
 						"cg_aimAssistEnabled"
 					);
@@ -283,8 +272,8 @@ namespace components::general
 				// vibration
 				{
 					static auto* rumble = new settings::Toggle(
-						"Rumble/Vibration",
-						"When you shoot or take damage, your controller will vibrate, this allows you to turn that off.",
+						"general.rumble_vibration",
+						"general.rumble_vibration.description",
 						"gpad_rumble"
 					);
 					settings::register_setting(rumble, general);
@@ -293,13 +282,13 @@ namespace components::general
 
 			// characters
 			{
-				static auto* character_sep = new settings::Separator("Character Options");
+				static auto* character_sep = new settings::Separator("general.character_options");
 				settings::register_setting(character_sep, general);
 
 				// muting
 				{
 					static auto* mute_vox = new settings::Toggle(
-						"Mute Voicelines",
+						"general.mute_voicelines",
 						"",
 						"pl_muteCharacters"
 					);
@@ -309,10 +298,9 @@ namespace components::general
 				// character override
 				{
 					static auto* character_override = new settings::Choice(
-						"Character Override",
+						"general.character_override",
 
-						"Allows you to pick your character.\n\n"
-						"NOTE: Requires a map/fast restart to take full effect.",
+						"general.character_override.description",
 
 						{
 							"None",
@@ -330,14 +318,14 @@ namespace components::general
 			}
 
 			{
-				static auto* fps_sep = new settings::Separator("FPS Options");
+				static auto* fps_sep = new settings::Separator("general.fps_options");
 				settings::register_setting(fps_sep, general);
 
 				// fps toggle
 				{
 					static auto* draw_fps = new settings::Toggle(
-						"FPS Counter",
-						"Displays various in-game FPS information.",
+						"general.fps_counter",
+						"general.fps_counter.description",
 						"pl_drawFPS"
 					);
 					settings::register_setting(draw_fps, general);
@@ -346,10 +334,9 @@ namespace components::general
 				// max fps
 				{
 					static auto* max_fps = new settings::Slider(
-						"Max FPS",
+						"general.max_fps",
 
-						"Allows you to cap your FPS to a specific value.\n"
-						"NOTE: This slider is capped at legitimate bounds.",
+						"general.max_fps.description",
 
 						"com_maxfps"
 					);
@@ -363,13 +350,13 @@ namespace components::general
 			}
 
 			{
-				static auto* snd_sep = new settings::Separator("Sound Options");
+				static auto* snd_sep = new settings::Separator("general.sound_options");
 				settings::register_setting(snd_sep, general);
 
 				// zombie screams toggle
 				{
 					static auto* mute_zombies = new settings::Toggle(
-						"Mute Zombie Screams",
+						"general.mute_zombie_screams",
 						"",
 						"pl_muteZombies"
 					);
@@ -379,7 +366,7 @@ namespace components::general
 				// excavator alarm toggle
 				{
 					static auto* mute_alarms = new settings::Toggle(
-						"Mute Excavator Alarms",
+						"general.mute_excavator_alarms",
 						"",
 						"pl_muteAlarms"
 					);

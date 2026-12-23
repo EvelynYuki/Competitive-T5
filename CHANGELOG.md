@@ -2,6 +2,9 @@
 - Initially, this was a mod for Steam. When Plutonium released their T5 refactor, it was converted to support their platform as they have a much more stable infastructure for modifying the game.
 - Prior to becoming a Plutonium plugin, versioning was a bit inconsistent. Changes were also heavily undocumented, so a change or two might be missing.
 
+## r776 - December 23rd, 2026
+- Started requiring Competitive Plutonium to operate.
+
 ## r744 - December 17th, 2026
 - Removed automatic box restarting component until after a proper discussion has taken place.
 

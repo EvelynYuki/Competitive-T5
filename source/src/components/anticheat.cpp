@@ -51,18 +51,20 @@ namespace components::anticheat
 
 		void check_pluto_version()
 		{
-		#ifdef COMP_LAUNCHER_BUILD
 			const auto full_version = game::get_dvar_string("version");
 			const auto comp_id = "-oldstable";
 			if (!utils::string::contains(full_version, comp_id))
 			{
-				// TODO: ask if they want to go the video on Zi0 or Wunderful's channel
 				const auto msg = std::format(
-					"The plugin only supports Plutonium-oldstable, you are on the main version of the client.\n"
-					"Please switch to Plutonium-oldstable as soon as possible.");
-				game::show_error(msg);
+					"The plugin now only supports Competitive Plutonium, you are on the main version of the client.\n"
+					"Please switch to Competitive Plutonium to continue playing, main Plutonium is now NOT ALLOWED.\n\n"
+					"Upon closing this window, it will open the download page to the competitive launcher.");
+				MessageBoxA(nullptr, msg.c_str(), "Competitive T5", MB_ICONERROR | MB_SETFOREGROUND | MB_TOPMOST);
+
+				// open the page before closing
+				ShellExecute(0, 0, "https://b2.wtf/tools/competitive-launcher", 0, 0, SW_SHOW);
+				ExitProcess(0);
 			}
-		#endif
 
 			const auto version = game::get_pluto_version();
 			if (version < MIN_PLUTO_VER)

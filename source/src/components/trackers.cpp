@@ -107,8 +107,7 @@ namespace components::trackers
 				y += game::drawing::debug_line(text, y);
 			}
 
-			// campaign speedruns require this information
-			// doa might also require it soon
+			// campaign speedruns and doa require this information
 			if (game::get_game_type() == game::GAMETYPE_SP
 				|| game::get_game_type() == game::GAMETYPE_ZT)
 			{

@@ -7,6 +7,7 @@ A plugin for Plutonium T5 with the purpose of providing quality of life features
 3. Navigate to the `%LocalAppData%/Plutonium-oldstable` folder, create a folder called `plugins` there.
 4. Put `ct5.dll` in the newly created plugins folder.
 5. To open the plugin's menu, press `F9` or type `ct5` in the in-game console and press Enter.
+6. Optional: for the Graphics tab, also download `ct5-GemFX-Installer.zip` from the Releases page, extract it and run `Install-GemFX.bat`.
 
 A full changelog can be found [here](CHANGELOG.md).
 
@@ -89,6 +90,22 @@ The following colors can be changed in the **Game UI** section:
 - Color of the reload warning.
 - Color of the low ammo warning.
 - Color of the no ammo warning.
+
+### Graphics
+Live editing for a GemFX install, no separate configurator needed. GemFX itself has to be in the game folder, ct5 only edits its settings. The **ct5-GemFX-Installer** download on the releases page installs it for you (run `Install-GemFX.bat`) and `Uninstall-GemFX.bat` removes it again.
+- Toggle for GemFX effects, to compare with and without.
+- Base shader and anti-aliasing options.
+- Separate switches to turn all GemFX shaders or all SweetFX effects off and on, independently of each other. Your individual choices are remembered when you switch back on.
+- Sliders and switches for the look, GemFX shaders, SweetFX and dirt lens. Right-click a slider to reset it.
+- Hover over any effect or option for what it does and a rough FPS impact: Low, Medium, High or Extreme.
+- Save and load presets.
+- Button to reset every GemFX setting. **Reset Tab Settings** does not touch GemFX.
+- Options for how and when changes are applied.
+- Toggle to hide the pause screen's dimming while the Graphics tab is open, so you can see your changes. It comes back on other tabs and when the menu closes.
+- Switch to unpause the game while the Graphics tab is open, so you can watch lighting and effects move while you edit. Solo games only. The game pauses again if you leave the tab.
+- Switch for GemFX's H hotkey that toggles Blur in game. Off means Blur is only controlled from the menu.
+- Button to move GemFX's own toggle key from F9 to F24, so it does not open this menu. Restart the game afterwards.
+- Toggle to turn GemFX off completely without uninstalling it. Restart the game afterwards.
 
 ### Timers
 All timers in the plugin are highly customizable, and are inside of the game as well.
